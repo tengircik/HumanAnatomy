@@ -1,0 +1,32 @@
+# Development roadmap
+
+## M1 · Reference viewer (implemented)
+
+Web and Windows clients, independent and linked cameras, reference comparison, layer visibility, picking, overview and detail meshes, section planes, straight-line measurements, surface metrics, notes, exports, illustrative cardiorespiratory motion and a thyroid teaching example. Browser and desktop checks cover representative workflows.
+
+## M2 · Coverage and correspondence
+
+- Inventory every organ against an English and Latin terminology register. Track laterality, provenance, ontology mappings and unmatched structures for each body.
+- Prioritize skull, ribs, upper limbs, hands, feet, muscles, peripheral nerves, vasculature and endocrine glands. Evaluate redistributable sources and quantify landmark alignment before merging them.
+- Replace the schematic thyroid with independently reviewed geometry. Validate organ positions and flag overlaps. Add per-structure references, histology, supply, drainage, innervation, development and clinical context. Require expert review before marking content verified.
+- Replace name matching with reviewed correspondence tables. Preserve true scale on focus and add measured difference overlays with uncertainty.
+
+## M3 · Inspection and rendering
+
+Add capped sections, detachable structures, pinned annotations, per-surface transparency, higher fidelity materials and a dedicated line illustration renderer. Move decoding off the main thread, bound resident geometry and record frame time on named hardware. Add visual regression views and test multiple browsers.
+
+## M4 · Tissue to molecule
+
+Start with a licensed, annotated thyroid histology series. Link organs, tissue sections, cell types, organelles and molecular structures with explicit scale bars and source boundaries. Expand to other tissues. Use experimentally supported molecular and atomic structures where available. Never imply continuity across unrelated specimens.
+
+## M5 · Physiological models
+
+Develop synchronized cardiac, respiratory and circulation models with documented units and published validation ranges. Extend to nerve signaling, muscle contraction, digestion, endocrine feedback, cellular metabolism and immune response. Test conservation constraints, pause, time scaling and numerical stability separately.
+
+## M6 · Variation and secondary pathology
+
+Introduce age, height, mass and body composition only within supported cohorts and anatomically tested parameter ranges. Check joint alignment, tissue collisions and organ volumes. Keep pathology opt-in. Validate thyroid examples before adding additional disease models. Publish the constraints and evidence for each scenario.
+
+## Release criteria
+
+Retain source licenses, reproducible builds, geometry checks, browser and packaged desktop tests at each milestone. Record evidence gaps. Completeness and accuracy require separate measurement.

@@ -1,0 +1,23 @@
+import { packager } from "@electron/packager";
+import { mkdir, mkdtemp, cp, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+await mkdir("release", { recursive: true });
+const dir = await mkdtemp("release/stage-");
+
+for (const file of ["desktop.cjs", "dist", "docs/DATA.md"])
+  await cp(file, dir + "/" + file, { recursive: true });
+const { name, main, version } = require("../package.json");
+await writeFile(dir + "/package.json", JSON.stringify({ name, main, version }));
+console.log(
+  await packager({
+    dir,
+    name: "HumanAnatomy",
+    platform: "win32",
+    arch: "x64",
+    out: "release",
+    overwrite: true,
+    prune: false,
+    electronVersion: require("electron/package.json").version,
+  }),
+);

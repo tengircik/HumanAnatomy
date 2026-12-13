@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Human Anatomy · Interactive Atlas</title>
+  </head>
+  <body>
+    <header>
+      <strong><i data-lucide="fingerprint"></i>Human Anatomy</strong>
+      <div id="search">
+        <i data-lucide="search"></i
+        ><input
+          type="search"
+          placeholder="Search structures..."
+          aria-label="Search structures"
+        /><kbd>/</kbd>
+        <div id="hits"></div>
+      </div>
+      <nav id="modes">
+        <button data-mode="f">Female</button
+        ><button data-mode="both" class="active">
+          <i data-lucide="columns-2"></i>Compare</button
+        ><button data-mode="m">Male</button>
+      </nav>
+      <button id="theme" title="Switch theme"><i data-lucide="sun"></i></button
+      ><button id="info" title="About & controls">
+        <i data-lucide="circle-help"></i>
+      </button>
+    </header>
+    <main>
+      <aside>
+        <div class="row">
+          <h2>Body systems</h2>
+          <button id="resetLayers" title="Restore layers">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <div id="layers"></div>
+        <div class="row">
+          <span>Skin opacity</span><output id="pct">18%</output>
+        </div>
+        <input type="range" id="opacity" value="18" aria-label="Skin opacity" />
+        <hr />
+        <h3>Appearance</h3>
+        <nav id="style">
+          <button class="active">Tissue</button><button>Illustration</button>
+        </nav>
+        <hr />
+        <details>
+          <summary>Section plane</summary>
+          <select id="plane">
+            <option>Off</option>
+            <option>Sagittal</option>
+            <option>Transverse</option>
+            <option>Coronal</option></select
+          ><input
+            type="range"
+            aria-label="Section position"
+            id="cut"
+            value="50"
+          />
+        </details>
+      </aside>
+      <section id="stage">
+        <div id="views">
+          <div id="f" class="view"><b>♀ &nbsp; Female</b></div>
+          <div id="m" class="view"><b>♂ &nbsp; Male</b></div>
+        </div>
+        <div id="loading">Loading reference models…</div>
+        <div id="tools">
+          <button title="Zoom in" id="plus"><i data-lucide="plus"></i></button
+          ><button title="Zoom out" id="minus">
+            <i data-lucide="minus"></i></button
+          ><button title="Reset view" id="home">
+            <i data-lucide="scan"></i></button
+          ><button title="Link cameras" class="active" id="sync">
+            <i data-lucide="link-2"></i></button
+          ><button title="Overlay models" id="overlay">
+            <i data-lucide="layers-2"></i></button
+          ><button title="Measure distance" id="measure">
+            <i data-lucide="ruler"></i></button
+          ><button title="Export image" id="photo">
+            <i data-lucide="camera"></i>
+          </button>
+        </div>
+        <div id="hint"></div>
+      </section>
+      <aside id="panel"></aside>
+    </main>
+    <footer>
+      <div><i data-lucide="activity"></i> Motion study</div>
+      <button id="play" title="Play or pause motion">
+        <i data-lucide="play"></i>
+      </button>
+      <nav id="speeds"></nav>
+      <span id="time">00:00.0</span
+      ><span class="help"
+        >Drag to rotate &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp;
+        Right-drag to pan</span
+      >
+    </footer>
+    <dialog>
+      <form method="dialog"><button class="close">Close</button></form>
+      <article></article>
+    </dialog>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

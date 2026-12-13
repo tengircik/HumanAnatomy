@@ -4,11 +4,12 @@
   "description": "",
   "main": "desktop.cjs",
   "scripts": {
-    "test": "playwright test",
+    "test": "npm run build && playwright test",
     "dev": "vite",
     "build": "vite build --base=./",
     "desktop": "npm run build && electron .",
-    "package": "npm run build && node tools/package.mjs"
+    "package": "npm run build && node tools/package.mjs",
+    "smoke": "node tools/smoke.mjs"
   },
   "repository": {
     "type": "git",

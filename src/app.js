@@ -1,0 +1,587 @@
+import "./style.css";
+import { body, colors, title, family } from "./body.js";
+import { profiles, thyroidInfo, follicle } from "./content.js";
+import {
+  createIcons,
+  Fingerprint,
+  Search,
+  Columns2,
+  Sun,
+  CircleHelp,
+  RotateCcw,
+  Plus,
+  Minus,
+  Scan,
+  Link2,
+  Layers2,
+  Ruler,
+  Camera,
+  Activity,
+  Play,
+  Pause,
+  Eye,
+  EyeOff,
+  Focus,
+  Box,
+} from "lucide";
+import { Mesh, SphereGeometry, MeshBasicMaterial, Vector3 } from "three";
+const $ = (s) => document.querySelector(s),
+  $$ = (s) => [...document.querySelectorAll(s)];
+const icons = () =>
+  createIcons({
+    icons: {
+      Fingerprint,
+      Search,
+      Columns2,
+      Sun,
+      CircleHelp,
+      RotateCcw,
+      Plus,
+      Minus,
+      Scan,
+      Link2,
+      Layers2,
+      Ruler,
+      Camera,
+      Activity,
+      Play,
+      Pause,
+      Eye,
+      EyeOff,
+      Focus,
+      Box,
+    },
+  });
+const icon = (name) => `<i data-lucide="${name}"></i>`;
+const dot = (sys) => `<span class="dot" style="--c:${colors[sys]}"></span>`;
+const systems = Object.keys(colors),
+  dialog = $("dialog"),
+  article = $("article");
+let views = [],
+  mode = "both",
+  active = "f",
+  linked = true,
+  art = false,
+  enabled = new Set(systems),
+  isolated = false,
+  selected,
+  group = true,
+  enlarged = false,
+  measuring = false,
+  point,
+  playing = false,
+  speed = 1,
+  time = 0,
+  dirty = true;
+const hidden = new Set();
+const visible = () => views.filter((v) => mode === "both" || v.sex === mode);
+const draw = () => (dirty = true);
+let timeout;
+function hint(msg, delay = 3600) {
+  $("#hint").textContent = msg;
+  clearTimeout(timeout);
+  if (delay) timeout = setTimeout(() => ($("#hint").textContent = ""), delay);
+}
+function match(m) {
+  const d = m.userData;
+  if (group) return family(d) === family(selected);
+  return d.sex === selected.sex
+    ? d === selected
+    : d.name === selected.name ||
+        !!(
+          selected.id?.includes(":") &&
+          d.id === selected.id &&
+          family(d) === family(selected)
+        );
+}
+function paint() {
+  const opacity = +$("#opacity").value / 100;
+  $("#pct").textContent = Math.round(opacity * 100) + "%";
+  for (const v of views)
+    v.paint({
+      show: (m) =>
+        isolated ? match(m) : enabled.has(m.userData.system) && !hidden.has(m),
+      opacity,
+      art,
+      selected: match,
+      plane: $("#plane").selectedIndex,
+      cut: +$("#cut").value / 100,
+    });
+  draw();
+}
+function layers() {
+  $("#layers").innerHTML = systems
+    .map(
+      (s) =>
+        `<div class="row layer ${enabled.has(s) ? "" : "off"}"><button title="Solo ${s} system">${dot(s)}${title(s)}</button><button title="Toggle ${s}">${icon(enabled.has(s) ? "eye" : "eye-off")}</button></div>`,
+    )
+    .join("");
+  $$(".layer").forEach((el, i) => {
+    const s = systems[i];
+    el.firstChild.onclick = () => {
+      hidden.clear();
+      enabled =
+        enabled.size === 1 && enabled.has(s) ? new Set(systems) : new Set([s]);
+      isolated = false;
+      layers();
+      panel();
+      home();
+    };
+    el.lastChild.onclick = () => {
+      enabled.has(s) ? enabled.delete(s) : enabled.add(s);
+      isolated = false;
+      layers();
+      panel();
+    };
+  });
+  icons();
+  paint();
+}
+let moving = false;
+function home() {
+  moving = true;
+  for (const v of visible()) {
+    v.resize();
+    const height = Math.max(2.32, 1.08 / v.cam.aspect);
+    v.look(new Vector3(0, v.floor + 1, -0.025), height / 0.5735);
+  }
+  moving = false;
+  draw();
+}
+function focus() {
+  moving = true;
+  for (const v of visible()) {
+    const list = v.meshes.filter(match);
+    if (list.length) {
+      v.frame(list);
+      list.forEach((m) => v.detail(m));
+    } else
+      hint(
+        "No matching surface in the " +
+          (v.sex === "m" ? "male" : "female") +
+          " set.",
+      );
+  }
+  moving = false;
+  draw();
+}
+function choose(d, asGroup = false, zoom = false) {
+  selected = d;
+  group = asGroup;
+  for (const m of hidden) if (match(m)) hidden.delete(m);
+  enabled.add(d.system);
+  if (d.name === "skin" && +$("#opacity").value === 0) $("#opacity").value = 18;
+  layers();
+  panel();
+  if (zoom) focus();
+}
+function download(url, name) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+}
+function microscope() {
+  follicle(article);
+  dialog.showModal();
+}
+function comparison() {
+  if (group || !selected.metrics) return "";
+  const rows = views.map((v) => {
+    const list = v.meshes.filter(match);
+    const metrics = list.length === 1 ? list[0].userData.metrics : null;
+    return (
+      "<tr><td>" +
+      (v.sex === "f" ? "Female" : "Male") +
+      "</td><td>" +
+      (metrics ? Number(metrics.area.toPrecision(4)) : "—") +
+      "</td><td>" +
+      (metrics?.volume ? Number(metrics.volume.toPrecision(4)) : "—") +
+      "</td></tr>"
+    );
+  });
+  return (
+    "<h3>Surface comparison</h3><table><thead><tr><th>Set</th><th>cm²</th><th>mL</th></tr></thead><tbody>" +
+    rows.join("") +
+    "</tbody></table><small>Reference meshes only. A dash indicates an ambiguous match, missing data or an unverified enclosure.</small>"
+  );
+}
+function panel() {
+  const d = selected,
+    k = family(d),
+    profile = profiles[k],
+    thy = k === "thyroid_gland";
+  const name = title(group ? k : d.name);
+  const noteKey = "atlas:" + d.sex + ":" + (group ? k : d.name);
+  const counts = views.map((v) => v.meshes.filter(match).length);
+  $("#panel").innerHTML = `<div class="eyebrow">Structure inspector</div>
+ <h1>${name}</h1>
+ ${group && profile ? "<em>" + profile[0] + "</em>" : !group ? "<small>" + [d.label, d.id].filter((a) => a && a !== "-").join(" · ") + "</small>" : ""}
+ <div class="tag">${dot(d.system)}${title(d.system)} system</div>
+ <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
+ ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
+ <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${thy ? "Illustrative · approximate geometry" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
+ ${thy ? '<button id="micro">View follicular cells</button><button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
+ ${profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
+ <hr><details><summary>Notes & report</summary><textarea placeholder="Local notes..." rows="4"></textarea><button id="export">Export text report</button></details>`;
+  icons();
+  $("#removePart").onclick = () => {
+    for (const v of visible())
+      for (const m of v.meshes) if (match(m)) hidden.add(m);
+    isolated = false;
+    paint();
+    panel();
+  };
+  $("#restore").onclick = () => {
+    hidden.clear();
+    isolated = false;
+    paint();
+    panel();
+  };
+  $("#focus").onclick = () => {
+    for (const m of hidden) if (match(m)) hidden.delete(m);
+    enabled.add(selected.system);
+    layers();
+    panel();
+    focus();
+  };
+  $("#isolate").onclick = () => {
+    isolated = !isolated;
+    if (!isolated) {
+      enabled = new Set(systems);
+      hidden.clear();
+    }
+    layers();
+    panel();
+    isolated ? focus() : home();
+  };
+  if ($("#parent")) $("#parent").onclick = () => choose(d, true, true);
+  if (thy) {
+    $("#micro").onclick = microscope;
+    $("#goiter").onclick = () => {
+      enlarged = !enlarged;
+      panel();
+      draw();
+      focus();
+    };
+  }
+  const notes = $("textarea");
+  notes.value = localStorage.getItem(noteKey) || "";
+  notes.oninput = () => localStorage.setItem(noteKey, notes.value);
+  $("#export").onclick = () => {
+    const url = URL.createObjectURL(
+      new Blob(
+        [
+          [
+            name,
+            thy ? "Illustrative thyroid" : "HRA v1.10",
+            group ? "" : d.id,
+            ...(profile?.slice(0, 3) || []),
+            notes.value,
+          ].join("\n"),
+        ],
+        { type: "text/plain" },
+      ),
+    );
+    download(url, "anatomy.txt");
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+}
+function setMode(value) {
+  mode = value;
+  active = value === "m" ? "m" : "f";
+  views.forEach((v) => (v.el.hidden = mode !== "both" && mode !== v.sex));
+  $("#views").classList.remove("over");
+  $("#overlay").classList.remove("active");
+  $$("#modes button").forEach((b) =>
+    b.classList.toggle("active", b.dataset.mode === mode),
+  );
+  if (mode !== "both" && selected.sex !== mode) {
+    const equivalent = visible()[0].meshes.find(match);
+    if (equivalent) selected = equivalent.userData;
+    else {
+      selected = visible()[0].meshes.find(
+        (m) => family(m.userData) === "heart",
+      ).userData;
+      group = true;
+      isolated = false;
+    }
+  }
+  panel();
+  paint();
+  home();
+}
+function search() {
+  const input = $("#search input"),
+    hits = $("#hits");
+  input.oninput = () => {
+    const q = input.value.trim().toLowerCase();
+    hits.replaceChildren();
+    if (!q) return;
+    const entries = new Map();
+    for (const v of visible())
+      for (const { userData: d } of v.meshes) {
+        const k = family(d);
+        for (const g of [true, false]) {
+          const name = title(g ? k : d.name);
+          const text = g
+            ? name + " " + (profiles[k]?.[0] || "")
+            : [name, d.label, d.id].join(" ");
+          if (text.toLowerCase().includes(q) && !entries.has(name))
+            entries.set(name, { d, g });
+        }
+      }
+    for (const [name, { d, g }] of [...entries]
+      .sort(([a], [b]) => a.length - b.length)
+      .slice(0, 60)) {
+      const el = document.createElement("button");
+      el.textContent = name;
+      el.onclick = () => {
+        choose(d, g, true);
+        input.value = "";
+        hits.replaceChildren();
+        input.blur();
+      };
+      hits.append(el);
+    }
+    if (!hits.children.length) hits.textContent = "No matching surface";
+  };
+  input.onkeydown = (e) => {
+    if (e.key === "Enter") hits.firstElementChild?.click();
+    if (e.key === "Escape") hits.replaceChildren();
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#search")) hits.replaceChildren();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !e.target.matches("input,textarea") && !dialog.open) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+}
+function sync(source) {
+  if (!linked || moving || mode !== "both") return;
+  moving = true;
+  const target = views.find((v) => v !== source);
+  const dy = target.floor - source.floor;
+  target.controls.target.copy(source.controls.target);
+  target.controls.target.y += dy;
+  target.cam.position.copy(source.cam.position);
+  target.cam.position.y += dy;
+  target.controls.update();
+  moving = false;
+}
+function clearPoint() {
+  if (point) {
+    point.removeFromParent();
+    point.geometry.dispose();
+    point.material.dispose();
+    point = null;
+    draw();
+  }
+}
+function select({ object, point: p }) {
+  if (!measuring) {
+    choose(object.userData);
+    return;
+  }
+  const view = views.find((v) => v.sex === object.userData.sex);
+  if (point && point.parent === view.scene) {
+    hint(
+      "Reference distance · " +
+        (p.distanceTo(point.position) * 1000).toFixed(1) +
+        " mm",
+      0,
+    );
+    clearPoint();
+  } else {
+    clearPoint();
+    point = new Mesh(
+      new SphereGeometry(0.003),
+      new MeshBasicMaterial({ color: 0x00ffcd, depthTest: false }),
+    );
+    point.position.copy(p);
+    view.scene.add(point);
+    hint("Pick a second point on the same body", 0);
+    draw();
+  }
+}
+function bind() {
+  for (const v of views)
+    v.controls.addEventListener("change", () => {
+      sync(v);
+      draw();
+    });
+  $$("#modes button").forEach(
+    (b) => (b.onclick = () => setMode(b.dataset.mode)),
+  );
+  $("#resetLayers").onclick = () => {
+    hidden.clear();
+    enabled = new Set(systems);
+    isolated = false;
+    $("#opacity").value = 18;
+    $("#plane").selectedIndex = 0;
+    layers();
+    panel();
+    home();
+  };
+  $("#opacity").oninput = $("#plane").onchange = $("#cut").oninput = paint;
+  $$("#style button").forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        art = !!i;
+        $$("#style button").forEach((el) =>
+          el.classList.toggle("active", el === b),
+        );
+        paint();
+      }),
+  );
+  $("#home").onclick = home;
+  $("#theme").onclick = () =>
+    document.documentElement.classList.toggle("light");
+  $("#sync").onclick = () => {
+    if ($("#views").classList.contains("over")) return;
+    linked = !linked;
+    $("#sync").classList.toggle("active", linked);
+    sync(views.find((v) => v.sex === active));
+  };
+  $("#overlay").onclick = () => {
+    if (mode !== "both") setMode("both");
+    const on = $("#views").classList.toggle("over");
+    $("#overlay").classList.toggle("active", on);
+    if (on) {
+      linked = true;
+      active = "f";
+      $("#sync").classList.add("active");
+      hint("Overlay · aligned at the feet · female picking");
+    }
+    home();
+  };
+  $("#measure").onclick = () => {
+    measuring = !measuring;
+    clearPoint();
+    $("#measure").classList.toggle("active", measuring);
+    hint(measuring ? "Pick two surface points" : "", 0);
+    if (measuring) playing = false;
+    updatePlay();
+  };
+  for (const id of ["plus", "minus"])
+    $("#" + id).onclick = () => {
+      const v = views.find((v) => v.sex === active);
+      v.cam.position.lerp(v.controls.target, id === "plus" ? 0.25 : -0.33);
+      v.controls.update();
+    };
+  $("#photo").onclick = () => {
+    const c = document.createElement("canvas"),
+      ctx = c.getContext("2d"),
+      over = $("#views").classList.contains("over");
+    c.width = visible()[0].canvas.width * (over ? 1 : visible().length);
+    c.height = visible()[0].canvas.height + 44;
+    ctx.fillStyle = "#141e2a";
+    ctx.fillRect(0, 0, c.width, c.height);
+    visible().forEach((v, i) => {
+      ctx.globalAlpha = over && i ? 0.5 : 1;
+      ctx.drawImage(v.canvas, over ? 0 : i * v.canvas.width, 0);
+    });
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "white";
+    ctx.font = "12px sans-serif";
+    ctx.fillText(
+      "Adapted from HRA v1.10 · Browne & Schlehlein · CC BY 4.0",
+      6,
+      c.height - 24,
+      c.width - 12,
+    );
+    ctx.fillText(
+      "doi:10.48539/HBM637.DWBM.744 + 10.48539/HBM833.WZWN.425 · Thyroid illustrative",
+      6,
+      c.height - 7,
+      c.width - 12,
+    );
+    download(c.toDataURL(), "atlas.png");
+  };
+  $("#info").onclick = () => {
+    article.innerHTML = `<h2>Human Anatomy · 0.1</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative.</p>`;
+    dialog.showModal();
+  };
+  $("#play").onclick = () => {
+    playing = !playing;
+    updatePlay();
+  };
+  for (const rate of [0.25, 0.5, 1, 2, 4]) {
+    const b = document.createElement("button");
+    b.textContent = rate + "×";
+    b.classList.toggle("active", rate === 1);
+    b.onclick = () => {
+      speed = rate;
+      $$("#speeds button").forEach((el) =>
+        el.classList.toggle("active", el === b),
+      );
+    };
+    $("#speeds").append(b);
+  }
+  search();
+}
+function updatePlay() {
+  $("#play").innerHTML = icon(playing ? "pause" : "play");
+  icons();
+}
+let last = performance.now();
+function loop(now) {
+  if (playing) {
+    time += Math.min(0.1, (now - last) / 1000) * speed;
+    $("#time").textContent =
+      String(Math.floor(time / 60)).padStart(2, "0") +
+      ":" +
+      (time % 60).toFixed(1).padStart(4, "0");
+  }
+  last = now;
+  if (dirty || playing) {
+    dirty = false;
+    for (const v of visible()) {
+      v.animate(time, enlarged);
+      v.render();
+    }
+  }
+  requestAnimationFrame(loop);
+}
+async function start() {
+  icons();
+  const events = {
+    active: (s) => (active = s),
+    draw,
+    select,
+    error: hint,
+    zoom: (s) => {
+      const v = views.find((v) => v.sex === s);
+      if (
+        selected.name === "thyroid_gland" &&
+        !dialog.open &&
+        v.cam.position.distanceTo(v.controls.target) < 0.055 &&
+        v.controls.target.distanceTo(
+          v.meshes.at(-1).geometry.boundingSphere.center,
+        ) < 0.04
+      )
+        microscope();
+    },
+  };
+  views = await Promise.all(["f", "m"].map((s) => body(s, events)));
+  selected = views[0].meshes.find(
+    (m) => family(m.userData) === "heart",
+  ).userData;
+  for (const v of views)
+    for (const m of v.meshes)
+      if (family(m.userData).includes("adipose")) hidden.add(m);
+  bind();
+  layers();
+  panel();
+  home();
+  $("#loading").remove();
+  requestAnimationFrame(loop);
+}
+start().catch((e) => {
+  console.error(e);
+  $("#loading").textContent =
+    "Could not load atlas. Check WebGL 2 and data files.";
+});
