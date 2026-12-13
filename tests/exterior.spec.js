@@ -19,7 +19,7 @@ test("opaque skin, hair and regional nerve studies", async ({ page }) => {
   await page.waitForTimeout(350);
   await page.screenshot({ path: "test-results/skin.png" });
   await page.locator("#m canvas").hover();
-  await page.mouse.wheel(0, -2100);
+  await page.mouse.wheel(0, -2750);
   await expect(page.locator("dialog h2")).toHaveText("Thick skin");
   await page.click(".close");
   await page.selectOption("#jump", "right_lower_limb_nerves");
@@ -61,4 +61,46 @@ test("organ to histology to cell and reverse", async ({ page }) => {
     await expect(page.locator("dialog output")).toHaveText("1.0×");
     await page.click(".close");
   }
+});
+test("pelvic isolation, exterior presets and density", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (e) => {
+    if (e.type() === "error") errors.push(e.text().slice(0, 250));
+  });
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  for (const key of ["rectum", "vagina", "penis"]) {
+    await page.selectOption("#jump", key);
+    await expect(page.locator("h1")).toHaveText(
+      new RegExp("^" + key + "$", "i"),
+    );
+    await expect(page.locator("#isolate")).toContainText("Show all");
+    if (key === "rectum") {
+      await expect(page.locator("#panel")).toContainText(
+        /Female 1\s+\/\s+Male 1/,
+      );
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: "test-results/rectum.png" });
+    }
+  }
+  for (const key of ["surface_left_hand", "surface_right_foot"]) {
+    await page.selectOption("#jump", key);
+    await page.waitForTimeout(1100);
+    await page.screenshot({ path: "test-results/" + key + ".png" });
+  }
+  await page.click("#outlets");
+  await expect(page.locator("dialog output")).toHaveText("1.0×");
+  await page.click("dialog .close");
+  await page.click("#exterior");
+  await page.waitForTimeout(1200);
+  const range = page.locator("#density");
+  await range.press("Home");
+  await expect(page.locator("#densityValue")).toHaveText("0%");
+  await range.press("End");
+  await expect(page.locator("#densityValue")).toHaveText("150%");
+  await page.uncheck("#contour");
+  await page.click("#resetLayers");
+  await expect(page.locator("#groom")).toBeHidden();
+  expect(errors).toEqual([]);
 });

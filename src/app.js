@@ -79,7 +79,17 @@ let views = [],
 const hidden = new Set();
 const visible = () => views.filter((v) => mode === "both" || v.sex === mode);
 const draw = () => (dirty = true);
-let timeout;
+let timeout,
+  settle,
+  interacting = false;
+function motion() {
+  interacting = true;
+  clearTimeout(settle);
+  settle = setTimeout(() => {
+    interacting = false;
+    draw();
+  }, 155);
+}
 function hint(msg, delay = 3600) {
   $("#hint").textContent = msg;
   clearTimeout(timeout);
@@ -110,6 +120,8 @@ function match(m) {
 }
 function paint() {
   const opacity = +$("#opacity").value / 100;
+  $("#groom").hidden = opacity !== 1;
+  $("#densityValue").textContent = $("#density").value + "%";
   $("#pct").textContent = Math.round(opacity * 100) + "%";
   for (const v of views)
     v.paint({
@@ -117,6 +129,8 @@ function paint() {
         isolated ? match(m) : enabled.has(m.userData.system) && !hidden.has(m),
       opacity,
       hair: $("#hair").checked,
+      density: +$("#density").value,
+      contour: $("#contour").checked,
       context: !isolated && enabled.size > 1,
       art,
       selected: match,
@@ -167,6 +181,7 @@ function home() {
 function focus() {
   const k = family(selected);
   const dir = new Vector3(0, 0, 1);
+  if (["rectum", "penis", "vagina"].includes(k)) dir.set(0.92, -0.22, 0.35);
   if (/_foot(?:_muscles)?$/.test(k))
     dir.set(k.startsWith("left") ? 0.28 : -0.28, 1.6, 0.62);
   if (
@@ -258,6 +273,7 @@ function panel() {
   const counts = views.map((v) => v.meshes.filter(match).length);
   $("#panel").innerHTML = `<div class="eyebrow">Structure inspector</div>
  <h1>${name}</h1>
+ ${k === "skin" ? "<small>Eyes, nails and external openings are illustrative. Styled contour changes only the exterior. Hair density is relative to a preset, not a measured hair count.</small>" : ""}
  ${group && profile ? "<em>" + profile[0] + "</em>" : !group ? "<small>" + [d.label, d.id].filter((a) => a && a !== "-").join(" · ") + "</small>" : ""}
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
@@ -410,6 +426,12 @@ function search() {
       const el = document.createElement("button");
       el.textContent = name;
       el.onclick = () => {
+        const k = family(d);
+        if (["rectum", "penis", "vagina"].includes(k)) {
+          isolated = true;
+          $("#plane").selectedIndex = 0;
+          if (k !== "rectum" && mode !== d.sex) setMode(d.sex);
+        }
         choose(d, g, true);
         input.value = "";
         hits.replaceChildren();
@@ -499,6 +521,36 @@ function select({ object, point: p }) {
 function bind() {
   $("#jump").onchange = (e) => {
     const k = e.target.value;
+    if (k.startsWith("surface_")) {
+      e.target.selectedIndex = 0;
+      $("#exterior").click();
+      moving = true;
+      for (const v of visible()) {
+        const f = v.sex === "f",
+          left = k.includes("left"),
+          hand = k.includes("hand");
+        const center = hand
+          ? new Vector3(
+              left ? (f ? 0.413 : 0.454) : f ? -0.426 : -0.454,
+              0.031,
+              f ? -0.009 : 0.023,
+            )
+          : new Vector3(
+              left ? (f ? 0.139 : 0.216) : f ? -0.159 : -0.216,
+              f ? -0.766 : -0.88,
+              f ? 0.054 : 0.045,
+            );
+        const dir = hand ? new Vector3(0, -0.06, -1) : new Vector3(0, 1, 0.45);
+        v.look(center, Math.max(0.44, 0.31 / v.cam.aspect), dir.normalize());
+        v.focused = true;
+        v.focusCenter = center;
+      }
+      moving = false;
+      draw();
+      return;
+    }
+    if (k === "penis" && mode !== "m") setMode("m");
+    if (k === "vagina" && mode !== "f") setMode("f");
     const entry = visible()[0].meshes.find((m) => family(m.userData) === k);
     e.target.selectedIndex = 0;
     if (entry) {
@@ -509,6 +561,7 @@ function bind() {
   };
   for (const v of views)
     v.controls.addEventListener("change", () => {
+      if (!moving) motion();
       sync(v);
       draw();
     });
@@ -525,7 +578,11 @@ function bind() {
     panel();
     home();
   };
-  $("#hair").onchange = paint;
+  $("#hair").onchange = $("#contour").onchange = $("#density").oninput = paint;
+  $("#outlets").onclick = () => {
+    inspect(article, plate("outlets"));
+    dialog.showModal();
+  };
   $("#exterior").onclick = () => {
     $("#opacity").value = 100;
     $("#plane").selectedIndex = 0;
@@ -617,7 +674,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.4</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.5</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#play").onclick = () => {
@@ -657,7 +714,7 @@ function loop(now) {
     dirty = false;
     for (const v of visible()) {
       v.animate(time, enlarged);
-      v.render();
+      v.render(interacting);
     }
   }
   requestAnimationFrame(loop);
@@ -690,11 +747,12 @@ async function start() {
       const d = v.focused ? selected : surface?.userData;
       const at = v.cam.position.distanceTo(v.controls.target);
       const limit =
-        d?.name === "skin" ||
-        (v.focused &&
-          ["heart", "lungs", "liver", "Allen_brain"].includes(family(d)))
-          ? 0.135
-          : 0.055;
+        d?.name === "skin"
+          ? 0.051
+          : v.focused &&
+              ["heart", "lungs", "liver", "Allen_brain"].includes(family(d))
+            ? 0.135
+            : 0.055;
       if (
         !dialog.open &&
         specimen(d, v.focused && group) &&

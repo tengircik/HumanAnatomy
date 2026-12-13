@@ -28,7 +28,19 @@ try {
   await page.selectOption("#jump", "left_lower_limb_nerves");
   await page.click("#micro");
   await page.getByText("1.0×", { exact: true }).waitFor({ timeout: 10000 });
-  console.log("Desktop atlas, microscopy, foot, skin and nerve studies ready");
+  await page.click("dialog .close");
+  await page.selectOption("#jump", "rectum");
+  await page
+    .getByRole("heading", { name: "Rectum", exact: true })
+    .waitFor({ timeout: 5000 });
+  await page.selectOption("#jump", "surface_left_hand");
+  await page.locator("#density").press("End");
+  await page.getByText("150%", { exact: true }).waitFor({ timeout: 5000 });
+  if ((await page.locator("#hint").textContent()).includes("unavailable"))
+    throw Error("Detailed geometry failed");
+  console.log(
+    "Desktop atlas, microscopy, limbs, pelvic study, hair and skin ready",
+  );
 } finally {
   await app.close();
 }

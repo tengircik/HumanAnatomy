@@ -1,0 +1,86 @@
+[
+  {
+    "name": "corpus_cavernosum_of_penis",
+    "label": "Corpus cavernosum of penis",
+    "external": true,
+    "key": "FJ3132",
+    "id": "FMA:19618",
+    "path": [
+      "penis",
+      "corpus_cavernosum_of_penis"
+    ],
+    "system": "reproductive"
+  },
+  {
+    "name": "corpus_spongiosum_of_penis",
+    "label": "Corpus spongiosum of penis",
+    "external": true,
+    "key": "FJ3133",
+    "id": "FMA:19617",
+    "path": [
+      "penis",
+      "corpus_spongiosum_of_penis"
+    ],
+    "system": "reproductive"
+  },
+  {
+    "name": "glans_penis",
+    "label": "Glans penis",
+    "external": true,
+    "key": "FJ3134",
+    "id": "FMA:18247",
+    "path": [
+      "penis",
+      "glans_penis"
+    ],
+    "system": "reproductive"
+  },
+  {
+    "name": "deep_dorsal_vein_of_penis",
+    "label": "Deep dorsal vein of penis",
+    "external": true,
+    "key": "FJ2056",
+    "id": "FMA:21354",
+    "path": [
+      "penis",
+      "deep_dorsal_vein_of_penis"
+    ],
+    "system": "circulatory"
+  },
+  {
+    "name": "superficial_dorsal_vein_of_penis",
+    "label": "Superficial dorsal vein of penis",
+    "external": true,
+    "key": "FJ2208",
+    "id": "FMA:21384",
+    "path": [
+      "penis",
+      "superficial_dorsal_vein_of_penis"
+    ],
+    "system": "circulatory"
+  },
+  {
+    "name": "left_dorsal_artery_of_penis",
+    "label": "Left dorsal artery of penis",
+    "external": true,
+    "key": "FJ2070",
+    "id": "FMA:20819",
+    "path": [
+      "penis",
+      "left_dorsal_artery_of_penis"
+    ],
+    "system": "circulatory"
+  },
+  {
+    "name": "right_dorsal_artery_of_penis",
+    "label": "Right dorsal artery of penis",
+    "external": true,
+    "key": "FJ3592",
+    "id": "FMA:20818",
+    "path": [
+      "penis",
+      "right_dorsal_artery_of_penis"
+    ],
+    "system": "circulatory"
+  }
+]

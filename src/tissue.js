@@ -1,3 +1,4 @@
+import nails from "./nails.json";
 import { MeshStandardMaterial, DoubleSide } from "three";
 
 // Object-space variation remains attached to the surface through rotation.
@@ -5,6 +6,9 @@ import { MeshStandardMaterial, DoubleSide } from "three";
 function tissueShader(shader) {
   shader.uniforms.envelopeMask = { value: this.userData.mask.texture };
   shader.uniforms.clipSkin = this.userData.mask.active;
+  if (this.defines.EXTERIOR)
+    shader.uniforms.digits = { value: this.userData.digits };
+  shader.uniforms.hairAmount = this.userData.hair;
   shader.uniforms.faceOrigin = { value: this.userData.faceOrigin };
   shader.uniforms.kind = { value: this.userData.kind };
   shader.uniforms.tissueStrength = this.userData.strength;
@@ -32,6 +36,10 @@ function tissueShader(shader) {
  varying float vesselWeight;
  #endif
  uniform float tissueStrength,kind;
+ #ifdef EXTERIOR
+ uniform vec4 digits[20];
+ #endif
+ uniform float hairAmount;
  uniform vec3 faceOrigin;
  uniform highp usampler3D envelopeMask;
  uniform bool clipSkin;
@@ -108,10 +116,82 @@ function tissueShader(shader) {
    float lipHeight=head.y+73.-.005*lateral*lateral;
    float lips=face*(1.-smoothstep(.62,1.15,length(vec2(lateral/27.,lipHeight/7.))));
    tint*=mix(vec3(1.),vec3(.91,.51,.57),lips);
-   float lid=head.y+5.+.009*pow(abs(lateral-34.),2.);
-   float crease=(1.-smoothstep(0.,1.4,abs(lid)))*(1.-smoothstep(9.,18.,abs(lateral-34.)))*smoothstep(-10.,3.,head.z);
-   tint*=1.-.35*crease;
-   relief=.06*coarse+.06*detail+.04*fine-.14*pores;
+
+   bool female=faceOrigin.z<60.;
+   vec2 outlet=mm.xz-(female?vec2(-8.,-106.):vec2(1.,-38.));
+   if(mm.y< -37.&&mm.y> -88.){
+     float ring=length(outlet);
+     tint*=1.-.63*(1.-smoothstep(2.,5.,ring));
+     tint*=1.-.17*(1.-smoothstep(.1,1.4,abs(ring-6.)));
+     if(female){
+       vec2 vestibule=(mm.xz-vec2(-8.,-63.))/vec2(4.,8.);
+       float radius=length(vestibule);
+       tint*=mix(vec3(1.),vec3(.49,.21,.26),1.-smoothstep(.55,1.15,radius));
+       tint*=1.-.21*(1.-smoothstep(.05,.42,abs(radius-1.65)));
+     }
+   }
+   float side=faceOrigin.z>60.?36.:37.;
+   vec2 eye=vec2(lateral-side,head.y+(female?4.5:7.)-.056*(lateral-side));
+   float lidArc=max(0.,1.-pow(abs(eye.x)/14.7,2.));
+   float border=abs(eye.y+.6)-4.55*lidArc;
+   float ocular=smoothstep(-8.,1.,head.z)*(1.-smoothstep(13.,15.,abs(eye.x)));
+   float r=length(eye);
+   vec3 iris=mix(vec3(.038,.019,.011),vec3(.25,.143,.065),noise3(head*2.8));
+   iris*=.42+.58*smoothstep(2.,3.3,r);
+   iris=mix(iris,vec3(.005),1.-smoothstep(2.,2.5,r));
+   iris=mix(iris,vec3(.95),1.-smoothstep(.5,1.,length(eye-vec2(-1.6,2.))));
+   vec3 white=mix(iris,vec3(.72,.64,.57)*(1.-.35*smoothstep(6.,14.,abs(eye.x))),smoothstep(5.1,5.6,r));
+   float lidLine=1.-smoothstep(.15,1.25,abs(border));
+   tint*=1.-ocular*.76*lidLine;
+   float eyelid=1.-smoothstep(.1,1.,abs(eye.y-7.3*lidArc));
+   tint*=1.-.21*ocular*eyelid;
+   if(!female&&head.z>0.&&head.y< -30.&&head.y> -127.){
+    float jaw=exp(-pow(abs(head.y+106.-.48*lateral)/18.,2.));
+    float stache=exp(-pow(abs(head.y+59.+.15*lateral)/6.,2.))*exp(-lateral*lateral/475.);
+    float stubble=max(jaw,stache)*(1.-smoothstep(45.,70.,lateral));
+    tint*=1.-stubble*min(hairAmount,1.)*(.33+fine*.3);
+   }
+   float opening=(1.-smoothstep(-.55,.25,border))*ocular;
+   diffuseColor.rgb=mix(diffuseColor.rgb,white,opening*tissueStrength);
+   tint=mix(tint,vec3(1.),opening);
+   float line=52.+min(0.,head.z-10.)*.84-.002*lateral*lateral+2.*sin(head.x*.13);
+   float cap=smoothstep(line,line+9.,head.y)*smoothstep(-74.,-62.,head.y)*(1.-smoothstep(77.,87.,lateral));
+   cap*=1.-smoothstep(63.,72.,lateral)*(1.-smoothstep(4.,15.,head.y))*smoothstep(-99.,-90.,head.z);
+   tint*=mix(vec3(1.),vec3(.055,.046,.04)*(1.+.38*detail),cap*smoothstep(0.,.85,hairAmount));
+   float distal=max(smoothstep(320.,365.,abs(mm.x))*(1.-smoothstep(85.,136.,mm.y)),1.-smoothstep(-716.,-674.,mm.y));
+   tint*=1.-distal*.11*detail;
+   #ifdef EXTERIOR
+   if(distal>.05){
+     bool toe=mm.y< -670.;
+     int base=(mm.x<0.?10:0)+(toe?5:0);
+     vec2 pos=vec2(abs(mm.x),toe?mm.z:mm.y);
+     float crease=0.;
+     for(int j=0;j<5;j++){
+       vec4 center=digits[base+j];
+       vec2 delta=pos-center.xy;
+       float t=dot(delta,center.zw);
+       float sideDist=abs(dot(delta,vec2(-center.w,center.z)));
+       float folds=abs(t+14.+.026*sideDist*sideDist+coarse);
+       if(!toe)folds=min(folds,abs(t+36.+.017*sideDist*sideDist+coarse));
+       float wrinkle=(1.-smoothstep(.15,1.05,folds))*(1.-smoothstep(3.,8.,sideDist));
+       crease=max(crease,.18*wrinkle);
+       if(toe&&j<4){
+         vec2 mid=mix(center.xy,digits[base+j+1].xy,j==0?.57:.5);
+         vec2 q=pos-mid;
+         float gap=abs(q.x+q.y*.35);
+         float lengthFade=smoothstep(-26.,-4.,q.y);
+         crease=max(crease,lengthFade*(.39*(1.-smoothstep(.3,1.35,gap))+.31*(1.-smoothstep(0.,4.3,gap))));
+       }
+     }
+     tint*=1.-crease;
+     relief-=.48*crease;
+   }
+   #endif
+   if(faceOrigin.z>60.&&abs(mm.x-5.)<20.&&mm.z>87.&&mm.y< -49.){
+     float edge=1.-smoothstep(0.,2.,abs(mm.y+88.+mm.x*.15));
+     tint*=mix(vec3(1.),vec3(.94,.67,.72),1.-smoothstep(-92.,-85.,mm.y))*(1.-edge*.2);
+   }
+   relief+=-.17*coarse-.08*detail-.04*fine-.14*pores;
  }else if(kind==7.||kind==8.){
    float fold=noise3(flow*.104);
    float web=1.-smoothstep(.003,.023+footprint*.056,abs(fold-.54));
@@ -159,6 +239,22 @@ function tissueShader(shader) {
 }
 export function tissue(d, mask) {
   const mat = new MeshStandardMaterial({ side: DoubleSide });
+  if (d.name === "skin") {
+    mat.defines.EXTERIOR = 1;
+    mat.userData.digits = new Float32Array(
+      nails[d.sex].flatMap((patch, i) => {
+        const j = i % 10,
+          angle = [0.42, 0.37, 0.46, 0.65, 0.95][j] ?? -0.45;
+        return [
+          Math.abs(patch[40][0]),
+          patch[40][j < 5 ? 1 : 2],
+          Math.sin(angle),
+          (j < 5 ? -1 : 1) * Math.cos(angle),
+        ];
+      }),
+    );
+  }
+  mat.userData.hair = { value: 0 };
   mat.userData.faceOrigin = d.sex === "m" ? [1, 811, 93] : [-5, 765, 29];
   mat.userData.mask = mask;
   const organ = d.path[0];

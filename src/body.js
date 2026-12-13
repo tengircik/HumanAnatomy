@@ -1,3 +1,6 @@
+import DecodeWorker from "./decode.worker.js?worker&inline";
+import { nailPlates, contour } from "./exterior.js";
+import penile from "./penis.json";
 import { coronaryField } from "./coronary.js";
 import { envelope } from "./envelope.js";
 import { hair } from "./hair.js";
@@ -49,9 +52,11 @@ const proximal = new Set([
   "pulmonary_artery_L",
   "pulmonary_artery_R",
 ]);
-export const family = (d) => (coronary(d) ? "heart" : d.path[0]);
+export const family = (d) =>
+  d.name === "rectum" ? "rectum" : coronary(d) ? "heart" : d.path[0];
 export function accompanies(group, d) {
   return (
+    (group === "colon" && d.name === "rectum") ||
     (group === "heart" && proximal.has(d.name)) ||
     (group === "lungs" && d.path[0] === "tracheobronchial_tree") ||
     (group === "thoracic_cage" && ["sternum", "manubrium"].includes(d.name)) ||
@@ -61,6 +66,14 @@ export function accompanies(group, d) {
 }
 function pigment(d) {
   const name = d.name;
+  if (name === "rectum") return "#b36657";
+  if (name === "vagina") return "#b56881";
+  if (family(d) === "penis" && d.system === "reproductive")
+    return name.startsWith("glans")
+      ? "#c88587"
+      : name.includes("spongiosum")
+        ? "#b47987"
+        : "#88506a";
   if (proximal.has(name))
     return /pulmonary|vena/.test(name) ? "#644864" : "#b95c4a";
   if (coronary(d)) return d.path[3] === "cardiac_vein" ? "#563349" : "#bd5243";
@@ -106,13 +119,55 @@ function thyroid(sex) {
   );
   return mergeGeometries(parts);
 }
+function acceleratePicking(mesh, partitions) {
+  const original = mesh.raycast,
+    local = new T.Ray(),
+    inverse = new T.Matrix4();
+  const cells = partitions.map(({ start, count, min, max }) => ({
+    start,
+    count,
+    box: new T.Box3(new V(...min), new V(...max)),
+  }));
+  mesh.raycast = function (raycaster, hits) {
+    const g = this.geometry;
+    local
+      .copy(raycaster.ray)
+      .applyMatrix4(inverse.copy(this.matrixWorld).invert());
+    const { start, count } = g.drawRange;
+    try {
+      for (const cell of cells) {
+        if (!local.intersectsBox(cell.box)) continue;
+        g.setDrawRange(cell.start, cell.count);
+        original.call(this, raycaster, hits);
+      }
+    } finally {
+      g.setDrawRange(start, count);
+    }
+  };
+}
 async function geometry(sex, key, items) {
   const response = await fetch("./" + sex + "-" + key + ".bin");
   if (!response.ok) throw Error(key);
-  const raw = gunzipSync(new Uint8Array(await response.arrayBuffer()));
+  const bytes = await response.arrayBuffer();
+  let raw, normals, partitions;
+  if (
+    bytes.byteLength > 500000 &&
+    !["overview", "arms", "regions"].includes(key)
+  ) {
+    const worker = new DecodeWorker();
+    try {
+      ({ raw, normals, partitions } = await new Promise((resolve, reject) => {
+        worker.onmessage = (e) => resolve(e.data);
+        worker.onerror = reject;
+        worker.postMessage(bytes, [bytes]);
+      }));
+    } finally {
+      worker.terminate();
+    }
+  } else raw = gunzipSync(new Uint8Array(bytes));
   const words = new Uint32Array(raw.buffer, raw.byteOffset, raw.length / 4);
   let i = 0;
-  return items.map(() => {
+  return items.map((_, index) => {
     const n = words[i++] * 3,
       t = words[i++] * 3;
     const g = new T.BufferGeometry();
@@ -126,7 +181,10 @@ async function geometry(sex, key, items) {
     i += n;
     g.setIndex(new T.BufferAttribute(words.slice(i, i + t), 1));
     i += t;
-    g.computeVertexNormals();
+    if (partitions?.[index]) g.partitions = partitions[index];
+    if (normals)
+      g.setAttribute("normal", new T.BufferAttribute(normals[index], 3));
+    else g.computeVertexNormals();
     return g;
   });
 }
@@ -194,6 +252,10 @@ export async function body(sex, events) {
       g.computeVertexNormals();
       geos.push(g);
     }
+  if (sex === "m") {
+    geos.push(...(await geometry(sex, "penis", penile)));
+    all.push(...penile.map((d) => ({ ...d })));
+  }
   legNerves(sex, all, geos);
   const meshes = all.map((d, i) => {
     d.file = d.schematic || d.external || d.legacy ? "bp3d" : d.system;
@@ -223,8 +285,16 @@ export async function body(sex, events) {
   cardiacShading();
   const skin = meshes.find((m) => m.userData.name === "skin");
   const floor = new T.Box3().setFromObject(skin).min.y;
-  let strands,
+  const nails = nailPlates(sex);
+  nails.visible = false;
+  scene.add(nails);
+  let original,
+    styled,
+    exterior = false,
+    custom = false,
+    density = 100,
     showHair = false;
+  const coats = new Map();
   const loaded = new Set();
   async function detail(m) {
     const file = m.userData.file;
@@ -234,16 +304,23 @@ export async function body(sex, events) {
     try {
       const data = await geometry(sex, file, list);
       list.forEach((o, i) => {
-        o.geometry.dispose();
+        if (
+          o !== skin &&
+          data[i].index.count > 12000 &&
+          !o.material.defines.CARDIAC_WALL
+        )
+          o.userData.preview = o.geometry;
+        else o.geometry.dispose();
         o.geometry = data[i];
+        if (o.geometry.partitions) acceleratePicking(o, o.geometry.partitions);
         o.userData.full = true;
       });
       if (list.some((m) => family(m.userData) === "heart")) cardiacShading();
-      if (list.includes(skin) && showHair) updateHair();
+      if (list.includes(skin)) updateHair();
       events.draw();
     } catch (e) {
       loaded.delete(file);
-      events.error("Detail unavailable Â· using overview");
+      events.error("Detail unavailable · using overview");
     }
   }
   const ray = new T.Raycaster();
@@ -351,21 +428,47 @@ export async function body(sex, events) {
     );
   }
   function updateHair() {
-    if (showHair && skin.userData.full && !strands) {
-      strands = hair(skin.geometry, view.anchors[5], sex === "m");
-      scene.add(strands);
+    skin.material.userData.hair.value = showHair ? density * 0.01 : 0;
+    if (!skin.userData.full) return;
+    original ??= skin.geometry;
+    skin.geometry = custom
+      ? (styled ??= contour(original, sex === "m"))
+      : original;
+    if (custom && !styled.partitions && original.partitions) {
+      // The styled silhouette moves vertices by less than 40 mm.
+      styled.partitions = original.partitions.map((cell) => ({
+        ...cell,
+        min: cell.min.map((v) => v - 0.04),
+        max: cell.max.map((v) => v + 0.04),
+      }));
     }
-    if (strands) strands.visible = showHair;
+    if (original.partitions && skin.pickGeometry !== skin.geometry) {
+      skin.pickGeometry = skin.geometry;
+      skin.raycast = T.Mesh.prototype.raycast;
+      acceleratePicking(skin, skin.geometry.partitions);
+    }
+    nails.visible = exterior;
+    if (showHair && !coats.has(custom)) {
+      const coat = hair(skin.geometry, view.anchors[5], sex === "m");
+      coats.set(custom, coat);
+      scene.add(coat);
+    }
+    for (const [key, coat] of coats) {
+      coat.visible = showHair && key === custom;
+      coat.userData.setDensity(density);
+    }
   }
   function paint(state) {
-    const exterior = state.show(skin) && state.opacity === 1 && !state.plane;
+    exterior = state.show(skin) && state.opacity === 1 && !state.plane;
     mask.active.value =
       state.context &&
       state.show(skin) &&
       state.opacity > 0 &&
       !exterior &&
       !state.plane;
-    showHair = exterior && state.hair;
+    custom = exterior && state.contour;
+    density = state.density;
+    showHair = exterior && state.hair && density > 0;
     if (exterior) detail(skin);
     updateHair();
     for (const m of meshes) {
@@ -426,11 +529,22 @@ export async function body(sex, events) {
     resize,
     floor,
     look,
-    render: () => {
+    render: (quick = false) => {
       const dist = cam.position.distanceTo(controls.target);
       cam.near = Math.min(0.035, dist * 0.025);
       cam.updateProjectionMatrix();
-      shade();
+      if (!quick) return shade();
+      const swaps = [];
+      for (const m of meshes)
+        if (m.visible && m.userData.preview) {
+          swaps.push([m, m.geometry]);
+          m.geometry = m.userData.preview;
+        }
+      try {
+        shade(true);
+      } finally {
+        for (const [m, g] of swaps) m.geometry = g;
+      }
     },
   };
   view.nav = navigation(view, events, pick);

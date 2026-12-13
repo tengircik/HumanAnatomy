@@ -23,3 +23,11 @@ The regional meshes and supplemental female pelvis load alongside the overview. 
 The full skin supplies deterministic hair roots sampled by triangle area. The camera-independent skin masks in src/envelope.js use one bit per voxel in a 384 by 640 by 144 grid. The shader and ray selector use the same coordinates. Combined translucent studies discard fragments outside that mask. Opaque exterior views exclude internal meshes. Isolated studies and sections bypass clipping by the skin mask. This is a display mechanism and does not modify anatomical source meshes.
 
 A spatial hash of coronary surface samples provides a distance attribute for atrial and ventricular shading. Anatomical colors and texture coordinates follow the resting mesh through motion. Generated nerve tubes have separate provenance. The slide viewer links local images and original SVG diagrams on a shared canvas with relative pan and zoom.
+
+## Interaction path in 0.5
+
+Large detail files inflate in a dedicated worker. The worker computes vertex normals and groups large triangle sets by 50 mm spatial cells. Ray casting rejects cells outside the ray before testing the remaining triangles. Styled skin uses conservative expanded bounds. Supplementary layers retain source face order for linked triangle selection.
+
+During movement the preview uses 64% of each drawing-buffer dimension and omits multisampling and the depth contact pass. Selected large detail meshes use their overview equivalents during interaction. After 155 ms of camera inactivity the viewer requests a full draw. The benchmark in tests/benchmark.spec.js simulates a short linked camera drag in two modes and reports requestAnimationFrame intervals after warmup. Browser scheduling, GPU, viewport and device load affect the results. It cannot establish a universal speedup.
+
+The exterior view uses deterministic samples and seed-based buckets. The density slider changes the indexed draw range, keeping existing roots stationary. The silhouette is a separate copy of the skin geometry. Nails use projected patches and do not contribute to source measurements.

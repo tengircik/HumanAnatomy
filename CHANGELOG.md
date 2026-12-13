@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 · 2026-12-13
+
+- Added regional hair coverage with adjustable density, facial surface details, illustrative nails and a reversible exterior preset.
+- Refined supplementary limb registration. Added pelvic isolation, a perineum diagram and seven male tissue and vessel surfaces.
+- Moved large detail decoding to workers and added spatial picking, motion previews and a repeatable camera benchmark.
+
 ## 0.4.0 · 2026-12-13
 
 - Added an exterior study, hair controls, skin masks and a follicle section.

@@ -39,6 +39,17 @@
         </div>
         <select id="jump" aria-label="Isolate region">
           <option value="" disabled selected>Explore a region…</option>
+          <optgroup label="Exterior studies">
+            <option value="surface_left_hand">Left fingernails</option>
+            <option value="surface_right_hand">Right fingernails</option>
+            <option value="surface_left_foot">Left toenails</option>
+            <option value="surface_right_foot">Right toenails</option>
+          </optgroup>
+          <optgroup label="Pelvic studies">
+            <option value="rectum">Rectum</option>
+            <option value="vagina">Vagina · female</option>
+            <option value="penis">Penis · male</option>
+          </optgroup>
           <optgroup label="Hip and thigh">
             <option value="pelvis">Pelvis</option>
             <option value="left_hip_muscles">Left hip muscles</option>
@@ -79,6 +90,26 @@
             ><input type="checkbox" id="hair" checked /> Hair</label
           >
         </div>
+        <div id="groom" hidden>
+          <div class="row">
+            <label for="density">Hair density</label
+            ><output id="densityValue">100%</output>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="150"
+            step="5"
+            id="density"
+            value="100"
+          />
+          <label
+            title="Illustrative contour only. Disable to see the original reference."
+            ><input type="checkbox" id="contour" checked /> Styled
+            contour</label
+          >
+        </div>
+        <button id="outlets">Perineum · diagram</button>
         <h3>Appearance</h3>
         <nav id="style">
           <button class="active">Tissue</button><button>Illustration</button>

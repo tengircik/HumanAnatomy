@@ -54,8 +54,30 @@ export function contactLighting(renderer, scene, camera) {
   }`,
   });
   pass.add(new T.Mesh(new T.PlaneGeometry(2, 2), material));
-  return function render() {
+  const preview = new T.WebGLRenderTarget(1, 1, {
+    colorSpace: T.SRGBColorSpace,
+  });
+  const copy = new T.MeshBasicMaterial({
+    map: preview.texture,
+    depthTest: false,
+    depthWrite: false,
+  });
+  return function render(quick = false) {
     renderer.getDrawingBufferSize(size);
+    const screenQuad = pass.children[0];
+    if (quick) {
+      preview.setSize(
+        Math.max(1, Math.round(size.x * 0.64)),
+        Math.max(1, Math.round(size.y * 0.64)),
+      );
+      renderer.setRenderTarget(preview);
+      renderer.render(scene, camera);
+      renderer.setRenderTarget(null);
+      screenQuad.material = copy;
+      renderer.render(pass, screen);
+      return;
+    }
+    screenQuad.material = material;
     buffer.setSize(size.x, size.y);
     material.uniforms.clipPlanes.value.set(camera.near, camera.far);
     renderer.setRenderTarget(buffer);

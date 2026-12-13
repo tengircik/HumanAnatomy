@@ -1,121 +1,178 @@
 import * as T from "three";
-
-// Deterministic surface sampling keeps shaft roots attached to the skin.
-// Distances below are in millimetres relative to the midpoint of the irises.
+// Stratified surface samples in millimetres. The same roots persist as density changes.
 export function hair(geometry, eyes, male) {
-  let seed = 91;
+  let seed = 37;
   const rand = () =>
     (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const positions = [],
-    colors = [];
+  const coords = [],
+    colors = [],
+    buckets = Array.from({ length: 150 }, () => []);
   const { position } = geometry.attributes,
     idx = geometry.index.array;
   const a = new T.Vector3(),
     b = a.clone(),
     c = a.clone(),
     n = a.clone(),
-    p = a.clone();
-  const color = new T.Color();
-  function vertex(x, y, z, light) {
-    positions.push(x * 0.001 + eyes.x, y * 0.001 + eyes.y, z * 0.001 + eyes.z);
-    colors.push(color.r * light, color.g * light, color.b * light);
-  }
+    p = a.clone(),
+    d = a.clone(),
+    curl = a.clone(),
+    q = a.clone();
+  const col = new T.Color();
+  const bell = (t) => Math.exp(-t * t);
+  const vertex = (v, l) => {
+    coords.push(v.x * 0.001, v.y * 0.001, v.z * 0.001);
+    colors.push(col.r * l, col.g * l, col.b * l);
+  };
   for (let i = 0; i < idx.length; i += 3) {
-    a.fromBufferAttribute(position, idx[i]).sub(eyes).multiplyScalar(1000);
+    a.fromBufferAttribute(position, idx[i]).multiplyScalar(1000);
     b.fromBufferAttribute(position, idx[i + 1])
-      .sub(eyes)
       .multiplyScalar(1000)
       .sub(a);
     c.fromBufferAttribute(position, idx[i + 2])
-      .sub(eyes)
       .multiplyScalar(1000)
       .sub(a);
     n.crossVectors(b, c);
-    const area = n.length() * 0.5;
+    const area = 0.5 * n.length();
     if (!area) continue;
     n.normalize();
-    const count = Math.floor(area * (a.y > -155 ? 1.25 : 0.008) + rand());
+    const head = a.y > eyes.y * 1000 - 155;
+    const pelvic = Math.abs(a.x) < 125 && a.y < 180 && a.y > -80;
+    const rate = head ? 1.55 : pelvic ? 0.44 : 0.045;
+    const count = Math.floor(area * rate + rand());
     for (let j = 0; j < count; j++) {
       const u = Math.sqrt(rand()),
         v = rand();
       p.copy(a)
         .addScaledVector(b, u * (1 - v))
         .addScaledVector(c, u * v);
-      const { x, y, z } = p,
+      const x = p.x - eyes.x * 1000,
+        y = p.y - eyes.y * 1000,
+        z = p.z - eyes.z * 1000,
         w = Math.abs(x);
       const scalp =
-        y > 52 + Math.min(0, z - 10) * 0.84 - 0.002 * w * w + rand() * 5 &&
-        y > -76 &&
+        y >
+          52 +
+            Math.min(0, z - 10) * 0.84 -
+            0.002 * w * w +
+            2 * Math.sin(x * 0.13) +
+            rand() * 6 &&
+        y > -74 &&
         w < 86 &&
         !(w > 66 && y < 9 && z > -94);
       const brow =
         w > 13 &&
-        w < 54 &&
+        w < 55 &&
         z > -8 &&
-        Math.abs(y - 18 + 0.012 * (w - 32) ** 2) <
-          (male ? 3.1 : 2.4) * (1 - (0.48 * Math.abs(w - 32)) / 22) +
-            rand() * 0.7;
-      const jitter = rand() * 4;
+        Math.abs(y - 17 + 0.012 * (w - 32) ** 2) <
+          (male ? 3.4 : 2.6) * (1 - (0.7 * Math.abs(w - 32)) / 23) + rand();
       const beard =
         male &&
-        y < -93 + 0.79 * w + jitter + (w < 29 ? 38 : 0) &&
+        z > 0 &&
+        w < 70 &&
+        y < -28 &&
         y > -132 &&
-        z > 1 &&
-        w < 68 &&
-        ((w < 27 + jitter &&
-          Math.abs(y + 59 + w * 0.27) < 2.8 + jitter * 0.49 &&
-          w > 1) ||
-          (y < -91 + w * 0.014 * w + jitter && y > -124 + 0.33 * w - jitter) ||
-          (w > 27 + jitter &&
-            y < -116 + 1.16 * w + jitter &&
-            y > -118 + 0.38 * w));
-      const limb =
-        (y < -890 && y > -1510 && w > 70) || (w > 218 && y < -375 && y > -660);
-      if (!scalp && !brow && !beard && !limb) continue;
-      if (beard && rand() < 0.25) continue;
-      if (limb && !male && rand() < 0.65) continue;
-      let length =
-        (scalp ? (male ? 19 : 28) : beard ? 5 : brow ? 4 : male ? 5 : 2) *
-        (0.52 + rand() * 0.67);
-      const lift = length * (scalp ? 0.46 : 0.33);
-      const dx =
-        n.x * lift +
-        (brow
-          ? Math.sign(x) * length
-          : scalp
-            ? length *
-              (0.08 + 0.25 * Math.sin(y * 0.04 + z * 0.024) + 0.12 * rand())
-            : rand() - 0.5);
-      const dy =
-        n.y * lift +
-        length * (scalp ? (z > -24 ? 0.26 : -0.58) : brow ? 0.2 : -0.84);
-      const dz = n.z * lift - (scalp ? 0.74 * length : 0);
-      color
-        .set(scalp || brow || beard ? 0x472e24 : male ? 0xa37d60 : 0xc79c78)
-        .multiplyScalar(0.52 + rand() * 0.94);
-      vertex(x, y, z, 0.55);
-      vertex(
-        x + dx * 0.55 + n.x,
-        y + dy * 0.55 + n.y,
-        z + dz * 0.55 + n.z,
-        1.1,
-      );
-      vertex(
-        x + dx * 0.55 + n.x,
-        y + dy * 0.55 + n.y,
-        z + dz * 0.55 + n.z,
-        1.1,
-      );
-      vertex(x + dx, y + dy, z + dz, 1.4);
+        !(w < 26 && Math.abs(y + 73 - 0.005 * w * w) < 9)
+          ? Math.max(
+              1.18 * bell((y + 60 + 0.18 * w) / 6) * bell(w / 24),
+              0.88 * bell((y + 105 - 0.51 * w) / 17) * bell(w / 64),
+              0.43 * bell((w - 53) / 14) * bell((y + 68) / 22),
+            )
+          : 0;
+      const pubic =
+        pelvic && p.z > (male ? 58 : -12)
+          ? bell((p.y - (male ? 27 : 12) - w * 0.28) / (male ? 46 : 33)) *
+            bell(w / 54)
+          : 0;
+      const axilla =
+        bell((w - (male ? 186 : 162)) / 24) *
+        bell((p.y - (male ? 455 : 420)) / 31);
+      const leg =
+        p.y < -40 && p.y > (male ? -838 : -719) && w > 46 && w < 267
+          ? bell((p.y + 461) / 317)
+          : 0;
+      const arm = w > 204 && p.y > 74 ? bell((w - 317) / 107) : 0;
+      const chest =
+        p.z > (male ? 52 : 4) ? bell(w / 67) * bell((p.y - 389) / 85) : 0;
+      const trunk = p.z > 40 ? bell(w / 26) * bell((p.y - 175) / 131) : 0;
+      const density = scalp
+        ? 1.38
+        : brow
+          ? 1.46
+          : head
+            ? beard
+            : pubic * 0.41 +
+              axilla * 0.04 +
+              (arm * 0.022 + leg * 0.026 + chest * 0.031 + trunk * 0.035) *
+                (male ? 1 : 0.21);
+      if (rand() * rate > density) continue;
+      const dark = scalp || brow || beard > 0.01 || pubic > 0.1;
+      const len =
+        (scalp
+          ? male
+            ? 17
+            : 30
+          : brow
+            ? 4
+            : beard > 0.01
+              ? 2.65
+              : pubic > 0.1
+                ? 13
+                : male
+                  ? 6
+                  : 3) *
+        (0.57 + rand() * 0.71);
+      const wave = rand() * Math.PI * 2;
+      if (scalp)
+        d.set(
+          0.2 * Math.sin(y * 0.058) + 0.13 * Math.sin(z * 0.06) + 0.09 * rand(),
+          -0.48 + 0.62 * Math.tanh((z + 51) / 46),
+          -0.78,
+        );
+      else if (brow) d.set(Math.sign(x), 0.07 - 0.018 * (w - 32), 0.1);
+      else
+        d.set(
+          0.14 * Math.sin(p.y * 0.1) + 0.35 * (rand() - 0.5),
+          -0.86,
+          0.2 * (rand() - 0.5),
+        );
+      d.addScaledVector(n, -d.dot(n)).normalize();
+      curl.crossVectors(d, n);
+      col
+        .set(scalp ? (male ? 0x3b291f : 0x503024) : dark ? 0x56372b : 0x80553c)
+        .multiplyScalar(0.64 + rand() * 0.85);
+      const segments = dark ? 3 : 2;
+      const bucket = buckets[Math.floor(rand() * 150)];
+      for (let k = 0; k <= segments; k++) {
+        const t = k / segments;
+        q.copy(p)
+          .addScaledVector(d, t * len)
+          .addScaledVector(
+            n,
+            len * (0.09 * t + 0.14 * Math.sin(t * Math.PI)) + 0.07,
+          )
+          .addScaledVector(
+            curl,
+            len * (pubic > 0.1 ? 0.23 : 0.055) * t * Math.sin(wave + 5 * t),
+          );
+        if (k) bucket.push(coords.length / 3 - 1, coords.length / 3);
+        vertex(q, scalp ? 0.58 + 0.18 * t : 0.63 + 0.58 * t);
+      }
     }
   }
   const geo = new T.BufferGeometry();
-  geo.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("position", new T.Float32BufferAttribute(coords, 3));
   geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  const strands = new T.LineSegments(
+  geo.setIndex(buckets.flat());
+  const mesh = new T.LineSegments(
     geo,
-    new T.LineBasicMaterial({ vertexColors: true }),
+    new T.LineBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.76,
+      depthWrite: true,
+    }),
   );
-  strands.name = "Illustrative hair";
-  return strands;
+  mesh.userData.setDensity = (value) =>
+    geo.setDrawRange(0, 2 * Math.floor((geo.index.count * value) / 300));
+  return mesh;
 }

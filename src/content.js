@@ -11,6 +11,24 @@ const legNerves = [
   "13-4-the-peripheral-nervous-system",
 ];
 export const profiles = {
+  rectum: [
+    "Rectum",
+    "Stores stool before defecation. The anal canal connects the rectum to the anus, the external opening.",
+    "Posterior pelvis, anterior to the sacrum.",
+    "23-5-the-small-and-large-intestines",
+  ],
+  vagina: [
+    "Vagina",
+    "A muscular canal connecting the cervix to the vaginal opening. The external genital structures are collectively called the vulva.",
+    "Between the urinary bladder and rectum.",
+    "27-2-anatomy-and-physiology-of-the-female-reproductive-system",
+  ],
+  penis: [
+    "Penis",
+    "The paired corpora cavernosa and corpus spongiosum form the erectile tissues. The spongiosum surrounds the spongy urethra and expands distally into the glans.",
+    "Anterior perineum. These supplemental tissues and vessels are approximately registered.",
+    "27-1-anatomy-and-physiology-of-the-male-reproductive-system",
+  ],
   left_lower_limb_nerves: legNerves,
   right_lower_limb_nerves: legNerves,
   left_upper_limb: limb,

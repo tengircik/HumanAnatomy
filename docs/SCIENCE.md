@@ -25,3 +25,9 @@ The lower limb paths illustrate a subset of the [nerves supplying the distal lim
 Cell illustrations highlight selected structures, including the [proximal tubule brush border](https://histologyguide.com/EM-view/EM-364-renal-corpuscle/16-photo-1.html), [type II pneumocytes](https://www.ncbi.nlm.nih.gov/books/NBK557542/) and [spermatogonia](https://www.histologyguide.com/slideview/MH-178a-testis/19-slide-1.html). No slide or cell is registered to a picked point. Zoom thresholds are interface choices.
 
 The [epicardial fat distribution](https://pmc.ncbi.nlm.nih.gov/articles/PMC13691726/) motivates warm accents near coronary surfaces. Their extent is procedural and carries no quantitative or diagnostic meaning.
+
+## Exterior rendering and pelvic anatomy
+
+The [rectum](https://my.clevelandclinic.org/health/body/24785-rectum-function) is internal. The anus is the external opening at the end of the anal canal. The [vaginal opening](https://my.clevelandclinic.org/health/body/22469-vagina) lies in the vulva and is distinct from the urethral opening. The [penile study](https://my.clevelandclinic.org/health/body/penis) displays erectile tissues and selected vessels. The diagram and skin markings are approximate visual landmarks. No continuous luminal reconstruction or pelvic floor simulation is provided.
+
+The exterior preset is an artistic variation. It does not model sex-specific norms or body fat percentages. Hair regions, opening locations, nail shapes and crease directions are illustrative. Eye markings on the closed source skin do not simulate eyelid movement. Turn off Styled contour to restore reference shape before measuring. Ruler readings use rendered mesh positions, while reported surface metrics remain the original values.

@@ -37,6 +37,14 @@ The following unmodified Wikimedia Commons files are served locally. Each descri
 
 [BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+## Supplemental assets in 0.5
+
+The male penile study includes three tissue and four vessel surfaces from the same pinned BodyParts3D 4.3 distribution, DBCLS, CC BY-SA 2.1 Japan. Run `python tools/penis.py` to download, transform and pack them. The supplemental structures are approximately positioned. The HRA urethra is a separate reference.
+
+Run `python tools/nails.py` after preparing both full HRA skin files. It projects manually placed illustrative grids onto the HRA v1.10 skin surfaces. The resulting coordinates in src/nails.json and the runtime styled HRA silhouette retain the HRA attribution and CC BY 4.0 license above.
+
+For the fitted arms and regions, install NumPy and SciPy. Run tools/arms.py and tools/regions.py to produce fresh BodyParts3D layers, then run tools/fit.py once with the HRA envelope files present. It overwrites those four supplemental binary layers with registration adjustments and inward soft-tissue offsets. Rebuild from the source layers before applying the fit again. The adapted layers retain their share-alike license. Surface fitting uses approximate constraints and does not validate organ contact or individual proportions.
+
 ## Additional assets in 0.4
 
 The expanded arm manifests retain the BodyParts3D 4.3 license above. The two envelope binaries are derived from the HRA v1.10 skin surfaces under CC BY 4.0. Run `python tools/envelope.py` after preparing both full-resolution references to rasterize, bit-pack and compress them.
