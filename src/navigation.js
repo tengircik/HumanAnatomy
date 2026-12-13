@@ -1,5 +1,38 @@
 import { Vector3, Box3, MathUtils } from "three";
 
+// Corresponding overlays share triangle order even when the two reference
+// assemblies have different mesh counts. Preserve the hit within that triangle.
+function partnerAnchor(hit, peer) {
+  const mesh = hit.object,
+    d = mesh.userData;
+  const other = peer.counterparts.get(d.key || d.name);
+  if (!other || d.name === "skin") return;
+  if (
+    d.key &&
+    hit.barycoord &&
+    other.geometry.index.count === mesh.geometry.index.count
+  ) {
+    const p = new Vector3(),
+      v = new Vector3();
+    for (let i = 0; i < 3; i++) {
+      other.getVertexPosition(
+        other.geometry.index.getX(hit.faceIndex * 3 + i),
+        v,
+      );
+      p.addScaledVector(v, hit.barycoord.getComponent(i));
+    }
+    return other.localToWorld(p);
+  }
+  const bounds = new Box3().setFromObject(mesh);
+  const normalized = bounds.getParameter(hit.point, new Vector3());
+  if (!normalized.toArray().every(Number.isFinite)) return;
+  const dest = new Box3().setFromObject(other);
+  return dest.getSize(new Vector3()).multiply(normalized).add(dest.min);
+}
+export function pairedPoint(source, target) {
+  const { delta, weight } = source.pair;
+  return source.controls.target.clone().addScaledVector(delta, weight);
+}
 // Matched axial landmarks, in ascending order. Coordinates remain in metres.
 export function landmarks(meshes, floor) {
   const center = (...names) => {
@@ -16,7 +49,7 @@ export function landmarks(meshes, floor) {
   return [
     new Vector3(0, floor, 0),
     center("patella_L", "patella_R"),
-    new Vector3(0, floor + 1, -0.025),
+    new Vector3(0, floor + 0.93, -0.025),
     center("left_ventricle", "heart_left_ventricle").setX(0),
     center("cricoid_cartilage"),
     eyes,
@@ -32,82 +65,131 @@ export function mapPoint(point, from, to) {
   return point.clone().sub(interpolate(from)).add(interpolate(to));
 }
 
-// Keep one target per zoom gesture. A stationary cursor must never repeatedly
-// shift the axis as the model gets larger.
+// Interpolate projected scale in log space and always derive both positions
+// from a stable anchor. Repeated wheel events do not accumulate pan.
 export function navigation(view, events, pick) {
   const { controls, cam, canvas, anchors, sex } = view;
-  let anchor = null,
-    timer,
-    lastX,
-    lastY,
-    surface;
+  let flight, lock, cursor, detailTimer;
+  const distance = () => cam.position.distanceTo(controls.target);
   const home = anchors[2];
+  const full = () => Math.max(2.42, 1.12 / cam.aspect) / 0.5735;
   function reset() {
     view.pair = null;
-    anchor = null;
-    surface = null;
-    clearTimeout(timer);
+    lock = flight = cursor = null;
+    clearTimeout(detailTimer);
+  }
+  function acquire(e, old) {
+    const hit = e && pick(e),
+      origin = controls.target.clone();
+    const target = origin.clone();
+    const peer = events.peer(sex);
+    let other = peer?.controls.target.clone();
+    if (hit) {
+      const eyes = anchors[5];
+      if (
+        !view.focused &&
+        old > 0.75 &&
+        Math.abs(hit.point.y - eyes.y) < 0.105
+      ) {
+        target.copy(eyes);
+        other = peer?.anchors[5].clone();
+      } else if (!view.focused || old < 0.8) {
+        target.copy(hit.point);
+        if (peer)
+          other =
+            partnerAnchor(hit, peer) || mapPoint(target, anchors, peer.anchors);
+      }
+    }
+    const from = peer
+      ? peer.controls.target.clone().sub(origin)
+      : new Vector3();
+    return {
+      surface: hit?.object,
+      origin,
+      target,
+      from,
+      to: other ? other.sub(target) : new Vector3(),
+      base: old,
+    };
   }
   function zoom(factor, e) {
     events.active(sex);
-    const offset = cam.position.clone().sub(controls.target);
-    const old = offset.length();
-    const dist = MathUtils.clamp(
+    const current = distance(),
+      old = flight?.goal ?? current;
+    const goal = MathUtils.clamp(
       old * factor,
       controls.minDistance,
-      controls.maxDistance,
+      Math.max(full(), controls.maxDistance),
     );
-    const full = Math.max(2.32, 1.08 / cam.aspect) / 0.5735;
     if (
-      factor < 1 &&
-      e &&
-      (!anchor || Math.hypot(e.clientX - lastX, e.clientY - lastY) > 40)
+      !lock ||
+      (e &&
+        (!cursor ||
+          Math.hypot(e.clientX - cursor.x, e.clientY - cursor.y) > 32) &&
+        factor < 1)
     ) {
-      lastX = e.clientX;
-      lastY = e.clientY;
-      const hit = pick(e);
-      surface = hit?.object;
-      view.pair = null;
-      anchor = controls.target.clone();
-      if (hit && !view.focused) {
-        const eyes = anchors[5];
-        if (old > 0.75 && Math.abs(hit.point.y - eyes.y) < 0.105) {
-          anchor.copy(eyes);
-        } else if (surface.userData.arm) {
-          anchor.copy(hit.point);
-          view.pair = {
-            index: view.arms.indexOf(surface),
-            point: anchor.clone(),
-          };
-        } else if (old > 0.75) {
-          anchor.copy(hit.point);
-          anchor.x = 0;
-        } else {
-          anchor.copy(hit.point);
-        }
-      }
+      lock = acquire(factor < 1 ? e : null, current);
+      cursor = e ? { x: e.clientX, y: e.clientY } : null;
     }
-    if (factor > 1) {
-      reset();
-      const blend = MathUtils.clamp(
-        (dist - old) / Math.max(0.0001, full - old),
+    const peer = events.peer(sex);
+    let target, delta;
+    if (goal >= lock.base) {
+      const t = MathUtils.clamp(
+        (goal - lock.base) / Math.max(0.00001, full() - lock.base),
         0,
         1,
       );
-      controls.target.lerp(home, blend);
-      if (dist >= full * 0.9) view.focused = false;
-    } else if (anchor) {
-      const blend = 1 - Math.pow(dist / old, 2.4);
-      controls.target.lerp(anchor, blend);
+      target = lock.origin.clone().lerp(home, t);
+      delta = lock.from
+        .clone()
+        .lerp(peer ? peer.anchors[2].clone().sub(home) : new Vector3(), t);
+    } else {
+      const t = 1 - Math.pow(goal / lock.base, 2.5);
+      target = lock.origin.clone().lerp(lock.target, t);
+      delta = lock.from.clone().lerp(lock.to, t);
     }
-    cam.position.copy(controls.target).add(offset.setLength(dist));
+    const start = controls.target.clone();
+    const initial = peer
+      ? peer.controls.target.clone().sub(start)
+      : new Vector3();
+    flight = {
+      now: performance.now(),
+      current,
+      goal,
+      start,
+      target,
+      initial,
+      delta,
+      direction: cam.position.clone().sub(start).normalize(),
+      inward: factor < 1,
+    };
+    clearTimeout(detailTimer);
+    events.draw();
+  }
+  function step(now) {
+    if (!flight) return;
+    const f = flight;
+    const t = MathUtils.clamp((now - f.now) / 175, 0, 1);
+    const ease = 1 - (1 - t) ** 3;
+    const distance = f.current * Math.pow(f.goal / f.current, ease);
+    controls.target.lerpVectors(f.start, f.target, ease);
+    cam.position.copy(controls.target).addScaledVector(f.direction, distance);
+    view.pair = { delta: f.initial.clone().lerp(f.delta, ease), weight: 1 };
     controls.update();
-    if (factor < 1) {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (dist < 1.65 && surface) events.detail(view, surface);
-        if (dist < 0.14) events.zoom(sex, surface);
-      }, 120);
+    events.draw();
+    if (t < 1) return;
+    flight = null;
+    if (f.goal >= full() * 0.98) {
+      view.focused = false;
+      reset();
+      return;
+    }
+    const surface = lock?.surface;
+    if (f.inward) {
+      detailTimer = setTimeout(() => {
+        if (f.goal < 1.65 && surface) events.detail(view, surface);
+        if (f.goal < 0.14) events.zoom(sex, surface);
+      }, 65);
     }
   }
   canvas.addEventListener(
@@ -115,13 +197,13 @@ export function navigation(view, events, pick) {
     (e) => {
       e.preventDefault();
       e.stopImmediatePropagation();
-      const delta =
+      const pixels =
         e.deltaY *
         (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? canvas.clientHeight : 1);
-      zoom(Math.exp(MathUtils.clamp(delta * 0.00088, -3, 3)), e);
+      if (pixels) zoom(Math.exp(MathUtils.clamp(pixels * 0.00094, -3, 3)), e);
     },
     { capture: true, passive: false },
   );
   canvas.addEventListener("pointerdown", reset);
-  return { zoom, reset };
+  return { zoom, step, reset };
 }

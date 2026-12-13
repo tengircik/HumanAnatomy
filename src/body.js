@@ -1,3 +1,7 @@
+import { contactLighting } from "./contact.js";
+import pelvis from "./pelvis.json";
+import femaleRegions from "./f-regions.json";
+import maleRegions from "./m-regions.json";
 import arms from "./arms.json";
 import gonads from "./gonads.json";
 import { tissue } from "./tissue.js";
@@ -28,23 +32,55 @@ export const title = (s) =>
     .replaceAll("_", " ")
     .trim()
     .replace(/^./, (c) => c.toUpperCase());
-export const family = (d) => d.path[0];
+export const coronary = (d) =>
+  d.path[1] === "blood_vasculature_of_heart" &&
+  (d.path[3] === "cardiac_vein" ||
+    (d.path[2] === "arteries_of_heart" &&
+      !["pulmonary_artery", "aorta"].includes(d.path[3])));
+const proximal = new Set([
+  "ascending_aorta",
+  "aortic_arch",
+  "superior_vena_cava",
+  "pulmonary_trunk",
+  "pulmonary_artery_L",
+  "pulmonary_artery_R",
+]);
+export const family = (d) => (coronary(d) ? "heart" : d.path[0]);
+export function accompanies(group, d) {
+  return (
+    (group === "heart" && proximal.has(d.name)) ||
+    (group === "lungs" && d.path[0] === "tracheobronchial_tree") ||
+    (group === "thoracic_cage" && ["sternum", "manubrium"].includes(d.name)) ||
+    (group === "left_foot" && d.path[0] === "left_foot_muscles") ||
+    (group === "right_foot" && d.path[0] === "right_foot_muscles")
+  );
+}
 function pigment(d) {
   const name = d.name;
-  if (d.external && !d.arm)
+  if (proximal.has(name))
+    return /pulmonary|vena/.test(name) ? "#644864" : "#b95c4a";
+  if (coronary(d)) return d.path[3] === "cardiac_vein" ? "#563349" : "#bd5243";
+  if (/cartilage|meniscus/.test(name)) return "#afc4be";
+  if (
+    /tendon|ligament|tract$|interosseous_membrane/.test(name) &&
+    d.system !== "nervous"
+  )
+    return "#d7c4a1";
+  if (d.system === "muscular") return "#a14640";
+  if (d.external && !d.arm && !d.region)
     return family(d) === "testes" ? "#deb49a" : "#b57b66";
   if (/teeth|palate/.test(name)) return "#e0c9a8";
   if (/gingiva|ginviva|mucosa|tongue/.test(name)) return "#b96767";
   if (/sclera/.test(name)) return "#ddd4c3";
-  if (family(d) === "heart") return "#a73936";
-  if (family(d) === "lungs") return "#c5787c";
+  if (family(d) === "heart") return "#89322d";
+  if (family(d) === "lungs") return "#b77a78";
   if (family(d) === "small_intestine") return "#d99079";
   if (family(d) === "colon") return "#b26b5a";
   if (d.system === "circulatory" && /vein|vena|portal/.test(name))
     return "#4981bf";
   if (family(d) === "mammary_gland") return "#e0a993";
   if (/adipose|omentum/.test(name)) return "#edc27d";
-  if (family(d) === "liver") return "#993f37";
+  if (family(d) === "liver") return "#70322c";
   if (family(d) === "Allen_brain") return "#e5b398";
   if (/bronch|trachea/.test(name) && family(d) !== "lungs") return "#bed2d5";
   if (/renal|kidney/.test(name)) return "#b15549";
@@ -107,19 +143,27 @@ export async function body(sex, events) {
   controls.zoomSpeed = 1.6;
   controls.minDistance = 0.003;
   controls.maxDistance = 9;
-  const key = new T.DirectionalLight(0xffeee0, 2.65),
-    rim = new T.DirectionalLight(0xb8d5ff, 2.2);
-  key.position.set(3, 5, 4);
-  rim.position.set(-4, 2, -4);
+  const key = new T.DirectionalLight(0xfff0e3, 2.32),
+    rim = new T.DirectionalLight(0xc6dcff, 1.54);
+  key.position.set(-3, 4, 4);
+  rim.position.set(4, 2, -3);
   cam.add(key, rim);
   scene.add(cam, new T.HemisphereLight(0xfff2e7, 0xb09394, 0.87));
   const all = await (await fetch("./" + sex + ".json")).json();
-  const [geos, limbs] = await Promise.all([
+  const regions = sex === "f" ? femaleRegions : maleRegions;
+  const [geos, limbs, additional, hip] = await Promise.all([
     geometry(sex, "overview", all),
     geometry(sex, "arms", arms),
+    geometry(sex, "regions", regions),
+    sex === "f" ? geometry(sex, "pelvis", pelvis) : [],
   ]);
-  all.push(...arms.map((d) => ({ ...d })));
-  geos.push(...limbs);
+  all.push(...arms.map((d, index) => ({ ...d, key: "arm-" + index })));
+  geos.push(...limbs, ...additional);
+  all.push(...regions.map((d) => ({ ...d })));
+  if (sex === "f") {
+    geos.push(...hip);
+    all.push(...pelvis.map((d) => ({ ...d })));
+  }
   all.push({
     name: "thyroid_gland",
     system: "endocrine",
@@ -146,7 +190,7 @@ export async function body(sex, events) {
       geos.push(g);
     }
   const meshes = all.map((d, i) => {
-    d.file = d.external ? "bp3d" : d.system;
+    d.file = d.external || d.legacy ? "bp3d" : d.system;
     if (d.system === "lower_limb") d.system = "skeletal";
     geos[i].computeBoundingSphere();
     const mesh = new T.Mesh(geos[i], tissue(d));
@@ -173,7 +217,7 @@ export async function body(sex, events) {
       events.draw();
     } catch (e) {
       loaded.delete(file);
-      events.error("Detail unavailable · using overview");
+      events.error("Detail unavailable Â· using overview");
     }
   }
   const ray = new T.Raycaster();
@@ -194,10 +238,7 @@ export async function body(sex, events) {
       .filter((h) =>
         renderer.clippingPlanes.every((p) => p.distanceToPoint(h.point) >= 0),
       );
-    return (
-      hits.find((h) => h.object !== skin || skin.material.opacity > 0.65) ||
-      hits[0]
-    );
+    return hits.find((h) => h.object.material.opacity > 0.65) || hits[0];
   }
   let start;
   canvas.addEventListener("pointerdown", (e) => {
@@ -214,20 +255,43 @@ export async function body(sex, events) {
       if (h) events.select(h);
     }
   });
-  function frame(list) {
+  canvas.addEventListener("dblclick", (e) => {
+    const hit = pick(e);
+    if (hit) events.focus(hit.object.userData);
+  });
+  function frame(list, dir) {
     const box = new T.Box3();
     for (const m of list) box.expandByObject(m);
-    const c = box.getCenter(new V()),
-      size = box.getSize(new V());
-    const dist = Math.max(size.y, size.x / cam.aspect, size.z) * 2.22;
-    look(c, dist);
+    const c = box.getCenter(new V());
+    // Fit the projected vertices, including depth. Leave space for controls.
+    const right = new V().crossVectors(cam.up, dir).normalize();
+    const up = new V().crossVectors(dir, right);
+    const p = new V();
+    let dist = 0.009;
+    const slope = Math.tan(T.MathUtils.degToRad(cam.fov / 2));
+    for (const m of list) {
+      const points = m.geometry.attributes.position;
+      for (let i = 0; i < points.count; i++) {
+        p.fromBufferAttribute(points, i).applyMatrix4(m.matrixWorld).sub(c);
+        dist = Math.max(
+          dist,
+          p.dot(dir) +
+            Math.max(
+              Math.abs(p.dot(right)) / (cam.aspect * 0.87),
+              Math.abs(p.dot(up)) / 0.74,
+            ) /
+              slope,
+        );
+      }
+    }
+    look(c, dist, dir);
     view.focused = true;
   }
-  function look(c, dist) {
+  function look(c, dist, dir = new V(0, 0, 1)) {
     view.nav.reset();
     view.focused = false;
     controls.target.copy(c);
-    cam.position.copy(c).add(new V(0, 0, dist));
+    cam.position.copy(c).addScaledVector(dir, dist);
     controls.update();
   }
   function resize() {
@@ -270,8 +334,12 @@ export async function body(sex, events) {
             ? colors[d.system]
             : pigment(d),
       );
-      mat.emissive.set(state.selected(m) ? 0x260907 : 0);
-      mat.opacity = m === skin ? state.opacity : 1;
+      mat.emissive.set(state.selected(m) && state.context ? 0x100503 : 0);
+      const ghost =
+        state.context &&
+        ["chest", "skull"].includes(d.region) &&
+        !state.selected(m);
+      mat.opacity = m === skin ? state.opacity : ghost ? 0.24 : 1;
       mat.transparent = mat.opacity < 1;
       mat.depthWrite = !mat.transparent;
       mat.side = mat.transparent ? T.FrontSide : T.DoubleSide;
@@ -289,8 +357,11 @@ export async function body(sex, events) {
             ),
           ];
   }
+  const shade = contactLighting(renderer, scene, cam);
   const view = {
-    arms: meshes.filter((m) => m.userData.arm),
+    counterparts: new Map(
+      meshes.map((m) => [m.userData.key || m.userData.name, m]),
+    ),
     anchors: landmarks(meshes, floor),
     sex,
     el,
@@ -306,7 +377,12 @@ export async function body(sex, events) {
     resize,
     floor,
     look,
-    render: () => renderer.render(scene, cam),
+    render: () => {
+      const dist = cam.position.distanceTo(controls.target);
+      cam.near = Math.min(0.035, dist * 0.025);
+      cam.updateProjectionMatrix();
+      shade();
+    },
   };
   view.nav = navigation(view, events, pick);
   return view;

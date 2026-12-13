@@ -1,7 +1,7 @@
 import { inspect, specimen } from "./microscopy.js";
-import { mapPoint } from "./navigation.js";
+import { mapPoint, pairedPoint } from "./navigation.js";
 import "./style.css";
-import { body, colors, title, family } from "./body.js";
+import { body, colors, title, family, accompanies } from "./body.js";
 import { profiles, thyroidInfo } from "./content.js";
 import {
   createIcons,
@@ -26,7 +26,7 @@ import {
   Focus,
   Box,
 } from "lucide";
-import { Box3, Mesh, SphereGeometry, MeshBasicMaterial, Vector3 } from "three";
+import { Mesh, SphereGeometry, MeshBasicMaterial, Vector3 } from "three";
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 const icons = () =>
@@ -86,13 +86,24 @@ function hint(msg, delay = 3600) {
 }
 function match(m) {
   const d = m.userData;
-  if (group) return family(d) === family(selected);
+  if (group)
+    return family(d) === family(selected) || accompanies(family(selected), d);
+  if (d.key || selected.key) return d.key === selected.key;
   return d.sex === selected.sex
     ? d === selected
     : d.name === selected.name ||
         !!(
           selected.id?.includes(":") &&
           d.id === selected.id &&
+          views
+            .find((v) => v.sex === d.sex)
+            .meshes.filter(
+              ({ userData: x }) =>
+                family(x) === family(selected) && x.id === selected.id,
+            ).length === 1 &&
+          !views
+            .find((v) => v.sex === d.sex)
+            .meshes.some(({ userData: x }) => x.name === selected.name) &&
           family(d) === family(selected)
         );
 }
@@ -104,6 +115,7 @@ function paint() {
       show: (m) =>
         isolated ? match(m) : enabled.has(m.userData.system) && !hidden.has(m),
       opacity,
+      context: !isolated && enabled.size > 1,
       art,
       selected: match,
       plane: $("#plane").selectedIndex,
@@ -144,19 +156,29 @@ function home() {
   moving = true;
   for (const v of visible()) {
     v.resize();
-    const height = Math.max(2.32, 1.08 / v.cam.aspect);
-    v.look(new Vector3(0, v.floor + 1, -0.025), height / 0.5735);
+    const height = Math.max(2.42, 1.12 / v.cam.aspect);
+    v.look(v.anchors[2], height / 0.5735);
   }
   moving = false;
   draw();
 }
 function focus() {
+  const k = family(selected);
+  const dir = new Vector3(0, 0, 1);
+  if (/_foot(?:_muscles)?$/.test(k))
+    dir.set(k.startsWith("left") ? 0.28 : -0.28, 1.6, 0.62);
+  if (
+    /hip_muscles/.test(k) ||
+    /gluteus|soleus|gastrocnemius|calcaneal_tendon/.test(selected.name)
+  )
+    dir.set(k.startsWith("left") ? 0.36 : -0.36, 0.12, -1);
+  dir.normalize();
   moving = true;
   for (const v of visible()) {
     const list = v.meshes.filter(match);
     v.focused = false;
     if (list.length) {
-      v.frame(list);
+      v.frame(list, dir);
       v.focusCenter = v.controls.target.clone();
       list.forEach((m) => v.detail(m));
     } else
@@ -171,8 +193,7 @@ function focus() {
       ...views.map((v) => v.cam.position.distanceTo(v.controls.target)),
     );
     for (const v of views) {
-      v.cam.position.copy(v.controls.target);
-      v.cam.position.z += distance;
+      v.cam.position.copy(v.controls.target).addScaledVector(dir, distance);
       v.controls.update();
     }
   }
@@ -187,7 +208,10 @@ function choose(d, asGroup = false, zoom = false) {
   if (d.name === "skin" && +$("#opacity").value === 0) $("#opacity").value = 18;
   layers();
   panel();
-  if (zoom) focus();
+  if (zoom) {
+    focus();
+    $("#panel").scrollTop = 0;
+  }
 }
 function download(url, name) {
   const a = document.createElement("a");
@@ -234,7 +258,7 @@ function panel() {
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
- <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.external ? "BodyParts3D · approximate placement" + (group && d.arm ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
+ <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
  ${specimen(d) && !(group && d.arm) ? '<button class="primary" id="micro">Microscopy · ' + specimen(d)[1] + "</button>" : ""}
  ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
  ${profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
@@ -293,7 +317,9 @@ function panel() {
               ? "BodyParts3D · approximate placement"
               : thy
                 ? "Illustrative thyroid"
-                : "HRA v1.10",
+                : d.legacy
+                  ? "HRA v1.5"
+                  : "HRA v1.10",
             group ? "" : d.id,
             ...(profile?.slice(0, 3) || []),
             notes.value,
@@ -338,6 +364,11 @@ function search() {
       .trim()
       .toLowerCase()
       .replace(/^testicles?$/, "testes")
+      .replace(/^feet$/, "foot")
+      .replace(/^ribs?$/, "thoracic cage")
+      .replace(/^((?:left |right )?)hip$/, "$1hip muscles")
+      .replace(/^((?:left |right )?)calf$/, "$1leg muscles")
+      .replace("achilles", "calcaneal")
       .replace(
         /^((left|right) )?arm$/,
         (_, side) => (side || "") + "upper limb",
@@ -391,7 +422,9 @@ function sync(source) {
   moving = true;
   const target = views.find((v) => v !== source);
   const offset = source.cam.position.clone().sub(source.controls.target);
-  if (
+  if (source.pair) {
+    target.controls.target.copy(pairedPoint(source, target));
+  } else if (
     source.focused &&
     target.focused &&
     source.focusCenter &&
@@ -401,22 +434,6 @@ function sync(source) {
       .copy(source.controls.target)
       .sub(source.focusCenter)
       .add(target.focusCenter);
-  } else if (source.pair) {
-    const { index, point } = source.pair;
-    const bounds = (v) => new Box3().setFromObject(v.arms[index]);
-    const local = bounds(source).getParameter(point, new Vector3());
-    const partner = bounds(target);
-    const mapped = partner.min.clone();
-    mapped.add(partner.getSize(new Vector3()).multiply(local));
-    const weight = Math.min(
-      1,
-      source.controls.target.distanceTo(source.anchors[2]) /
-        Math.max(0.0001, point.distanceTo(source.anchors[2])),
-    );
-    target.controls.target
-      .copy(source.controls.target)
-      .addScaledVector(mapped.sub(point), weight);
-    target.focused = false;
   } else {
     target.focused = false;
     target.controls.target.copy(
@@ -464,6 +481,16 @@ function select({ object, point: p }) {
   }
 }
 function bind() {
+  $("#jump").onchange = (e) => {
+    const k = e.target.value;
+    const entry = visible()[0].meshes.find((m) => family(m.userData) === k);
+    e.target.selectedIndex = 0;
+    if (entry) {
+      isolated = true;
+      $("#plane").selectedIndex = 0;
+      choose(entry.userData, true, true);
+    }
+  };
   for (const v of views)
     v.controls.addEventListener("change", () => {
       sync(v);
@@ -549,7 +576,7 @@ function bind() {
       c.width - 12,
     );
     ctx.fillText(
-      "Adapted from HRA v1.10 · Browne & Schlehlein · CC BY 4.0",
+      "Adapted from HRA v1.10 and female pelvis v1.5 · Browne & Schlehlein · CC BY 4.0",
       6,
       c.height - 24,
       c.width - 12,
@@ -563,7 +590,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.2</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Upper limbs, testes and epididymides adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both arm sets use the same male source. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.3</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#play").onclick = () => {
@@ -590,6 +617,7 @@ function updatePlay() {
 }
 let last = performance.now();
 function loop(now) {
+  for (const view of visible()) view.nav.step(now);
   if (playing) {
     time += Math.min(0.1, (now - last) / 1000) * speed;
     $("#time").textContent =
@@ -611,6 +639,11 @@ async function start() {
   icons();
   const events = {
     active: (s) => (active = s),
+    peer: (sex) =>
+      linked && mode === "both" ? views.find((v) => v.sex !== sex) : null,
+    focus: (d) => {
+      if (!measuring) choose(d, false, true);
+    },
     draw,
     select,
     error: hint,

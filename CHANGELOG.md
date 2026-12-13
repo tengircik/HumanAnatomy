@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 · 2026-12-13
+
+- Added 604 adapted BodyParts3D surfaces across the two assemblies and recovered eight female pelvic surfaces from HRA v1.5.
+- Added regional studies, double-click focus, projected camera fitting and smoother paired zoom.
+- Revised organ materials, contact shading and anatomical context for the heart and lungs.
+- Extended geometry checks, browser studies and packaged desktop checks.
+
 ## 0.2.0 · 2026-12-13
 
 - Anchored scroll gestures and matched anatomical landmarks across reference bodies.

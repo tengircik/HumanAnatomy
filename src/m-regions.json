@@ -1,0 +1,3941 @@
+[
+ {
+  "name": "first_lumbrical_of_left_foot",
+  "label": "First lumbrical of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37718",
+  "key": "FJ1383M",
+  "path": [
+   "left_foot_muscles",
+   "first_lumbrical_of_left_foot"
+  ]
+ },
+ {
+  "name": "first_lumbrical_of_right_foot",
+  "label": "First lumbrical of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37717",
+  "key": "FJ1383",
+  "path": [
+   "right_foot_muscles",
+   "first_lumbrical_of_right_foot"
+  ]
+ },
+ {
+  "name": "first_plantar_interosseous_of_left_foot",
+  "label": "First plantar interosseous of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37746",
+  "key": "FJ1384M",
+  "path": [
+   "left_foot_muscles",
+   "first_plantar_interosseous_of_left_foot"
+  ]
+ },
+ {
+  "name": "first_plantar_interosseous_of_right_foot",
+  "label": "First plantar interosseous of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37745",
+  "key": "FJ1384",
+  "path": [
+   "right_foot_muscles",
+   "first_plantar_interosseous_of_right_foot"
+  ]
+ },
+ {
+  "name": "second_lumbrical_of_left_foot",
+  "label": "Second lumbrical of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37720",
+  "key": "FJ1385M",
+  "path": [
+   "left_foot_muscles",
+   "second_lumbrical_of_left_foot"
+  ]
+ },
+ {
+  "name": "second_lumbrical_of_right_foot",
+  "label": "Second lumbrical of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37719",
+  "key": "FJ1385",
+  "path": [
+   "right_foot_muscles",
+   "second_lumbrical_of_right_foot"
+  ]
+ },
+ {
+  "name": "second_plantar_interosseous_of_left_foot",
+  "label": "Second plantar interosseous of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37744",
+  "key": "FJ1386M",
+  "path": [
+   "left_foot_muscles",
+   "second_plantar_interosseous_of_left_foot"
+  ]
+ },
+ {
+  "name": "second_plantar_interosseous_of_right_foot",
+  "label": "Second plantar interosseous of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37743",
+  "key": "FJ1386",
+  "path": [
+   "right_foot_muscles",
+   "second_plantar_interosseous_of_right_foot"
+  ]
+ },
+ {
+  "name": "third_lumbrical_of_left_foot",
+  "label": "Third lumbrical of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37486",
+  "key": "FJ1387M",
+  "path": [
+   "left_foot_muscles",
+   "third_lumbrical_of_left_foot"
+  ]
+ },
+ {
+  "name": "third_lumbrical_of_right_foot",
+  "label": "Third lumbrical of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37485",
+  "key": "FJ1387",
+  "path": [
+   "right_foot_muscles",
+   "third_lumbrical_of_right_foot"
+  ]
+ },
+ {
+  "name": "third_plantar_interosseous_of_left_foot",
+  "label": "Third plantar interosseous of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37742",
+  "key": "FJ1388M",
+  "path": [
+   "left_foot_muscles",
+   "third_plantar_interosseous_of_left_foot"
+  ]
+ },
+ {
+  "name": "third_plantar_interosseous_of_right_foot",
+  "label": "Third plantar interosseous of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37741",
+  "key": "FJ1388",
+  "path": [
+   "right_foot_muscles",
+   "third_plantar_interosseous_of_right_foot"
+  ]
+ },
+ {
+  "name": "fourth_lumbrical_of_left_foot",
+  "label": "Fourth lumbrical of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37484",
+  "key": "FJ1389M",
+  "path": [
+   "left_foot_muscles",
+   "fourth_lumbrical_of_left_foot"
+  ]
+ },
+ {
+  "name": "fourth_lumbrical_of_right_foot",
+  "label": "Fourth lumbrical of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37483",
+  "key": "FJ1389",
+  "path": [
+   "right_foot_muscles",
+   "fourth_lumbrical_of_right_foot"
+  ]
+ },
+ {
+  "name": "abductor_digiti_minimi_of_left_foot",
+  "label": "Abductor digiti minimi of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37464",
+  "key": "FJ1390M",
+  "path": [
+   "left_foot_muscles",
+   "abductor_digiti_minimi_of_left_foot"
+  ]
+ },
+ {
+  "name": "abductor_digiti_minimi_of_right_foot",
+  "label": "Abductor digiti minimi of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37463",
+  "key": "FJ1390",
+  "path": [
+   "right_foot_muscles",
+   "abductor_digiti_minimi_of_right_foot"
+  ]
+ },
+ {
+  "name": "flexor_digiti_minimi_brevis_of_left_foot",
+  "label": "Flexor digiti minimi brevis of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37472",
+  "key": "FJ1391M",
+  "path": [
+   "left_foot_muscles",
+   "flexor_digiti_minimi_brevis_of_left_foot"
+  ]
+ },
+ {
+  "name": "flexor_digiti_minimi_brevis_of_right_foot",
+  "label": "Flexor digiti minimi brevis of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37471",
+  "key": "FJ1391",
+  "path": [
+   "right_foot_muscles",
+   "flexor_digiti_minimi_brevis_of_right_foot"
+  ]
+ },
+ {
+  "name": "interosseous_membrane_of_left_leg",
+  "label": "Interosseous membrane of left leg",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:35193",
+  "key": "FJ1392M",
+  "path": [
+   "left_leg_muscles",
+   "interosseous_membrane_of_left_leg"
+  ]
+ },
+ {
+  "name": "interosseous_membrane_of_right_leg",
+  "label": "Interosseous membrane of right leg",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:35192",
+  "key": "FJ1392",
+  "path": [
+   "right_leg_muscles",
+   "interosseous_membrane_of_right_leg"
+  ]
+ },
+ {
+  "name": "lateral_head_of_left_flexor_hallucis_brevis",
+  "label": "Lateral head of left flexor hallucis brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45974",
+  "key": "FJ1393M",
+  "path": [
+   "left_foot_muscles",
+   "lateral_head_of_left_flexor_hallucis_brevis"
+  ]
+ },
+ {
+  "name": "lateral_head_of_right_flexor_hallucis_brevis",
+  "label": "Lateral head of right flexor hallucis brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45973",
+  "key": "FJ1393",
+  "path": [
+   "right_foot_muscles",
+   "lateral_head_of_right_flexor_hallucis_brevis"
+  ]
+ },
+ {
+  "name": "lateral_head_of_left_gastrocnemius",
+  "label": "Lateral head of left gastrocnemius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45961",
+  "key": "FJ1394M",
+  "path": [
+   "left_leg_muscles",
+   "lateral_head_of_left_gastrocnemius"
+  ]
+ },
+ {
+  "name": "lateral_head_of_right_gastrocnemius",
+  "label": "Lateral head of right gastrocnemius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45960",
+  "key": "FJ1394",
+  "path": [
+   "right_leg_muscles",
+   "lateral_head_of_right_gastrocnemius"
+  ]
+ },
+ {
+  "name": "long_head_of_left_biceps_femoris",
+  "label": "Long head of left biceps femoris",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45889",
+  "key": "FJ1395M",
+  "path": [
+   "left_thigh_muscles",
+   "long_head_of_left_biceps_femoris"
+  ]
+ },
+ {
+  "name": "long_head_of_right_biceps_femoris",
+  "label": "Long head of right biceps femoris",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45888",
+  "key": "FJ1395",
+  "path": [
+   "right_thigh_muscles",
+   "long_head_of_right_biceps_femoris"
+  ]
+ },
+ {
+  "name": "medial_head_of_left_flexor_hallucis_brevis",
+  "label": "Medial head of left flexor hallucis brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45972",
+  "key": "FJ1396M",
+  "path": [
+   "left_foot_muscles",
+   "medial_head_of_left_flexor_hallucis_brevis"
+  ]
+ },
+ {
+  "name": "medial_head_of_right_flexor_hallucis_brevis",
+  "label": "Medial head of right flexor hallucis brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45971",
+  "key": "FJ1396",
+  "path": [
+   "right_foot_muscles",
+   "medial_head_of_right_flexor_hallucis_brevis"
+  ]
+ },
+ {
+  "name": "medial_head_of_left_gastrocnemius",
+  "label": "Medial head of left gastrocnemius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45958",
+  "key": "FJ1397M",
+  "path": [
+   "left_leg_muscles",
+   "medial_head_of_left_gastrocnemius"
+  ]
+ },
+ {
+  "name": "medial_head_of_right_gastrocnemius",
+  "label": "Medial head of right gastrocnemius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45957",
+  "key": "FJ1397",
+  "path": [
+   "right_leg_muscles",
+   "medial_head_of_right_gastrocnemius"
+  ]
+ },
+ {
+  "name": "oblique_head_of_left_adductor_hallucis",
+  "label": "Oblique head of left adductor hallucis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:46019",
+  "key": "FJ1398M",
+  "path": [
+   "left_foot_muscles",
+   "oblique_head_of_left_adductor_hallucis"
+  ]
+ },
+ {
+  "name": "oblique_head_of_right_adductor_hallucis",
+  "label": "Oblique head of right adductor hallucis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:46018",
+  "key": "FJ1398",
+  "path": [
+   "right_foot_muscles",
+   "oblique_head_of_right_adductor_hallucis"
+  ]
+ },
+ {
+  "name": "opponens_digiti_minimi_of_left_foot",
+  "label": "Opponens digiti minimi of left foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:86035",
+  "key": "FJ1399M",
+  "path": [
+   "left_foot_muscles",
+   "opponens_digiti_minimi_of_left_foot"
+  ]
+ },
+ {
+  "name": "opponens_digiti_minimi_of_right_foot",
+  "label": "Opponens digiti minimi of right foot",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:86034",
+  "key": "FJ1399",
+  "path": [
+   "right_foot_muscles",
+   "opponens_digiti_minimi_of_right_foot"
+  ]
+ },
+ {
+  "name": "left_abductor_hallucis",
+  "label": "Left abductor hallucis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37460",
+  "key": "FJ1400M",
+  "path": [
+   "left_foot_muscles",
+   "left_abductor_hallucis"
+  ]
+ },
+ {
+  "name": "right_abductor_hallucis",
+  "label": "Right abductor hallucis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37459",
+  "key": "FJ1400",
+  "path": [
+   "right_foot_muscles",
+   "right_abductor_hallucis"
+  ]
+ },
+ {
+  "name": "left_adductor_brevis",
+  "label": "Left adductor brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22454",
+  "key": "FJ1401M",
+  "path": [
+   "left_thigh_muscles",
+   "left_adductor_brevis"
+  ]
+ },
+ {
+  "name": "right_adductor_brevis",
+  "label": "Right adductor brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22452",
+  "key": "FJ1401",
+  "path": [
+   "right_thigh_muscles",
+   "right_adductor_brevis"
+  ]
+ },
+ {
+  "name": "left_adductor_longus",
+  "label": "Left adductor longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22457",
+  "key": "FJ1402M",
+  "path": [
+   "left_thigh_muscles",
+   "left_adductor_longus"
+  ]
+ },
+ {
+  "name": "right_adductor_longus",
+  "label": "Right adductor longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22456",
+  "key": "FJ1402",
+  "path": [
+   "right_thigh_muscles",
+   "right_adductor_longus"
+  ]
+ },
+ {
+  "name": "left_adductor_magnus",
+  "label": "Left adductor magnus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22460",
+  "key": "FJ1403M",
+  "path": [
+   "left_thigh_muscles",
+   "left_adductor_magnus"
+  ]
+ },
+ {
+  "name": "right_adductor_magnus",
+  "label": "Right adductor magnus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22459",
+  "key": "FJ1403",
+  "path": [
+   "right_thigh_muscles",
+   "right_adductor_magnus"
+  ]
+ },
+ {
+  "name": "left_adductor_minimus",
+  "label": "Left adductor minimus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:43887",
+  "key": "FJ1404M",
+  "path": [
+   "left_thigh_muscles",
+   "left_adductor_minimus"
+  ]
+ },
+ {
+  "name": "right_adductor_minimus",
+  "label": "Right adductor minimus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:43886",
+  "key": "FJ1404",
+  "path": [
+   "right_thigh_muscles",
+   "right_adductor_minimus"
+  ]
+ },
+ {
+  "name": "left_calcaneal_tendon",
+  "label": "Left calcaneal tendon",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:264844",
+  "key": "FJ1405M",
+  "path": [
+   "left_leg_muscles",
+   "left_calcaneal_tendon"
+  ]
+ },
+ {
+  "name": "right_calcaneal_tendon",
+  "label": "Right calcaneal tendon",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:258847",
+  "key": "FJ1405",
+  "path": [
+   "right_leg_muscles",
+   "right_calcaneal_tendon"
+  ]
+ },
+ {
+  "name": "left_extensor_digitorum_longus",
+  "label": "Left extensor digitorum longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22549",
+  "key": "FJ1406M",
+  "path": [
+   "left_leg_muscles",
+   "left_extensor_digitorum_longus"
+  ]
+ },
+ {
+  "name": "right_extensor_digitorum_longus",
+  "label": "Right extensor digitorum longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22548",
+  "key": "FJ1406",
+  "path": [
+   "right_leg_muscles",
+   "right_extensor_digitorum_longus"
+  ]
+ },
+ {
+  "name": "left_extensor_hallucis_brevis",
+  "label": "Left extensor hallucis brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:51145",
+  "key": "FJ1407M",
+  "path": [
+   "left_foot_muscles",
+   "left_extensor_hallucis_brevis"
+  ]
+ },
+ {
+  "name": "right_extensor_hallucis_brevis",
+  "label": "Right extensor hallucis brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:51144",
+  "key": "FJ1407",
+  "path": [
+   "right_foot_muscles",
+   "right_extensor_hallucis_brevis"
+  ]
+ },
+ {
+  "name": "left_extensor_hallucis_longus",
+  "label": "Left extensor hallucis longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22547",
+  "key": "FJ1408M",
+  "path": [
+   "left_leg_muscles",
+   "left_extensor_hallucis_longus"
+  ]
+ },
+ {
+  "name": "right_extensor_hallucis_longus",
+  "label": "Right extensor hallucis longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22546",
+  "key": "FJ1408",
+  "path": [
+   "right_leg_muscles",
+   "right_extensor_hallucis_longus"
+  ]
+ },
+ {
+  "name": "left_fibularis_brevis",
+  "label": "Left fibularis brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22555",
+  "key": "FJ1409M",
+  "path": [
+   "left_leg_muscles",
+   "left_fibularis_brevis"
+  ]
+ },
+ {
+  "name": "right_fibularis_brevis",
+  "label": "Right fibularis brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22554",
+  "key": "FJ1409",
+  "path": [
+   "right_leg_muscles",
+   "right_fibularis_brevis"
+  ]
+ },
+ {
+  "name": "left_fibularis_longus",
+  "label": "Left fibularis longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22553",
+  "key": "FJ1410M",
+  "path": [
+   "left_leg_muscles",
+   "left_fibularis_longus"
+  ]
+ },
+ {
+  "name": "right_fibularis_longus",
+  "label": "Right fibularis longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22552",
+  "key": "FJ1410",
+  "path": [
+   "right_leg_muscles",
+   "right_fibularis_longus"
+  ]
+ },
+ {
+  "name": "left_fibularis_tertius",
+  "label": "Left fibularis tertius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22551",
+  "key": "FJ1411M",
+  "path": [
+   "left_leg_muscles",
+   "left_fibularis_tertius"
+  ]
+ },
+ {
+  "name": "right_fibularis_tertius",
+  "label": "Right fibularis tertius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22550",
+  "key": "FJ1411",
+  "path": [
+   "right_leg_muscles",
+   "right_fibularis_tertius"
+  ]
+ },
+ {
+  "name": "left_flexor_accessorius",
+  "label": "Left flexor accessorius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37466",
+  "key": "FJ1412M",
+  "path": [
+   "left_foot_muscles",
+   "left_flexor_accessorius"
+  ]
+ },
+ {
+  "name": "right_flexor_accessorius",
+  "label": "Right flexor accessorius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37465",
+  "key": "FJ1412",
+  "path": [
+   "right_foot_muscles",
+   "right_flexor_accessorius"
+  ]
+ },
+ {
+  "name": "left_flexor_digitorum_brevis",
+  "label": "Left flexor digitorum brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37462",
+  "key": "FJ1413M",
+  "path": [
+   "left_foot_muscles",
+   "left_flexor_digitorum_brevis"
+  ]
+ },
+ {
+  "name": "right_flexor_digitorum_brevis",
+  "label": "Right flexor digitorum brevis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:37461",
+  "key": "FJ1413",
+  "path": [
+   "right_foot_muscles",
+   "right_flexor_digitorum_brevis"
+  ]
+ },
+ {
+  "name": "left_flexor_digitorum_longus",
+  "label": "Left flexor digitorum longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:65017",
+  "key": "FJ1414M",
+  "path": [
+   "left_leg_muscles",
+   "left_flexor_digitorum_longus"
+  ]
+ },
+ {
+  "name": "right_flexor_digitorum_longus",
+  "label": "Right flexor digitorum longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:65016",
+  "key": "FJ1414",
+  "path": [
+   "right_leg_muscles",
+   "right_flexor_digitorum_longus"
+  ]
+ },
+ {
+  "name": "left_flexor_hallucis_longus",
+  "label": "Left flexor hallucis longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:65015",
+  "key": "FJ1415M",
+  "path": [
+   "left_leg_muscles",
+   "left_flexor_hallucis_longus"
+  ]
+ },
+ {
+  "name": "right_flexor_hallucis_longus",
+  "label": "Right flexor hallucis longus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:65014",
+  "key": "FJ1415",
+  "path": [
+   "right_leg_muscles",
+   "right_flexor_hallucis_longus"
+  ]
+ },
+ {
+  "name": "left_gemellus_inferior",
+  "label": "Left gemellus inferior",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22337",
+  "key": "FJ1416M",
+  "path": [
+   "left_hip_muscles",
+   "left_gemellus_inferior"
+  ]
+ },
+ {
+  "name": "right_gemellus_inferior",
+  "label": "Right gemellus inferior",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22336",
+  "key": "FJ1416",
+  "path": [
+   "right_hip_muscles",
+   "right_gemellus_inferior"
+  ]
+ },
+ {
+  "name": "left_gemellus_superior",
+  "label": "Left gemellus superior",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22335",
+  "key": "FJ1417M",
+  "path": [
+   "left_hip_muscles",
+   "left_gemellus_superior"
+  ]
+ },
+ {
+  "name": "right_gemellus_superior",
+  "label": "Right gemellus superior",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22334",
+  "key": "FJ1417",
+  "path": [
+   "right_hip_muscles",
+   "right_gemellus_superior"
+  ]
+ },
+ {
+  "name": "left_gluteus_maximus",
+  "label": "Left gluteus maximus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22329",
+  "key": "FJ1418M",
+  "path": [
+   "left_hip_muscles",
+   "left_gluteus_maximus"
+  ]
+ },
+ {
+  "name": "right_gluteus_maximus",
+  "label": "Right gluteus maximus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22328",
+  "key": "FJ1418",
+  "path": [
+   "right_hip_muscles",
+   "right_gluteus_maximus"
+  ]
+ },
+ {
+  "name": "left_gluteus_medius",
+  "label": "Left gluteus medius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22331",
+  "key": "FJ1419M",
+  "path": [
+   "left_hip_muscles",
+   "left_gluteus_medius"
+  ]
+ },
+ {
+  "name": "right_gluteus_medius",
+  "label": "Right gluteus medius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22330",
+  "key": "FJ1419",
+  "path": [
+   "right_hip_muscles",
+   "right_gluteus_medius"
+  ]
+ },
+ {
+  "name": "left_gluteus_minimus",
+  "label": "Left gluteus minimus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22333",
+  "key": "FJ1420M",
+  "path": [
+   "left_hip_muscles",
+   "left_gluteus_minimus"
+  ]
+ },
+ {
+  "name": "right_gluteus_minimus",
+  "label": "Right gluteus minimus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22332",
+  "key": "FJ1420",
+  "path": [
+   "right_hip_muscles",
+   "right_gluteus_minimus"
+  ]
+ },
+ {
+  "name": "left_gracilis",
+  "label": "Left gracilis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:43884",
+  "key": "FJ1421M",
+  "path": [
+   "left_thigh_muscles",
+   "left_gracilis"
+  ]
+ },
+ {
+  "name": "right_gracilis",
+  "label": "Right gracilis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:43883",
+  "key": "FJ1421",
+  "path": [
+   "right_thigh_muscles",
+   "right_gracilis"
+  ]
+ },
+ {
+  "name": "left_iliacus",
+  "label": "Left iliacus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22323",
+  "key": "FJ1422M",
+  "path": [
+   "left_hip_muscles",
+   "left_iliacus"
+  ]
+ },
+ {
+  "name": "right_iliacus",
+  "label": "Right iliacus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22322",
+  "key": "FJ1422",
+  "path": [
+   "right_hip_muscles",
+   "right_iliacus"
+  ]
+ },
+ {
+  "name": "left_iliotibial_tract",
+  "label": "Left iliotibial tract",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:58777",
+  "key": "FJ1423M",
+  "path": [
+   "left_thigh_muscles",
+   "left_iliotibial_tract"
+  ]
+ },
+ {
+  "name": "right_iliotibial_tract",
+  "label": "Right iliotibial tract",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:58776",
+  "key": "FJ1423",
+  "path": [
+   "right_thigh_muscles",
+   "right_iliotibial_tract"
+  ]
+ },
+ {
+  "name": "left_long_plantar_ligament",
+  "label": "Left long plantar ligament",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:44250",
+  "key": "FJ1424M",
+  "path": [
+   "left_foot_muscles",
+   "left_long_plantar_ligament"
+  ]
+ },
+ {
+  "name": "right_long_plantar_ligament",
+  "label": "Right long plantar ligament",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:44249",
+  "key": "FJ1424",
+  "path": [
+   "right_foot_muscles",
+   "right_long_plantar_ligament"
+  ]
+ },
+ {
+  "name": "left_obturator_externus",
+  "label": "Left obturator externus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22327",
+  "key": "FJ1425M",
+  "path": [
+   "left_hip_muscles",
+   "left_obturator_externus"
+  ]
+ },
+ {
+  "name": "right_obturator_externus",
+  "label": "Right obturator externus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22326",
+  "key": "FJ1425",
+  "path": [
+   "right_hip_muscles",
+   "right_obturator_externus"
+  ]
+ },
+ {
+  "name": "left_obturator_internus",
+  "label": "Left obturator internus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22325",
+  "key": "FJ1426M",
+  "path": [
+   "left_hip_muscles",
+   "left_obturator_internus"
+  ]
+ },
+ {
+  "name": "right_obturator_internus",
+  "label": "Right obturator internus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22324",
+  "key": "FJ1426",
+  "path": [
+   "right_hip_muscles",
+   "right_obturator_internus"
+  ]
+ },
+ {
+  "name": "left_pectineus",
+  "label": "Left pectineus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22451",
+  "key": "FJ1427M",
+  "path": [
+   "left_thigh_muscles",
+   "left_pectineus"
+  ]
+ },
+ {
+  "name": "right_pectineus",
+  "label": "Right pectineus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22450",
+  "key": "FJ1427",
+  "path": [
+   "right_thigh_muscles",
+   "right_pectineus"
+  ]
+ },
+ {
+  "name": "left_piriformis",
+  "label": "Left piriformis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22341",
+  "key": "FJ1428M",
+  "path": [
+   "left_hip_muscles",
+   "left_piriformis"
+  ]
+ },
+ {
+  "name": "right_piriformis",
+  "label": "Right piriformis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22340",
+  "key": "FJ1428",
+  "path": [
+   "right_hip_muscles",
+   "right_piriformis"
+  ]
+ },
+ {
+  "name": "left_plantaris",
+  "label": "Left plantaris",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22561",
+  "key": "FJ1429M",
+  "path": [
+   "left_leg_muscles",
+   "left_plantaris"
+  ]
+ },
+ {
+  "name": "right_plantaris",
+  "label": "Right plantaris",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22560",
+  "key": "FJ1429",
+  "path": [
+   "right_leg_muscles",
+   "right_plantaris"
+  ]
+ },
+ {
+  "name": "left_popliteus",
+  "label": "Left popliteus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22592",
+  "key": "FJ1430M",
+  "path": [
+   "left_leg_muscles",
+   "left_popliteus"
+  ]
+ },
+ {
+  "name": "right_popliteus",
+  "label": "Right popliteus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22591",
+  "key": "FJ1430",
+  "path": [
+   "right_leg_muscles",
+   "right_popliteus"
+  ]
+ },
+ {
+  "name": "left_psoas_major",
+  "label": "Left psoas major",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22343",
+  "key": "FJ1431M",
+  "path": [
+   "left_hip_muscles",
+   "left_psoas_major"
+  ]
+ },
+ {
+  "name": "right_psoas_major",
+  "label": "Right psoas major",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22342",
+  "key": "FJ1431",
+  "path": [
+   "right_hip_muscles",
+   "right_psoas_major"
+  ]
+ },
+ {
+  "name": "left_quadratus_femoris",
+  "label": "Left quadratus femoris",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22339",
+  "key": "FJ1432M",
+  "path": [
+   "left_hip_muscles",
+   "left_quadratus_femoris"
+  ]
+ },
+ {
+  "name": "right_quadratus_femoris",
+  "label": "Right quadratus femoris",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22338",
+  "key": "FJ1432",
+  "path": [
+   "right_hip_muscles",
+   "right_quadratus_femoris"
+  ]
+ },
+ {
+  "name": "left_sartorius",
+  "label": "Left sartorius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22355",
+  "key": "FJ1434M",
+  "path": [
+   "left_thigh_muscles",
+   "left_sartorius"
+  ]
+ },
+ {
+  "name": "right_sartorius",
+  "label": "Right sartorius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22354",
+  "key": "FJ1434",
+  "path": [
+   "right_thigh_muscles",
+   "right_sartorius"
+  ]
+ },
+ {
+  "name": "left_semimembranosus",
+  "label": "Left semimembranosus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22449",
+  "key": "FJ1435M",
+  "path": [
+   "left_thigh_muscles",
+   "left_semimembranosus"
+  ]
+ },
+ {
+  "name": "right_semimembranosus",
+  "label": "Right semimembranosus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22448",
+  "key": "FJ1435",
+  "path": [
+   "right_thigh_muscles",
+   "right_semimembranosus"
+  ]
+ },
+ {
+  "name": "left_semitendinosus",
+  "label": "Left semitendinosus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22359",
+  "key": "FJ1436M",
+  "path": [
+   "left_thigh_muscles",
+   "left_semitendinosus"
+  ]
+ },
+ {
+  "name": "right_semitendinosus",
+  "label": "Right semitendinosus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22358",
+  "key": "FJ1436",
+  "path": [
+   "right_thigh_muscles",
+   "right_semitendinosus"
+  ]
+ },
+ {
+  "name": "left_soleus",
+  "label": "Left soleus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22559",
+  "key": "FJ1437M",
+  "path": [
+   "left_leg_muscles",
+   "left_soleus"
+  ]
+ },
+ {
+  "name": "right_soleus",
+  "label": "Right soleus",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22558",
+  "key": "FJ1437",
+  "path": [
+   "right_leg_muscles",
+   "right_soleus"
+  ]
+ },
+ {
+  "name": "left_tensor_fasciae_latae",
+  "label": "Left tensor fasciae latae",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22426",
+  "key": "FJ1438M",
+  "path": [
+   "left_hip_muscles",
+   "left_tensor_fasciae_latae"
+  ]
+ },
+ {
+  "name": "right_tensor_fasciae_latae",
+  "label": "Right tensor fasciae latae",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22425",
+  "key": "FJ1438",
+  "path": [
+   "right_hip_muscles",
+   "right_tensor_fasciae_latae"
+  ]
+ },
+ {
+  "name": "left_tibialis_anterior",
+  "label": "Left tibialis anterior",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22545",
+  "key": "FJ1439M",
+  "path": [
+   "left_leg_muscles",
+   "left_tibialis_anterior"
+  ]
+ },
+ {
+  "name": "right_tibialis_anterior",
+  "label": "Right tibialis anterior",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:22544",
+  "key": "FJ1439",
+  "path": [
+   "right_leg_muscles",
+   "right_tibialis_anterior"
+  ]
+ },
+ {
+  "name": "left_tibialis_posterior",
+  "label": "Left tibialis posterior",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:65019",
+  "key": "FJ1440M",
+  "path": [
+   "left_leg_muscles",
+   "left_tibialis_posterior"
+  ]
+ },
+ {
+  "name": "right_tibialis_posterior",
+  "label": "Right tibialis posterior",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:65018",
+  "key": "FJ1440",
+  "path": [
+   "right_leg_muscles",
+   "right_tibialis_posterior"
+  ]
+ },
+ {
+  "name": "left_vastus_intermedius",
+  "label": "Left vastus intermedius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:38935",
+  "key": "FJ1441M",
+  "path": [
+   "left_thigh_muscles",
+   "left_vastus_intermedius"
+  ]
+ },
+ {
+  "name": "right_vastus_intermedius",
+  "label": "Right vastus intermedius",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:38934",
+  "key": "FJ1441",
+  "path": [
+   "right_thigh_muscles",
+   "right_vastus_intermedius"
+  ]
+ },
+ {
+  "name": "left_vastus_lateralis",
+  "label": "Left vastus lateralis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:38931",
+  "key": "FJ1442M",
+  "path": [
+   "left_thigh_muscles",
+   "left_vastus_lateralis"
+  ]
+ },
+ {
+  "name": "right_vastus_lateralis",
+  "label": "Right vastus lateralis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:38930",
+  "key": "FJ1442",
+  "path": [
+   "right_thigh_muscles",
+   "right_vastus_lateralis"
+  ]
+ },
+ {
+  "name": "left_vastus_medialis",
+  "label": "Left vastus medialis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:38933",
+  "key": "FJ1443M",
+  "path": [
+   "left_thigh_muscles",
+   "left_vastus_medialis"
+  ]
+ },
+ {
+  "name": "right_vastus_medialis",
+  "label": "Right vastus medialis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:38932",
+  "key": "FJ1443",
+  "path": [
+   "right_thigh_muscles",
+   "right_vastus_medialis"
+  ]
+ },
+ {
+  "name": "short_head_of_left_biceps_femoris",
+  "label": "Short head of left biceps femoris",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45892",
+  "key": "FJ1444M",
+  "path": [
+   "left_thigh_muscles",
+   "short_head_of_left_biceps_femoris"
+  ]
+ },
+ {
+  "name": "short_head_of_right_biceps_femoris",
+  "label": "Short head of right biceps femoris",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:45891",
+  "key": "FJ1444",
+  "path": [
+   "right_thigh_muscles",
+   "short_head_of_right_biceps_femoris"
+  ]
+ },
+ {
+  "name": "transverse_head_of_left_adductor_hallucis",
+  "label": "Transverse head of left adductor hallucis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:46021",
+  "key": "FJ1445M",
+  "path": [
+   "left_foot_muscles",
+   "transverse_head_of_left_adductor_hallucis"
+  ]
+ },
+ {
+  "name": "transverse_head_of_right_adductor_hallucis",
+  "label": "Transverse head of right adductor hallucis",
+  "system": "muscular",
+  "external": true,
+  "region": "muscular",
+  "id": "FMA:46020",
+  "key": "FJ1445",
+  "path": [
+   "right_foot_muscles",
+   "transverse_head_of_right_adductor_hallucis"
+  ]
+ },
+ {
+  "name": "right_dorsalis_pedis_artery",
+  "label": "Right dorsalis pedis artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:43916",
+  "key": "FJ2055",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_dorsalis_pedis_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_left_anterior_tibial_artery",
+  "label": "Trunk of left anterior tibial artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:66425",
+  "key": "FJ2065",
+  "path": [
+   "left_lower_limb_vessels",
+   "trunk_of_left_anterior_tibial_artery"
+  ]
+ },
+ {
+  "name": "left_deep_plantar_artery",
+  "label": "Left deep plantar artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:69515",
+  "key": "FJ2068",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_deep_plantar_artery"
+  ]
+ },
+ {
+  "name": "left_dorsalis_pedis_artery",
+  "label": "Left dorsalis pedis artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:43917",
+  "key": "FJ2073",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_dorsalis_pedis_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_left_femoral_artery",
+  "label": "Trunk of left femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20732",
+  "key": "FJ2074",
+  "path": [
+   "left_lower_limb_vessels",
+   "trunk_of_left_femoral_artery"
+  ]
+ },
+ {
+  "name": "left_lateral_circumflex_femoral_artery",
+  "label": "Left lateral circumflex femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20802",
+  "key": "FJ2078",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_lateral_circumflex_femoral_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_left_lateral_plantar_artery",
+  "label": "Trunk of left lateral plantar artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:69567",
+  "key": "FJ2079",
+  "path": [
+   "left_lower_limb_vessels",
+   "trunk_of_left_lateral_plantar_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_left_medial_plantar_artery",
+  "label": "Trunk of left medial plantar artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:69757",
+  "key": "FJ2082",
+  "path": [
+   "left_lower_limb_vessels",
+   "trunk_of_left_medial_plantar_artery"
+  ]
+ },
+ {
+  "name": "left_popliteal_artery",
+  "label": "Left popliteal artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:77381",
+  "key": "FJ2086",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_popliteal_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_left_posterior_tibial_artery",
+  "label": "Trunk of left posterior tibial artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:66427",
+  "key": "FJ2087",
+  "path": [
+   "left_lower_limb_vessels",
+   "trunk_of_left_posterior_tibial_artery"
+  ]
+ },
+ {
+  "name": "left_superficial_medial_plantar_artery",
+  "label": "Left superficial medial plantar artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:43938",
+  "key": "FJ2089",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_superficial_medial_plantar_artery"
+  ]
+ },
+ {
+  "name": "left_deep_femoral_artery",
+  "label": "Left deep femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20797",
+  "key": "FJ2090",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_deep_femoral_artery"
+  ]
+ },
+ {
+  "name": "left_lateral_circumflex_femoral_artery",
+  "label": "Left lateral circumflex femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20802",
+  "key": "FJ2091",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_lateral_circumflex_femoral_artery"
+  ]
+ },
+ {
+  "name": "left_peroneal_artery",
+  "label": "Left peroneal artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:43923",
+  "key": "FJ2093",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_peroneal_artery"
+  ]
+ },
+ {
+  "name": "left_deep_femoral_artery",
+  "label": "Left deep femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20797",
+  "key": "FJ2094",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_deep_femoral_artery"
+  ]
+ },
+ {
+  "name": "left_anterior_tibial_vein",
+  "label": "Left anterior tibial vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44337",
+  "key": "FJ2097",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_anterior_tibial_vein"
+  ]
+ },
+ {
+  "name": "left_deep_femoral_vein",
+  "label": "Left deep femoral vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:51043",
+  "key": "FJ2099",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_deep_femoral_vein"
+  ]
+ },
+ {
+  "name": "left_femoral_vein",
+  "label": "Left femoral vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:21189",
+  "key": "FJ2102",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_femoral_vein"
+  ]
+ },
+ {
+  "name": "left_great_saphenous_vein",
+  "label": "Left great saphenous vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:21380",
+  "key": "FJ2103",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_great_saphenous_vein"
+  ]
+ },
+ {
+  "name": "left_popliteal_vein",
+  "label": "Left popliteal vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44329",
+  "key": "FJ2117",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_popliteal_vein"
+  ]
+ },
+ {
+  "name": "left_posterior_tibial_vein",
+  "label": "Left posterior tibial vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44339",
+  "key": "FJ2118",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_posterior_tibial_vein"
+  ]
+ },
+ {
+  "name": "left_small_saphenous_vein",
+  "label": "Left small saphenous vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44335",
+  "key": "FJ2121",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_small_saphenous_vein"
+  ]
+ },
+ {
+  "name": "trunk_of_right_femoral_artery",
+  "label": "Trunk of right femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20731",
+  "key": "FJ2127",
+  "path": [
+   "right_lower_limb_vessels",
+   "trunk_of_right_femoral_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_right_anterior_tibial_artery",
+  "label": "Trunk of right anterior tibial artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:66424",
+  "key": "FJ2130",
+  "path": [
+   "right_lower_limb_vessels",
+   "trunk_of_right_anterior_tibial_artery"
+  ]
+ },
+ {
+  "name": "right_anterior_tibial_vein",
+  "label": "Right anterior tibial vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44336",
+  "key": "FJ2132",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_anterior_tibial_vein"
+  ]
+ },
+ {
+  "name": "right_deep_femoral_vein",
+  "label": "Right deep femoral vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:51042",
+  "key": "FJ2135",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_deep_femoral_vein"
+  ]
+ },
+ {
+  "name": "right_deep_plantar_artery",
+  "label": "Right deep plantar artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:69514",
+  "key": "FJ2136",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_deep_plantar_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_right_femoral_artery",
+  "label": "Trunk of right femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20731",
+  "key": "FJ2143",
+  "path": [
+   "right_lower_limb_vessels",
+   "trunk_of_right_femoral_artery"
+  ]
+ },
+ {
+  "name": "right_femoral_vein",
+  "label": "Right femoral vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:21188",
+  "key": "FJ2144",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_femoral_vein"
+  ]
+ },
+ {
+  "name": "right_great_saphenous_vein",
+  "label": "Right great saphenous vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:21379",
+  "key": "FJ2145",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_great_saphenous_vein"
+  ]
+ },
+ {
+  "name": "right_lateral_circumflex_femoral_artery",
+  "label": "Right lateral circumflex femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20801",
+  "key": "FJ2158",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_lateral_circumflex_femoral_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_right_lateral_plantar_artery",
+  "label": "Trunk of right lateral plantar artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:69566",
+  "key": "FJ2159",
+  "path": [
+   "right_lower_limb_vessels",
+   "trunk_of_right_lateral_plantar_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_right_medial_plantar_artery",
+  "label": "Trunk of right medial plantar artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:69756",
+  "key": "FJ2164",
+  "path": [
+   "right_lower_limb_vessels",
+   "trunk_of_right_medial_plantar_artery"
+  ]
+ },
+ {
+  "name": "right_popliteal_artery",
+  "label": "Right popliteal artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:77380",
+  "key": "FJ2170",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_popliteal_artery"
+  ]
+ },
+ {
+  "name": "right_popliteal_vein",
+  "label": "Right popliteal vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44328",
+  "key": "FJ2171",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_popliteal_vein"
+  ]
+ },
+ {
+  "name": "trunk_of_right_posterior_tibial_artery",
+  "label": "Trunk of right posterior tibial artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:66426",
+  "key": "FJ2172",
+  "path": [
+   "right_lower_limb_vessels",
+   "trunk_of_right_posterior_tibial_artery"
+  ]
+ },
+ {
+  "name": "right_posterior_tibial_vein",
+  "label": "Right posterior tibial vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44338",
+  "key": "FJ2173",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_posterior_tibial_vein"
+  ]
+ },
+ {
+  "name": "right_small_saphenous_vein",
+  "label": "Right small saphenous vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44334",
+  "key": "FJ2176",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_small_saphenous_vein"
+  ]
+ },
+ {
+  "name": "right_superficial_medial_plantar_artery",
+  "label": "Right superficial medial plantar artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:43937",
+  "key": "FJ2179",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_superficial_medial_plantar_artery"
+  ]
+ },
+ {
+  "name": "left_anterior_tibial_vein",
+  "label": "Left anterior tibial vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44337",
+  "key": "FJ2183",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_anterior_tibial_vein"
+  ]
+ },
+ {
+  "name": "left_fibular_vein",
+  "label": "Left fibular vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44886",
+  "key": "FJ2184",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_fibular_vein"
+  ]
+ },
+ {
+  "name": "left_fibular_vein",
+  "label": "Left fibular vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44886",
+  "key": "FJ2187",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_fibular_vein"
+  ]
+ },
+ {
+  "name": "left_lateral_circumflex_femoral_vein",
+  "label": "Left lateral circumflex femoral vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44922",
+  "key": "FJ2188",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_lateral_circumflex_femoral_vein"
+  ]
+ },
+ {
+  "name": "left_medial_circumflex_femoral_vein",
+  "label": "Left medial circumflex femoral vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44919",
+  "key": "FJ2189",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_medial_circumflex_femoral_vein"
+  ]
+ },
+ {
+  "name": "right_fibular_vein",
+  "label": "Right fibular vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44885",
+  "key": "FJ2190",
+  "path": [
+   "left_lower_limb_vessels",
+   "right_fibular_vein"
+  ]
+ },
+ {
+  "name": "right_anterior_tibial_vein",
+  "label": "Right anterior tibial vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44336",
+  "key": "FJ2193",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_anterior_tibial_vein"
+  ]
+ },
+ {
+  "name": "right_fibular_vein",
+  "label": "Right fibular vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44885",
+  "key": "FJ2194",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_fibular_vein"
+  ]
+ },
+ {
+  "name": "right_lateral_circumflex_femoral_artery",
+  "label": "Right lateral circumflex femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20801",
+  "key": "FJ2195",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_lateral_circumflex_femoral_artery"
+  ]
+ },
+ {
+  "name": "right_peroneal_artery",
+  "label": "Right peroneal artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:43922",
+  "key": "FJ2197",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_peroneal_artery"
+  ]
+ },
+ {
+  "name": "right_fibular_vein",
+  "label": "Right fibular vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44885",
+  "key": "FJ2200",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_fibular_vein"
+  ]
+ },
+ {
+  "name": "right_lateral_circumflex_femoral_vein",
+  "label": "Right lateral circumflex femoral vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44920",
+  "key": "FJ2201",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_lateral_circumflex_femoral_vein"
+  ]
+ },
+ {
+  "name": "right_medial_circumflex_femoral_vein",
+  "label": "Right medial circumflex femoral vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:44918",
+  "key": "FJ2202",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_medial_circumflex_femoral_vein"
+  ]
+ },
+ {
+  "name": "right_deep_femoral_artery",
+  "label": "Right deep femoral artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:20796",
+  "key": "FJ2203",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_deep_femoral_artery"
+  ]
+ },
+ {
+  "name": "body_of_sternum",
+  "label": "Body of sternum",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7487",
+  "key": "FJ3178",
+  "path": [
+   "thoracic_cage",
+   "body_of_sternum"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_second_toe",
+  "label": "Distal phalanx of left second toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32653",
+  "key": "FJ3179",
+  "path": [
+   "left_foot",
+   "distal_phalanx_of_left_second_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_third_toe",
+  "label": "Distal phalanx of left third toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32655",
+  "key": "FJ3180",
+  "path": [
+   "left_foot",
+   "distal_phalanx_of_left_third_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_fourth_toe",
+  "label": "Distal phalanx of left fourth toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32657",
+  "key": "FJ3181",
+  "path": [
+   "left_foot",
+   "distal_phalanx_of_left_fourth_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_big_toe",
+  "label": "Distal phalanx of left big toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32651",
+  "key": "FJ3182",
+  "path": [
+   "left_foot",
+   "distal_phalanx_of_left_big_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_little_toe",
+  "label": "Distal phalanx of left little toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32659",
+  "key": "FJ3185",
+  "path": [
+   "left_foot",
+   "distal_phalanx_of_left_little_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_second_toe",
+  "label": "Distal phalanx of right second toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32652",
+  "key": "FJ3189",
+  "path": [
+   "right_foot",
+   "distal_phalanx_of_right_second_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_third_toe",
+  "label": "Distal phalanx of right third toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32654",
+  "key": "FJ3190",
+  "path": [
+   "right_foot",
+   "distal_phalanx_of_right_third_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_fourth_toe",
+  "label": "Distal phalanx of right fourth toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32656",
+  "key": "FJ3191",
+  "path": [
+   "right_foot",
+   "distal_phalanx_of_right_fourth_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_big_toe",
+  "label": "Distal phalanx of right big toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32650",
+  "key": "FJ3192",
+  "path": [
+   "right_foot",
+   "distal_phalanx_of_right_big_toe"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_little_toe",
+  "label": "Distal phalanx of right little toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32658",
+  "key": "FJ3195",
+  "path": [
+   "right_foot",
+   "distal_phalanx_of_right_little_toe"
+  ]
+ },
+ {
+  "name": "frontal_bone",
+  "label": "Frontal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52734",
+  "key": "FJ3200",
+  "path": [
+   "skull",
+   "frontal_bone"
+  ]
+ },
+ {
+  "name": "left_tenth_rib",
+  "label": "Left tenth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8472",
+  "key": "FJ3225",
+  "path": [
+   "thoracic_cage",
+   "left_tenth_rib"
+  ]
+ },
+ {
+  "name": "left_eleventh_rib",
+  "label": "Left eleventh rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8532",
+  "key": "FJ3226",
+  "path": [
+   "thoracic_cage",
+   "left_eleventh_rib"
+  ]
+ },
+ {
+  "name": "left_twelfth_rib",
+  "label": "Left twelfth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8534",
+  "key": "FJ3227",
+  "path": [
+   "thoracic_cage",
+   "left_twelfth_rib"
+  ]
+ },
+ {
+  "name": "left_first_rib",
+  "label": "Left first rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7987",
+  "key": "FJ3228",
+  "path": [
+   "thoracic_cage",
+   "left_first_rib"
+  ]
+ },
+ {
+  "name": "left_second_rib",
+  "label": "Left second rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8012",
+  "key": "FJ3229",
+  "path": [
+   "thoracic_cage",
+   "left_second_rib"
+  ]
+ },
+ {
+  "name": "left_third_rib",
+  "label": "Left third rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8039",
+  "key": "FJ3230",
+  "path": [
+   "thoracic_cage",
+   "left_third_rib"
+  ]
+ },
+ {
+  "name": "left_fourth_rib",
+  "label": "Left fourth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8148",
+  "key": "FJ3231",
+  "path": [
+   "thoracic_cage",
+   "left_fourth_rib"
+  ]
+ },
+ {
+  "name": "left_fifth_rib",
+  "label": "Left fifth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8093",
+  "key": "FJ3232",
+  "path": [
+   "thoracic_cage",
+   "left_fifth_rib"
+  ]
+ },
+ {
+  "name": "left_sixth_rib",
+  "label": "Left sixth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8202",
+  "key": "FJ3233",
+  "path": [
+   "thoracic_cage",
+   "left_sixth_rib"
+  ]
+ },
+ {
+  "name": "left_seventh_rib",
+  "label": "Left seventh rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8256",
+  "key": "FJ3234",
+  "path": [
+   "thoracic_cage",
+   "left_seventh_rib"
+  ]
+ },
+ {
+  "name": "left_eighth_rib",
+  "label": "Left eighth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8310",
+  "key": "FJ3235",
+  "path": [
+   "thoracic_cage",
+   "left_eighth_rib"
+  ]
+ },
+ {
+  "name": "left_ninth_rib",
+  "label": "Left ninth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8391",
+  "key": "FJ3236",
+  "path": [
+   "thoracic_cage",
+   "left_ninth_rib"
+  ]
+ },
+ {
+  "name": "left_first_costal_cartilage",
+  "label": "Left first costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8005",
+  "key": "FJ3239",
+  "path": [
+   "thoracic_cage",
+   "left_first_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_first_metatarsal_bone",
+  "label": "Left first metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24508",
+  "key": "FJ3241",
+  "path": [
+   "left_foot",
+   "left_first_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "left_second_costal_cartilage",
+  "label": "Left second costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8031",
+  "key": "FJ3242",
+  "path": [
+   "thoracic_cage",
+   "left_second_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_second_metatarsal_bone",
+  "label": "Left second metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24510",
+  "key": "FJ3244",
+  "path": [
+   "left_foot",
+   "left_second_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "left_third_costal_cartilage",
+  "label": "Left third costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8058",
+  "key": "FJ3245",
+  "path": [
+   "thoracic_cage",
+   "left_third_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_third_metatarsal_bone",
+  "label": "Left third metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24512",
+  "key": "FJ3247",
+  "path": [
+   "left_foot",
+   "left_third_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "left_fourth_costal_cartilage",
+  "label": "Left fourth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8167",
+  "key": "FJ3248",
+  "path": [
+   "thoracic_cage",
+   "left_fourth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_fourth_metatarsal_bone",
+  "label": "Left fourth metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24514",
+  "key": "FJ3250",
+  "path": [
+   "left_foot",
+   "left_fourth_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "left_fifth_costal_cartilage",
+  "label": "Left fifth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8112",
+  "key": "FJ3251",
+  "path": [
+   "thoracic_cage",
+   "left_fifth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_fifth_metatarsal_bone",
+  "label": "Left fifth metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24516",
+  "key": "FJ3253",
+  "path": [
+   "left_foot",
+   "left_fifth_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "left_sixth_costal_cartilage",
+  "label": "Left sixth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8221",
+  "key": "FJ3254",
+  "path": [
+   "thoracic_cage",
+   "left_sixth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_seventh_costal_cartilage",
+  "label": "Left seventh costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8275",
+  "key": "FJ3255",
+  "path": [
+   "thoracic_cage",
+   "left_seventh_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_calcaneus",
+  "label": "Left calcaneus",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24498",
+  "key": "FJ3256",
+  "path": [
+   "left_foot",
+   "left_calcaneus"
+  ]
+ },
+ {
+  "name": "left_cuboid_bone",
+  "label": "Left cuboid bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24529",
+  "key": "FJ3258",
+  "path": [
+   "left_foot",
+   "left_cuboid_bone"
+  ]
+ },
+ {
+  "name": "left_intermediate_cuneiform_bone",
+  "label": "Left intermediate cuneiform bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24524",
+  "key": "FJ3264",
+  "path": [
+   "left_foot",
+   "left_intermediate_cuneiform_bone"
+  ]
+ },
+ {
+  "name": "left_lacrimal_bone",
+  "label": "Left lacrimal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:53646",
+  "key": "FJ3265",
+  "path": [
+   "skull",
+   "left_lacrimal_bone"
+  ]
+ },
+ {
+  "name": "left_lateral_cuneiform_bone",
+  "label": "Left lateral cuneiform bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24526",
+  "key": "FJ3267",
+  "path": [
+   "left_foot",
+   "left_lateral_cuneiform_bone"
+  ]
+ },
+ {
+  "name": "left_maxilla",
+  "label": "Left maxilla",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:53650",
+  "key": "FJ3269",
+  "path": [
+   "skull",
+   "left_maxilla"
+  ]
+ },
+ {
+  "name": "left_medial_cuneiform_bone",
+  "label": "Left medial cuneiform bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24522",
+  "key": "FJ3271",
+  "path": [
+   "left_foot",
+   "left_medial_cuneiform_bone"
+  ]
+ },
+ {
+  "name": "left_palatine_bone",
+  "label": "Left palatine bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:53656",
+  "key": "FJ3273",
+  "path": [
+   "skull",
+   "left_palatine_bone"
+  ]
+ },
+ {
+  "name": "left_parietal_bone",
+  "label": "Left parietal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52789",
+  "key": "FJ3274",
+  "path": [
+   "skull",
+   "left_parietal_bone"
+  ]
+ },
+ {
+  "name": "left_talus",
+  "label": "Left talus",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24483",
+  "key": "FJ3280",
+  "path": [
+   "left_foot",
+   "left_talus"
+  ]
+ },
+ {
+  "name": "left_temporal_bone",
+  "label": "Left temporal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52739",
+  "key": "FJ3281",
+  "path": [
+   "skull",
+   "left_temporal_bone"
+  ]
+ },
+ {
+  "name": "left_zygomatic_bone",
+  "label": "Left zygomatic bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52893",
+  "key": "FJ3287",
+  "path": [
+   "skull",
+   "left_zygomatic_bone"
+  ]
+ },
+ {
+  "name": "mandible",
+  "label": "Mandible",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52748",
+  "key": "FJ3289",
+  "path": [
+   "skull",
+   "mandible"
+  ]
+ },
+ {
+  "name": "manubrium",
+  "label": "Manubrium",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7486",
+  "key": "FJ3290",
+  "path": [
+   "thoracic_cage",
+   "manubrium"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_left_second_toe",
+  "label": "Middle phalanx of left second toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32643",
+  "key": "FJ3293",
+  "path": [
+   "left_foot",
+   "middle_phalanx_of_left_second_toe"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_left_third_toe",
+  "label": "Middle phalanx of left third toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32645",
+  "key": "FJ3294",
+  "path": [
+   "left_foot",
+   "middle_phalanx_of_left_third_toe"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_left_fourth_toe",
+  "label": "Middle phalanx of left fourth toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32647",
+  "key": "FJ3295",
+  "path": [
+   "left_foot",
+   "middle_phalanx_of_left_fourth_toe"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_left_little_toe",
+  "label": "Middle phalanx of left little toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:230988",
+  "key": "FJ3298",
+  "path": [
+   "left_foot",
+   "middle_phalanx_of_left_little_toe"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_right_second_toe",
+  "label": "Middle phalanx of right second toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32642",
+  "key": "FJ3300",
+  "path": [
+   "right_foot",
+   "middle_phalanx_of_right_second_toe"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_right_third_toe",
+  "label": "Middle phalanx of right third toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32644",
+  "key": "FJ3301",
+  "path": [
+   "right_foot",
+   "middle_phalanx_of_right_third_toe"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_right_fourth_toe",
+  "label": "Middle phalanx of right fourth toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32646",
+  "key": "FJ3302",
+  "path": [
+   "right_foot",
+   "middle_phalanx_of_right_fourth_toe"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_right_little_toe",
+  "label": "Middle phalanx of right little toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:230986",
+  "key": "FJ3305",
+  "path": [
+   "right_foot",
+   "middle_phalanx_of_right_little_toe"
+  ]
+ },
+ {
+  "name": "navicular_bone_of_left_foot",
+  "label": "Navicular bone of left foot",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24501",
+  "key": "FJ3307",
+  "path": [
+   "left_foot",
+   "navicular_bone_of_left_foot"
+  ]
+ },
+ {
+  "name": "navicular_bone_of_right_foot",
+  "label": "Navicular bone of right foot",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24500",
+  "key": "FJ3308",
+  "path": [
+   "right_foot",
+   "navicular_bone_of_right_foot"
+  ]
+ },
+ {
+  "name": "occipital_bone",
+  "label": "Occipital bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52735",
+  "key": "FJ3309",
+  "path": [
+   "skull",
+   "occipital_bone"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_big_toe",
+  "label": "Proximal phalanx of right big toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:43253",
+  "key": "FJ3310",
+  "path": [
+   "right_foot",
+   "proximal_phalanx_of_right_big_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_third_toe",
+  "label": "Proximal phalanx of left third toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32637",
+  "key": "FJ3311",
+  "path": [
+   "left_foot",
+   "proximal_phalanx_of_left_third_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_fourth_toe",
+  "label": "Proximal phalanx of left fourth toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32639",
+  "key": "FJ3312",
+  "path": [
+   "left_foot",
+   "proximal_phalanx_of_left_fourth_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_little_toe",
+  "label": "Proximal phalanx of left little toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32641",
+  "key": "FJ3315",
+  "path": [
+   "left_foot",
+   "proximal_phalanx_of_left_little_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_second_toe",
+  "label": "Proximal phalanx of right second toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32634",
+  "key": "FJ3319",
+  "path": [
+   "right_foot",
+   "proximal_phalanx_of_right_second_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_third_toe",
+  "label": "Proximal phalanx of right third toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32636",
+  "key": "FJ3320",
+  "path": [
+   "right_foot",
+   "proximal_phalanx_of_right_third_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_fourth_toe",
+  "label": "Proximal phalanx of right fourth toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32638",
+  "key": "FJ3321",
+  "path": [
+   "right_foot",
+   "proximal_phalanx_of_right_fourth_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_little_toe",
+  "label": "Proximal phalanx of right little toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32640",
+  "key": "FJ3324",
+  "path": [
+   "right_foot",
+   "proximal_phalanx_of_right_little_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_second_toe",
+  "label": "Proximal phalanx of left second toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:32635",
+  "key": "FJ3328",
+  "path": [
+   "left_foot",
+   "proximal_phalanx_of_left_second_toe"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_big_toe",
+  "label": "Proximal phalanx of left big toe",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:43254",
+  "key": "FJ3329",
+  "path": [
+   "left_foot",
+   "proximal_phalanx_of_left_big_toe"
+  ]
+ },
+ {
+  "name": "right_tenth_rib",
+  "label": "Right tenth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8445",
+  "key": "FJ3330",
+  "path": [
+   "thoracic_cage",
+   "right_tenth_rib"
+  ]
+ },
+ {
+  "name": "right_eleventh_rib",
+  "label": "Right eleventh rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8531",
+  "key": "FJ3331",
+  "path": [
+   "thoracic_cage",
+   "right_eleventh_rib"
+  ]
+ },
+ {
+  "name": "right_twelfth_rib",
+  "label": "Right twelfth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8533",
+  "key": "FJ3332",
+  "path": [
+   "thoracic_cage",
+   "right_twelfth_rib"
+  ]
+ },
+ {
+  "name": "right_first_costal_cartilage",
+  "label": "Right first costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7875",
+  "key": "FJ3333",
+  "path": [
+   "thoracic_cage",
+   "right_first_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_first_rib",
+  "label": "Right first rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7857",
+  "key": "FJ3334",
+  "path": [
+   "thoracic_cage",
+   "right_first_rib"
+  ]
+ },
+ {
+  "name": "right_second_costal_cartilage",
+  "label": "Right second costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7886",
+  "key": "FJ3335",
+  "path": [
+   "thoracic_cage",
+   "right_second_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_second_rib",
+  "label": "Right second rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7882",
+  "key": "FJ3336",
+  "path": [
+   "thoracic_cage",
+   "right_second_rib"
+  ]
+ },
+ {
+  "name": "right_third_costal_cartilage",
+  "label": "Right third costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7913",
+  "key": "FJ3337",
+  "path": [
+   "thoracic_cage",
+   "right_third_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_third_rib",
+  "label": "Right third rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7909",
+  "key": "FJ3338",
+  "path": [
+   "thoracic_cage",
+   "right_third_rib"
+  ]
+ },
+ {
+  "name": "right_fourth_costal_cartilage",
+  "label": "Right fourth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7976",
+  "key": "FJ3339",
+  "path": [
+   "thoracic_cage",
+   "right_fourth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_fourth_rib",
+  "label": "Right fourth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:7957",
+  "key": "FJ3340",
+  "path": [
+   "thoracic_cage",
+   "right_fourth_rib"
+  ]
+ },
+ {
+  "name": "right_fifth_costal_cartilage",
+  "label": "Right fifth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8070",
+  "key": "FJ3341",
+  "path": [
+   "thoracic_cage",
+   "right_fifth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_fifth_rib",
+  "label": "Right fifth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8066",
+  "key": "FJ3342",
+  "path": [
+   "thoracic_cage",
+   "right_fifth_rib"
+  ]
+ },
+ {
+  "name": "right_sixth_costal_cartilage",
+  "label": "Right sixth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8194",
+  "key": "FJ3343",
+  "path": [
+   "thoracic_cage",
+   "right_sixth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_sixth_rib",
+  "label": "Right sixth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8175",
+  "key": "FJ3344",
+  "path": [
+   "thoracic_cage",
+   "right_sixth_rib"
+  ]
+ },
+ {
+  "name": "right_seventh_costal_cartilage",
+  "label": "Right seventh costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8248",
+  "key": "FJ3345",
+  "path": [
+   "thoracic_cage",
+   "right_seventh_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_seventh_rib",
+  "label": "Right seventh rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8229",
+  "key": "FJ3346",
+  "path": [
+   "thoracic_cage",
+   "right_seventh_rib"
+  ]
+ },
+ {
+  "name": "right_eighth_rib",
+  "label": "Right eighth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8283",
+  "key": "FJ3347",
+  "path": [
+   "thoracic_cage",
+   "right_eighth_rib"
+  ]
+ },
+ {
+  "name": "right_ninth_rib",
+  "label": "Right ninth rib",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8364",
+  "key": "FJ3348",
+  "path": [
+   "thoracic_cage",
+   "right_ninth_rib"
+  ]
+ },
+ {
+  "name": "right_first_metatarsal_bone",
+  "label": "Right first metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24507",
+  "key": "FJ3351",
+  "path": [
+   "right_foot",
+   "right_first_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "right_second_metatarsal_bone",
+  "label": "Right second metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24509",
+  "key": "FJ3353",
+  "path": [
+   "right_foot",
+   "right_second_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "right_third_metatarsal_bone",
+  "label": "Right third metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24511",
+  "key": "FJ3355",
+  "path": [
+   "right_foot",
+   "right_third_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "right_fourth_metatarsal_bone",
+  "label": "Right fourth metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24513",
+  "key": "FJ3357",
+  "path": [
+   "right_foot",
+   "right_fourth_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "right_fifth_metatarsal_bone",
+  "label": "Right fifth metatarsal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24515",
+  "key": "FJ3359",
+  "path": [
+   "right_foot",
+   "right_fifth_metatarsal_bone"
+  ]
+ },
+ {
+  "name": "right_calcaneus",
+  "label": "Right calcaneus",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24497",
+  "key": "FJ3360",
+  "path": [
+   "right_foot",
+   "right_calcaneus"
+  ]
+ },
+ {
+  "name": "right_cuboid_bone",
+  "label": "Right cuboid bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24528",
+  "key": "FJ3364",
+  "path": [
+   "right_foot",
+   "right_cuboid_bone"
+  ]
+ },
+ {
+  "name": "right_intermediate_cuneiform_bone",
+  "label": "Right intermediate cuneiform bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24523",
+  "key": "FJ3370",
+  "path": [
+   "right_foot",
+   "right_intermediate_cuneiform_bone"
+  ]
+ },
+ {
+  "name": "right_lacrimal_bone",
+  "label": "Right lacrimal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:53645",
+  "key": "FJ3371",
+  "path": [
+   "skull",
+   "right_lacrimal_bone"
+  ]
+ },
+ {
+  "name": "right_lateral_cuneiform_bone",
+  "label": "Right lateral cuneiform bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24525",
+  "key": "FJ3373",
+  "path": [
+   "right_foot",
+   "right_lateral_cuneiform_bone"
+  ]
+ },
+ {
+  "name": "right_maxilla",
+  "label": "Right maxilla",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:53649",
+  "key": "FJ3375",
+  "path": [
+   "skull",
+   "right_maxilla"
+  ]
+ },
+ {
+  "name": "right_medial_cuneiform_bone",
+  "label": "Right medial cuneiform bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24521",
+  "key": "FJ3377",
+  "path": [
+   "right_foot",
+   "right_medial_cuneiform_bone"
+  ]
+ },
+ {
+  "name": "right_palatine_bone",
+  "label": "Right palatine bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:53655",
+  "key": "FJ3379",
+  "path": [
+   "skull",
+   "right_palatine_bone"
+  ]
+ },
+ {
+  "name": "right_parietal_bone",
+  "label": "Right parietal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52788",
+  "key": "FJ3380",
+  "path": [
+   "skull",
+   "right_parietal_bone"
+  ]
+ },
+ {
+  "name": "right_talus",
+  "label": "Right talus",
+  "system": "skeletal",
+  "external": true,
+  "region": "foot",
+  "id": "FMA:24482",
+  "key": "FJ3385",
+  "path": [
+   "right_foot",
+   "right_talus"
+  ]
+ },
+ {
+  "name": "right_temporal_bone",
+  "label": "Right temporal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52738",
+  "key": "FJ3386",
+  "path": [
+   "skull",
+   "right_temporal_bone"
+  ]
+ },
+ {
+  "name": "right_zygomatic_bone",
+  "label": "Right zygomatic bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52892",
+  "key": "FJ3392",
+  "path": [
+   "skull",
+   "right_zygomatic_bone"
+  ]
+ },
+ {
+  "name": "sphenoid_bone",
+  "label": "Sphenoid bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:52736",
+  "key": "FJ3394",
+  "path": [
+   "skull",
+   "sphenoid_bone"
+  ]
+ },
+ {
+  "name": "trunk_proper_of_left_external_iliac_artery",
+  "label": "Trunk proper of left external iliac artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:69391",
+  "key": "FJ3466",
+  "path": [
+   "left_lower_limb_vessels",
+   "trunk_proper_of_left_external_iliac_artery"
+  ]
+ },
+ {
+  "name": "left_external_iliac_vein",
+  "label": "Left external iliac vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:18886",
+  "key": "FJ3484",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_external_iliac_vein"
+  ]
+ },
+ {
+  "name": "left_inferior_gluteal_vein",
+  "label": "Left inferior gluteal vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:18913",
+  "key": "FJ3513",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_inferior_gluteal_vein"
+  ]
+ },
+ {
+  "name": "left_external_iliac_vein",
+  "label": "Left external iliac vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:18886",
+  "key": "FJ3522",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_external_iliac_vein"
+  ]
+ },
+ {
+  "name": "left_external_iliac_vein",
+  "label": "Left external iliac vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:18886",
+  "key": "FJ3523",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_external_iliac_vein"
+  ]
+ },
+ {
+  "name": "left_external_iliac_vein",
+  "label": "Left external iliac vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:18886",
+  "key": "FJ3524",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_external_iliac_vein"
+  ]
+ },
+ {
+  "name": "left_obturator_vein",
+  "label": "Left obturator vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:18916",
+  "key": "FJ3527",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_obturator_vein"
+  ]
+ },
+ {
+  "name": "left_superior_gluteal_vein",
+  "label": "Left superior gluteal vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:18910",
+  "key": "FJ3531",
+  "path": [
+   "left_lower_limb_vessels",
+   "left_superior_gluteal_vein"
+  ]
+ },
+ {
+  "name": "trunk_proper_of_right_external_iliac_artery",
+  "label": "Trunk proper of right external iliac artery",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:69390",
+  "key": "FJ3567",
+  "path": [
+   "right_lower_limb_vessels",
+   "trunk_proper_of_right_external_iliac_artery"
+  ]
+ },
+ {
+  "name": "right_external_iliac_vein",
+  "label": "Right external iliac vein",
+  "system": "circulatory",
+  "external": true,
+  "region": "circulatory",
+  "id": "FMA:18885",
+  "key": "FJ3568",
+  "path": [
+   "right_lower_limb_vessels",
+   "right_external_iliac_vein"
+  ]
+ },
+ {
+  "name": "right_tenth_costal_cartilage",
+  "label": "Right tenth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8464",
+  "key": "FJ3667M",
+  "path": [
+   "thoracic_cage",
+   "right_tenth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_tenth_costal_cartilage",
+  "label": "Left tenth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8491",
+  "key": "FJ3667",
+  "path": [
+   "thoracic_cage",
+   "left_tenth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_eighth_costal_cartilage",
+  "label": "Right eighth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8302",
+  "key": "FJ3668M",
+  "path": [
+   "thoracic_cage",
+   "right_eighth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_eighth_costal_cartilage",
+  "label": "Left eighth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8329",
+  "key": "FJ3668",
+  "path": [
+   "thoracic_cage",
+   "left_eighth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "right_ninth_costal_cartilage",
+  "label": "Right ninth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8383",
+  "key": "FJ3669M",
+  "path": [
+   "thoracic_cage",
+   "right_ninth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_ninth_costal_cartilage",
+  "label": "Left ninth costal cartilage",
+  "system": "skeletal",
+  "external": true,
+  "region": "chest",
+  "id": "FMA:8410",
+  "key": "FJ3669",
+  "path": [
+   "thoracic_cage",
+   "left_ninth_costal_cartilage"
+  ]
+ },
+ {
+  "name": "left_nasal_bone",
+  "label": "Left nasal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:53648",
+  "key": "FJ6383",
+  "path": [
+   "skull",
+   "left_nasal_bone"
+  ]
+ },
+ {
+  "name": "right_nasal_bone",
+  "label": "Right nasal bone",
+  "system": "skeletal",
+  "external": true,
+  "region": "skull",
+  "id": "FMA:53647",
+  "key": "FJ6470",
+  "path": [
+   "skull",
+   "right_nasal_bone"
+  ]
+ }
+]

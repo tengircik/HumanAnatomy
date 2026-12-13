@@ -37,6 +37,34 @@
             <i data-lucide="rotate-ccw"></i>
           </button>
         </div>
+        <select id="jump" aria-label="Isolate region">
+          <option value="" disabled selected>Explore a region…</option>
+          <optgroup label="Hip and thigh">
+            <option value="pelvis">Pelvis</option>
+            <option value="left_hip_muscles">Left hip muscles</option>
+            <option value="right_hip_muscles">Right hip muscles</option>
+            <option value="left_thigh_muscles">Left thigh muscles</option>
+            <option value="right_thigh_muscles">Right thigh muscles</option>
+          </optgroup>
+          <optgroup label="Lower leg and foot">
+            <option value="left_leg_muscles">Left leg muscles</option>
+            <option value="right_leg_muscles">Right leg muscles</option>
+            <option value="left_lower_limb_vessels">Left leg vessels</option>
+            <option value="right_lower_limb_vessels">Right leg vessels</option>
+            <option value="left_foot">Left foot</option>
+            <option value="right_foot">Right foot</option>
+            <option value="left_foot_muscles">Left foot muscles</option>
+            <option value="right_foot_muscles">Right foot muscles</option>
+          </optgroup>
+          <optgroup label="Head, thorax and arms">
+            <option value="skull">Skull</option>
+            <option value="thoracic_cage">Thoracic cage</option>
+            <option value="heart">Heart</option>
+            <option value="lungs">Lungs</option>
+            <option value="left_upper_limb">Left upper limb</option>
+            <option value="right_upper_limb">Right upper limb</option>
+          </optgroup>
+        </select>
         <div id="layers"></div>
         <div class="row">
           <span>Skin opacity</span><output id="pct">18%</output>

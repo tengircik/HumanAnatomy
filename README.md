@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.2 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.3 is an educational prototype with partial anatomical coverage.
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 
@@ -30,7 +30,14 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 4. Search for **Thyroid gland** and isolate it. Zoom in further to enter microscopy. The thyroid model and enlargement are schematic. Open **Microscopy** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
 5. Use the play button to animate the heart and lungs. Pause at any time or choose a speed between 0.25× and 4×. Notes stay in this browser profile. Export a text report or a PNG of the view.
 
-## New in 0.2
+## New in 0.3
+
+- Choose **Explore a region** to frame the [foot](docs/right_foot.png), [pelvis](docs/pelvis.png), hip muscles, thigh, lower leg or another region. Feet open from above and hip muscles from behind. Click a part to inspect it or double-click to focus.
+- Each foot has 26 selectable bones. New layers also include lower limb muscles, connective tissues and vessels, plus selected cranial and thoracic bones. Both bodies use adaptations of one male template for these overlays. Eight additional female pelvic surfaces come from an earlier HRA release.
+- Wheel zoom eases into a stable target. Linked cameras use corresponding triangle positions on matching template meshes. Other surfaces rely on approximate correspondence.
+- The [heart study](docs/heart.png) includes coronary vessels. Tissue shading and contact shadows help distinguish folds and adjacent surfaces.
+
+## Added in 0.2
 
 - [Linked facial view](docs/face.png) and [upper limb skeleton](docs/bones.png) with [elbow comparison](docs/arms.png). Scroll over a face or an arm to compare corresponding regions. Use **Focus** for small structures. The reset control returns to the full assembly.
 - Search **left arm**, **right arm**, **humerus**, **median nerve**, **biceps brachii**, **testes** or **epididymis**. Both arm overlays adapt one male BodyParts3D template. The two upper limbs together add 221 selectable surfaces per reference. The male reference also gains four testicular and epididymal surfaces. Placement is approximate.
@@ -38,7 +45,7 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 
 ## Interpretation
 
-The 948 female and 918 male HRA surfaces include subregions and overlapping surfaces. They do not represent 1,866 distinct organs. Eleven layer controls include a custom illustrative endocrine layer. Selected groups have short context profiles. Many other parts currently provide source labels and identifiers only. Missing or unmatched parts cannot establish sex differences. Tissue mode adds procedural surface variation and material-dependent lighting. Illustration mode uses a simpler palette. Neither provides measured surface textures.
+The 948 female and 918 male HRA v1.10 surfaces include subregions and overlapping surfaces. They do not represent 1,866 distinct organs. Eleven layer controls include a custom illustrative endocrine layer. Selected groups have short context profiles. Many other parts currently provide source labels and identifiers only. Missing or unmatched parts cannot establish sex differences. Tissue mode adds procedural surface variation and material-dependent lighting. Illustration mode uses a simpler palette. Neither provides measured surface textures.
 
 The atlas has no clinical validation. Motion uses periodic scaling, with no fluid solver or physiological feedback. Surface dimensions describe the models. Do not use them for diagnosis, treatment decisions or patient measurements.
 

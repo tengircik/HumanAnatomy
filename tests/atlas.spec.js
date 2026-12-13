@@ -5,10 +5,22 @@ for (const sex of ["f", "m"])
   test(sex + " mesh integrity", () => {
     const data = JSON.parse(readFileSync("public/" + sex + ".json"));
     const arms = JSON.parse(readFileSync("src/arms.json"));
+    const extras = {
+      arms,
+      regions: JSON.parse(readFileSync("src/" + sex + "-regions.json")),
+      ...(sex === "f"
+        ? { pelvis: JSON.parse(readFileSync("src/pelvis.json")) }
+        : {}),
+    };
+    for (const side of ["left", "right"])
+      expect(
+        extras.regions.filter((d) => d.path[0] === side + "_foot"),
+      ).toHaveLength(26);
+    expect(extras.regions).toHaveLength(sex === "f" ? 301 : 303);
     expect(arms.filter((d) => d.system === "skeletal")).toHaveLength(64);
     expect(data.length).toBe(sex === "f" ? 948 : 918);
     for (const layer of new Set([
-      "arms",
+      ...Object.keys(extras),
       "overview",
       ...data.map((d) => d.system),
     ])) {
@@ -16,13 +28,16 @@ for (const sex of ["f", "m"])
         readFileSync("public/" + sex + "-" + layer + ".bin"),
       );
       let pos = 0;
-      for (const d of layer === "arms"
-        ? arms
-        : data.filter((d) => layer === "overview" || d.system === layer)) {
+      for (const d of extras[layer] ??
+        data.filter((d) => layer === "overview" || d.system === layer)) {
         const vertices = buf.readUInt32LE(pos),
           faces = buf.readUInt32LE(pos + 4);
         pos += 8;
-        if (!vertices || !faces || (!d.arm && !(d.metrics.area > 0)))
+        if (
+          !vertices ||
+          !faces ||
+          (!d.arm && !d.region && !(d.metrics.area > 0))
+        )
           throw Error(d.name);
         for (let i = 0; i < vertices * 3; i++, pos += 4)
           if (!(Math.abs(buf.readFloatLE(pos)) < 2)) throw Error(d.name);

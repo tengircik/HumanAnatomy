@@ -1,0 +1,126 @@
+[
+ {
+  "name": "pubis_spongy_bone_L",
+  "path": [
+   "pelvis",
+   "pubis",
+   "pubis_spongy_bone_L"
+  ],
+  "label": "trabecular bone tissue",
+  "id": "UBERON:0002483",
+  "system": "skeletal",
+  "legacy": true,
+  "metrics": {
+   "area": 107.74061
+  }
+ },
+ {
+  "name": "pubis_spongy_bone_R",
+  "path": [
+   "pelvis",
+   "pubis",
+   "pubis_spongy_bone_R"
+  ],
+  "label": "trabecular bone tissue",
+  "id": "UBERON:0002483",
+  "system": "skeletal",
+  "legacy": true,
+  "metrics": {
+   "area": 106.87466
+  }
+ },
+ {
+  "name": "pubis_compact_bone_R",
+  "path": [
+   "pelvis",
+   "pubis",
+   "pubis_compact_bone_R"
+  ],
+  "label": "compact bone tissue",
+  "id": "UBERON:0001439",
+  "system": "skeletal",
+  "legacy": true,
+  "metrics": {
+   "area": 227.0573,
+   "volume": 14.19525
+  }
+ },
+ {
+  "name": "pubis_compact_bone_L",
+  "path": [
+   "pelvis",
+   "pubis",
+   "pubis_compact_bone_L"
+  ],
+  "label": "compact bone tissue",
+  "id": "UBERON:0001439",
+  "system": "skeletal",
+  "legacy": true,
+  "metrics": {
+   "area": 228.75442,
+   "volume": 14.295884
+  }
+ },
+ {
+  "name": "ischium_compact_bone_R",
+  "path": [
+   "pelvis",
+   "ischium",
+   "ischium_compact_bone_R"
+  ],
+  "label": "compact bone tissue",
+  "id": "UBERON:0001439",
+  "system": "skeletal",
+  "legacy": true,
+  "metrics": {
+   "area": 247.37916,
+   "volume": 15.104206
+  }
+ },
+ {
+  "name": "ischium_compact_bone_L",
+  "path": [
+   "pelvis",
+   "ischium",
+   "ischium_compact_bone_L"
+  ],
+  "label": "compact bone tissue",
+  "id": "UBERON:0001439",
+  "system": "skeletal",
+  "legacy": true,
+  "metrics": {
+   "area": 248.50024,
+   "volume": 15.206891
+  }
+ },
+ {
+  "name": "ischium_spongy_bone_R",
+  "path": [
+   "pelvis",
+   "ischium",
+   "ischium_spongy_bone_R"
+  ],
+  "label": "trabecular bone tissue",
+  "id": "UBERON:0002483",
+  "system": "skeletal",
+  "legacy": true,
+  "metrics": {
+   "area": 117.45223
+  }
+ },
+ {
+  "name": "ischium_spongy_bone_L",
+  "path": [
+   "pelvis",
+   "ischium",
+   "ischium_spongy_bone_L"
+  ],
+  "label": "trabecular bone tissue",
+  "id": "UBERON:0002483",
+  "system": "skeletal",
+  "legacy": true,
+  "metrics": {
+   "area": 118.15276
+  }
+ }
+]

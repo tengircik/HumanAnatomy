@@ -16,7 +16,12 @@ try {
   await page.getByText("1.0×", { exact: true }).waitFor({ timeout: 10000 });
   await page.click("#cell");
   await page.getByText("1.0×", { exact: true }).waitFor({ timeout: 10000 });
-  console.log("Desktop atlas and follicle viewer ready");
+  await page.click("dialog .close");
+  await page.selectOption("#jump", "right_foot");
+  await page
+    .getByRole("heading", { name: "Right foot", exact: true })
+    .waitFor({ timeout: 5000 });
+  console.log("Desktop atlas, follicle viewer and foot study ready");
 } finally {
   await app.close();
 }

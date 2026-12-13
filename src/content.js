@@ -121,3 +121,65 @@ export function follicle(article) {
     disc(207, 3, 3, "#493050");
   }
 }
+const lowerMuscles =
+  "11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs";
+for (const side of ["left", "right"]) {
+  const regions = {
+    foot: [
+      "Ossa pedis",
+      "The tarsals, metatarsals and phalanges form a load-bearing framework. The arches distribute weight during stance and push-off.",
+      "Distal to the ankle, from heel to toes.",
+      "8-4-bones-of-the-lower-limb",
+    ],
+    foot_muscles: [
+      "Musculi pedis",
+      "Intrinsic muscles help stabilize the arches and control toe position during gait.",
+      "Plantar and dorsal surfaces of the foot.",
+      lowerMuscles,
+    ],
+    hip_muscles: [
+      "Musculi coxae",
+      "Gluteus maximus extends the hip. Gluteus medius and minimus help stabilize the pelvis during single-leg stance.",
+      "Around the hip joint, between the pelvis and proximal thigh.",
+      lowerMuscles,
+    ],
+    thigh_muscles: [
+      "Musculi femoris",
+      "The anterior compartment includes knee extensors, the medial compartment includes hip adductors and the posterior compartment includes knee flexors.",
+      "Between the hip and knee.",
+      lowerMuscles,
+    ],
+    leg_muscles: [
+      "Musculi cruris",
+      "The anterior compartment lifts the forefoot, the lateral compartment everts the foot and the superficial posterior compartment plantarflexes the ankle.",
+      "Between the knee and ankle.",
+      lowerMuscles,
+    ],
+    lower_limb_vessels: [
+      "Vasa sanguinea membri inferioris",
+      "Arteries deliver blood to the limb. Deep and superficial veins return blood toward the pelvis.",
+      "Selected vessels of the lower limb.",
+      "20-5-circulatory-pathways",
+    ],
+  };
+  for (const [name, profile] of Object.entries(regions))
+    profiles[side + "_" + name] = profile;
+}
+profiles.pelvis = [
+  "Pelvis ossea",
+  "The bony pelvis transfers upper body loads to the lower limbs and protects pelvic organs.",
+  "At the base of the trunk, between the hips.",
+  "8-3-the-pelvic-girdle-and-pelvis",
+];
+profiles.skull = [
+  "Cranium",
+  "Cranial bones protect the brain. Facial bones support the face and form parts of the orbits and nasal cavity.",
+  "Head, above the cervical spine.",
+  "7-2-the-skull",
+];
+profiles.thoracic_cage = [
+  "Compages thoracis",
+  "The ribs and sternum shield thoracic organs. Rib motion changes thoracic volume during breathing.",
+  "Thorax, between the neck and abdomen.",
+  "7-4-the-thoracic-cage",
+];
