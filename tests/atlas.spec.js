@@ -4,6 +4,16 @@ import { gunzipSync } from "node:zlib";
 for (const sex of ["f", "m"])
   test(sex + " mesh integrity", () => {
     const data = JSON.parse(readFileSync("public/" + sex + ".json"));
+    const bits = gunzipSync(readFileSync("public/" + sex + "-envelope.bin"));
+    expect(bits.length).toBe(48 * 640 * 144);
+    const population = Array.from(
+      { length: 256 },
+      (_, i) => i.toString(2).replaceAll("0", "").length,
+    );
+    const volume = bits.reduce((n, b) => n + population[b], 0) * 0.027;
+    expect(
+      Math.abs(volume - data.find((d) => d.name === "skin").metrics.volume),
+    ).toBeLessThan(100);
     const arms = JSON.parse(readFileSync("src/arms.json"));
     const extras = {
       arms,
@@ -17,6 +27,7 @@ for (const sex of ["f", "m"])
         extras.regions.filter((d) => d.path[0] === side + "_foot"),
       ).toHaveLength(26);
     expect(extras.regions).toHaveLength(sex === "f" ? 301 : 303);
+    expect(arms).toHaveLength(261);
     expect(arms.filter((d) => d.system === "skeletal")).toHaveLength(64);
     expect(data.length).toBe(sex === "f" ? 948 : 918);
     for (const layer of new Set([

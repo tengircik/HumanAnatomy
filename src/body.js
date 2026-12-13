@@ -1,3 +1,7 @@
+import { coronaryField } from "./coronary.js";
+import { envelope } from "./envelope.js";
+import { hair } from "./hair.js";
+import { legNerves } from "./nerves.js";
 import { contactLighting } from "./contact.js";
 import pelvis from "./pelvis.json";
 import femaleRegions from "./f-regions.json";
@@ -151,11 +155,12 @@ export async function body(sex, events) {
   scene.add(cam, new T.HemisphereLight(0xfff2e7, 0xb09394, 0.87));
   const all = await (await fetch("./" + sex + ".json")).json();
   const regions = sex === "f" ? femaleRegions : maleRegions;
-  const [geos, limbs, additional, hip] = await Promise.all([
+  const [geos, limbs, additional, hip, mask] = await Promise.all([
     geometry(sex, "overview", all),
     geometry(sex, "arms", arms),
     geometry(sex, "regions", regions),
     sex === "f" ? geometry(sex, "pelvis", pelvis) : [],
+    envelope(sex),
   ]);
   all.push(...arms.map((d, index) => ({ ...d, key: "arm-" + index })));
   geos.push(...limbs, ...additional);
@@ -189,18 +194,37 @@ export async function body(sex, events) {
       g.computeVertexNormals();
       geos.push(g);
     }
+  legNerves(sex, all, geos);
   const meshes = all.map((d, i) => {
-    d.file = d.external || d.legacy ? "bp3d" : d.system;
+    d.file = d.schematic || d.external || d.legacy ? "bp3d" : d.system;
     if (d.system === "lower_limb") d.system = "skeletal";
     geos[i].computeBoundingSphere();
-    const mesh = new T.Mesh(geos[i], tissue(d));
-    mesh.userData = d;
     d.sex = sex;
+    const mesh = new T.Mesh(geos[i], tissue(d, mask));
+    mesh.userData = d;
     scene.add(mesh);
     return mesh;
   });
+  function cardiacShading() {
+    const sample = coronaryField(meshes, coronary);
+    for (const m of meshes) {
+      if (!m.material.defines.CARDIAC_WALL) continue;
+      const p = m.geometry.attributes.position;
+      const values = new Float32Array(p.count);
+      for (let i = 0; i < p.count; i++)
+        values[i] = sample(
+          p.getX(i) * 1000,
+          p.getY(i) * 1000,
+          p.getZ(i) * 1000,
+        );
+      m.geometry.setAttribute("proximity", new T.BufferAttribute(values, 1));
+    }
+  }
+  cardiacShading();
   const skin = meshes.find((m) => m.userData.name === "skin");
   const floor = new T.Box3().setFromObject(skin).min.y;
+  let strands,
+    showHair = false;
   const loaded = new Set();
   async function detail(m) {
     const file = m.userData.file;
@@ -214,6 +238,8 @@ export async function body(sex, events) {
         o.geometry = data[i];
         o.userData.full = true;
       });
+      if (list.some((m) => family(m.userData) === "heart")) cardiacShading();
+      if (list.includes(skin) && showHair) updateHair();
       events.draw();
     } catch (e) {
       loaded.delete(file);
@@ -235,8 +261,10 @@ export async function body(sex, events) {
         meshes.filter((m) => m.visible),
         false,
       )
-      .filter((h) =>
-        renderer.clippingPlanes.every((p) => p.distanceToPoint(h.point) >= 0),
+      .filter(
+        (h) =>
+          (!mask.active.value || h.object === skin || mask.contains(h.point)) &&
+          renderer.clippingPlanes.every((p) => p.distanceToPoint(h.point) >= 0),
       );
     return hits.find((h) => h.object.material.opacity > 0.65) || hits[0];
   }
@@ -322,11 +350,31 @@ export async function body(sex, events) {
       }),
     );
   }
+  function updateHair() {
+    if (showHair && skin.userData.full && !strands) {
+      strands = hair(skin.geometry, view.anchors[5], sex === "m");
+      scene.add(strands);
+    }
+    if (strands) strands.visible = showHair;
+  }
   function paint(state) {
+    const exterior = state.show(skin) && state.opacity === 1 && !state.plane;
+    mask.active.value =
+      state.context &&
+      state.show(skin) &&
+      state.opacity > 0 &&
+      !exterior &&
+      !state.plane;
+    showHair = exterior && state.hair;
+    if (exterior) detail(skin);
+    updateHair();
     for (const m of meshes) {
       const d = m.userData,
         mat = m.material;
-      m.visible = state.show(m) && !(m === skin && state.opacity === 0);
+      m.visible =
+        (!exterior || m === skin) &&
+        state.show(m) &&
+        !(m === skin && state.opacity === 0);
       mat.color.set(
         m === skin && state.opacity < 0.5
           ? "#a3c9dc"
@@ -344,7 +392,8 @@ export async function body(sex, events) {
       mat.depthWrite = !mat.transparent;
       mat.side = mat.transparent ? T.FrontSide : T.DoubleSide;
       mat.roughness = state.art ? 0.94 : mat.userData.roughness;
-      mat.userData.strength.value = state.art ? 0 : 1;
+      mat.userData.strength.value =
+        state.art || (m === skin && state.opacity < 0.5) ? 0 : 1;
     }
     const axis = state.plane - 1;
     renderer.clippingPlanes =

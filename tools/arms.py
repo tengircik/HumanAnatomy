@@ -8,6 +8,7 @@ cache.mkdir(exist_ok=True)
 def category(path):
     n=int(re.search(r'FJ(\d+)',path)[1])
     label=path.split('_')[-1][:-4].lower()
+    if 'nerve' in label:return 'nervous'
     if 3170<=n<=3460 and re.search(r'(humerus|scapula|clavicle|radius|ulna|capitate|hamate|pisiform|trapezium|trapezoid|triquetral|scaphoid|lunate|metacarpal bone|finger|thumb)$',label):return 'skeletal'
     if 1466<=n<=1518:return 'muscular'
     if re.search(r'\b(radial|ulnar|musculocutaneous|median|axillary|medial cutaneous nerve of (?:arm|forearm)) nerve$',label):return 'nervous'
@@ -106,7 +107,7 @@ def build(paths):
             meta.append(dict(name=name,label=label,id=ident,system=system,external=True,arm=True,mirror=mirror,
                              path=['left_upper_limb' if side==1 else 'right_upper_limb',system,name]))
         Path(f'public/{sex}-arms.bin').write_bytes(gzip.compress(data,mtime=0))
-    Path('src/arms.json').write_text(json.dumps(meta,indent=1))
+    Path('src/arms.json').write_bytes((json.dumps(meta,indent=1)+'\n').encode())
     print(len(meta))
 
 if __name__=='__main__':

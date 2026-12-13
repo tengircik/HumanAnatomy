@@ -15,3 +15,13 @@ The motion presets use 72 cardiac and 15 respiratory cycles per simulated minute
 Regional summaries draw on OpenStax Anatomy and Physiology 2e, sections 7.2, 7.4, 8.3, 8.4, 11.6 and 20.5. Each summary links to its chapter. A regional function does not describe every selected component.
 
 The lower limb overlays use approximate registration. Gaps, skin penetration and intersections can occur. Vascular and nerve coverage is incomplete. Neither sex differences nor joint mechanics can be inferred from these overlays. Pigmentation, fiber patterns and contact shadows are visual aids. They do not encode pathology or measured tissue properties.
+
+## External surfaces and microscopic studies in 0.4
+
+Skin masks are sampled at 3 mm. They clip visible fragments and picks in the combined translucent view. They cannot repair an underlying registration error. Section planes and isolated layers can reveal intersections. Hair density, color, distribution, skin pigmentation and face accents are illustrative choices. A thick skin slide and a separate [hair follicle diagram](https://pubmed.ncbi.nlm.nih.gov/1880235/) illustrate different body sites. The latter shows an anagen follicle. The model does not simulate follicle growth.
+
+The lower limb paths illustrate a subset of the [nerves supplying the distal limb](https://www.ncbi.nlm.nih.gov/books/NBK546698/). Their radii and branch points are approximate. The [Schwann cell study](https://www.ncbi.nlm.nih.gov/books/NBK544316/) shows myelinated peripheral axon segments. A generic neuron diagram is used for non-cerebellar brain selections. The whole-brain study offers a cerebellar slide as one regional example.
+
+Cell illustrations highlight selected structures, including the [proximal tubule brush border](https://histologyguide.com/EM-view/EM-364-renal-corpuscle/16-photo-1.html), [type II pneumocytes](https://www.ncbi.nlm.nih.gov/books/NBK557542/) and [spermatogonia](https://www.histologyguide.com/slideview/MH-178a-testis/19-slide-1.html). No slide or cell is registered to a picked point. Zoom thresholds are interface choices.
+
+The [epicardial fat distribution](https://pmc.ncbi.nlm.nih.gov/articles/PMC13691726/) motivates warm accents near coronary surfaces. Their extent is procedural and carries no quantitative or diagnostic meaning.

@@ -17,3 +17,9 @@ Whole-body views share camera distance and floor alignment. Linked focus uses th
 ## Rendering and overlays
 
 The regional meshes and supplemental female pelvis load alongside the overview. Their binary layouts follow the same record format. Template keys link corresponding structures independently of array order. The tissue shader varies surface color and roughness. The contact pass in src/contact.js samples nearby depths in screen space, so contributions from off-screen surfaces are unavailable.
+
+## Exterior and microscopy in 0.4
+
+The full skin supplies deterministic hair roots sampled by triangle area. The camera-independent skin masks in src/envelope.js use one bit per voxel in a 384 by 640 by 144 grid. The shader and ray selector use the same coordinates. Combined translucent studies discard fragments outside that mask. Opaque exterior views exclude internal meshes. Isolated studies and sections bypass clipping by the skin mask. This is a display mechanism and does not modify anatomical source meshes.
+
+A spatial hash of coronary surface samples provides a distance attribute for atrial and ventricular shading. Anatomical colors and texture coordinates follow the resting mesh through motion. Generated nerve tubes have separate provenance. The slide viewer links local images and original SVG diagrams on a shared canvas with relative pan and zoom.

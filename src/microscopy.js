@@ -1,3 +1,4 @@
+import { plate } from "./cells.js";
 import { follicle } from "./content.js";
 const slides = {
   heart: [
@@ -55,8 +56,11 @@ const slides = {
     "ChronakiDimitra",
   ],
 };
-export function specimen(d) {
+export function specimen(d, group = false) {
   if (!d) return;
+  if (d.schematic || (d.arm && d.system === "nervous")) return plate("nerve");
+  if (d.path[0] === "Allen_brain" && !group && !/cerebell/.test(d.name))
+    return plate("neuron");
   if (d.arm && d.name.includes("retinaculum")) return;
   if (d.path.some((x) => /kidney|renal_cortex/.test(x))) return slides.kidney;
   if (
@@ -66,14 +70,36 @@ export function specimen(d) {
     return slides.muscle;
   return slides[d.path[0]];
 }
-export function inspect(article, slide) {
+export function inspect(article, slide, previous = null) {
   const [id, name, file, author, license = "by-sa/4.0"] = slide;
-  article.innerHTML = `<h2>${name}</h2><p>Reference microscopy · separate specimen · no spatial registration</p>
+  const diagram = file.startsWith("data:");
+  const next =
+    diagram || id === 0
+      ? null
+      : id === 1
+        ? slides.cell
+        : plate(id === 6 ? "neuron" : id);
+  const advance = () => inspect(article, next, slide);
+  article.innerHTML = `<h2>${name}</h2><p>${diagram ? "Illustrative diagram · simplified morphology · not to scale" : "Reference microscopy · separate specimen · no spatial registration"}</p>
  <canvas width="1440" height="840" aria-label="${name}"></canvas>
  <div class="actions"><button id="fit">Fit</button><button id="closer">Zoom in</button><output></output>
- ${id === 1 ? '<button id="cell">Single cell · SEM</button><button id="schema">Diagram</button>' : id === 0 ? '<button id="tissue">Follicles</button>' : ""}</div>
- <p>Scroll to magnify · Drag to pan · Magnification is relative to the fitted image.</p>
- <small><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank">${file}</a> · ${author} · <a href="https://creativecommons.org/${id === 34 ? "publicdomain" : "licenses"}/${license}/" target="_blank">${id === 34 ? "CC0" : "CC " + license.toUpperCase().replace("/", " ")}</a></small>`;
+ ${previous ? '<button id="previous">Back to tissue</button>' : ""}
+ ${next && id !== 1 ? '<button id="cell">Cell diagram</button>' : ""}
+ ${id === 25 ? '<button id="follicle">Hair follicle diagram</button>' : ""}
+ ${id === 1 ? '<button id="cell">Single cell · SEM</button><button id="schema">Diagram</button>' : id === 0 && !previous ? '<button id="tissue">Follicles</button>' : ""}</div>
+ <p>Scroll to magnify · Drag to pan · Relative zoom ${next ? "· Continue past 8× to enter the cell view." : "· Scroll out at 1× to go back."}</p>
+ <small><a href="https://commons.wikimedia.org/wiki/File:${diagram ? "" : encodeURIComponent(file)}" target="_blank">${diagram ? "" : file}</a> · ${author} · <a href="https://creativecommons.org/${id === 34 ? "publicdomain" : "licenses"}/${license}/" target="_blank">${id === 34 ? "CC0" : "CC " + license.toUpperCase().replace("/", " ")}</a></small>`;
+  if (diagram) {
+    article.querySelector("small").textContent =
+      "Original teaching illustration. Cell shape and organelle positions are generalized.";
+  }
+  if (previous)
+    article.querySelector("#previous").onclick = () =>
+      inspect(article, previous);
+  if (next) article.querySelector("#cell").onclick = advance;
+  if (id === 25)
+    article.querySelector("#follicle").onclick = () =>
+      inspect(article, plate("follicle"), slide);
   const c = article.querySelector("canvas"),
     out = article.querySelector("output"),
     ctx = c.getContext("2d"),
@@ -97,6 +123,10 @@ export function inspect(article, slide) {
     out.textContent = scale.toFixed(1) + "×";
   }
   function zoom(next, px = 0, py = 0) {
+    if (next > 8 && article.querySelector("#cell")) return advance();
+    if (next < 0.94 && previous) return inspect(article, previous);
+    if (next < 0.94 && scale === 1 && !previous)
+      return article.closest("dialog").close();
     next = Math.max(1, Math.min(12, next));
     x = px - ((px - x) * next) / scale;
     y = py - ((py - y) * next) / scale;
@@ -127,14 +157,12 @@ export function inspect(article, slide) {
   article.querySelector("#fit").onclick = () => zoom(1);
   article.querySelector("#closer").onclick = () => zoom(scale * 1.6);
   if (id === 1) {
-    article.querySelector("#cell").onclick = () =>
-      inspect(article, slides.cell);
     article.querySelector("#schema").onclick = () => follicle(article);
   }
-  if (id === 0)
+  if (id === 0 && !previous)
     article.querySelector("#tissue").onclick = () =>
       inspect(article, slides.thyroid_gland);
   image.onload = draw;
   image.onerror = () => (out.textContent = "Slide unavailable");
-  image.src = "./slides/" + id + (id === 26 ? ".png" : ".jpg");
+  image.src = diagram ? file : "./slides/" + id + (id === 26 ? ".png" : ".jpg");
 }

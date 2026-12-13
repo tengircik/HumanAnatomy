@@ -14,7 +14,7 @@ To regenerate from pinned source GLBs, install NumPy and fast-simplification 0.2
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. See the [official database terms](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). The [4.3 distribution used here](https://github.com/olivercase/body_parts_3d_api/tree/fd527e6f4daf732fd814314d9257df5877b844bc) carries [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). The adapted arm and gonadal mesh files retain that share-alike license. The code and HRA assets are separate.
 
-- Run `python tools/arms.py` with NumPy and Windows curl to fetch the 210 OBJ files in tools/arms.json and regenerate public/f-arms.bin, public/m-arms.bin and src/arms.json. Each side uses a thin-plate spline fitted to manually estimated control points. Right nerve segments and two right artery segments are reflected from the left and tagged in metadata. Each body contains 221 upper limb surfaces including these 11 reflections.
+- Run `python tools/arms.py` with NumPy and Windows curl to fetch the 230 OBJ files in tools/arms.json and regenerate public/f-arms.bin, public/m-arms.bin and src/arms.json. Each side uses a thin-plate spline fitted to manually estimated control points. Right nerve segments and two right artery segments are reflected from the left and tagged in metadata. Each body contains 261 upper limb surfaces including 31 reflections as of 0.4.
 - Run `python tools/gonads.py` to regenerate src/gonads.json. A rigid transform places the bilateral testes and epididymides approximately in the male assembly. No connection to a complete ductal tree is implied.
 - Both upper limb overlays originate from a single male template. They support identification and spatial orientation. They are unsuitable for inferring sex-specific biological dimensions. Alignment, contacts and skin containment have not been clinically verified.
 
@@ -36,6 +36,12 @@ The following unmodified Wikimedia Commons files are served locally. Each descri
 | 34.jpg | [Skeletal muscle](https://commons.wikimedia.org/wiki/File:Skeletal_Muscle_Tissue.jpg) | Community College Bioscience | CC0 |
 
 [BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## Additional assets in 0.4
+
+The expanded arm manifests retain the BodyParts3D 4.3 license above. The two envelope binaries are derived from the HRA v1.10 skin surfaces under CC BY 4.0. Run `python tools/envelope.py` after preparing both full-resolution references to rasterize, bit-pack and compress them.
+
+Scalp, brow, facial and limb hair, surface colors, cell and follicle illustrations, and lower limb nerve paths are generated teaching aids. The cell diagrams are original drawings. No new specimen images were added. See [scientific scope](SCIENCE.md) for sources and limitations.
 
 ## Regional reference geometry in 0.3
 

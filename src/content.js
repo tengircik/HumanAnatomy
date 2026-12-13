@@ -4,7 +4,15 @@ const limb = [
   "Pectoral girdle, arm, forearm, wrist and hand.",
   "8-2-bones-of-the-upper-limb",
 ];
+const legNerves = [
+  "Nervi membri inferioris",
+  "The sciatic nerve divides into tibial and common fibular components. The femoral and obturator nerves supply distinct regions of the thigh. These selected paths omit roots and many terminal branches.",
+  "From the pelvis through the thigh, leg and foot.",
+  "13-4-the-peripheral-nervous-system",
+];
 export const profiles = {
+  left_lower_limb_nerves: legNerves,
+  right_lower_limb_nerves: legNerves,
   left_upper_limb: limb,
   right_upper_limb: limb,
   testes: [

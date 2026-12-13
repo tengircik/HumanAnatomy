@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 · 2026-12-13
+
+- Added an exterior study, hair controls, skin masks and a follicle section.
+- Extended the arm overlay and added schematic lower limb nerve studies.
+- Linked tissue zoom to annotated cell diagrams and the thyroid SEM image.
+- Added coronary proximity shading and more detailed organ materials.
+
 ## 0.3.0 · 2026-12-13
 
 - Added 604 adapted BodyParts3D surfaces across the two assemblies and recovered eight female pelvic surfaces from HRA v1.5.

@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.3 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.4 is an educational prototype with partial anatomical coverage.
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 
@@ -30,7 +30,14 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 4. Search for **Thyroid gland** and isolate it. Zoom in further to enter microscopy. The thyroid model and enlargement are schematic. Open **Microscopy** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
 5. Use the play button to animate the heart and lungs. Pause at any time or choose a speed between 0.25× and 4×. Notes stay in this browser profile. Export a text report or a PNG of the view.
 
-## New in 0.3
+## New in 0.4
+
+- Click **Exterior** to load the detailed skin. Toggle **Hair** for scalp hair, eyebrows, limb hair and facial hair on the male model. Select **Hair follicle · section** for a [labeled schematic](docs/follicle.png). Skin at 100% hides internal structures unless a section is active. Use **Reset** or reduce skin opacity to return to the internal layers.
+- Choose **Heart** in **Explore a region** and scroll in to open a reference micrograph. Continue past 8× in the image to see a [cardiomyocyte diagram](docs/cardiomyocyte.png). Scroll back out to return. Relative zoom describes image magnification only. The slides are separate specimens and the diagrams are illustrative. Only the thyroid study includes a single-cell electron micrograph.
+- Search **brachial nerve plexus** or select **Right leg nerves**. The arm overlays include 40 additional surfaces per body. Each leg shows 12 selectable schematic pathways. Select a peripheral nerve to study a myelinating Schwann cell.
+- The [heart](docs/heart.png), lungs, liver, kidneys and brain use additional procedural surface detail. An approximate interior mask reduces protrusions in transparent combined views. Isolated layers preserve the original surfaces.
+
+## Added in 0.3
 
 - Choose **Explore a region** to frame the [foot](docs/right_foot.png), [pelvis](docs/pelvis.png), hip muscles, thigh, lower leg or another region. Feet open from above and hip muscles from behind. Click a part to inspect it or double-click to focus.
 - Each foot has 26 selectable bones. New layers also include lower limb muscles, connective tissues and vessels, plus selected cranial and thoracic bones. Both bodies use adaptations of one male template for these overlays. Eight additional female pelvic surfaces come from an earlier HRA release.
@@ -40,7 +47,7 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 ## Added in 0.2
 
 - [Linked facial view](docs/face.png) and [upper limb skeleton](docs/bones.png) with [elbow comparison](docs/arms.png). Scroll over a face or an arm to compare corresponding regions. Use **Focus** for small structures. The reset control returns to the full assembly.
-- Search **left arm**, **right arm**, **humerus**, **median nerve**, **biceps brachii**, **testes** or **epididymis**. Both arm overlays adapt one male BodyParts3D template. The two upper limbs together add 221 selectable surfaces per reference. The male reference also gains four testicular and epididymal surfaces. Placement is approximate.
+- Search **left arm**, **right arm**, **humerus**, **median nerve**, **biceps brachii**, **testes** or **epididymis**. Both arm overlays adapt one male BodyParts3D template. The two upper limbs initially added 221 selectable surfaces per reference. The male reference also gains four testicular and epididymal surfaces. Placement is approximate.
 - Ten [microscopy images](docs/DATA.md) cover nine teaching topics. For supported selections, focus and scroll in or press **Microscopy**. Scroll in the viewer to enlarge the image, drag to pan and use **Fit** to reset. A label identifies the actual specimen type. A cerebellum or thick skin image illustrates one region only.
 
 ## Interpretation

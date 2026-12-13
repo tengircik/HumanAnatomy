@@ -3092,5 +3092,565 @@
    "circulatory",
    "trunk_of_right_subclavian_vein"
   ]
+ },
+ {
+  "name": "trunk_of_left_long_thoracic_nerve",
+  "label": "Trunk of left long thoracic nerve",
+  "id": "FMA:79667",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "trunk_of_left_long_thoracic_nerve"
+  ]
+ },
+ {
+  "name": "trunk_of_right_long_thoracic_nerve",
+  "label": "Trunk of right long thoracic nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "trunk_of_right_long_thoracic_nerve"
+  ]
+ },
+ {
+  "name": "left_medial_pectoral_nerve",
+  "label": "Left medial pectoral nerve",
+  "id": "FMA:65295",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_medial_pectoral_nerve"
+  ]
+ },
+ {
+  "name": "right_medial_pectoral_nerve",
+  "label": "Right medial pectoral nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_medial_pectoral_nerve"
+  ]
+ },
+ {
+  "name": "left_superior_subscapular_nerve",
+  "label": "Left superior subscapular nerve",
+  "id": "FMA:65306",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_superior_subscapular_nerve"
+  ]
+ },
+ {
+  "name": "right_superior_subscapular_nerve",
+  "label": "Right superior subscapular nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_superior_subscapular_nerve"
+  ]
+ },
+ {
+  "name": "left_thoracodorsal_nerve",
+  "label": "Left thoracodorsal nerve",
+  "id": "FMA:65292",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_thoracodorsal_nerve"
+  ]
+ },
+ {
+  "name": "right_thoracodorsal_nerve",
+  "label": "Right thoracodorsal nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_thoracodorsal_nerve"
+  ]
+ },
+ {
+  "name": "medial_dorsal_digital_branch_of_left_radial_nerve_to_left_middle_finger",
+  "label": "Medial dorsal digital branch of left radial nerve to left middle finger",
+  "id": "FMA:44997",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "medial_dorsal_digital_branch_of_left_radial_nerve_to_left_middle_finger"
+  ]
+ },
+ {
+  "name": "medial_dorsal_digital_branch_of_right_radial_nerve_to_right_middle_finger",
+  "label": "Medial dorsal digital branch of right radial nerve to right middle finger",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "medial_dorsal_digital_branch_of_right_radial_nerve_to_right_middle_finger"
+  ]
+ },
+ {
+  "name": "dorsal_digital_branch_of_left_radial_nerve_to_medial_side_of_left_index_finger",
+  "label": "Dorsal digital branch of left radial nerve to medial side of left index finger",
+  "id": "FMA:44986",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "dorsal_digital_branch_of_left_radial_nerve_to_medial_side_of_left_index_finger"
+  ]
+ },
+ {
+  "name": "dorsal_digital_branch_of_right_radial_nerve_to_medial_side_of_right_index_finger",
+  "label": "Dorsal digital branch of right radial nerve to medial side of right index finger",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "dorsal_digital_branch_of_right_radial_nerve_to_medial_side_of_right_index_finger"
+  ]
+ },
+ {
+  "name": "inferior_trunk_of_left_brachial_nerve_plexus",
+  "label": "Inferior trunk of left brachial nerve plexus",
+  "id": "FMA:65364",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "inferior_trunk_of_left_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "inferior_trunk_of_right_brachial_nerve_plexus",
+  "label": "Inferior trunk of right brachial nerve plexus",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "inferior_trunk_of_right_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "lateral_cord_of_left_brachial_nerve_plexus",
+  "label": "Lateral cord of left brachial nerve plexus",
+  "id": "FMA:45239",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "lateral_cord_of_left_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "lateral_cord_of_right_brachial_nerve_plexus",
+  "label": "Lateral cord of right brachial nerve plexus",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "lateral_cord_of_right_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "medial_cord_of_left_brachial_nerve_plexus",
+  "label": "Medial cord of left brachial nerve plexus",
+  "id": "FMA:45241",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "medial_cord_of_left_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "medial_cord_of_right_brachial_nerve_plexus",
+  "label": "Medial cord of right brachial nerve plexus",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "medial_cord_of_right_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "middle_trunk_of_left_brachial_nerve_plexus",
+  "label": "Middle trunk of left brachial nerve plexus",
+  "id": "FMA:65366",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "middle_trunk_of_left_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "middle_trunk_of_right_brachial_nerve_plexus",
+  "label": "Middle trunk of right brachial nerve plexus",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "middle_trunk_of_right_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "lateral_dorsal_digital_branch_of_radial_nerve_to_index_finger",
+  "label": "Lateral dorsal digital branch of radial nerve to index finger",
+  "id": "FMA:44984",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "lateral_dorsal_digital_branch_of_radial_nerve_to_index_finger"
+  ]
+ },
+ {
+  "name": "lateral_dorsal_digital_branch_of_radial_nerve_to_index_finger",
+  "label": "Lateral dorsal digital branch of radial nerve to index finger",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "lateral_dorsal_digital_branch_of_radial_nerve_to_index_finger"
+  ]
+ },
+ {
+  "name": "posterior_cord_of_left_brachial_nerve_plexus",
+  "label": "Posterior cord of left brachial nerve plexus",
+  "id": "FMA:45243",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "posterior_cord_of_left_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "posterior_cord_of_right_brachial_nerve_plexus",
+  "label": "Posterior cord of right brachial nerve plexus",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "posterior_cord_of_right_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "lateral_proper_palmar_digital_branch_of_left_median_nerve_to_left_thumb",
+  "label": "Lateral proper palmar digital branch of left median nerve to left thumb",
+  "id": "FMA:65338",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "lateral_proper_palmar_digital_branch_of_left_median_nerve_to_left_thumb"
+  ]
+ },
+ {
+  "name": "lateral_proper_palmar_digital_branch_of_right_median_nerve_to_right_thumb",
+  "label": "Lateral proper palmar digital branch of right median nerve to right thumb",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "lateral_proper_palmar_digital_branch_of_right_median_nerve_to_right_thumb"
+  ]
+ },
+ {
+  "name": "medial_proper_palmar_digital_branch_of_left_median_nerve_to_left_index_finger",
+  "label": "Medial proper palmar digital branch of left median nerve to left index finger",
+  "id": "FMA:65344",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "medial_proper_palmar_digital_branch_of_left_median_nerve_to_left_index_finger"
+  ]
+ },
+ {
+  "name": "medial_proper_palmar_digital_branch_of_right_median_nerve_to_right_index_finger",
+  "label": "Medial proper palmar digital branch of right median nerve to right index finger",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "medial_proper_palmar_digital_branch_of_right_median_nerve_to_right_index_finger"
+  ]
+ },
+ {
+  "name": "medial_proper_palmar_digital_branch_of_left_median_nerve_to_left_middle_finger",
+  "label": "Medial proper palmar digital branch of left median nerve to left middle finger",
+  "id": "FMA:65348",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "medial_proper_palmar_digital_branch_of_left_median_nerve_to_left_middle_finger"
+  ]
+ },
+ {
+  "name": "medial_proper_palmar_digital_branch_of_right_median_nerve_to_right_middle_finger",
+  "label": "Medial proper palmar digital branch of right median nerve to right middle finger",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "medial_proper_palmar_digital_branch_of_right_median_nerve_to_right_middle_finger"
+  ]
+ },
+ {
+  "name": "lateral_proper_palmar_digital_branch_of_left_median_nerve_to_left_index_finger",
+  "label": "Lateral proper palmar digital branch of left median nerve to left index finger",
+  "id": "FMA:65342",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "lateral_proper_palmar_digital_branch_of_left_median_nerve_to_left_index_finger"
+  ]
+ },
+ {
+  "name": "lateral_proper_palmar_digital_branch_of_right_median_nerve_to_right_index_finger",
+  "label": "Lateral proper palmar digital branch of right median nerve to right index finger",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "lateral_proper_palmar_digital_branch_of_right_median_nerve_to_right_index_finger"
+  ]
+ },
+ {
+  "name": "lateral_proper_palmar_digital_branch_of_median_nerve_to_middle_finger",
+  "label": "Lateral proper palmar digital branch of median nerve to middle finger",
+  "id": "FMA:44867",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "lateral_proper_palmar_digital_branch_of_median_nerve_to_middle_finger"
+  ]
+ },
+ {
+  "name": "lateral_proper_palmar_digital_branch_of_median_nerve_to_middle_finger",
+  "label": "Lateral proper palmar digital branch of median nerve to middle finger",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "lateral_proper_palmar_digital_branch_of_median_nerve_to_middle_finger"
+  ]
+ },
+ {
+  "name": "lateral_proper_palmar_digital_branch_of_left_median_nerve_to_left_ring_finger",
+  "label": "Lateral proper palmar digital branch of left median nerve to left ring finger",
+  "id": "FMA:44871",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "lateral_proper_palmar_digital_branch_of_left_median_nerve_to_left_ring_finger"
+  ]
+ },
+ {
+  "name": "lateral_proper_palmar_digital_branch_of_right_median_nerve_to_right_ring_finger",
+  "label": "Lateral proper palmar digital branch of right median nerve to right ring finger",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "lateral_proper_palmar_digital_branch_of_right_median_nerve_to_right_ring_finger"
+  ]
+ },
+ {
+  "name": "medial_proper_palmar_digital_branch_of_left_median_nerve_to_left_thumb",
+  "label": "Medial proper palmar digital branch of left median nerve to left thumb",
+  "id": "FMA:65340",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "medial_proper_palmar_digital_branch_of_left_median_nerve_to_left_thumb"
+  ]
+ },
+ {
+  "name": "medial_proper_palmar_digital_branch_of_right_median_nerve_to_right_thumb",
+  "label": "Medial proper palmar digital branch of right median nerve to right thumb",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "medial_proper_palmar_digital_branch_of_right_median_nerve_to_right_thumb"
+  ]
+ },
+ {
+  "name": "superior_trunk_of_left_brachial_nerve_plexus",
+  "label": "Superior trunk of left brachial nerve plexus",
+  "id": "FMA:65362",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "superior_trunk_of_left_brachial_nerve_plexus"
+  ]
+ },
+ {
+  "name": "superior_trunk_of_right_brachial_nerve_plexus",
+  "label": "Superior trunk of right brachial nerve plexus",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "superior_trunk_of_right_brachial_nerve_plexus"
+  ]
  }
 ]

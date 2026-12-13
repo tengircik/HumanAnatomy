@@ -1,3 +1,4 @@
+import { plate } from "./cells.js";
 import { inspect, specimen } from "./microscopy.js";
 import { mapPoint, pairedPoint } from "./navigation.js";
 import "./style.css";
@@ -115,6 +116,7 @@ function paint() {
       show: (m) =>
         isolated ? match(m) : enabled.has(m.userData.system) && !hidden.has(m),
       opacity,
+      hair: $("#hair").checked,
       context: !isolated && enabled.size > 1,
       art,
       selected: match,
@@ -204,6 +206,8 @@ function choose(d, asGroup = false, zoom = false) {
   selected = d;
   group = asGroup;
   for (const m of hidden) if (match(m)) hidden.delete(m);
+  if (d.name !== "skin" && +$("#opacity").value === 100 && !isolated)
+    $("#opacity").value = 18;
   enabled.add(d.system);
   if (d.name === "skin" && +$("#opacity").value === 0) $("#opacity").value = 18;
   layers();
@@ -219,8 +223,8 @@ function download(url, name) {
   a.download = name;
   a.click();
 }
-function microscope(d = selected) {
-  inspect(article, specimen(d));
+function microscope(d = selected, asGroup = group) {
+  inspect(article, specimen(d, asGroup));
   dialog.showModal();
 }
 function comparison() {
@@ -258,8 +262,8 @@ function panel() {
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
- <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
- ${specimen(d) && !(group && d.arm) ? '<button class="primary" id="micro">Microscopy · ' + specimen(d)[1] + "</button>" : ""}
+ <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
+ ${specimen(d, group) && !(group && d.arm) ? '<button class="primary" id="micro">Microscopy · ' + specimen(d, group)[1] + "</button>" : ""}
  ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
  ${profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
  <hr><details><summary>Notes & report</summary><textarea placeholder="Local notes..." rows="4"></textarea><button id="export">Export text report</button></details>`;
@@ -295,6 +299,16 @@ function panel() {
     isolated ? focus() : home();
   };
   if ($("#parent")) $("#parent").onclick = () => choose(d, true, true);
+  if (k === "skin") {
+    const button = document.createElement("button");
+    button.textContent = "Hair follicle · section";
+    button.id = "hairSection";
+    button.onclick = () => {
+      inspect(article, plate("follicle"));
+      dialog.showModal();
+    };
+    $("#micro").after(button);
+  }
   if ($("#micro")) $("#micro").onclick = () => microscope();
   if (thy) {
     $("#goiter").onclick = () => {
@@ -313,13 +327,15 @@ function panel() {
         [
           [
             name,
-            d.external
-              ? "BodyParts3D · approximate placement"
-              : thy
-                ? "Illustrative thyroid"
-                : d.legacy
-                  ? "HRA v1.5"
-                  : "HRA v1.10",
+            d.schematic
+              ? "Schematic nerve path"
+              : d.external
+                ? "BodyParts3D · approximate placement"
+                : thy
+                  ? "Illustrative thyroid"
+                  : d.legacy
+                    ? "HRA v1.5"
+                    : "HRA v1.10",
             group ? "" : d.id,
             ...(profile?.slice(0, 3) || []),
             notes.value,
@@ -509,6 +525,17 @@ function bind() {
     panel();
     home();
   };
+  $("#hair").onchange = paint;
+  $("#exterior").onclick = () => {
+    $("#opacity").value = 100;
+    $("#plane").selectedIndex = 0;
+    isolated = false;
+    choose(
+      visible()[0].meshes.find((m) => m.userData.name === "skin").userData,
+      true,
+    );
+    home();
+  };
   $("#opacity").oninput = $("#plane").onchange = $("#cut").oninput = paint;
   $$("#style button").forEach(
     (b, i) =>
@@ -590,7 +617,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.3</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.4</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#play").onclick = () => {
@@ -663,17 +690,24 @@ async function start() {
       const d = v.focused ? selected : surface?.userData;
       const at = v.cam.position.distanceTo(v.controls.target);
       const limit =
-        v.focused &&
-        ["heart", "lungs", "liver", "Allen_brain"].includes(family(d))
+        d?.name === "skin" ||
+        (v.focused &&
+          ["heart", "lungs", "liver", "Allen_brain"].includes(family(d)))
           ? 0.135
           : 0.055;
       if (
         !dialog.open &&
-        specimen(d) &&
+        specimen(d, v.focused && group) &&
         !(v.focused && group && d.arm) &&
         at < limit
-      )
-        microscope(d);
+      ) {
+        microscope(d, v.focused && group);
+        dialog.addEventListener(
+          "close",
+          () => v.nav.zoom(Math.max(1.4, (limit * 1.6) / at)),
+          { once: true },
+        );
+      }
     },
   };
   views = await Promise.all(["f", "m"].map((s) => body(s, events)));
