@@ -1,0 +1,37 @@
+{
+  "name": "human-anatomy",
+  "version": "0.1.0",
+  "description": "",
+  "main": "desktop.cjs",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "desktop": "npm run build && electron .",
+    "package": "npm run build && node tools/package.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tengircik/HumanAnatomy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/tengircik/HumanAnatomy/issues"
+  },
+  "homepage": "https://github.com/tengircik/HumanAnatomy#readme",
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "lucide": "^1.91.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@playwright/test": "^1.66.0",
+    "electron": "^45.7.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.2"
+  }
+}
