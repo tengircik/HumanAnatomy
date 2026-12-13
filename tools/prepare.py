@@ -1,4 +1,4 @@
-import gzip, hashlib, json, os, struct, tempfile, urllib.request
+import gzip, hashlib, json, struct, tempfile, urllib.request
 from pathlib import Path
 import numpy as np
 from fast_simplification import simplify
@@ -51,11 +51,18 @@ def process(sex, digest):
             assert np.max(abs(v)) < 2 and f.max()<len(v),name
             e = node['extras']
             meta.append(dict(name=name,system=system,path=names[1:],label=e.get('label',''),id=e.get('ontologyid','')))
+            # Weld coincident vertices split by UV seams before reducing topology.
+            if len(v)>len(f)*.75:
+                _,first,remap = np.unique(v,axis=0,return_index=True,return_inverse=True)
+                v,f = v[first],remap.reshape(-1)[f].astype(np.int32)
             pack(system,v,f)
             target = min(40000,max(160,int(len(f)*.085)))
             if target<len(f):
                 a,b = simplify(v,f,target_count=target)
-                if len(b)>10: v,f=a,b
+                def area(points,faces):
+                    u,w,q = points[faces].transpose(1,0,2)
+                    return np.linalg.norm(np.cross(w-u,q-u),axis=1).sum()
+                if len(b)>10 and .92*area(v,f)<=area(a,b)<=1.08*area(v,f): v,f=a,b
             pack('overview',v,f)
         for child in node.get('children',[]): visit(child,m,names)
     for i in nodes[0]['children']: visit(i,np.eye(4),[])
