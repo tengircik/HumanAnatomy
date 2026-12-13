@@ -31,3 +31,9 @@ Large detail files inflate in a dedicated worker. The worker computes vertex nor
 During movement the preview uses 64% of each drawing-buffer dimension and omits multisampling and the depth contact pass. Selected large detail meshes use their overview equivalents during interaction. After 155 ms of camera inactivity the viewer requests a full draw. The benchmark in tests/benchmark.spec.js simulates a short linked camera drag in two modes and reports requestAnimationFrame intervals after warmup. Browser scheduling, GPU, viewport and device load affect the results. It cannot establish a universal speedup.
 
 The exterior view uses deterministic samples and seed-based buckets. The density slider changes the indexed draw range, keeping existing roots stationary. The silhouette is a separate copy of the skin geometry. Nails use projected patches and do not contribute to source measurements.
+
+## Study transitions in 0.6
+
+Wheel navigation requests the target geometry as the zoom goal crosses the detail threshold. The vertical field is computed at the orbit target plane. The microscopy viewer uses independent image coordinates. Its tissue registry in `src/histology.js` caches illustrated fields with links to cell diagrams. A general connective tissue example covers selections without a specific study.
+
+Run `python tools/routes.py` with NumPy and SciPy to rebuild `src/routes.json` from the local digestive binaries. A graph Laplacian with fixed end rings provides a longitudinal coordinate. The generator averages edge intersections along level sets, smooths the result and checks adjacent endpoints. The offline app uses the resulting points to construct a spline and a procedurally folded tube. The camera follows a transported frame. A limited draw range excludes distant bends. The viewer disposes of geometry, material, texture, event handlers and WebGL context on exit.

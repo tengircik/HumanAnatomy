@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.5.1 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.6.0 is an educational prototype with partial anatomical coverage.
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 
@@ -25,14 +25,21 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 ## Try a study
 
 1. Choose **Compare**. Drag to rotate, right-drag to pan and scroll over a structure to zoom. The chain button toggles linked navigation. Overlay aligns the feet and uses the female viewport for picking.
-2. Choose a system name to view it alone. Use the eye to toggle individual layers. Abdominal adipose samples start hidden to expose the bowel. **Restore** reveals hidden surfaces.
+2. Choose a system name to view it alone. Use the eye to toggle individual layers. Use **Adipose opacity** to reveal fat surfaces. **Restore** clears individually hidden surfaces.
 3. Search for **Heart**, select **Isolate** and click a chamber. Search also accepts ontology identifiers such as UBERON:0002084. **Focus** loads higher detail. Use the ruler to select two surface points on the same body.
 4. Search for **Thyroid gland** and isolate it. Zoom in further to enter microscopy. The thyroid model and enlargement are schematic. Open **Microscopy** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
 5. Use the play button to animate the heart and lungs. Pause at any time or choose a speed between 0.25× and 4×. Notes stay in this browser profile. Export a text report or a PNG of the view.
 
 To package alongside a running desktop build, use `npm run package -- --versioned`. The executable and supporting files go under `release/<version>/HumanAnatomy-win32-x64/`.
 
-## New in 0.5
+## New in 0.6
+
+- Choose **Explore a region → Brain**. Scroll in to open a [cortical teaching field](docs/cortex.png). Continue past 8× to see a neuron or choose **Human cerebellum · slide** for a separate specimen. Scroll out to step back. The vertical field label measures the view at the 3D target plane. Magnification inside the study window is relative to the fitted image.
+- Choose **Small intestine** or **Colon**, then **Explore lumen**. [Move through the bowel](docs/small_intestine.png) with the wheel or W/S. Drag to turn, select a segment or scrub the position slider. **Study wall** opens a tissue example. **Return to lumen** resumes at the saved position. Each reference has its own path. Wall folds and caliber are illustrative.
+- **Adipose opacity** reveals abdominal, visceral and available mammary fat plus an illustrative layer over the trunk and limbs. Use the region menu to isolate individual studies. Moving **Skin opacity** can bring skin back over an isolated structure.
+- Every individual surface has a study entry. Coverage ranges from reference slides to specific diagrams and a shared supporting-tissue example. Microscopy does not reveal the actual cells at the selected coordinate. See [scientific scope](docs/SCIENCE.md).
+
+## Added in 0.5
 
 - Choose **Exterior**. Use **Hair density** from 0% to 150% to vary scalp, facial and body hair. At 100% the preset uses regional sampling weights, including denser pubic hair than limb hair. The slider describes rendered coverage. It does not measure an individual's follicle density.
 - **Styled contour** starts on in the opaque exterior view. Turn it off to restore the source silhouette. Eyes, nails, skin accents and hair remain illustrations. The preset changes the jaw and waist appearance and toe contours. It has no effect on internal anatomy or stored measurements.

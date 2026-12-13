@@ -13,6 +13,7 @@ import arms from "./arms.json";
 import gonads from "./gonads.json";
 import { tissue } from "./tissue.js";
 import { landmarks, navigation } from "./navigation.js";
+import { adipose, mantle } from "./adipose.js";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -35,6 +36,8 @@ const V = T.Vector3;
 export const title = (s) =>
   s
     .replace(/^Allen_/, "")
+    .replace("jejenum", "jejunum")
+    .replace("horizonal", "horizontal")
     .replace(/_([RL])$/, (_, side) => (side === "R" ? " (right)" : " (left)"))
     .replaceAll("_", " ")
     .trim()
@@ -66,6 +69,7 @@ export function accompanies(group, d) {
 }
 function pigment(d) {
   const name = d.name;
+  if (adipose(d)) return "#edbe67";
   if (name === "rectum") return "#b36657";
   if (name === "vagina") return "#b56881";
   if (family(d) === "penis" && d.system === "reproductive")
@@ -198,7 +202,9 @@ export async function body(sex, events) {
     preserveDrawingBuffer: true,
   });
   const canvas = renderer.domElement;
-  el.append(canvas);
+  const scale = document.createElement("span");
+  scale.className = "scale";
+  el.append(canvas, scale);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   const controls = new OrbitControls(cam, canvas);
   controls.zoomToCursor = false;
@@ -257,8 +263,13 @@ export async function body(sex, events) {
     all.push(...penile.map((d) => ({ ...d })));
   }
   legNerves(sex, all, geos);
+  mantle(all, geos);
   const meshes = all.map((d, i) => {
-    d.file = d.schematic || d.external || d.legacy ? "bp3d" : d.system;
+    d.file = d.illustrative
+      ? "model"
+      : d.schematic || d.external || d.legacy
+        ? "bp3d"
+        : d.system;
     if (d.system === "lower_limb") d.system = "skeletal";
     geos[i].computeBoundingSphere();
     d.sex = sex;
@@ -298,7 +309,13 @@ export async function body(sex, events) {
   const loaded = new Set();
   async function detail(m) {
     const file = m.userData.file;
-    if (file === "bp3d" || file === "endocrine" || loaded.has(file)) return;
+    if (
+      file === "model" ||
+      file === "bp3d" ||
+      file === "endocrine" ||
+      loaded.has(file)
+    )
+      return;
     loaded.add(file);
     const list = meshes.filter((m) => m.userData.file === file);
     try {
@@ -477,26 +494,32 @@ export async function body(sex, events) {
       m.visible =
         (!exterior || m === skin) &&
         state.show(m) &&
-        !(m === skin && state.opacity === 0);
-      mat.color.set(
-        m === skin && state.opacity < 0.5
-          ? "#a3c9dc"
-          : state.art
-            ? colors[d.system]
-            : pigment(d),
-      );
+        !(m === skin && state.opacity === 0) &&
+        !(adipose(d) && state.fat === 0);
+      mat.color.set(state.art ? colors[d.system] : pigment(d));
+      if (m === skin)
+        mat.color.lerp(
+          new T.Color("#a3c9dc"),
+          1 - T.MathUtils.smoothstep(state.opacity, 0.2, 0.9),
+        );
       mat.emissive.set(state.selected(m) && state.context ? 0x100503 : 0);
       const ghost =
         state.context &&
         ["chest", "skull"].includes(d.region) &&
         !state.selected(m);
-      mat.opacity = m === skin ? state.opacity : ghost ? 0.24 : 1;
+      mat.opacity =
+        m === skin ? state.opacity : adipose(d) ? state.fat : ghost ? 0.24 : 1;
+      if (mat.transparent !== mat.opacity < 1) mat.needsUpdate = true;
       mat.transparent = mat.opacity < 1;
+      m.renderOrder = m === skin ? 3 : d.illustrative ? 2 : adipose(d) ? 1 : 0;
       mat.depthWrite = !mat.transparent;
       mat.side = mat.transparent ? T.FrontSide : T.DoubleSide;
       mat.roughness = state.art ? 0.94 : mat.userData.roughness;
-      mat.userData.strength.value =
-        state.art || (m === skin && state.opacity < 0.5) ? 0 : 1;
+      mat.userData.strength.value = state.art
+        ? 0
+        : m === skin
+          ? T.MathUtils.smoothstep(state.opacity, 0.25, 0.85)
+          : 1;
     }
     const axis = state.plane - 1;
     renderer.clippingPlanes =
@@ -531,6 +554,13 @@ export async function body(sex, events) {
     look,
     render: (quick = false) => {
       const dist = cam.position.distanceTo(controls.target);
+      const field =
+        2 * dist * Math.tan(T.MathUtils.degToRad(cam.fov / 2)) * 1000;
+      const text =
+        dist < 1.65
+          ? "Vertical field · " + field.toFixed(field < 10 ? 1 : 0) + " mm"
+          : "";
+      if (scale.textContent !== text) scale.textContent = text;
       cam.near = Math.min(0.035, dist * 0.025);
       cam.updateProjectionMatrix();
       if (!quick) return shade();

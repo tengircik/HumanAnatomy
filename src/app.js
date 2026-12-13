@@ -1,5 +1,7 @@
-import { plate } from "./cells.js";
 import { inspect, specimen } from "./microscopy.js";
+import { adipose } from "./adipose.js";
+import { lumen } from "./lumen.js";
+import { plate } from "./cells.js";
 import { mapPoint, pairedPoint } from "./navigation.js";
 import "./style.css";
 import { body, colors, title, family, accompanies } from "./body.js";
@@ -77,6 +79,7 @@ let views = [],
   time = 0,
   dirty = true;
 const hidden = new Set();
+const overlays = new Set();
 const visible = () => views.filter((v) => mode === "both" || v.sex === mode);
 const draw = () => (dirty = true);
 let timeout,
@@ -120,13 +123,17 @@ function match(m) {
 }
 function paint() {
   const opacity = +$("#opacity").value / 100;
+  $("#fatPct").textContent = $("#fat").value + "%";
   $("#groom").hidden = opacity !== 1;
   $("#densityValue").textContent = $("#density").value + "%";
   $("#pct").textContent = Math.round(opacity * 100) + "%";
   for (const v of views)
     v.paint({
       show: (m) =>
-        isolated ? match(m) : enabled.has(m.userData.system) && !hidden.has(m),
+        !hidden.has(m) &&
+        ((isolated ? match(m) : enabled.has(m.userData.system)) ||
+          overlays.has(m)),
+      fat: +$("#fat").value / 100,
       opacity,
       hair: $("#hair").checked,
       density: +$("#density").value,
@@ -153,6 +160,7 @@ function layers() {
       enabled =
         enabled.size === 1 && enabled.has(s) ? new Set(systems) : new Set([s]);
       isolated = false;
+      overlays.clear();
       layers();
       panel();
       home();
@@ -160,6 +168,7 @@ function layers() {
     el.lastChild.onclick = () => {
       enabled.has(s) ? enabled.delete(s) : enabled.add(s);
       isolated = false;
+      overlays.clear();
       layers();
       panel();
     };
@@ -218,6 +227,9 @@ function focus() {
   draw();
 }
 function choose(d, asGroup = false, zoom = false) {
+  if (isolated) overlays.clear();
+  if (adipose(d) && +$("#fat").value === 0)
+    $("#fat").value = isolated ? 100 : 45;
   selected = d;
   group = asGroup;
   for (const m of hidden) if (match(m)) hidden.delete(m);
@@ -278,8 +290,9 @@ function panel() {
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
- <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
+ <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.illustrative ? "Illustrative subcutaneous layer derived from skin · no measured thickness or volume" : d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
  ${specimen(d, group) && !(group && d.arm) ? '<button class="primary" id="micro">Microscopy · ' + specimen(d, group)[1] + "</button>" : ""}
+ ${["small_intestine", "colon"].includes(k) ? '<button id="enterLumen">Explore lumen</button>' : ""}
  ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
  ${profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
  <hr><details><summary>Notes & report</summary><textarea placeholder="Local notes..." rows="4"></textarea><button id="export">Export text report</button></details>`;
@@ -305,6 +318,7 @@ function panel() {
     focus();
   };
   $("#isolate").onclick = () => {
+    overlays.clear();
     isolated = !isolated;
     if (!isolated) {
       enabled = new Set(systems);
@@ -325,6 +339,13 @@ function panel() {
     };
     $("#micro").after(button);
   }
+  if ($("#enterLumen"))
+    $("#enterLumen").onclick = () =>
+      lumen(
+        article,
+        group ? { ...d, name: "" } : d,
+        mode === "both" ? active : mode,
+      );
   if ($("#micro")) $("#micro").onclick = () => microscope();
   if (thy) {
     $("#goiter").onclick = () => {
@@ -343,15 +364,17 @@ function panel() {
         [
           [
             name,
-            d.schematic
-              ? "Schematic nerve path"
-              : d.external
-                ? "BodyParts3D · approximate placement"
-                : thy
-                  ? "Illustrative thyroid"
-                  : d.legacy
-                    ? "HRA v1.5"
-                    : "HRA v1.10",
+            d.illustrative
+              ? "Illustrative subcutaneous layer"
+              : d.schematic
+                ? "Schematic nerve path"
+                : d.external
+                  ? "BodyParts3D · approximate placement"
+                  : thy
+                    ? "Illustrative thyroid"
+                    : d.legacy
+                      ? "HRA v1.5"
+                      : "HRA v1.10",
             group ? "" : d.id,
             ...(profile?.slice(0, 3) || []),
             notes.value,
@@ -569,10 +592,12 @@ function bind() {
     (b) => (b.onclick = () => setMode(b.dataset.mode)),
   );
   $("#resetLayers").onclick = () => {
+    overlays.clear();
     hidden.clear();
     enabled = new Set(systems);
     isolated = false;
     $("#opacity").value = 18;
+    $("#fat").value = 0;
     $("#plane").selectedIndex = 0;
     layers();
     panel();
@@ -580,6 +605,7 @@ function bind() {
   };
   $("#hair").onchange = $("#contour").onchange = $("#density").oninput = paint;
   $("#exterior").onclick = () => {
+    overlays.clear();
     $("#opacity").value = 100;
     $("#plane").selectedIndex = 0;
     isolated = false;
@@ -589,7 +615,29 @@ function bind() {
     );
     home();
   };
-  $("#opacity").oninput = $("#plane").onchange = $("#cut").oninput = paint;
+  function reveal(input, predicate) {
+    for (const v of views)
+      for (const m of v.meshes)
+        if (predicate(m.userData)) {
+          if (+input.value > 0) {
+            hidden.delete(m);
+            if (
+              isolated
+                ? !adipose(selected) || !adipose(m.userData)
+                : !enabled.has(m.userData.system)
+            )
+              overlays.add(m);
+          } else overlays.delete(m);
+        }
+    paint();
+  }
+  $("#opacity").oninput = (e) => reveal(e.target, (d) => d.name === "skin");
+  $("#fat").oninput = (e) => {
+    if (+e.target.value && +$("#opacity").value === 100)
+      $("#opacity").value = 18;
+    reveal(e.target, adipose);
+  };
+  $("#plane").onchange = $("#cut").oninput = paint;
   $$("#style button").forEach(
     (b, i) =>
       (b.onclick = () => {
@@ -670,7 +718,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.5.1</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.6.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface for fine geometry, then keep scrolling to enter microscopy. Continue past 8× for a cell example. Choose Small intestine or Colon and Explore lumen for a guided route.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#play").onclick = () => {
@@ -743,7 +791,7 @@ async function start() {
       const d = v.focused ? selected : surface?.userData;
       const at = v.cam.position.distanceTo(v.controls.target);
       const limit =
-        d?.name === "skin"
+        !d || d.name === "skin"
           ? 0.051
           : v.focused &&
               ["heart", "lungs", "liver", "Allen_brain"].includes(family(d))
@@ -752,10 +800,11 @@ async function start() {
       if (
         !dialog.open &&
         specimen(d, v.focused && group) &&
-        !(v.focused && group && d.arm) &&
+        !(v.focused && group && d.arm && !surface) &&
         at < limit
       ) {
-        microscope(d, v.focused && group);
+        if (v.focused && group && d.arm) microscope(surface.userData, false);
+        else microscope(d, v.focused && group);
         dialog.addEventListener(
           "close",
           () => v.nav.zoom(Math.max(1.4, (limit * 1.6) / at)),
@@ -768,9 +817,7 @@ async function start() {
   selected = views[0].meshes.find(
     (m) => family(m.userData) === "heart",
   ).userData;
-  for (const v of views)
-    for (const m of v.meshes)
-      if (family(m.userData).includes("adipose")) hidden.add(m);
+
   bind();
   layers();
   panel();

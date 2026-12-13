@@ -88,12 +88,17 @@ export function navigation(view, events, pick) {
       const eyes = anchors[5];
       if (
         !view.focused &&
+        hit.object.userData.path[0] !== "Allen_brain" &&
         old > 0.75 &&
         Math.abs(hit.point.y - eyes.y) < 0.105
       ) {
         target.copy(eyes);
         other = peer?.anchors[5].clone();
-      } else if (!view.focused || old < 0.8) {
+      } else if (
+        !view.focused ||
+        old < 0.8 ||
+        hit.object.userData.path[0] === "Allen_brain"
+      ) {
         target.copy(hit.point);
         if (peer)
           other =
@@ -148,6 +153,10 @@ export function navigation(view, events, pick) {
       target = lock.origin.clone().lerp(lock.target, t);
       delta = lock.from.clone().lerp(lock.to, t);
     }
+    if (factor < 1 && goal < 1.65 && lock.surface && !lock.requested) {
+      events.detail(view, lock.surface);
+      lock.requested = true;
+    }
     const start = controls.target.clone();
     const initial = peer
       ? peer.controls.target.clone().sub(start)
@@ -187,7 +196,6 @@ export function navigation(view, events, pick) {
     const surface = lock?.surface;
     if (f.inward) {
       detailTimer = setTimeout(() => {
-        if (f.goal < 1.65 && surface) events.detail(view, surface);
         if (f.goal < 0.14) events.zoom(sex, surface);
       }, 65);
     }

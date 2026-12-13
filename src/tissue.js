@@ -1,3 +1,4 @@
+import { adipose } from "./adipose.js";
 import nails from "./nails.json";
 import { MeshStandardMaterial, DoubleSide } from "three";
 
@@ -75,6 +76,11 @@ function tissueShader(shader) {
  float fine=(noise3(mm*3.1)-.5)*(1.-smoothstep(.15,.55,footprint));
  float relief=coarse*.23+detail*.14+fine*.08;
  vec3 tint=vec3(1.);
+ if(kind==9.){
+   float septa=1.-smoothstep(.01,.085,abs(noise3(flow*.21)-.48));
+   relief+=.15*detail-.08*septa;
+   tint=mix(vec3(1.,.97,.89),vec3(1.12,1.18,1.48),septa*.65);
+ }
  if(kind==1. || kind==2.){
    // Skeletal and myocardial fibre directions are illustrative.
    vec3 axis=kind==1.?vec3(1.3,.044,1.3):vec3(.33,.72,.47);
@@ -291,8 +297,9 @@ export function tissue(d, mask) {
   const organ = d.path[0];
   if (organ === "heart" && /atrium|ventricle/.test(d.name))
     mat.defines.CARDIAC_WALL = 1;
-  mat.userData.kind =
-    d.name === "skin"
+  mat.userData.kind = adipose(d)
+    ? 9
+    : d.name === "skin"
       ? 6
       : organ === "Allen_brain"
         ? 7

@@ -33,6 +33,16 @@ try {
   await page
     .getByRole("heading", { name: "Rectum", exact: true })
     .waitFor({ timeout: 5000 });
+  await page.selectOption("#jump", "small_intestine");
+  await page.click("#enterLumen");
+  await page.selectOption("#segment", "ileum");
+  await page.click("#wall");
+  await page.click("#cell");
+  await page
+    .getByText("Enterocyte", { exact: true })
+    .waitFor({ timeout: 5000 });
+  await page.click("#resume");
+  await page.click("dialog .close");
   await page.selectOption("#jump", "surface_left_hand");
   await page.locator("#density").press("End");
   await page.getByText("150%", { exact: true }).waitFor({ timeout: 5000 });

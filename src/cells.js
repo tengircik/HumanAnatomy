@@ -8,7 +8,7 @@ const labels = (items) =>
     .join("");
 const repeat = (count, fn) =>
   Array.from({ length: count }, (_, i) => fn(i)).join("");
-const nucleus = (x, y, r = 44) =>
+export const nucleus = (x, y, r = 44) =>
   `<g transform="translate(${x} ${y}) scale(${r / 44})"><circle r="44" fill="url(#violet)" stroke="#cc9bd4" stroke-width="3"/><circle cx="9" cy="4" r="12" fill="#3c275e"/>${repeat(36, (i) => `<circle cx="${Math.cos(i * 2.4) * 6 * Math.sqrt(i)}" cy="${Math.sin(i * 2.4) * 6 * Math.sqrt(i)}" r="2" fill="#f1aae7" opacity=".35"/>`)}</g>`;
 const plates = {
   follicle: [
@@ -132,7 +132,9 @@ for (const [id, [name, region]] of Object.entries(cells)) {
   ];
 }
 export function plate(key) {
-  const [name, body, points] = plates[key];
+  return illustration(key, ...plates[key]);
+}
+export function illustration(key, name, body, points) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 900 525">
  <defs>${[
    ["rose", "#fac1a4", "#ba5369"],

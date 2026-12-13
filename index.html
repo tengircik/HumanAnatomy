@@ -39,6 +39,18 @@
         </div>
         <select id="jump" aria-label="Isolate region">
           <option value="" disabled selected>Explore a region…</option>
+          <optgroup label="Organ studies">
+            <option value="Allen_brain">Brain</option>
+            <option value="small_intestine">Small intestine</option>
+            <option value="colon">Colon</option>
+            <option value="subcutaneous_adipose">
+              Subcutaneous fat · model
+            </option>
+            <option value="subcutaneous_abdominal_adipose_tissue">
+              Abdominal fat · atlas
+            </option>
+            <option value="visceral_adipose">Visceral fat · atlas</option>
+          </optgroup>
           <optgroup label="Exterior studies">
             <option value="surface_left_hand">Left fingernails</option>
             <option value="surface_right_hand">Right fingernails</option>
@@ -83,6 +95,10 @@
           <span>Skin opacity</span><output id="pct">18%</output>
         </div>
         <input type="range" id="opacity" value="18" aria-label="Skin opacity" />
+        <div class="row">
+          <span>Adipose opacity</span><output id="fatPct">0%</output>
+        </div>
+        <input type="range" id="fat" value="0" aria-label="Adipose opacity" />
         <hr />
         <div class="row">
           <button id="exterior">Exterior</button

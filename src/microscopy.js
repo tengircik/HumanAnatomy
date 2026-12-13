@@ -1,3 +1,4 @@
+import { teaching } from "./histology.js";
 import { plate } from "./cells.js";
 import { follicle } from "./content.js";
 const slides = {
@@ -59,32 +60,35 @@ const slides = {
 export function specimen(d, group = false) {
   if (!d) return;
   if (d.schematic || (d.arm && d.system === "nervous")) return plate("nerve");
-  if (d.path[0] === "Allen_brain" && !group && !/cerebell/.test(d.name))
+  if (["spinal_cord", "nerves_of_eye"].includes(d.path[0]))
     return plate("neuron");
-  if (d.arm && d.name.includes("retinaculum")) return;
+  if (d.path[0] === "Allen_brain")
+    return !group && /cerebell/.test(d.name) ? slides.Allen_brain : teaching(d);
   if (d.path.some((x) => /kidney|renal_cortex/.test(x))) return slides.kidney;
   if (
     d.system === "muscular" &&
     !/tendon|retinaculum|membrane|ligament/.test(d.name)
   )
     return slides.muscle;
-  return slides[d.path[0]];
+  return slides[d.path[0]] || teaching(d);
 }
 export function inspect(article, slide, previous = null) {
   const [id, name, file, author, license = "by-sa/4.0"] = slide;
   const diagram = file.startsWith("data:");
   const next =
-    diagram || id === 0
+    slide.next ||
+    (diagram || id === 0
       ? null
       : id === 1
         ? slides.cell
-        : plate(id === 6 ? "neuron" : id);
+        : plate(id === 6 ? "neuron" : id));
   const advance = () => inspect(article, next, slide);
-  article.innerHTML = `<h2>${name}</h2><p>${diagram ? "Illustrative diagram · simplified morphology · not to scale" : "Reference microscopy · separate specimen · no spatial registration"}</p>
+  article.innerHTML = `<h2>${name}</h2><p>${diagram ? "Teaching model · separate example · not to scale" : "Reference microscopy · separate specimen · no spatial registration"}</p>
  <canvas width="1440" height="840" aria-label="${name}"></canvas>
  <div class="actions"><button id="fit">Fit</button><button id="closer">Zoom in</button><output></output>
  ${previous ? '<button id="previous">Back to tissue</button>' : ""}
  ${next && id !== 1 ? '<button id="cell">Cell diagram</button>' : ""}
+ ${id === "neural" ? '<button id="cerebellum">Human cerebellum · slide</button>' : ""}
  ${id === 25 ? '<button id="follicle">Hair follicle diagram</button>' : ""}
  ${id === 1 ? '<button id="cell">Single cell · SEM</button><button id="schema">Diagram</button>' : id === 0 && !previous ? '<button id="tissue">Follicles</button>' : ""}</div>
  <p>Scroll to magnify · Drag to pan · Relative zoom ${next ? "· Continue past 8× to enter the cell view." : "· Scroll out at 1× to go back."}</p>
@@ -93,6 +97,9 @@ export function inspect(article, slide, previous = null) {
     article.querySelector("small").textContent =
       "Original teaching illustration. Cell shape and organelle positions are generalized.";
   }
+  if (id === "neural")
+    article.querySelector("#cerebellum").onclick = () =>
+      inspect(article, slides.Allen_brain);
   if (previous)
     article.querySelector("#previous").onclick = () =>
       inspect(article, previous);

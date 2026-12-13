@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 · 2026-12-13
+
+- Restore skin opacity after isolation and refresh transparency when switching between exterior and internal views.
+- Separate adipose visibility from skin and add an illustrative trunk and limb layer.
+- Request detailed surfaces during wheel zoom, show the target-plane field height and link additional tissue and cell studies.
+- Add guided small intestine and colon traversal for both assemblies with segment jumps and a wall study.
+
 ## 0.5.1 · 2026-12-13
 
 - Preserved the viewport background during dragging and wheel zoom. A browser test checks the alpha channel in both panes during interaction.

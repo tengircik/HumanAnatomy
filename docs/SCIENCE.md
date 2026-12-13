@@ -16,6 +16,14 @@ Regional summaries draw on OpenStax Anatomy and Physiology 2e, sections 7.2, 7.4
 
 The lower limb overlays use approximate registration. Gaps, skin penetration and intersections can occur. Vascular and nerve coverage is incomplete. Neither sex differences nor joint mechanics can be inferred from these overlays. Pigmentation, fiber patterns and contact shadows are visual aids. They do not encode pathology or measured tissue properties.
 
+## Tissue studies and bowel navigation in 0.6
+
+The new illustrations use examples of [cortical neurons](https://www.histologyguide.com/slideview/MHS-284-brain/06-slide-1.html?page=2), [white adipose tissue](https://www.histologyguide.com/slideview/MHS-213-lymph-nodes/03-slide-1.html?x=38917&y=20676&z=4), [jejunal villi](https://www.histologyguide.com/slideview/MHS-219-jejunum/14-slide-1.html) and [pancreatic acini](https://histologyguide.com/slideview/MH-132-pancreas/12-slide-1.html). A cortical example can be opened from other brain sites. The neuron drawing represents a general cell type. Cell numbers, distribution and branching patterns are illustrative.
+
+Other references include [respiratory epithelium](https://www.histologyguide.com/slideview/MHS-222-trachea/02-slide-1.html), [urothelium](https://www.histologyguide.com/slideview/MHS-214-bladder/02-slide-1.html), [vascular lining](https://histologyguide.com/slideview/MHS-261-common-bile-duct/02-quiz-1.html) and [smooth muscle morphology](https://www.histologyguide.com/slideview/MH-053-smooth-muscle/04-slide-1.html). Some teaching references use animal specimens. The shared fibroblast study illustrates connective tissue only. It cannot identify an organ or establish the cell type under the pointer.
+
+The two independent bowel paths cover selected duodenal, jejunal, ileal and colonic segments. Paths are estimates. The wall, lighting, folds and radius are synthetic. Bends may intersect. Position percentages cannot be used to measure clinical length. The subcutaneous model is an inset surface, with no segmented fat volume, measured thickness or body composition estimate.
+
 ## External surfaces and microscopic studies in 0.4
 
 Skin masks are sampled at 3 mm. They clip visible fragments and picks in the combined translucent view. They cannot repair an underlying registration error. Section planes and isolated layers can reveal intersections. Hair density, color, distribution, skin pigmentation and face accents are illustrative choices. A thick skin slide and a separate [hair follicle diagram](https://pubmed.ncbi.nlm.nih.gov/1880235/) illustrate different body sites. The latter shows an anagen follicle. The model does not simulate follicle growth.

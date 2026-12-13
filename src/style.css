@@ -529,3 +529,36 @@ dialog .actions {
 dialog .actions button {
   background: var(--bar);
 }
+.scale {
+  position: absolute;
+  left: 15px;
+  top: 49px;
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+  background: var(--side);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.scale:empty {
+  display: none;
+}
+dialog:has(#scope) {
+  width: min(960px, 94vw);
+  max-width: 94vw;
+}
+#scope canvas {
+  width: 100%;
+  aspect-ratio: 1.8;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  margin-bottom: 12px;
+}
+#travel {
+  width: 100%;
+}
+#segment {
+  width: auto;
+  max-width: 40%;
+}
