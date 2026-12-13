@@ -10,3 +10,29 @@ The HRA data in public/ are distributed under [CC BY 4.0](https://creativecommon
 To regenerate from pinned source GLBs, install NumPy and fast-simplification 0.2.0 in Python and run `python tools/prepare.py` followed by `python tools/metrics.py`. Expect over 600 MB of downloads. The converter checks both source hashes.
 
 
+## Additional reference geometry in 0.2
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. See the [official database terms](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). The [4.3 distribution used here](https://github.com/olivercase/body_parts_3d_api/tree/fd527e6f4daf732fd814314d9257df5877b844bc) carries [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). The adapted arm and gonadal mesh files retain that share-alike license. The code and HRA assets are separate.
+
+- Run `python tools/arms.py` with NumPy and Windows curl to fetch the 210 OBJ files in tools/arms.json and regenerate public/f-arms.bin, public/m-arms.bin and src/arms.json. Each side uses a thin-plate spline fitted to manually estimated control points. Right nerve segments and two right artery segments are reflected from the left and tagged in metadata. Each body contains 221 upper limb surfaces including these 11 reflections.
+- Run `python tools/gonads.py` to regenerate src/gonads.json. A rigid transform places the bilateral testes and epididymides approximately in the male assembly. No connection to a complete ductal tree is implied.
+- Both upper limb overlays originate from a single male template. They support identification and spatial orientation. They are unsuitable for inferring sex-specific biological dimensions. Alignment, contacts and skin containment have not been clinically verified.
+
+## Microscopy files
+
+The following unmodified Wikimedia Commons files are served locally. Each description page links to the original file and license. The viewer rescales the display. No spatial correspondence to the HRA specimen or inference about the sex of a sample is intended.
+
+| File in public/slides | Source | Credit | License |
+| --- | --- | --- | --- |
+| 0.jpg | [Normal Thyroid cell](https://commons.wikimedia.org/wiki/File:Normal_Thyroid_cell.jpg) | ChronakiDimitra | BY-SA 4.0 |
+| 1.jpg | [Histology of Thyroid gland](https://commons.wikimedia.org/wiki/File:Histology_of_Thyroid_gland.jpg) | Bhavya akula | BY-SA 4.0 |
+| 2.jpg | [Histology image of testis](https://commons.wikimedia.org/wiki/File:Histology_image_of_testis.jpg) | Bhavya akula | BY-SA 4.0 |
+| 6.jpg | [Human cerebellum under a microscope](https://commons.wikimedia.org/wiki/File:Human_cerebellum_under_a_microscope.jpg) | Nicolò Gennari | BY 4.0 |
+| 8.jpg | [Liver section](https://commons.wikimedia.org/wiki/File:Liver-H%26E.jpg) | Paulo Abrahamsohn | BY-SA 4.0 |
+| 13.jpg | [Kidney cortex](https://commons.wikimedia.org/wiki/File:Histology-kidney.jpg) | Uwe Gille | BY-SA 3.0 |
+| 25.jpg | [Histology of thick skin](https://commons.wikimedia.org/wiki/File:Histology_of_thick_skin.jpg) | Bhavya akula | BY-SA 4.0 |
+| 26.png | [Lung histology](https://commons.wikimedia.org/wiki/File:Lung_histology_200x_unlabelled.png) | RWhitwam, Michael Hortsch and University of Michigan Medical School | BY-SA 4.0 |
+| 31.jpg | [Cardiac muscle](https://commons.wikimedia.org/wiki/File:Cardiac_muscle01.JPG) | Andrea Mazza | BY-SA 3.0 |
+| 34.jpg | [Skeletal muscle](https://commons.wikimedia.org/wiki/File:Skeletal_Muscle_Tissue.jpg) | Community College Bioscience | CC0 |
+
+[BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)

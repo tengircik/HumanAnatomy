@@ -4,7 +4,9 @@
 
 Web and Windows clients, independent and linked cameras, reference comparison, layer visibility, picking, overview and detail meshes, section planes, straight-line measurements, surface metrics, notes, exports, illustrative cardiorespiratory motion and a thyroid teaching example. Browser and desktop checks cover representative workflows.
 
-## M2 · Coverage and correspondence
+## M2 · Coverage and correspondence (in progress)
+
+Version 0.2 adds approximate bilateral arm overlays, male gonadal anatomy, linked landmark navigation, procedural shading and a reference microscopy viewer. Expert validation, individual variation and complete coverage remain open.
 
 - Inventory every organ against an English and Latin terminology register. Track laterality, provenance, ontology mappings and unmatched structures for each body.
 - Prioritize skull, ribs, upper limbs, hands, feet, muscles, peripheral nerves, vasculature and endocrine glands. Evaluate redistributable sources and quantify landmark alignment before merging them.

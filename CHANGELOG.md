@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 · 2026-12-13
+
+- Anchored scroll gestures and matched anatomical landmarks across reference bodies.
+- Added adapted shoulder, arm, forearm and hand surfaces and bilateral testes and epididymides.
+- Introduced procedural tissue shading, shared focus distance and ten attributed microscopy images with pan and zoom.
+- Added linked face and arm checks, additional binary integrity checks and microscopy interaction tests.
+
 ## 0.1.0 · 2026-12-13
 
 - Added two HRA v1.10 reference assemblies with on-demand detail, surface measurements and ontology search.

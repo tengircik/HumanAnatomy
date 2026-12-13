@@ -1,10 +1,10 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.1 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.2 is an educational prototype with partial anatomical coverage.
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 
-The image uses adapted [HuBMAP Human Reference Atlas data](docs/DATA.md), Kristen Browne and Heidi Schlehlein, CC BY 4.0.
+The image uses adapted [HuBMAP Human Reference Atlas data](docs/DATA.md), Kristen Browne and Heidi Schlehlein, CC BY 4.0, and adapted BodyParts3D meshes, DBCLS, CC BY-SA 2.1 JP.
 
 ## Run locally
 
@@ -27,12 +27,18 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 1. Choose **Compare**. Drag to rotate, right-drag to pan and scroll over a structure to zoom. The chain button toggles linked navigation. Overlay aligns the feet and uses the female viewport for picking.
 2. Choose a system name to view it alone. Use the eye to toggle individual layers. Abdominal adipose samples start hidden to expose the bowel. **Restore** reveals hidden surfaces.
 3. Search for **Heart**, select **Isolate** and click a chamber. Search also accepts ontology identifiers such as UBERON:0002084. **Focus** loads higher detail. Use the ruler to select two surface points on the same body.
-4. Search for **Thyroid gland** and isolate it. Zoom in further or choose **View follicular cells**. The thyroid, enlargement and cellular cross-section are explicitly schematic.
+4. Search for **Thyroid gland** and isolate it. Zoom in further to enter microscopy. The thyroid model and enlargement are schematic. Open **Microscopy** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
 5. Use the play button to animate the heart and lungs. Pause at any time or choose a speed between 0.25× and 4×. Notes stay in this browser profile. Export a text report or a PNG of the view.
+
+## New in 0.2
+
+- [Linked facial view](docs/face.png) and [upper limb skeleton](docs/bones.png) with [elbow comparison](docs/arms.png). Scroll over a face or an arm to compare corresponding regions. Use **Focus** for small structures. The reset control returns to the full assembly.
+- Search **left arm**, **right arm**, **humerus**, **median nerve**, **biceps brachii**, **testes** or **epididymis**. Both arm overlays adapt one male BodyParts3D template. The two upper limbs together add 221 selectable surfaces per reference. The male reference also gains four testicular and epididymal surfaces. Placement is approximate.
+- Ten [microscopy images](docs/DATA.md) cover nine teaching topics. For supported selections, focus and scroll in or press **Microscopy**. Scroll in the viewer to enlarge the image, drag to pan and use **Fit** to reset. A label identifies the actual specimen type. A cerebellum or thick skin image illustrates one region only.
 
 ## Interpretation
 
-The 948 female and 918 male HRA surfaces include subregions and overlapping surfaces. They do not represent 1,866 distinct organs. Eleven layer controls include a custom illustrative endocrine layer. Twelve groups have short context profiles. Many other parts currently provide source labels and identifiers only. Missing or unmatched parts cannot establish sex differences. Tissue and illustration modes are color treatments of the same geometry.
+The 948 female and 918 male HRA surfaces include subregions and overlapping surfaces. They do not represent 1,866 distinct organs. Eleven layer controls include a custom illustrative endocrine layer. Selected groups have short context profiles. Many other parts currently provide source labels and identifiers only. Missing or unmatched parts cannot establish sex differences. Tissue mode adds procedural surface variation and material-dependent lighting. Illustration mode uses a simpler palette. Neither provides measured surface textures.
 
 The atlas has no clinical validation. Motion uses periodic scaling, with no fluid solver or physiological feedback. Surface dimensions describe the models. Do not use them for diagnosis, treatment decisions or patient measurements.
 

@@ -13,7 +13,9 @@ try {
   await page.locator("#search input").fill("thyroid gland");
   await page.locator("#hits button").first().click();
   await page.locator("#micro").click();
-  await page.locator("dialog canvas").waitFor();
+  await page.getByText("1.0×", { exact: true }).waitFor({ timeout: 10000 });
+  await page.click("#cell");
+  await page.getByText("1.0×", { exact: true }).waitFor({ timeout: 10000 });
   console.log("Desktop atlas and follicle viewer ready");
 } finally {
   await app.close();

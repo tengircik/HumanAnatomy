@@ -1,0 +1,3096 @@
+[
+ {
+  "name": "abductor_digiti_minimi_of_left_hand",
+  "label": "Abductor digiti minimi of left hand",
+  "id": "FMA:37397",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "abductor_digiti_minimi_of_left_hand"
+  ]
+ },
+ {
+  "name": "abductor_digiti_minimi_of_right_hand",
+  "label": "Abductor digiti minimi of right hand",
+  "id": "FMA:37396",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "abductor_digiti_minimi_of_right_hand"
+  ]
+ },
+ {
+  "name": "acromial_part_of_left_deltoid",
+  "label": "Acromial part of left deltoid",
+  "id": "FMA:34683",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "acromial_part_of_left_deltoid"
+  ]
+ },
+ {
+  "name": "acromial_part_of_right_deltoid",
+  "label": "Acromial part of right deltoid",
+  "id": "FMA:34682",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "acromial_part_of_right_deltoid"
+  ]
+ },
+ {
+  "name": "clavicular_part_of_left_deltoid",
+  "label": "Clavicular part of left deltoid",
+  "id": "FMA:34681",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "clavicular_part_of_left_deltoid"
+  ]
+ },
+ {
+  "name": "clavicular_part_of_right_deltoid",
+  "label": "Clavicular part of right deltoid",
+  "id": "FMA:34680",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "clavicular_part_of_right_deltoid"
+  ]
+ },
+ {
+  "name": "right_flexor_pollicis_brevis",
+  "label": "Right flexor pollicis brevis",
+  "id": "FMA:37388",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "right_flexor_pollicis_brevis"
+  ]
+ },
+ {
+  "name": "left_flexor_pollicis_brevis",
+  "label": "Left flexor pollicis brevis",
+  "id": "FMA:37389",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "left_flexor_pollicis_brevis"
+  ]
+ },
+ {
+  "name": "flexor_digiti_minimi_brevis_of_left_hand",
+  "label": "Flexor digiti minimi brevis of left hand",
+  "id": "FMA:37399",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "flexor_digiti_minimi_brevis_of_left_hand"
+  ]
+ },
+ {
+  "name": "flexor_digiti_minimi_brevis_of_right_hand",
+  "label": "Flexor digiti minimi brevis of right hand",
+  "id": "FMA:37398",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "flexor_digiti_minimi_brevis_of_right_hand"
+  ]
+ },
+ {
+  "name": "flexor_retinaculum_of_left_wrist",
+  "label": "Flexor retinaculum of left wrist",
+  "id": "FMA:40121",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "flexor_retinaculum_of_left_wrist"
+  ]
+ },
+ {
+  "name": "flexor_retinaculum_of_right_wrist",
+  "label": "Flexor retinaculum of right wrist",
+  "id": "FMA:40120",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "flexor_retinaculum_of_right_wrist"
+  ]
+ },
+ {
+  "name": "left_extensor_carpi_ulnaris",
+  "label": "Left extensor carpi ulnaris",
+  "id": "FMA:38508",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_carpi_ulnaris"
+  ]
+ },
+ {
+  "name": "right_extensor_carpi_ulnaris",
+  "label": "Right extensor carpi ulnaris",
+  "id": "FMA:38507",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_carpi_ulnaris"
+  ]
+ },
+ {
+  "name": "humeral_head_of_left_flexor_carpi_ulnaris",
+  "label": "Humeral head of left flexor carpi ulnaris",
+  "id": "FMA:38618",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "humeral_head_of_left_flexor_carpi_ulnaris"
+  ]
+ },
+ {
+  "name": "humeral_head_of_right_flexor_carpi_ulnaris",
+  "label": "Humeral head of right flexor carpi ulnaris",
+  "id": "FMA:38617",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "humeral_head_of_right_flexor_carpi_ulnaris"
+  ]
+ },
+ {
+  "name": "humeral_head_of_left_pronator_teres",
+  "label": "Humeral head of left pronator teres",
+  "id": "FMA:38561",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "humeral_head_of_left_pronator_teres"
+  ]
+ },
+ {
+  "name": "humeral_head_of_right_pronator_teres",
+  "label": "Humeral head of right pronator teres",
+  "id": "FMA:38560",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "humeral_head_of_right_pronator_teres"
+  ]
+ },
+ {
+  "name": "left_flexor_digitorum_superficialis",
+  "label": "Left flexor digitorum superficialis",
+  "id": "FMA:38471",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_flexor_digitorum_superficialis"
+  ]
+ },
+ {
+  "name": "right_flexor_digitorum_superficialis",
+  "label": "Right flexor digitorum superficialis",
+  "id": "FMA:38470",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_flexor_digitorum_superficialis"
+  ]
+ },
+ {
+  "name": "interosseous_membrane_of_left_forearm",
+  "label": "Interosseous membrane of left forearm",
+  "id": "FMA:23708",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "interosseous_membrane_of_left_forearm"
+  ]
+ },
+ {
+  "name": "interosseous_membrane_of_right_forearm",
+  "label": "Interosseous membrane of right forearm",
+  "id": "FMA:23707",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "interosseous_membrane_of_right_forearm"
+  ]
+ },
+ {
+  "name": "lateral_head_of_left_triceps_brachii",
+  "label": "Lateral head of left triceps brachii",
+  "id": "FMA:37698",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "lateral_head_of_left_triceps_brachii"
+  ]
+ },
+ {
+  "name": "lateral_head_of_right_triceps_brachii",
+  "label": "Lateral head of right triceps brachii",
+  "id": "FMA:37697",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "lateral_head_of_right_triceps_brachii"
+  ]
+ },
+ {
+  "name": "long_head_of_left_biceps_brachii",
+  "label": "Long head of left biceps brachii",
+  "id": "FMA:37687",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "long_head_of_left_biceps_brachii"
+  ]
+ },
+ {
+  "name": "long_head_of_right_biceps_brachii",
+  "label": "Long head of right biceps brachii",
+  "id": "FMA:37686",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "long_head_of_right_biceps_brachii"
+  ]
+ },
+ {
+  "name": "long_head_of_left_triceps_brachii",
+  "label": "Long head of left triceps brachii",
+  "id": "FMA:37700",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "long_head_of_left_triceps_brachii"
+  ]
+ },
+ {
+  "name": "long_head_of_right_triceps_brachii",
+  "label": "Long head of right triceps brachii",
+  "id": "FMA:37699",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "long_head_of_right_triceps_brachii"
+  ]
+ },
+ {
+  "name": "medial_head_of_left_triceps_brachii",
+  "label": "Medial head of left triceps brachii",
+  "id": "FMA:37696",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "medial_head_of_left_triceps_brachii"
+  ]
+ },
+ {
+  "name": "medial_head_of_right_triceps_brachii",
+  "label": "Medial head of right triceps brachii",
+  "id": "FMA:37695",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "medial_head_of_right_triceps_brachii"
+  ]
+ },
+ {
+  "name": "oblique_head_of_left_adductor_pollicis",
+  "label": "Oblique head of left adductor pollicis",
+  "id": "FMA:46122",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "oblique_head_of_left_adductor_pollicis"
+  ]
+ },
+ {
+  "name": "oblique_head_of_right_adductor_pollicis",
+  "label": "Oblique head of right adductor pollicis",
+  "id": "FMA:46121",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "oblique_head_of_right_adductor_pollicis"
+  ]
+ },
+ {
+  "name": "opponens_digiti_minimi_of_left_hand",
+  "label": "Opponens digiti minimi of left hand",
+  "id": "FMA:37401",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "opponens_digiti_minimi_of_left_hand"
+  ]
+ },
+ {
+  "name": "opponens_digiti_minimi_of_right_hand",
+  "label": "Opponens digiti minimi of right hand",
+  "id": "FMA:37400",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "opponens_digiti_minimi_of_right_hand"
+  ]
+ },
+ {
+  "name": "left_abductor_pollicis_brevis",
+  "label": "Left abductor pollicis brevis",
+  "id": "FMA:37387",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_abductor_pollicis_brevis"
+  ]
+ },
+ {
+  "name": "right_abductor_pollicis_brevis",
+  "label": "Right abductor pollicis brevis",
+  "id": "FMA:37386",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_abductor_pollicis_brevis"
+  ]
+ },
+ {
+  "name": "left_abductor_pollicis_longus",
+  "label": "Left abductor pollicis longus",
+  "id": "FMA:38517",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_abductor_pollicis_longus"
+  ]
+ },
+ {
+  "name": "right_abductor_pollicis_longus",
+  "label": "Right abductor pollicis longus",
+  "id": "FMA:38516",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_abductor_pollicis_longus"
+  ]
+ },
+ {
+  "name": "left_anconeus",
+  "label": "Left anconeus",
+  "id": "FMA:37706",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_anconeus"
+  ]
+ },
+ {
+  "name": "right_anconeus",
+  "label": "Right anconeus",
+  "id": "FMA:37705",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_anconeus"
+  ]
+ },
+ {
+  "name": "left_brachialis",
+  "label": "Left brachialis",
+  "id": "FMA:37669",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_brachialis"
+  ]
+ },
+ {
+  "name": "right_brachialis",
+  "label": "Right brachialis",
+  "id": "FMA:37668",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_brachialis"
+  ]
+ },
+ {
+  "name": "left_brachioradialis",
+  "label": "Left brachioradialis",
+  "id": "FMA:38487",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_brachioradialis"
+  ]
+ },
+ {
+  "name": "right_brachioradialis",
+  "label": "Right brachioradialis",
+  "id": "FMA:38486",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_brachioradialis"
+  ]
+ },
+ {
+  "name": "left_coracobrachialis",
+  "label": "Left coracobrachialis",
+  "id": "FMA:37666",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_coracobrachialis"
+  ]
+ },
+ {
+  "name": "right_coracobrachialis",
+  "label": "Right coracobrachialis",
+  "id": "FMA:37665",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_coracobrachialis"
+  ]
+ },
+ {
+  "name": "left_extensor_carpi_radialis_brevis",
+  "label": "Left extensor carpi radialis brevis",
+  "id": "FMA:38499",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_carpi_radialis_brevis"
+  ]
+ },
+ {
+  "name": "right_extensor_carpi_radialis_brevis",
+  "label": "Right extensor carpi radialis brevis",
+  "id": "FMA:38498",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_carpi_radialis_brevis"
+  ]
+ },
+ {
+  "name": "left_extensor_carpi_radialis_longus",
+  "label": "Left extensor carpi radialis longus",
+  "id": "FMA:38496",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_carpi_radialis_longus"
+  ]
+ },
+ {
+  "name": "right_extensor_carpi_radialis_longus",
+  "label": "Right extensor carpi radialis longus",
+  "id": "FMA:38495",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_carpi_radialis_longus"
+  ]
+ },
+ {
+  "name": "left_extensor_digiti_minimi",
+  "label": "Left extensor digiti minimi",
+  "id": "FMA:38505",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_digiti_minimi"
+  ]
+ },
+ {
+  "name": "right_extensor_digiti_minimi",
+  "label": "Right extensor digiti minimi",
+  "id": "FMA:38504",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_digiti_minimi"
+  ]
+ },
+ {
+  "name": "left_extensor_digitorum",
+  "label": "Left extensor digitorum",
+  "id": "FMA:38502",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_digitorum"
+  ]
+ },
+ {
+  "name": "right_extensor_digitorum",
+  "label": "Right extensor digitorum",
+  "id": "FMA:38501",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_digitorum"
+  ]
+ },
+ {
+  "name": "left_extensor_indicis",
+  "label": "Left extensor indicis",
+  "id": "FMA:38526",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_indicis"
+  ]
+ },
+ {
+  "name": "right_extensor_indicis",
+  "label": "Right extensor indicis",
+  "id": "FMA:38525",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_indicis"
+  ]
+ },
+ {
+  "name": "left_extensor_pollicis_brevis",
+  "label": "Left extensor pollicis brevis",
+  "id": "FMA:38520",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_pollicis_brevis"
+  ]
+ },
+ {
+  "name": "right_extensor_pollicis_brevis",
+  "label": "Right extensor pollicis brevis",
+  "id": "FMA:38519",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_pollicis_brevis"
+  ]
+ },
+ {
+  "name": "left_extensor_pollicis_longus",
+  "label": "Left extensor pollicis longus",
+  "id": "FMA:38523",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_pollicis_longus"
+  ]
+ },
+ {
+  "name": "right_extensor_pollicis_longus",
+  "label": "Right extensor pollicis longus",
+  "id": "FMA:38522",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_pollicis_longus"
+  ]
+ },
+ {
+  "name": "left_flexor_carpi_radialis",
+  "label": "Left flexor carpi radialis",
+  "id": "FMA:38461",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_flexor_carpi_radialis"
+  ]
+ },
+ {
+  "name": "right_flexor_carpi_radialis",
+  "label": "Right flexor carpi radialis",
+  "id": "FMA:38460",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_flexor_carpi_radialis"
+  ]
+ },
+ {
+  "name": "left_flexor_digitorum_profundus",
+  "label": "Left flexor digitorum profundus",
+  "id": "FMA:38480",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_flexor_digitorum_profundus"
+  ]
+ },
+ {
+  "name": "right_flexor_digitorum_profundus",
+  "label": "Right flexor digitorum profundus",
+  "id": "FMA:38479",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_flexor_digitorum_profundus"
+  ]
+ },
+ {
+  "name": "left_flexor_pollicis_longus",
+  "label": "Left flexor pollicis longus",
+  "id": "FMA:38484",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_flexor_pollicis_longus"
+  ]
+ },
+ {
+  "name": "right_flexor_pollicis_longus",
+  "label": "Right flexor pollicis longus",
+  "id": "FMA:38482",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_flexor_pollicis_longus"
+  ]
+ },
+ {
+  "name": "left_flexor_digitorum_superficialis",
+  "label": "Left flexor digitorum superficialis",
+  "id": "FMA:38471",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_flexor_digitorum_superficialis"
+  ]
+ },
+ {
+  "name": "right_flexor_digitorum_superficialis",
+  "label": "Right flexor digitorum superficialis",
+  "id": "FMA:38470",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_flexor_digitorum_superficialis"
+  ]
+ },
+ {
+  "name": "left_infraspinatus",
+  "label": "Left infraspinatus",
+  "id": "FMA:32548",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_infraspinatus"
+  ]
+ },
+ {
+  "name": "right_infraspinatus",
+  "label": "Right infraspinatus",
+  "id": "FMA:32547",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_infraspinatus"
+  ]
+ },
+ {
+  "name": "left_opponens_pollicis",
+  "label": "Left opponens pollicis",
+  "id": "FMA:37391",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_opponens_pollicis"
+  ]
+ },
+ {
+  "name": "right_opponens_pollicis",
+  "label": "Right opponens pollicis",
+  "id": "FMA:37390",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_opponens_pollicis"
+  ]
+ },
+ {
+  "name": "left_palmaris_longus",
+  "label": "Left palmaris longus",
+  "id": "FMA:38464",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_palmaris_longus"
+  ]
+ },
+ {
+  "name": "right_palmaris_longus",
+  "label": "Right palmaris longus",
+  "id": "FMA:38463",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_palmaris_longus"
+  ]
+ },
+ {
+  "name": "left_pronator_quadratus",
+  "label": "Left pronator quadratus",
+  "id": "FMA:38455",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_pronator_quadratus"
+  ]
+ },
+ {
+  "name": "right_pronator_quadratus",
+  "label": "Right pronator quadratus",
+  "id": "FMA:38454",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_pronator_quadratus"
+  ]
+ },
+ {
+  "name": "left_subscapularis",
+  "label": "Left subscapularis",
+  "id": "FMA:13415",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_subscapularis"
+  ]
+ },
+ {
+  "name": "right_subscapularis",
+  "label": "Right subscapularis",
+  "id": "FMA:13414",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_subscapularis"
+  ]
+ },
+ {
+  "name": "left_supinator",
+  "label": "Left supinator",
+  "id": "FMA:38514",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_supinator"
+  ]
+ },
+ {
+  "name": "right_supinator",
+  "label": "Right supinator",
+  "id": "FMA:38513",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_supinator"
+  ]
+ },
+ {
+  "name": "left_supraspinatus",
+  "label": "Left supraspinatus",
+  "id": "FMA:32545",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_supraspinatus"
+  ]
+ },
+ {
+  "name": "right_supraspinatus",
+  "label": "Right supraspinatus",
+  "id": "FMA:32544",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_supraspinatus"
+  ]
+ },
+ {
+  "name": "left_teres_major",
+  "label": "Left teres major",
+  "id": "FMA:32552",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_teres_major"
+  ]
+ },
+ {
+  "name": "right_teres_major",
+  "label": "Right teres major",
+  "id": "FMA:32551",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_teres_major"
+  ]
+ },
+ {
+  "name": "left_teres_minor",
+  "label": "Left teres minor",
+  "id": "FMA:32554",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_teres_minor"
+  ]
+ },
+ {
+  "name": "right_teres_minor",
+  "label": "Right teres minor",
+  "id": "FMA:32553",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_teres_minor"
+  ]
+ },
+ {
+  "name": "set_of_dorsal_interossei_of_left_hand",
+  "label": "Set of dorsal interossei of left hand",
+  "id": "FMA:42405",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "set_of_dorsal_interossei_of_left_hand"
+  ]
+ },
+ {
+  "name": "set_of_dorsal_interossei_of_right_hand",
+  "label": "Set of dorsal interossei of right hand",
+  "id": "FMA:42404",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "set_of_dorsal_interossei_of_right_hand"
+  ]
+ },
+ {
+  "name": "set_of_lumbricals_of_left_hand",
+  "label": "Set of lumbricals of left hand",
+  "id": "FMA:42399",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "set_of_lumbricals_of_left_hand"
+  ]
+ },
+ {
+  "name": "set_of_lumbricals_of_right_hand",
+  "label": "Set of lumbricals of right hand",
+  "id": "FMA:42398",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "set_of_lumbricals_of_right_hand"
+  ]
+ },
+ {
+  "name": "set_of_palmar_interossei_of_left_hand",
+  "label": "Set of palmar interossei of left hand",
+  "id": "FMA:42403",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "set_of_palmar_interossei_of_left_hand"
+  ]
+ },
+ {
+  "name": "set_of_palmar_interossei_of_right_hand",
+  "label": "Set of palmar interossei of right hand",
+  "id": "FMA:42402",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "set_of_palmar_interossei_of_right_hand"
+  ]
+ },
+ {
+  "name": "short_head_of_left_biceps_brachii",
+  "label": "Short head of left biceps brachii",
+  "id": "FMA:37685",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "short_head_of_left_biceps_brachii"
+  ]
+ },
+ {
+  "name": "short_head_of_right_biceps_brachii",
+  "label": "Short head of right biceps brachii",
+  "id": "FMA:37684",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "short_head_of_right_biceps_brachii"
+  ]
+ },
+ {
+  "name": "spinal_part_of_left_deltoid",
+  "label": "Spinal part of left deltoid",
+  "id": "FMA:34685",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "spinal_part_of_left_deltoid"
+  ]
+ },
+ {
+  "name": "spinal_part_of_right_deltoid",
+  "label": "Spinal part of right deltoid",
+  "id": "FMA:34684",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "spinal_part_of_right_deltoid"
+  ]
+ },
+ {
+  "name": "superficial_head_of_left_flexor_pollicis_brevis",
+  "label": "Superficial head of left flexor pollicis brevis",
+  "id": "FMA:65199",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "superficial_head_of_left_flexor_pollicis_brevis"
+  ]
+ },
+ {
+  "name": "superficial_head_of_right_flexor_pollicis_brevis",
+  "label": "Superficial head of right flexor pollicis brevis",
+  "id": "FMA:65198",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "superficial_head_of_right_flexor_pollicis_brevis"
+  ]
+ },
+ {
+  "name": "transverse_head_of_left_adductor_pollicis",
+  "label": "Transverse head of left adductor pollicis",
+  "id": "FMA:46124",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "transverse_head_of_left_adductor_pollicis"
+  ]
+ },
+ {
+  "name": "transverse_head_of_right_adductor_pollicis",
+  "label": "Transverse head of right adductor pollicis",
+  "id": "FMA:46123",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "transverse_head_of_right_adductor_pollicis"
+  ]
+ },
+ {
+  "name": "ulnar_head_of_left_pronator_teres",
+  "label": "Ulnar head of left pronator teres",
+  "id": "FMA:38563",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "ulnar_head_of_left_pronator_teres"
+  ]
+ },
+ {
+  "name": "ulnar_head_of_right_pronator_teres",
+  "label": "Ulnar head of right pronator teres",
+  "id": "FMA:38562",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "ulnar_head_of_right_pronator_teres"
+  ]
+ },
+ {
+  "name": "left_extensor_carpi_ulnaris",
+  "label": "Left extensor carpi ulnaris",
+  "id": "FMA:38508",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "left_extensor_carpi_ulnaris"
+  ]
+ },
+ {
+  "name": "right_extensor_carpi_ulnaris",
+  "label": "Right extensor carpi ulnaris",
+  "id": "FMA:38507",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "right_extensor_carpi_ulnaris"
+  ]
+ },
+ {
+  "name": "ulnar_head_of_left_flexor_carpi_ulnaris",
+  "label": "Ulnar head of left flexor carpi ulnaris",
+  "id": "FMA:38620",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "muscular",
+   "ulnar_head_of_left_flexor_carpi_ulnaris"
+  ]
+ },
+ {
+  "name": "ulnar_head_of_right_flexor_carpi_ulnaris",
+  "label": "Ulnar head of right flexor carpi ulnaris",
+  "id": "FMA:38619",
+  "system": "muscular",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "muscular",
+   "ulnar_head_of_right_flexor_carpi_ulnaris"
+  ]
+ },
+ {
+  "name": "left_axillary_artery",
+  "label": "Left axillary artery",
+  "id": "FMA:22656",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_axillary_artery"
+  ]
+ },
+ {
+  "name": "left_axillary_vein",
+  "label": "Left axillary vein",
+  "id": "FMA:13331",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_axillary_vein"
+  ]
+ },
+ {
+  "name": "left_basilic_vein",
+  "label": "Left basilic vein",
+  "id": "FMA:22910",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_basilic_vein"
+  ]
+ },
+ {
+  "name": "left_brachial_artery",
+  "label": "Left brachial artery",
+  "id": "FMA:22692",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_brachial_artery"
+  ]
+ },
+ {
+  "name": "left_cephalic_vein",
+  "label": "Left cephalic vein",
+  "id": "FMA:13326",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_cephalic_vein"
+  ]
+ },
+ {
+  "name": "left_deep_brachial_artery",
+  "label": "Left deep brachial artery",
+  "id": "FMA:22697",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_deep_brachial_artery"
+  ]
+ },
+ {
+  "name": "left_median_cubital_vein",
+  "label": "Left median cubital vein",
+  "id": "FMA:22965",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_median_cubital_vein"
+  ]
+ },
+ {
+  "name": "trunk_of_left_radial_artery",
+  "label": "Trunk of left radial artery",
+  "id": "FMA:66626",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "trunk_of_left_radial_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_right_radial_artery",
+  "label": "Trunk of right radial artery",
+  "id": "",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "trunk_of_right_radial_artery"
+  ]
+ },
+ {
+  "name": "left_radial_vein",
+  "label": "Left radial vein",
+  "id": "FMA:22949",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_radial_vein"
+  ]
+ },
+ {
+  "name": "trunk_of_left_ulnar_artery",
+  "label": "Trunk of left ulnar artery",
+  "id": "FMA:66624",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "trunk_of_left_ulnar_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_right_ulnar_artery",
+  "label": "Trunk of right ulnar artery",
+  "id": "",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "trunk_of_right_ulnar_artery"
+  ]
+ },
+ {
+  "name": "left_ulnar_vein",
+  "label": "Left ulnar vein",
+  "id": "FMA:22952",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_ulnar_vein"
+  ]
+ },
+ {
+  "name": "right_axillary_artery",
+  "label": "Right axillary artery",
+  "id": "FMA:22655",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_axillary_artery"
+  ]
+ },
+ {
+  "name": "right_axillary_vein",
+  "label": "Right axillary vein",
+  "id": "FMA:13330",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_axillary_vein"
+  ]
+ },
+ {
+  "name": "right_basilic_vein",
+  "label": "Right basilic vein",
+  "id": "FMA:22909",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_basilic_vein"
+  ]
+ },
+ {
+  "name": "right_brachial_artery",
+  "label": "Right brachial artery",
+  "id": "FMA:22691",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_brachial_artery"
+  ]
+ },
+ {
+  "name": "right_cephalic_vein",
+  "label": "Right cephalic vein",
+  "id": "FMA:13325",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_cephalic_vein"
+  ]
+ },
+ {
+  "name": "right_brachial_artery",
+  "label": "Right brachial artery",
+  "id": "FMA:22691",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_brachial_artery"
+  ]
+ },
+ {
+  "name": "right_deep_brachial_artery",
+  "label": "Right deep brachial artery",
+  "id": "FMA:22696",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_deep_brachial_artery"
+  ]
+ },
+ {
+  "name": "right_median_cubital_vein",
+  "label": "Right median cubital vein",
+  "id": "FMA:22964",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_median_cubital_vein"
+  ]
+ },
+ {
+  "name": "right_brachial_artery",
+  "label": "Right brachial artery",
+  "id": "FMA:22691",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_brachial_artery"
+  ]
+ },
+ {
+  "name": "right_radial_vein",
+  "label": "Right radial vein",
+  "id": "FMA:22948",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_radial_vein"
+  ]
+ },
+ {
+  "name": "right_brachial_artery",
+  "label": "Right brachial artery",
+  "id": "FMA:22691",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_brachial_artery"
+  ]
+ },
+ {
+  "name": "right_ulnar_vein",
+  "label": "Right ulnar vein",
+  "id": "FMA:22951",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_ulnar_vein"
+  ]
+ },
+ {
+  "name": "left_medial_brachial_vein",
+  "label": "Left medial brachial vein",
+  "id": "FMA:22936",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_medial_brachial_vein"
+  ]
+ },
+ {
+  "name": "right_medial_brachial_vein",
+  "label": "Right medial brachial vein",
+  "id": "FMA:22935",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_medial_brachial_vein"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_index_finger",
+  "label": "Distal phalanx of left index finger",
+  "id": "FMA:23953",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_left_index_finger"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_little_finger",
+  "label": "Distal phalanx of left little finger",
+  "id": "FMA:23959",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_left_little_finger"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_middle_finger",
+  "label": "Distal phalanx of left middle finger",
+  "id": "FMA:23955",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_left_middle_finger"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_ring_finger",
+  "label": "Distal phalanx of left ring finger",
+  "id": "FMA:23957",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_left_ring_finger"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_left_thumb",
+  "label": "Distal phalanx of left thumb",
+  "id": "FMA:23951",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_left_thumb"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_index_finger",
+  "label": "Distal phalanx of right index finger",
+  "id": "FMA:24460",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_right_index_finger"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_little_finger",
+  "label": "Distal phalanx of right little finger",
+  "id": "FMA:24463",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_right_little_finger"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_middle_finger",
+  "label": "Distal phalanx of right middle finger",
+  "id": "FMA:24461",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_right_middle_finger"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_ring_finger",
+  "label": "Distal phalanx of right ring finger",
+  "id": "FMA:24462",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_right_ring_finger"
+  ]
+ },
+ {
+  "name": "distal_phalanx_of_right_thumb",
+  "label": "Distal phalanx of right thumb",
+  "id": "FMA:24459",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "distal_phalanx_of_right_thumb"
+  ]
+ },
+ {
+  "name": "left_clavicle",
+  "label": "Left clavicle",
+  "id": "FMA:13323",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_clavicle"
+  ]
+ },
+ {
+  "name": "left_first_metacarpal_bone",
+  "label": "Left first metacarpal bone",
+  "id": "FMA:24465",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_first_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "left_second_metacarpal_bone",
+  "label": "Left second metacarpal bone",
+  "id": "FMA:24467",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_second_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "left_third_metacarpal_bone",
+  "label": "Left third metacarpal bone",
+  "id": "FMA:24469",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_third_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "left_fourth_metacarpal_bone",
+  "label": "Left fourth metacarpal bone",
+  "id": "FMA:24471",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_fourth_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "left_fifth_metacarpal_bone",
+  "label": "Left fifth metacarpal bone",
+  "id": "FMA:24473",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_fifth_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "left_capitate",
+  "label": "Left capitate",
+  "id": "FMA:24447",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_capitate"
+  ]
+ },
+ {
+  "name": "left_hamate",
+  "label": "Left hamate",
+  "id": "FMA:24449",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_hamate"
+  ]
+ },
+ {
+  "name": "left_humerus",
+  "label": "Left humerus",
+  "id": "FMA:23131",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_humerus"
+  ]
+ },
+ {
+  "name": "left_lunate",
+  "label": "Left lunate",
+  "id": "FMA:24438",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_lunate"
+  ]
+ },
+ {
+  "name": "left_pisiform",
+  "label": "Left pisiform",
+  "id": "FMA:24442",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_pisiform"
+  ]
+ },
+ {
+  "name": "left_radius",
+  "label": "Left radius",
+  "id": "FMA:23465",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_radius"
+  ]
+ },
+ {
+  "name": "left_scaphoid",
+  "label": "Left scaphoid",
+  "id": "FMA:24436",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_scaphoid"
+  ]
+ },
+ {
+  "name": "left_scapula",
+  "label": "Left scapula",
+  "id": "FMA:13396",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_scapula"
+  ]
+ },
+ {
+  "name": "left_trapezium",
+  "label": "Left trapezium",
+  "id": "FMA:24444",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_trapezium"
+  ]
+ },
+ {
+  "name": "left_trapezoid",
+  "label": "Left trapezoid",
+  "id": "FMA:24445",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_trapezoid"
+  ]
+ },
+ {
+  "name": "left_triquetral",
+  "label": "Left triquetral",
+  "id": "FMA:24440",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_triquetral"
+  ]
+ },
+ {
+  "name": "left_ulna",
+  "label": "Left ulna",
+  "id": "FMA:23468",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "left_ulna"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_left_ring_finger",
+  "label": "Middle phalanx of left ring finger",
+  "id": "FMA:23942",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "middle_phalanx_of_left_ring_finger"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_right_ring_finger",
+  "label": "Middle phalanx of right ring finger",
+  "id": "FMA:24457",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "middle_phalanx_of_right_ring_finger"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_left_index_finger",
+  "label": "Middle phalanx of left index finger",
+  "id": "FMA:23938",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "middle_phalanx_of_left_index_finger"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_left_little_finger",
+  "label": "Middle phalanx of left little finger",
+  "id": "FMA:23944",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "middle_phalanx_of_left_little_finger"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_left_middle_finger",
+  "label": "Middle phalanx of left middle finger",
+  "id": "FMA:23940",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "middle_phalanx_of_left_middle_finger"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_right_index_finger",
+  "label": "Middle phalanx of right index finger",
+  "id": "FMA:24455",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "middle_phalanx_of_right_index_finger"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_right_little_finger",
+  "label": "Middle phalanx of right little finger",
+  "id": "FMA:24458",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "middle_phalanx_of_right_little_finger"
+  ]
+ },
+ {
+  "name": "middle_phalanx_of_right_middle_finger",
+  "label": "Middle phalanx of right middle finger",
+  "id": "FMA:24456",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "middle_phalanx_of_right_middle_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_index_finger",
+  "label": "Proximal phalanx of left index finger",
+  "id": "FMA:71915",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_left_index_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_little_finger",
+  "label": "Proximal phalanx of left little finger",
+  "id": "FMA:66791",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_left_little_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_middle_finger",
+  "label": "Proximal phalanx of left middle finger",
+  "id": "FMA:71908",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_left_middle_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_ring_finger",
+  "label": "Proximal phalanx of left ring finger",
+  "id": "FMA:71916",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_left_ring_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_left_thumb",
+  "label": "Proximal phalanx of left thumb",
+  "id": "FMA:65470",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_left_thumb"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_index_finger",
+  "label": "Proximal phalanx of right index finger",
+  "id": "FMA:24451",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_right_index_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_little_finger",
+  "label": "Proximal phalanx of right little finger",
+  "id": "FMA:24454",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_right_little_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_middle_finger",
+  "label": "Proximal phalanx of right middle finger",
+  "id": "FMA:24452",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_right_middle_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_ring_finger",
+  "label": "Proximal phalanx of right ring finger",
+  "id": "FMA:24453",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_right_ring_finger"
+  ]
+ },
+ {
+  "name": "proximal_phalanx_of_right_thumb",
+  "label": "Proximal phalanx of right thumb",
+  "id": "FMA:24450",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "proximal_phalanx_of_right_thumb"
+  ]
+ },
+ {
+  "name": "right_radius",
+  "label": "Right radius",
+  "id": "FMA:23464",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_radius"
+  ]
+ },
+ {
+  "name": "right_first_metacarpal_bone",
+  "label": "Right first metacarpal bone",
+  "id": "FMA:24464",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_first_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "right_second_metacarpal_bone",
+  "label": "Right second metacarpal bone",
+  "id": "FMA:24466",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_second_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "right_third_metacarpal_bone",
+  "label": "Right third metacarpal bone",
+  "id": "FMA:24468",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_third_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "right_fourth_metacarpal_bone",
+  "label": "Right fourth metacarpal bone",
+  "id": "FMA:24470",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_fourth_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "right_fifth_metacarpal_bone",
+  "label": "Right fifth metacarpal bone",
+  "id": "FMA:24472",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_fifth_metacarpal_bone"
+  ]
+ },
+ {
+  "name": "right_capitate",
+  "label": "Right capitate",
+  "id": "FMA:24446",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_capitate"
+  ]
+ },
+ {
+  "name": "right_clavicle",
+  "label": "Right clavicle",
+  "id": "FMA:13322",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_clavicle"
+  ]
+ },
+ {
+  "name": "right_hamate",
+  "label": "Right hamate",
+  "id": "FMA:24448",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_hamate"
+  ]
+ },
+ {
+  "name": "right_humerus",
+  "label": "Right humerus",
+  "id": "FMA:23130",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_humerus"
+  ]
+ },
+ {
+  "name": "right_lunate",
+  "label": "Right lunate",
+  "id": "FMA:24437",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_lunate"
+  ]
+ },
+ {
+  "name": "right_pisiform",
+  "label": "Right pisiform",
+  "id": "FMA:24441",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_pisiform"
+  ]
+ },
+ {
+  "name": "right_scaphoid",
+  "label": "Right scaphoid",
+  "id": "FMA:24435",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_scaphoid"
+  ]
+ },
+ {
+  "name": "right_scapula",
+  "label": "Right scapula",
+  "id": "FMA:13395",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_scapula"
+  ]
+ },
+ {
+  "name": "right_trapezium",
+  "label": "Right trapezium",
+  "id": "FMA:24443",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_trapezium"
+  ]
+ },
+ {
+  "name": "right_trapezoid",
+  "label": "Right trapezoid",
+  "id": "FMA:23725",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_trapezoid"
+  ]
+ },
+ {
+  "name": "right_triquetral",
+  "label": "Right triquetral",
+  "id": "FMA:24439",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_triquetral"
+  ]
+ },
+ {
+  "name": "right_ulna",
+  "label": "Right ulna",
+  "id": "FMA:23467",
+  "system": "skeletal",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "skeletal",
+   "right_ulna"
+  ]
+ },
+ {
+  "name": "trunk_of_left_subclavian_artery",
+  "label": "Trunk of left subclavian artery",
+  "id": "FMA:69319",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "trunk_of_left_subclavian_artery"
+  ]
+ },
+ {
+  "name": "left_subclavian_vein",
+  "label": "Left subclavian vein",
+  "id": "FMA:4763",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "circulatory",
+   "left_subclavian_vein"
+  ]
+ },
+ {
+  "name": "trunk_of_right_subclavian_artery",
+  "label": "Trunk of right subclavian artery",
+  "id": "FMA:69318",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "trunk_of_right_subclavian_artery"
+  ]
+ },
+ {
+  "name": "right_subclavian_vein",
+  "label": "Right subclavian vein",
+  "id": "FMA:4755",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "right_subclavian_vein"
+  ]
+ },
+ {
+  "name": "left_axillary_nerve",
+  "label": "Left axillary nerve",
+  "id": "FMA:37074",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_axillary_nerve"
+  ]
+ },
+ {
+  "name": "right_axillary_nerve",
+  "label": "Right axillary nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_axillary_nerve"
+  ]
+ },
+ {
+  "name": "left_radial_nerve",
+  "label": "Left radial nerve",
+  "id": "FMA:37071",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_radial_nerve"
+  ]
+ },
+ {
+  "name": "right_radial_nerve",
+  "label": "Right radial nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_radial_nerve"
+  ]
+ },
+ {
+  "name": "left_median_nerve",
+  "label": "Left median nerve",
+  "id": "FMA:37068",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_median_nerve"
+  ]
+ },
+ {
+  "name": "right_median_nerve",
+  "label": "Right median nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_median_nerve"
+  ]
+ },
+ {
+  "name": "left_musculocutaneous_nerve",
+  "label": "Left musculocutaneous nerve",
+  "id": "FMA:37066",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_musculocutaneous_nerve"
+  ]
+ },
+ {
+  "name": "right_musculocutaneous_nerve",
+  "label": "Right musculocutaneous nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_musculocutaneous_nerve"
+  ]
+ },
+ {
+  "name": "left_radial_nerve",
+  "label": "Left radial nerve",
+  "id": "FMA:37071",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_radial_nerve"
+  ]
+ },
+ {
+  "name": "right_radial_nerve",
+  "label": "Right radial nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_radial_nerve"
+  ]
+ },
+ {
+  "name": "left_axillary_nerve",
+  "label": "Left axillary nerve",
+  "id": "FMA:37074",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_axillary_nerve"
+  ]
+ },
+ {
+  "name": "right_axillary_nerve",
+  "label": "Right axillary nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_axillary_nerve"
+  ]
+ },
+ {
+  "name": "left_ulnar_nerve",
+  "label": "Left ulnar nerve",
+  "id": "FMA:37321",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "left_ulnar_nerve"
+  ]
+ },
+ {
+  "name": "right_ulnar_nerve",
+  "label": "Right ulnar nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "right_ulnar_nerve"
+  ]
+ },
+ {
+  "name": "first_dorsal_digital_branch_of_radial_nerve",
+  "label": "First dorsal digital branch of radial nerve",
+  "id": "FMA:44977",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "first_dorsal_digital_branch_of_radial_nerve"
+  ]
+ },
+ {
+  "name": "first_dorsal_digital_branch_of_radial_nerve",
+  "label": "First dorsal digital branch of radial nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "first_dorsal_digital_branch_of_radial_nerve"
+  ]
+ },
+ {
+  "name": "first_dorsal_digital_branch_of_left_radial_nerve",
+  "label": "First dorsal digital branch of left radial nerve",
+  "id": "FMA:44979",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "left_upper_limb",
+   "nervous",
+   "first_dorsal_digital_branch_of_left_radial_nerve"
+  ]
+ },
+ {
+  "name": "first_dorsal_digital_branch_of_right_radial_nerve",
+  "label": "First dorsal digital branch of right radial nerve",
+  "id": "",
+  "system": "nervous",
+  "external": true,
+  "arm": true,
+  "mirror": true,
+  "path": [
+   "right_upper_limb",
+   "nervous",
+   "first_dorsal_digital_branch_of_right_radial_nerve"
+  ]
+ },
+ {
+  "name": "trunk_proper_of_right_subclavian_artery",
+  "label": "Trunk proper of right subclavian artery",
+  "id": "FMA:82595",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "trunk_proper_of_right_subclavian_artery"
+  ]
+ },
+ {
+  "name": "trunk_of_right_subclavian_vein",
+  "label": "Trunk of right subclavian vein",
+  "id": "FMA:66650",
+  "system": "circulatory",
+  "external": true,
+  "arm": true,
+  "mirror": false,
+  "path": [
+   "right_upper_limb",
+   "circulatory",
+   "trunk_of_right_subclavian_vein"
+  ]
+ }
+]

@@ -1,6 +1,8 @@
+import { inspect, specimen } from "./microscopy.js";
+import { mapPoint } from "./navigation.js";
 import "./style.css";
 import { body, colors, title, family } from "./body.js";
-import { profiles, thyroidInfo, follicle } from "./content.js";
+import { profiles, thyroidInfo } from "./content.js";
 import {
   createIcons,
   Fingerprint,
@@ -24,7 +26,7 @@ import {
   Focus,
   Box,
 } from "lucide";
-import { Mesh, SphereGeometry, MeshBasicMaterial, Vector3 } from "three";
+import { Box3, Mesh, SphereGeometry, MeshBasicMaterial, Vector3 } from "three";
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 const icons = () =>
@@ -152,8 +154,10 @@ function focus() {
   moving = true;
   for (const v of visible()) {
     const list = v.meshes.filter(match);
+    v.focused = false;
     if (list.length) {
       v.frame(list);
+      v.focusCenter = v.controls.target.clone();
       list.forEach((m) => v.detail(m));
     } else
       hint(
@@ -161,6 +165,16 @@ function focus() {
           (v.sex === "m" ? "male" : "female") +
           " set.",
       );
+  }
+  if (linked && mode === "both" && views.every((v) => v.focused)) {
+    const distance = Math.max(
+      ...views.map((v) => v.cam.position.distanceTo(v.controls.target)),
+    );
+    for (const v of views) {
+      v.cam.position.copy(v.controls.target);
+      v.cam.position.z += distance;
+      v.controls.update();
+    }
   }
   moving = false;
   draw();
@@ -181,8 +195,8 @@ function download(url, name) {
   a.download = name;
   a.click();
 }
-function microscope() {
-  follicle(article);
+function microscope(d = selected) {
+  inspect(article, specimen(d));
   dialog.showModal();
 }
 function comparison() {
@@ -220,8 +234,9 @@ function panel() {
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
- <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${thy ? "Illustrative · approximate geometry" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
- ${thy ? '<button id="micro">View follicular cells</button><button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
+ <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.external ? "BodyParts3D · approximate placement" + (group && d.arm ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
+ ${specimen(d) && !(group && d.arm) ? '<button class="primary" id="micro">Microscopy · ' + specimen(d)[1] + "</button>" : ""}
+ ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
  ${profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
  <hr><details><summary>Notes & report</summary><textarea placeholder="Local notes..." rows="4"></textarea><button id="export">Export text report</button></details>`;
   icons();
@@ -256,8 +271,8 @@ function panel() {
     isolated ? focus() : home();
   };
   if ($("#parent")) $("#parent").onclick = () => choose(d, true, true);
+  if ($("#micro")) $("#micro").onclick = () => microscope();
   if (thy) {
-    $("#micro").onclick = microscope;
     $("#goiter").onclick = () => {
       enlarged = !enlarged;
       panel();
@@ -274,7 +289,11 @@ function panel() {
         [
           [
             name,
-            thy ? "Illustrative thyroid" : "HRA v1.10",
+            d.external
+              ? "BodyParts3D · approximate placement"
+              : thy
+                ? "Illustrative thyroid"
+                : "HRA v1.10",
             group ? "" : d.id,
             ...(profile?.slice(0, 3) || []),
             notes.value,
@@ -315,7 +334,14 @@ function search() {
   const input = $("#search input"),
     hits = $("#hits");
   input.oninput = () => {
-    const q = input.value.trim().toLowerCase();
+    const q = input.value
+      .trim()
+      .toLowerCase()
+      .replace(/^testicles?$/, "testes")
+      .replace(
+        /^((left|right) )?arm$/,
+        (_, side) => (side || "") + "upper limb",
+      );
     hits.replaceChildren();
     if (!q) return;
     const entries = new Map();
@@ -364,11 +390,41 @@ function sync(source) {
   if (!linked || moving || mode !== "both") return;
   moving = true;
   const target = views.find((v) => v !== source);
-  const dy = target.floor - source.floor;
-  target.controls.target.copy(source.controls.target);
-  target.controls.target.y += dy;
-  target.cam.position.copy(source.cam.position);
-  target.cam.position.y += dy;
+  const offset = source.cam.position.clone().sub(source.controls.target);
+  if (
+    source.focused &&
+    target.focused &&
+    source.focusCenter &&
+    target.focusCenter
+  ) {
+    target.controls.target
+      .copy(source.controls.target)
+      .sub(source.focusCenter)
+      .add(target.focusCenter);
+  } else if (source.pair) {
+    const { index, point } = source.pair;
+    const bounds = (v) => new Box3().setFromObject(v.arms[index]);
+    const local = bounds(source).getParameter(point, new Vector3());
+    const partner = bounds(target);
+    const mapped = partner.min.clone();
+    mapped.add(partner.getSize(new Vector3()).multiply(local));
+    const weight = Math.min(
+      1,
+      source.controls.target.distanceTo(source.anchors[2]) /
+        Math.max(0.0001, point.distanceTo(source.anchors[2])),
+    );
+    target.controls.target
+      .copy(source.controls.target)
+      .addScaledVector(mapped.sub(point), weight);
+    target.focused = false;
+  } else {
+    target.focused = false;
+    target.controls.target.copy(
+      mapPoint(source.controls.target, source.anchors, target.anchors),
+    );
+  }
+  target.nav.reset();
+  target.cam.position.copy(target.controls.target).add(offset);
   target.controls.update();
   moving = false;
 }
@@ -469,8 +525,7 @@ function bind() {
   for (const id of ["plus", "minus"])
     $("#" + id).onclick = () => {
       const v = views.find((v) => v.sex === active);
-      v.cam.position.lerp(v.controls.target, id === "plus" ? 0.25 : -0.33);
-      v.controls.update();
+      v.nav.zoom(id === "plus" ? 0.75 : 1 / 0.75);
     };
   $("#photo").onclick = () => {
     const c = document.createElement("canvas"),
@@ -488,6 +543,12 @@ function bind() {
     ctx.fillStyle = "white";
     ctx.font = "12px sans-serif";
     ctx.fillText(
+      "BodyParts3D · DBCLS · adapted · CC BY-SA 2.1 JP",
+      6,
+      c.height - 39,
+      c.width - 12,
+    );
+    ctx.fillText(
       "Adapted from HRA v1.10 · Browne & Schlehlein · CC BY 4.0",
       6,
       c.height - 24,
@@ -502,7 +563,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.1</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.2</h2><p>Abdominal adipose surfaces start hidden to expose the bowel. Restore reveals them. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to request fine geometry. For an illustrative cell view, search for Thyroid gland and zoom in after focusing.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Upper limbs, testes and epididymides adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both arm sets use the same male source. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#play").onclick = () => {
@@ -553,17 +614,33 @@ async function start() {
     draw,
     select,
     error: hint,
-    zoom: (s) => {
+    detail: (view, surface) => {
+      view.detail(surface);
+      if (linked && mode === "both") {
+        const other = views.find((v) => v !== view);
+        const d = surface.userData;
+        const partner =
+          other.meshes.find((m) => m.userData.name === d.name) ||
+          other.meshes.find((m) => family(m.userData) === family(d));
+        if (partner) other.detail(partner);
+      }
+    },
+    zoom: (s, surface) => {
       const v = views.find((v) => v.sex === s);
+      const d = v.focused ? selected : surface?.userData;
+      const at = v.cam.position.distanceTo(v.controls.target);
+      const limit =
+        v.focused &&
+        ["heart", "lungs", "liver", "Allen_brain"].includes(family(d))
+          ? 0.135
+          : 0.055;
       if (
-        selected.name === "thyroid_gland" &&
         !dialog.open &&
-        v.cam.position.distanceTo(v.controls.target) < 0.055 &&
-        v.controls.target.distanceTo(
-          v.meshes.at(-1).geometry.boundingSphere.center,
-        ) < 0.04
+        specimen(d) &&
+        !(v.focused && group && d.arm) &&
+        at < limit
       )
-        microscope();
+        microscope(d);
     },
   };
   views = await Promise.all(["f", "m"].map((s) => body(s, events)));

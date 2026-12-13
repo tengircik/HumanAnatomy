@@ -512,3 +512,20 @@ th {
   padding: 5px;
   border-bottom: 1px solid var(--line);
 }
+dialog:has(#closer) {
+  width: min(960px, 94vw);
+  max-width: 94vw;
+}
+dialog:has(#closer) canvas {
+  display: block;
+  width: min(100%, 85vh);
+  margin: 0 auto 12px;
+  touch-action: none;
+  cursor: grab;
+}
+dialog .actions {
+  align-items: center;
+}
+dialog .actions button {
+  background: var(--bar);
+}

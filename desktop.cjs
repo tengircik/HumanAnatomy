@@ -12,7 +12,7 @@ app.whenReady().then(() => {
     const url = new URL(request.url);
     if (
       url.host !== "local" ||
-      !/^\/(index\.html|assets\/[\w.-]+|[fm](?:-[a-z_]+\.bin|\.json))$/.test(
+      !/^\/(index\.html|slides\/\d+\.(?:jpg|png)|assets\/[\w.-]+|[fm](?:-[a-z_]+\.bin|\.json))$/.test(
         url.pathname,
       )
     )
@@ -38,7 +38,7 @@ app.whenReady().then(() => {
   win.webContents.on("will-navigate", (event) => event.preventDefault());
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (
-      /^https:\/\/(openstax.org|www.ncbi.nlm.nih.gov|doi.org|creativecommons.org)\//.test(
+      /^https:\/\/(commons\.wikimedia\.org|openstax.org|www.ncbi.nlm.nih.gov|doi.org|creativecommons.org)\//.test(
         url,
       )
     )

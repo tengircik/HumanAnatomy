@@ -1,4 +1,24 @@
+const limb = [
+  "Membrum superius",
+  "The shoulder positions the upper limb. The elbow supports flexion and extension, the radius rotates around the ulna during pronation and supination, and the hand supports grasp and fine movement.",
+  "Pectoral girdle, arm, forearm, wrist and hand.",
+  "8-2-bones-of-the-upper-limb",
+];
 export const profiles = {
+  left_upper_limb: limb,
+  right_upper_limb: limb,
+  testes: [
+    "Testes",
+    "Seminiferous tubules support sperm production. Leydig cells in the interstitial tissue secrete testosterone.",
+    "Paired gonads located within the scrotum.",
+    "27-1-anatomy-and-physiology-of-the-male-reproductive-system",
+  ],
+  epididymides: [
+    "Epididymides",
+    "The epididymal duct supports sperm maturation, storage and transport.",
+    "Along the posterior aspect of each testis.",
+    "27-1-anatomy-and-physiology-of-the-male-reproductive-system",
+  ],
   heart: [
     "Cor",
     "The heart pumps blood through pulmonary and systemic circuits. The right ventricle sends blood to the lungs. The left ventricle ejects blood into the aorta.",

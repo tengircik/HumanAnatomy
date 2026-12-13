@@ -4,19 +4,26 @@ import { gunzipSync } from "node:zlib";
 for (const sex of ["f", "m"])
   test(sex + " mesh integrity", () => {
     const data = JSON.parse(readFileSync("public/" + sex + ".json"));
+    const arms = JSON.parse(readFileSync("src/arms.json"));
+    expect(arms.filter((d) => d.system === "skeletal")).toHaveLength(64);
     expect(data.length).toBe(sex === "f" ? 948 : 918);
-    for (const layer of new Set(["overview", ...data.map((d) => d.system)])) {
+    for (const layer of new Set([
+      "arms",
+      "overview",
+      ...data.map((d) => d.system),
+    ])) {
       const buf = gunzipSync(
         readFileSync("public/" + sex + "-" + layer + ".bin"),
       );
       let pos = 0;
-      for (const d of data.filter(
-        (d) => layer === "overview" || d.system === layer,
-      )) {
+      for (const d of layer === "arms"
+        ? arms
+        : data.filter((d) => layer === "overview" || d.system === layer)) {
         const vertices = buf.readUInt32LE(pos),
           faces = buf.readUInt32LE(pos + 4);
         pos += 8;
-        if (!vertices || !faces || !(d.metrics.area > 0)) throw Error(d.name);
+        if (!vertices || !faces || (!d.arm && !(d.metrics.area > 0)))
+          throw Error(d.name);
         for (let i = 0; i < vertices * 3; i++, pos += 4)
           if (!(Math.abs(buf.readFloatLE(pos)) < 2)) throw Error(d.name);
         for (let i = 0; i < faces * 3; i++, pos += 4)
@@ -88,4 +95,73 @@ test("search, high detail, thyroid illustration and notes", async ({
   await page.click("#goiter");
   await expect(page.locator("textarea")).toHaveValue("Study note");
   expect(errors).toEqual([]);
+});
+test("linked facial zoom and upper limb anatomy", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (e) => {
+    if (e.type() === "error") errors.push(e.text().slice(0, 400));
+  });
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  const male = page.locator("#m canvas");
+  const b = await male.boundingBox();
+  await page.mouse.move(b.x + b.width * 0.53, b.y + b.height * 0.18);
+  await page.mouse.wheel(0, -2400);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: "test-results/face.png" });
+  await page.click("#home");
+  await page.click('[title="Solo skeletal system"]');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: "test-results/bones.png" });
+  await page.mouse.move(b.x + b.width * 0.713, b.y + b.height * 0.416);
+  await page.mouse.wheel(0, -2500);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "test-results/arms.png" });
+  await page.click("#resetLayers");
+  const search = page.getByRole("searchbox");
+  for (const term of [
+    "left humerus",
+    "right median nerve",
+    "left biceps brachii",
+    "testes",
+  ]) {
+    await search.fill(term);
+    await search.press("Enter");
+    await expect(page.locator("h1")).toContainText(new RegExp(term, "i"));
+  }
+  await page.click("#isolate");
+  await page.click("#micro");
+  await expect(page.locator("dialog output")).toHaveText("1.0×");
+  await page.click("#closer");
+  await expect(page.locator("dialog output")).toHaveText("1.6×");
+  expect(errors).toEqual([]);
+});
+test("microscopy references decode and zoom", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  const search = page.getByRole("searchbox");
+  for (const term of [
+    "heart",
+    "lungs",
+    "liver",
+    "brain",
+    "skin",
+    "kidney",
+    "left biceps brachii",
+    "thyroid gland",
+  ]) {
+    await search.fill(term);
+    await search.press("Enter");
+    await page.locator("#micro").click({ timeout: 5000 });
+    await expect(page.locator("dialog output")).toHaveText("1.0×");
+    if (term === "thyroid gland") {
+      await page.click("#cell");
+      await expect(page.locator("dialog output")).toHaveText("1.0×");
+    }
+    await page.locator("dialog canvas").hover();
+    await page.mouse.wheel(0, -500);
+    await expect(page.locator("dialog output")).not.toHaveText("1.0×");
+    await page.click(".close");
+  }
 });

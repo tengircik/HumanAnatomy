@@ -1,3 +1,7 @@
+import arms from "./arms.json";
+import gonads from "./gonads.json";
+import { tissue } from "./tissue.js";
+import { landmarks, navigation } from "./navigation.js";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -27,6 +31,15 @@ export const title = (s) =>
 export const family = (d) => d.path[0];
 function pigment(d) {
   const name = d.name;
+  if (d.external && !d.arm)
+    return family(d) === "testes" ? "#deb49a" : "#b57b66";
+  if (/teeth|palate/.test(name)) return "#e0c9a8";
+  if (/gingiva|ginviva|mucosa|tongue/.test(name)) return "#b96767";
+  if (/sclera/.test(name)) return "#ddd4c3";
+  if (family(d) === "heart") return "#a73936";
+  if (family(d) === "lungs") return "#c5787c";
+  if (family(d) === "small_intestine") return "#d99079";
+  if (family(d) === "colon") return "#b26b5a";
   if (d.system === "circulatory" && /vein|vena|portal/.test(name))
     return "#4981bf";
   if (family(d) === "mammary_gland") return "#e0a993";
@@ -90,18 +103,23 @@ export async function body(sex, events) {
   el.append(canvas);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   const controls = new OrbitControls(cam, canvas);
-  controls.zoomToCursor = true;
+  controls.zoomToCursor = false;
   controls.zoomSpeed = 1.6;
   controls.minDistance = 0.003;
   controls.maxDistance = 9;
-  const key = new T.DirectionalLight(0xfff1df, 2.1),
-    rim = new T.DirectionalLight(0xa1ceff, 2);
+  const key = new T.DirectionalLight(0xffeee0, 2.65),
+    rim = new T.DirectionalLight(0xb8d5ff, 2.2);
   key.position.set(3, 5, 4);
   rim.position.set(-4, 2, -4);
   cam.add(key, rim);
-  scene.add(cam, new T.HemisphereLight(0xffffff, 0xccd6ff, 1.38));
+  scene.add(cam, new T.HemisphereLight(0xfff2e7, 0xb09394, 0.87));
   const all = await (await fetch("./" + sex + ".json")).json();
-  const geos = await geometry(sex, "overview", all);
+  const [geos, limbs] = await Promise.all([
+    geometry(sex, "overview", all),
+    geometry(sex, "arms", arms),
+  ]);
+  all.push(...arms.map((d) => ({ ...d })));
+  geos.push(...limbs);
   all.push({
     name: "thyroid_gland",
     system: "endocrine",
@@ -110,18 +128,28 @@ export async function body(sex, events) {
     id: "",
   });
   geos.push(thyroid(sex));
+  if (sex === "m")
+    for (const { label, id, vertices, indices } of gonads) {
+      const name = label.toLowerCase().replace(" ", "_");
+      all.push({
+        name,
+        label,
+        id,
+        path: [name.endsWith("testis") ? "testes" : "epididymides", name],
+        system: "reproductive",
+        external: true,
+      });
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+      g.setIndex(indices);
+      g.computeVertexNormals();
+      geos.push(g);
+    }
   const meshes = all.map((d, i) => {
-    d.file = d.system;
+    d.file = d.external ? "bp3d" : d.system;
     if (d.system === "lower_limb") d.system = "skeletal";
     geos[i].computeBoundingSphere();
-    const mesh = new T.Mesh(
-      geos[i],
-      new T.MeshPhongMaterial({
-        side: T.DoubleSide,
-        shininess: 15,
-        specular: 0x252325,
-      }),
-    );
+    const mesh = new T.Mesh(geos[i], tissue(d));
     mesh.userData = d;
     d.sex = sex;
     scene.add(mesh);
@@ -132,7 +160,7 @@ export async function body(sex, events) {
   const loaded = new Set();
   async function detail(m) {
     const file = m.userData.file;
-    if (file === "endocrine" || loaded.has(file)) return;
+    if (file === "bp3d" || file === "endocrine" || loaded.has(file)) return;
     loaded.add(file);
     const list = meshes.filter((m) => m.userData.file === file);
     try {
@@ -171,7 +199,7 @@ export async function body(sex, events) {
       hits[0]
     );
   }
-  let start, timer;
+  let start;
   canvas.addEventListener("pointerdown", (e) => {
     start = e;
     events.active(sex);
@@ -186,17 +214,6 @@ export async function body(sex, events) {
       if (h) events.select(h);
     }
   });
-  canvas.addEventListener("wheel", (e) => {
-    events.active(sex);
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (cam.position.distanceTo(controls.target) < 1.6 && e.deltaY < 0) {
-        const h = pick(e);
-        if (h) detail(h.object);
-        events.zoom(sex);
-      }
-    }, 160);
-  });
   function frame(list) {
     const box = new T.Box3();
     for (const m of list) box.expandByObject(m);
@@ -204,8 +221,11 @@ export async function body(sex, events) {
       size = box.getSize(new V());
     const dist = Math.max(size.y, size.x / cam.aspect, size.z) * 2.22;
     look(c, dist);
+    view.focused = true;
   }
   function look(c, dist) {
+    view.nav.reset();
+    view.focused = false;
     controls.target.copy(c);
     cam.position.copy(c).add(new V(0, 0, dist));
     controls.update();
@@ -250,12 +270,13 @@ export async function body(sex, events) {
             ? colors[d.system]
             : pigment(d),
       );
-      mat.emissive.set(state.selected(m) ? 0x633118 : 0);
+      mat.emissive.set(state.selected(m) ? 0x260907 : 0);
       mat.opacity = m === skin ? state.opacity : 1;
       mat.transparent = mat.opacity < 1;
       mat.depthWrite = !mat.transparent;
       mat.side = mat.transparent ? T.FrontSide : T.DoubleSide;
-      mat.shininess = state.art ? 0 : 20;
+      mat.roughness = state.art ? 0.94 : mat.userData.roughness;
+      mat.userData.strength.value = state.art ? 0 : 1;
     }
     const axis = state.plane - 1;
     renderer.clippingPlanes =
@@ -268,7 +289,9 @@ export async function body(sex, events) {
             ),
           ];
   }
-  return {
+  const view = {
+    arms: meshes.filter((m) => m.userData.arm),
+    anchors: landmarks(meshes, floor),
     sex,
     el,
     meshes,
@@ -285,4 +308,6 @@ export async function body(sex, events) {
     look,
     render: () => renderer.render(scene, cam),
   };
+  view.nav = navigation(view, events, pick);
+  return view;
 }
