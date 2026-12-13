@@ -58,7 +58,10 @@ export function contactLighting(renderer, scene, camera) {
     colorSpace: T.SRGBColorSpace,
   });
   const copy = new T.MeshBasicMaterial({
+    // Keep the preview's alpha channel intact over the CSS viewport grid.
     map: preview.texture,
+    transparent: true,
+    blending: T.NoBlending,
     depthTest: false,
     depthWrite: false,
   });

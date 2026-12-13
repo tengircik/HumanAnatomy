@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 · 2026-12-13
+
+- Preserved the viewport background during dragging and wheel zoom. A browser test checks the alpha channel in both panes during interaction.
+- Refined the exterior face contours, eyelids, lips, brows and stubble. Removed the perineum diagram from the sidebar.
+- Added an optional versioned packaging path so an open desktop build can stay running.
+
 ## 0.5.0 · 2026-12-13
 
 - Added regional hair coverage with adjustable density, facial surface details, illustrative nails and a reversible exterior preset.

@@ -58,24 +58,27 @@ export function hair(geometry, eyes, male) {
             rand() * 6 &&
         y > -74 &&
         w < 86 &&
-        !(w > 66 && y < 9 && z > -94);
+        !(w > 66 && y < 9 && z > -94) &&
+        (y > -48 || (z < -98 && w < 58));
+      const lateral = Math.abs(x - (male ? 5.5 : -1.5));
       const brow =
-        w > 13 &&
-        w < 55 &&
+        lateral > 12 &&
+        lateral < 53 &&
         z > -8 &&
-        Math.abs(y - 17 + 0.012 * (w - 32) ** 2) <
-          (male ? 3.4 : 2.6) * (1 - (0.7 * Math.abs(w - 32)) / 23) + rand();
+        Math.abs(y - (male ? 9 : 12) + 0.013 * (lateral - 33) ** 2) <
+          (male ? 3.5 : 2.5) * (1 - (0.7 * Math.abs(lateral - 30)) / 23) +
+            rand();
       const beard =
         male &&
         z > 0 &&
         w < 70 &&
         y < -28 &&
         y > -132 &&
-        !(w < 26 && Math.abs(y + 73 - 0.005 * w * w) < 9)
+        !(lateral < 27 && Math.abs(y + 78 - 0.004 * lateral * lateral) < 8)
           ? Math.max(
-              1.18 * bell((y + 60 + 0.18 * w) / 6) * bell(w / 24),
-              0.88 * bell((y + 105 - 0.51 * w) / 17) * bell(w / 64),
-              0.43 * bell((w - 53) / 14) * bell((y + 68) / 22),
+              1.35 * bell((y + 65 + 0.13 * lateral) / 5) * bell(lateral / 24),
+              1.12 * bell((y + 108 - 0.43 * lateral) / 17) * bell(lateral / 64),
+              0.62 * bell((lateral - 49) / 14) * bell((y + 72) / 21),
             )
           : 0;
       const pubic =
@@ -114,7 +117,7 @@ export function hair(geometry, eyes, male) {
           : brow
             ? 4
             : beard > 0.01
-              ? 2.65
+              ? 0.96
               : pubic > 0.1
                 ? 13
                 : male
@@ -138,7 +141,17 @@ export function hair(geometry, eyes, male) {
       d.addScaledVector(n, -d.dot(n)).normalize();
       curl.crossVectors(d, n);
       col
-        .set(scalp ? (male ? 0x3b291f : 0x503024) : dark ? 0x56372b : 0x80553c)
+        .set(
+          scalp
+            ? male
+              ? 0x3b291f
+              : 0x503024
+            : beard > 0.01
+              ? 0x48312c
+              : dark
+                ? 0x56372b
+                : 0x80553c,
+        )
         .multiplyScalar(0.64 + rand() * 0.85);
       const segments = dark ? 3 : 2;
       const bucket = buckets[Math.floor(rand() * 150)];

@@ -11,32 +11,6 @@ const repeat = (count, fn) =>
 const nucleus = (x, y, r = 44) =>
   `<g transform="translate(${x} ${y}) scale(${r / 44})"><circle r="44" fill="url(#violet)" stroke="#cc9bd4" stroke-width="3"/><circle cx="9" cy="4" r="12" fill="#3c275e"/>${repeat(36, (i) => `<circle cx="${Math.cos(i * 2.4) * 6 * Math.sqrt(i)}" cy="${Math.sin(i * 2.4) * 6 * Math.sqrt(i)}" r="2" fill="#f1aae7" opacity=".35"/>`)}</g>`;
 const plates = {
-  outlets: [
-    "Perineum · external landmarks",
-    `
- <g fill="#deebf3" font-family="Arial" text-anchor="middle" font-size="18">
- <text x="173" y="41">Anal region · both references</text><text x="487" y="41">Vulva and perineum</text>
- <text x="487" y="75" font-size="14">ANTERIOR</text>
- <text x="487" y="493" font-size="14">POSTERIOR</text></g>
- <g stroke-linejoin="round">
- <path d="M140 110Q83 151 130 203T146 305L148 384Q172 407 194 384L195 305Q255 222 211 177T212 110" fill="#c87d72" stroke="#f7b8a3" stroke-width="5"/>
- <path d="M171 308V386" stroke="#7a3841" stroke-width="13"/>
- <g fill="#eaf4fb" font-family="Arial" font-size="17">
- <text x="17" y="206">Rectum</text><path d="M85 200H154M116 336H173" stroke="#eaf4fb"/>
- <text x="18" y="343">Anal canal</text><text x="148" y="427">Anus</text></g>
- <ellipse cx="485" cy="245" rx="106" ry="148" fill="url(#rose)"/>
- <path d="M485 135 Q391 233 485 358Q579 233 485 135Z" fill="#854856" stroke="#edb3aa" stroke-width="12"/>
- <circle cx="485" cy="150" r="11" fill="#efbbad"/>
- <circle cx="485" cy="208" r="7" fill="#321f33"/>
- <ellipse cx="485" cy="279" rx="19" ry="30" fill="#472336"/>
- <circle cx="485" cy="429" r="17" fill="#452738" stroke="#bc7769" stroke-width="9"/></g>`,
-    [
-      [485, 150, "Clitoral glans"],
-      [485, 208, "Urethral opening"],
-      [485, 279, "Vaginal opening"],
-      [485, 429, "Anus"],
-    ],
-  ],
   follicle: [
     "Hair follicle · anagen",
     `

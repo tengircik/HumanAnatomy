@@ -111,13 +111,24 @@ function tissueShader(shader) {
    float warmth=noise3(flow*.036);
    tint=mix(vec3(.94,.88,.85),vec3(1.07,.99,.97),warmth);
    vec3 head=mm-faceOrigin;
-   float lateral=abs(head.x);
-   float face=smoothstep(-1.,15.,head.z);
-   float lipHeight=head.y+73.-.005*lateral*lateral;
-   float lips=face*(1.-smoothstep(.62,1.15,length(vec2(lateral/27.,lipHeight/7.))));
-   tint*=mix(vec3(1.),vec3(.91,.51,.57),lips);
-
    bool female=faceOrigin.z<60.;
+   // The anterior skin and the iris reference have different midlines.
+   float lateral=abs(head.x-(female?-1.5:5.5));
+   float face=smoothstep(-2.,13.,head.z);
+   float mouthY=head.y+(female?72.:78.)-.0014*lateral*lateral;
+   float lipScale=max(0.,1.-pow(lateral/(female?24.:26.),2.));
+   float bow=exp(-pow(abs(lateral-5.)/4.,2.));
+   float seam=mouthY+.34*bow-.34*exp(-lateral*lateral/8.);
+   float edge=abs(seam)-(seam>0.?4.1+1.25*bow:5.4)*lipScale;
+   float lips=face*(1.-smoothstep(-.7,1.5,edge))*smoothstep(0.,.22,lipScale);
+   tint*=mix(vec3(1.),vec3(.88,.51,.52)+vec3(.12,.11,.09)*smoothstep(-1.,2.,-seam),lips);
+   tint*=1.-.54*lips*(1.-smoothstep(.08,1.26,abs(seam+detail*.29)));
+   tint*=1.-.29*face*exp(-pow(abs(lateral-24.)/2.,2.)-mouthY*mouthY/3.);
+   vec2 ala=vec2(lateral-(female?8.:10.),head.y+(female?48.:55.));
+   float nostril=length(vec2(ala.x*.23,(ala.y-.2*ala.x)*.57));
+   tint*=1.-face*.68*(1.-smoothstep(.28,1.3,nostril));
+   float cheek=exp(-pow(abs(lateral-38.)/19.,2.)-pow(abs(head.y+37.)/17.,2.));
+   tint*=mix(vec3(1.),vec3(1.06,.90,.88),face*cheek);
    vec2 outlet=mm.xz-(female?vec2(-8.,-106.):vec2(1.,-38.));
    if(mm.y< -37.&&mm.y> -88.){
      float ring=length(outlet);
@@ -130,28 +141,38 @@ function tissueShader(shader) {
        tint*=1.-.21*(1.-smoothstep(.05,.42,abs(radius-1.65)));
      }
    }
-   float side=faceOrigin.z>60.?36.:37.;
-   vec2 eye=vec2(lateral-side,head.y+(female?4.5:7.)-.056*(lateral-side));
-   float lidArc=max(0.,1.-pow(abs(eye.x)/14.7,2.));
-   float border=abs(eye.y+.6)-4.55*lidArc;
-   float ocular=smoothstep(-8.,1.,head.z)*(1.-smoothstep(13.,15.,abs(eye.x)));
-   float r=length(eye);
-   vec3 iris=mix(vec3(.038,.019,.011),vec3(.25,.143,.065),noise3(head*2.8));
-   iris*=.42+.58*smoothstep(2.,3.3,r);
-   iris=mix(iris,vec3(.005),1.-smoothstep(2.,2.5,r));
-   iris=mix(iris,vec3(.95),1.-smoothstep(.5,1.,length(eye-vec2(-1.6,2.))));
-   vec3 white=mix(iris,vec3(.72,.64,.57)*(1.-.35*smoothstep(6.,14.,abs(eye.x))),smoothstep(5.1,5.6,r));
-   float lidLine=1.-smoothstep(.15,1.25,abs(border));
-   tint*=1.-ocular*.76*lidLine;
-   float eyelid=1.-smoothstep(.1,1.,abs(eye.y-7.3*lidArc));
-   tint*=1.-.21*ocular*eyelid;
-   if(!female&&head.z>0.&&head.y< -30.&&head.y> -127.){
-    float jaw=exp(-pow(abs(head.y+106.-.48*lateral)/18.,2.));
-    float stache=exp(-pow(abs(head.y+59.+.15*lateral)/6.,2.))*exp(-lateral*lateral/475.);
-    float stubble=max(jaw,stache)*(1.-smoothstep(45.,70.,lateral));
-    tint*=1.-stubble*min(hairAmount,1.)*(.33+fine*.3);
+   float side=female?31.5:33.;
+   vec2 eye=vec2(lateral-side,head.y+(female?8.:11.)-.07*(lateral-side));
+   float arc=max(0.,1.-pow(abs(eye.x)/13.5,2.));
+   float upper=4.52*arc-.48-.044*eye.x;
+   float lower=-4.55*arc-.48+.018*eye.x;
+   float border=max(eye.y-upper,lower-eye.y);
+   float ocular=smoothstep(-9.,1.,head.z)*(1.-smoothstep(12.,14.,abs(eye.x)));
+   vec2 gaze=vec2(head.x-(female?-1.5:5.5)<0.?-eye.x:eye.x,eye.y);
+   float r=length(gaze);
+   float spokes=sin(atan(gaze.y,gaze.x)*43.+detail*2.);
+   vec3 iris=mix(vec3(.026,.011,.006),vec3(.24,.108,.043),.5+detail*.66+.14*spokes);
+   iris*=.52+.48*smoothstep(1.,4.,r);
+   iris*=1.-.74*smoothstep(4.4,5.5,r);
+   iris=mix(iris,vec3(.006),1.-smoothstep(2.1,2.55,r));
+   vec3 white=mix(iris,vec3(.65,.60,.55)*(1.-.56*smoothstep(5.,14.,abs(eye.x))),smoothstep(5.25,5.7,r));
+   white*=.54+.46*smoothstep(0.,3.5,upper-eye.y);
+   white+=vec3(.8)*(1.-smoothstep(.26,.88,length(gaze-vec2(-1.55,1.45))));
+   float lash=1.-smoothstep(.05,1.32,abs(eye.y-upper-.1));
+   float crease=1.-smoothstep(.05,1.18,abs(eye.y-upper-2.8-.85*arc));
+   float rim=1.-smoothstep(.1,1.3,abs(eye.y-lower));
+   float lashTips=smoothstep(.46,.72,noise3(vec3(eye.x*2.-eye.y*.55,0.,0.)))*
+     (1.-smoothstep(.2,2.35,abs(eye.y-upper-1.)))*smoothstep(-9.,6.,eye.x);
+   tint*=1.-ocular*(.70*lash+.16*crease+.25*rim+.18*lashTips);
+   if(!female&&head.z>0.&&head.y< -30.&&head.y> -134.){
+     float jaw=exp(-pow(abs(head.y+108.-.43*lateral)/18.,2.));
+     float cheekHair=exp(-pow(abs(lateral-49.)/14.,2.)-pow(abs(head.y+72.)/21.,2.));
+     float stache=exp(-pow(abs(head.y+65.+.13*lateral)/5.,2.))*exp(-lateral*lateral/480.);
+     float stubble=max(max(jaw,stache),cheekHair)*smoothstep(1.,11.,head.z)*(1.-smoothstep(50.,70.,lateral));
+     float fleck=noise3(head*vec3(2.4,1.25,2.));
+     tint*=1.-stubble*min(hairAmount,1.5)*(1.-lips)*(.32+.24*fleck+.14*detail);
    }
-   float opening=(1.-smoothstep(-.55,.25,border))*ocular;
+   float opening=(1.-smoothstep(-.45,.25,border))*ocular;
    diffuseColor.rgb=mix(diffuseColor.rgb,white,opening*tissueStrength);
    tint=mix(tint,vec3(1.),opening);
    float line=52.+min(0.,head.z-10.)*.84-.002*lateral*lateral+2.*sin(head.x*.13);
@@ -234,6 +255,16 @@ function tissueShader(shader) {
  float det=dot(dx,a);
  vec3 grad=(a*dFdx(relief)+b*dFdy(relief))*.00014;
  normal=normalize(normal+sign(det)*grad/max(abs(det),1e-13));
+ #ifdef EXTERIOR
+ // Blend the closed-lid scan normals into a smoother orbital surface.
+ vec3 localFace=restPoint*1000.-faceOrigin;
+ bool faceF=faceOrigin.z<60.;
+ vec2 socket=vec2(abs(localFace.x-(faceF?-1.5:5.5))-(faceF?31.5:33.),localFace.y+(faceF?8.:11.));
+ vec2 eyeScale=socket/vec2(24.,17.);
+ float soften=(1.-smoothstep(.6,1.45,length(eyeScale)))*smoothstep(-7.,5.,localFace.z);
+ vec3 browNormal=normalize(mat3(viewMatrix)*vec3(localFace.x*.009,-.12,1.));
+ normal=normalize(mix(normal,browNormal,soften*.62*tissueStrength));
+ #endif
  `,
       );
 }

@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.5 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.5.1 is an educational prototype with partial anatomical coverage.
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 
@@ -30,11 +30,13 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 4. Search for **Thyroid gland** and isolate it. Zoom in further to enter microscopy. The thyroid model and enlargement are schematic. Open **Microscopy** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
 5. Use the play button to animate the heart and lungs. Pause at any time or choose a speed between 0.25× and 4×. Notes stay in this browser profile. Export a text report or a PNG of the view.
 
+To package alongside a running desktop build, use `npm run package -- --versioned`. The executable and supporting files go under `release/<version>/HumanAnatomy-win32-x64/`.
+
 ## New in 0.5
 
 - Choose **Exterior**. Use **Hair density** from 0% to 150% to vary scalp, facial and body hair. At 100% the preset uses regional sampling weights, including denser pubic hair than limb hair. The slider describes rendered coverage. It does not measure an individual's follicle density.
 - **Styled contour** starts on in the opaque exterior view. Turn it off to restore the source silhouette. Eyes, nails, skin accents and hair remain illustrations. The preset changes the jaw and waist appearance and toe contours. It has no effect on internal anatomy or stored measurements.
-- In **Explore a region**, try [Left fingernails](docs/hand.png), [Right toenails](docs/foot.png) or [Rectum](docs/rectum.png). The pelvic shortcuts isolate organs and switch to the matching reference where needed. **Perineum · diagram** shows the external openings. The skin accents do not form open channels.
+- In **Explore a region**, try [Left fingernails](docs/hand.png), [Right toenails](docs/foot.png) or [Rectum](docs/rectum.png). The pelvic shortcuts isolate organs and switch to the matching reference where needed. The skin accents do not form open channels.
 - Dragging and wheel zoom temporarily use a lighter preview. Full lighting and detail return once the camera settles.
 
 ## Added in 0.4

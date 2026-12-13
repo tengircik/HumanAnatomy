@@ -15,7 +15,9 @@ console.log(
     name: "HumanAnatomy",
     platform: "win32",
     arch: "x64",
-    out: "release",
+    out: process.argv.includes("--versioned")
+      ? `release/${version}`
+      : "release",
     overwrite: true,
     prune: false,
     electronVersion: require("electron/package.json").version,

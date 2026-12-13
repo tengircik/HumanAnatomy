@@ -54,7 +54,7 @@ export function contour(source, male) {
       dy = y - (male ? 811 : 765),
       dz = z - (male ? 93 : 29);
     const jaw = bell((dy + 83) / 35) * bell((dz + 4) / 62);
-    p.setX(i, (x + dx * jaw * (male ? 0.067 : -0.1)) / 1000);
+    p.setX(i, (x + dx * jaw * (male ? 0.018 : -0.022)) / 1000);
     p.setZ(
       i,
       (z +
@@ -65,6 +65,35 @@ export function contour(source, male) {
           bell(dz / 60)) /
         1000,
     );
+    // Shape the presentation mesh only. Blend the orbital ridge, lids,
+    // cheek pads and lips into the anterior surface of each reference.
+    if (dy > -139 && dy < 46 && dz > -23 && Math.abs(dx) < 72) {
+      const h = dx - (male ? 5.5 : -1.5),
+        w = Math.abs(h);
+      const blend =
+        Math.min(1, Math.max(0, (dz + 23) / 25)) *
+        Math.min(1, (72 - Math.abs(dx)) / 14);
+      const ex = w - (male ? 33 : 31.5),
+        ey = dy + (male ? 11 : 8) - 0.07 * ex;
+      const orbit = bell(ex / 19) * bell((ey + 2) / 12);
+      const cheek = bell((w - 37) / 21) * bell((dy + 32) / 21);
+      const nose = bell((dy + (male ? 44 : 40)) / 23) * bell(h / 18);
+      const muzzle = bell(h / 21) * bell((dy + (male ? 78 : 72)) / 15);
+      const lip = dy + (male ? 78 : 72) - 0.0014 * w * w;
+      const mouth =
+        bell(h / 19) *
+        (1.55 * bell((lip - 3) / 3) +
+          1.9 * bell((lip + 3.6) / 3) -
+          0.72 * bell(lip / 1.4));
+      const lift =
+        orbit * 3.6 +
+        cheek * 3.4 +
+        mouth -
+        1.6 * muzzle +
+        1.1 * bell(ex / 19) * bell((ey - 12) / 5);
+      p.setZ(i, p.getZ(i) + blend * lift * 0.001);
+      p.setX(i, p.getX(i) - blend * nose * h * 0.00017);
+    }
     if (y < (male ? -845 : -721) && z > 0) {
       const offset = x > 0 ? 5 : 15;
       const toes = nails[male ? "m" : "f"];

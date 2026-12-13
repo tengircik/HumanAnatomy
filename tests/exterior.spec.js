@@ -15,6 +15,11 @@ test("opaque skin, hair and regional nerve studies", async ({ page }) => {
   await page.mouse.wheel(0, -2400);
   await page.waitForTimeout(900);
   await page.screenshot({ path: "test-results/hair.png" });
+  await page.locator("#density").press("End");
+  await page.uncheck("#contour");
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "test-results/reference-face.png" });
+  await page.check("#contour");
   await page.uncheck("#hair");
   await page.waitForTimeout(350);
   await page.screenshot({ path: "test-results/skin.png" });
@@ -89,9 +94,7 @@ test("pelvic isolation, exterior presets and density", async ({ page }) => {
     await page.waitForTimeout(1100);
     await page.screenshot({ path: "test-results/" + key + ".png" });
   }
-  await page.click("#outlets");
-  await expect(page.locator("dialog output")).toHaveText("1.0×");
-  await page.click("dialog .close");
+  await expect(page.locator("#outlets")).toHaveCount(0);
   await page.click("#exterior");
   await page.waitForTimeout(1200);
   const range = page.locator("#density");

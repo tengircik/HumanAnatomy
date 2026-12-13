@@ -91,9 +91,7 @@ export function inspect(article, slide, previous = null) {
  <small><a href="https://commons.wikimedia.org/wiki/File:${diagram ? "" : encodeURIComponent(file)}" target="_blank">${diagram ? "" : file}</a> · ${author} · <a href="https://creativecommons.org/${id === 34 ? "publicdomain" : "licenses"}/${license}/" target="_blank">${id === 34 ? "CC0" : "CC " + license.toUpperCase().replace("/", " ")}</a></small>`;
   if (diagram) {
     article.querySelector("small").textContent =
-      id === "outlets"
-        ? "Schematic landmarks. The left diagram shows the transition from the internal rectum to the external anus."
-        : "Original teaching illustration. Cell shape and organelle positions are generalized.";
+      "Original teaching illustration. Cell shape and organelle positions are generalized.";
   }
   if (previous)
     article.querySelector("#previous").onclick = () =>
