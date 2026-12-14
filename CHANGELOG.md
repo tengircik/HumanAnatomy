@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 · 2026-12-14
+
+- Animate ribs, costal cartilage, sternum, airways, lung bases and the overlying skin and subcutaneous teaching surface together.
+- Add a paired breathing study, phase indicator and cycle slider with pause and resume.
+
 ## 0.8.0 · 2026-12-14
 
 - Preserve full drawing resolution, geometry and contact lighting while the camera moves.

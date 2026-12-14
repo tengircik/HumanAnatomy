@@ -56,6 +56,12 @@ try {
     .locator("#f .scale")
     .filter({ hasText: "Cell · Pancreatic beta" })
     .waitFor({ timeout: 8000 });
+  await page.selectOption("#jump", "breathing");
+  await page.locator("#breath").fill("1.6");
+  await page
+    .locator("#phase")
+    .filter({ hasText: "Inhaled" })
+    .waitFor({ timeout: 8000 });
   await page.selectOption("#jump", "rectum");
   await page
     .getByRole("heading", { name: "Rectum", exact: true })

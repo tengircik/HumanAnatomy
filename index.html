@@ -83,6 +83,7 @@
           </optgroup>
           <optgroup label="Head, thorax and arms">
             <option value="skull">Skull</option>
+            <option value="breathing">Breathing · ribs and lungs</option>
             <option value="thoracic_cage">Thoracic cage</option>
             <option value="heart">Heart</option>
             <option value="lungs">Lungs</option>
@@ -177,6 +178,21 @@
         <i data-lucide="play"></i>
       </button>
       <nav id="speeds"></nav>
+      <label
+        id="respiration"
+        title="Scrub one breath to pause and inspect the chest"
+      >
+        <span id="phase">Exhaled</span>
+        <input
+          id="breath"
+          type="range"
+          min="0"
+          max="4"
+          step="0.01"
+          value="0"
+          aria-label="Breathing cycle"
+        />
+      </label>
       <span id="time">00:00.0</span
       ><span class="help"
         >Drag to rotate &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp;

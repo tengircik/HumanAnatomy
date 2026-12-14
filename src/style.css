@@ -585,3 +585,20 @@ dialog:has(#scope) {
 #cellStudy details a {
   font-size: 12px;
 }
+#respiration {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+#phase {
+  width: 58px;
+}
+#breath {
+  width: clamp(96px, 11vw, 168px);
+}
+@media (max-width: 1280px) {
+  footer .help {
+    display: none;
+  }
+}

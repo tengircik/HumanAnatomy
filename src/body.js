@@ -1,3 +1,4 @@
+import { breathing } from "./breathing.js";
 import { microView } from "./micro3d.js";
 import DecodeWorker from "./decode.worker.js?worker&inline";
 import { nailPlates, contour } from "./exterior.js";
@@ -137,7 +138,7 @@ function acceleratePicking(mesh, partitions) {
   const cells = partitions.map(({ start, count, min, max }) => ({
     start,
     count,
-    box: new T.Box3(new V(...min), new V(...max)),
+    box: new T.Box3(new V(...min), new V(...max)).expandByScalar(0.013),
   }));
   mesh.raycast = function (raycaster, hits) {
     const g = this.geometry;
@@ -496,16 +497,17 @@ export async function body(sex, events) {
   }
   new ResizeObserver(resize).observe(el);
   resize();
-  const moving = ["heart", "lungs", "thyroid_gland"].map((group) => {
+  const breathe = breathing(meshes);
+  const moving = ["heart", "thyroid_gland"].map((group) => {
     const list = meshes.filter((m) => family(m.userData) === group);
     const box = new T.Box3();
     list.forEach((m) => box.expandByObject(m));
     return { list, center: box.getCenter(new V()) };
   });
-  function animate(time, enlarged) {
+  function animate(time, enlarged, expansion) {
+    breathe(expansion);
     const scales = [
       1 - 0.068 * Math.pow((1 - Math.cos(time * 2 * Math.PI * 1.2)) / 2, 3),
-      1 + 0.034 * Math.sin(time * Math.PI * 0.5),
       enlarged ? 1.4 : 1,
     ];
     moving.forEach(({ list, center }, i) =>
