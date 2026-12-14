@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.7.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.8.0 is an educational prototype with partial anatomical coverage.
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 
@@ -32,7 +32,14 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 
 To package alongside a running desktop build, use `npm run package -- --versioned`. The executable and supporting files go under `release/<version>/HumanAnatomy-win32-x64/`.
 
-## New in 0.7
+## New in 0.8
+
+- Rotate, pan and zoom at the same drawing resolution used for a stationary view. Loaded high-detail geometry stays active during interaction. Larger zoom steps take longer so you can follow the transition into the tissue.
+- Search **Pancreas**. Under **Cell study**, choose **Pancreatic beta cell** and rotate the [3D example](docs/beta.png). Switch to an alpha cell without leaving the current scale. Other examples include retinal rods and cones, cartilage, cerebellar Purkinje cells and ciliated cells of the uterine tube.
+- Expand **Cell records** to inspect [HuBMAP ASCT+B annotations](docs/CELLS.md). The record selector shows cell names, available Cell Ontology IDs and example markers. Select a different reference table for independent browsing. A regional match uses a name or identifier. A table overview covers a broader structure.
+- The 59 teaching profiles share geometry families. The 1,719 table entries include overlapping cell types and subtypes across sources. There are 606 distinct Cell Ontology IDs. The app does not contain 1,719 reconstructed cell meshes.
+
+## Added in 0.7
 
 - Choose **Explore a region → Brain**. Scroll continuously from the organ through a 3D tissue example to the [central cell](docs/cell3d.png). Drag to rotate and scroll out to return. **Zoom to 3D cell** takes you directly there. Click the nucleus, mitochondria or rough endoplasmic reticulum for a description.
 - The cortical study combines a simplified [H01 pyramidal neuron trace](docs/DATA.md) with modeled surroundings. Models use relative scales and share examples across both assemblies. The transition is visual. Individual cells have no registered position in the organs.
@@ -50,7 +57,7 @@ To package alongside a running desktop build, use `npm run package -- --versione
 - Choose **Exterior**. Use **Hair density** from 0% to 150% to vary scalp, facial and body hair. At 100% the preset uses regional sampling weights, including denser pubic hair than limb hair. The slider describes rendered coverage. It does not measure an individual's follicle density.
 - **Styled contour** starts on in the opaque exterior view. Turn it off to restore the source silhouette. Eyes, nails, skin accents and hair remain illustrations. The preset changes the jaw and waist appearance and toe contours. It has no effect on internal anatomy or stored measurements.
 - In **Explore a region**, try [Left fingernails](docs/hand.png), [Right toenails](docs/foot.png) or [Rectum](docs/rectum.png). The pelvic shortcuts isolate organs and switch to the matching reference where needed. The skin accents do not form open channels.
-- Dragging and wheel zoom temporarily use a lighter preview. Full lighting and detail return once the camera settles.
+- The reduced-resolution interaction preview introduced here was retired in 0.8.
 
 ## Added in 0.4
 

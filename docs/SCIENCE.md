@@ -4,6 +4,12 @@ The educational summaries draw on [OpenStax Anatomy and Physiology 2e](https://o
 
 The illustrative thyroid uses approximate cricoid landmarks and three intersecting ellipsoids. Its follicular diagram shows epithelium around colloid. The enlargement control multiplies each dimension by 1.4 for visibility. It has no diagnostic threshold or hormonal output. See [NCBI thyroid anatomy](https://www.ncbi.nlm.nih.gov/books/NBK470452/), [The thyroid gland](https://www.ncbi.nlm.nih.gov/books/NBK28/) and [OpenStax 17.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland).
 
+## Cell selection in 0.8
+
+The [source catalogue](CELLS.md) lists table versions, authors and licenses. Source names and IDs refer to the selected table. An entry can describe a subtype with no assigned Cell Ontology identifier. Marker examples cannot serve as classifiers. An anatomical match can cover several cell populations. The example chosen for the 3D viewport is independent of record selection. Reference tables provide cell identities and associations, without measured 3D shapes.
+
+Morphology examples draw on Histology Guide studies of the [retina](https://www.histologyguide.com/slideview/MHS-226-eye/20-slide-1.html), [hyaline cartilage](https://histologyguide.com/slideview/MH-136-trachea/05-slide-1.html), [oviduct](https://www.histologyguide.com/slideview/MHS-224-ovary-and-oviduct/18-slide-2.html) and [gallbladder surface](https://www.histologyguide.com/EM-view/EM-078-gallbladder/02-photo-1.html). The models emphasize recognizable features such as outer segments, lacunae, cilia and microvilli. Shapes, relative organelle counts, colors and dimensions remain illustrative. For spaces, fluids or composite surfaces, a nearby lining or other regional example can appear. A single representative cell cannot describe a whole organ.
+
 ## Continuous navigation in 0.7
 
 The transition between the atlas and a local 3D field is an educational change of scale. The millimeter label applies only to the target plane of the macroscopic camera. Local fields use representative arrangements such as rings, sheets, fibers and branching networks. Their contents, colors and dimensions cannot be used to infer cell counts, physical sizes, individual variation or sex differences. Some selections share a general tissue model. The [H01 trace](DATA.md) represents a separate human cortical specimen, including when accessed from other brain regions. No source data establish the exact cells at the cursor.

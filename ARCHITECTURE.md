@@ -24,13 +24,17 @@ The full skin supplies deterministic hair roots sampled by triangle area. The ca
 
 A spatial hash of coronary surface samples provides a distance attribute for atrial and ventricular shading. Anatomical colors and texture coordinates follow the resting mesh through motion. Generated nerve tubes have separate provenance. The slide viewer links local images and original SVG diagrams on a shared canvas with relative pan and zoom.
 
-## Interaction path in 0.5
+## Interaction path in 0.8
 
 Large detail files inflate in a dedicated worker. The worker computes vertex normals and groups large triangle sets by 50 mm spatial cells. Ray casting rejects cells outside the ray before testing the remaining triangles. Styled skin uses conservative expanded bounds. Supplementary layers retain source face order for linked triangle selection.
 
-During movement the preview uses 64% of each drawing-buffer dimension and omits multisampling and the depth contact pass. Selected large detail meshes use their overview equivalents during interaction. After 155 ms of camera inactivity the viewer requests a full draw. The benchmark in tests/benchmark.spec.js simulates a short linked camera drag in two modes and reports requestAnimationFrame intervals after warmup. Browser scheduling, GPU, viewport and device load affect the results. It cannot establish a universal speedup.
+Rotation, pan and zoom use a single full-resolution render path. Detail loading replaces the original geometry and releases its GPU resources. The same multisampling and contact pass run during motion and at rest. The blend target uses the drawing-buffer dimensions. A pixel regression test compares a held drag with the same camera pose after settling. The benchmark in tests/benchmark.spec.js simulates a short linked camera drag in two modes and reports requestAnimationFrame intervals after warmup. Browser scheduling, GPU, viewport and device load affect the results. It cannot establish a universal speedup.
 
 The exterior view uses deterministic samples and seed-based buckets. The density slider changes the indexed draw range, keeping existing roots stationary. The silhouette is a separate copy of the skin geometry. Nails use projected patches and do not contribute to source measurements.
+
+## Cell studies in 0.8
+
+`src/cellProfiles.js` routes individual surfaces and organ groups to representative profiles. Geometry families, specializations and source annotations are separate. The catalogue uses the deepest available CT column per source row and keys records by normalized name and Cell Ontology ID within each table. An anatomical match includes nested rows below the matching structure. Only one example marker set per record is retained. The catalogue is bundled locally. Source navigation is optional.
 
 ## Same-canvas navigation in 0.7
 

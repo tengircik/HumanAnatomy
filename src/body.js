@@ -57,7 +57,13 @@ const proximal = new Set([
   "pulmonary_artery_R",
 ]);
 export const family = (d) =>
-  d.name === "rectum" ? "rectum" : coronary(d) ? "heart" : d.path[0];
+  d.name === "rectum"
+    ? "rectum"
+    : d.path[1] === "kidney"
+      ? "kidney"
+      : coronary(d)
+        ? "heart"
+        : d.path[0];
 export function accompanies(group, d) {
   return (
     (group === "colon" && d.name === "rectum") ||
@@ -370,13 +376,7 @@ export async function body(sex, events) {
     try {
       const data = await geometry(sex, file, list);
       list.forEach((o, i) => {
-        if (
-          o !== skin &&
-          data[i].index.count > 12000 &&
-          !o.material.defines.CARDIAC_WALL
-        )
-          o.userData.preview = o.geometry;
-        else o.geometry.dispose();
+        o.geometry.dispose();
         o.geometry = data[i];
         if (o.geometry.partitions) acceleratePicking(o, o.geometry.partitions);
         o.userData.full = true;
@@ -621,17 +621,17 @@ export async function body(sex, events) {
     resize,
     floor,
     look,
-    render: (quick = false) => {
+    render: () => {
       const ratio = view.study
         ? cam.position.distanceTo(controls.target) / view.study.start
         : Infinity;
-      if (ratio > 0.37) view.macro(quick);
+      if (ratio > 0.37) view.macro();
       if (ratio < 1) {
-        const label = micro(cam, view.study.d, ratio, quick);
+        const label = micro(cam, view.study.d, ratio);
         if (scale.textContent !== label) scale.textContent = label;
       }
     },
-    macro: (quick = false) => {
+    macro: () => {
       const dist = cam.position.distanceTo(controls.target);
       const field =
         2 * dist * Math.tan(T.MathUtils.degToRad(cam.fov / 2)) * 1000;
@@ -642,18 +642,7 @@ export async function body(sex, events) {
       if (scale.textContent !== text) scale.textContent = text;
       cam.near = Math.min(0.035, dist * 0.025);
       cam.updateProjectionMatrix();
-      if (!quick) return shade();
-      const swaps = [];
-      for (const m of meshes)
-        if (m.visible && m.userData.preview) {
-          swaps.push([m, m.geometry]);
-          m.geometry = m.userData.preview;
-        }
-      try {
-        shade(true);
-      } finally {
-        for (const [m, g] of swaps) m.geometry = g;
-      }
+      shade();
     },
   };
   view.nav = navigation(view, events, pick);

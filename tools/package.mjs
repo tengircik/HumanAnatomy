@@ -5,7 +5,13 @@ const require = createRequire(import.meta.url);
 await mkdir("release", { recursive: true });
 const dir = await mkdtemp("release/stage-");
 
-for (const file of ["desktop.cjs", "dist", "docs/DATA.md", "docs/SCIENCE.md"])
+for (const file of [
+  "desktop.cjs",
+  "dist",
+  "docs/DATA.md",
+  "docs/SCIENCE.md",
+  "docs/CELLS.md",
+])
   await cp(file, dir + "/" + file, { recursive: true });
 const { name, main, version } = require("../package.json");
 await writeFile(dir + "/package.json", JSON.stringify({ name, main, version }));

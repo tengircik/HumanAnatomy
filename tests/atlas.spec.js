@@ -116,7 +116,7 @@ test("search, high detail, thyroid illustration and notes", async ({
   await page.mouse.wheel(0, -2400);
   await expect(page.locator("#f .scale")).toContainText("Thyroid follicle");
   await expect(page.locator("dialog")).not.toBeVisible();
-  await page.click("#panel summary");
+  await page.click('#panel summary:has-text("Notes & report")');
   await page.fill("textarea", "Study note");
   await page.click("#goiter");
   await expect(page.locator("textarea")).toHaveValue("Study note");

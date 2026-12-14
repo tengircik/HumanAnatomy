@@ -1,6 +1,6 @@
 import * as T from "three";
 import traceUrl from "./cortex.bin?url";
-import { adipose } from "./adipose.js";
+import { profile } from "./cellProfiles.js";
 
 // The trace has its own coordinate system. It is never registered to an atlas voxel.
 const V = T.Vector3;
@@ -13,78 +13,7 @@ const tree = () =>
     })
     .catch(() => null));
 
-const studies = {
-  neural: "Cortical neuron",
-  nerve: "Myelinated fiber",
-  cardiac: "Cardiac muscle",
-  striated: "Skeletal muscle",
-  smooth: "Smooth muscle",
-  fat: "Adipocyte",
-  bone: "Osteocyte",
-  skin: "Epidermis",
-  vessel: "Vascular lining",
-  gut: "Enterocyte",
-  colon: "Colonocyte",
-  airway: "Airway epithelium",
-  lung: "Alveolar wall",
-  renal: "Renal tubule",
-  thyroid: "Thyroid follicle",
-  acinar: "Glandular acinus",
-  liver: "Hepatocyte",
-  lymph: "Lymphoid tissue",
-  bladder: "Urothelium",
-  cornea: "Corneal epithelium",
-  ovary: "Ovarian follicle",
-  testis: "Seminiferous tubule",
-  oral: "Squamous epithelium",
-  connective: "Connective tissue",
-};
-export function tissueFor(d) {
-  const k = d.path[0];
-  if (adipose(d)) return "fat";
-  if (k === "Allen_brain") return "neural";
-  if (k === "eyes") return "cornea";
-  if (d.system === "nervous") return "nerve";
-  if (/tendon|ligament|cartilage|retinaculum|meniscus/.test(d.name))
-    return "connective";
-  if (d.system === "muscular") return "striated";
-  if (d.system === "skeletal") return "bone";
-  if (d.system === "lymphatic" || k === "palatine_tonsil") return "lymph";
-  if (k === "heart") return "cardiac";
-  if (d.system === "circulatory") return "vessel";
-  if (k === "upper_urinary_tract")
-    return /ureter/.test(d.name) ? "bladder" : "renal";
-  return (
-    {
-      skin: "skin",
-      eyes: "cornea",
-      small_intestine: "gut",
-      colon: "colon",
-      lungs: "lung",
-      tracheobronchial_tree: "airway",
-      larynx: "airway",
-      liver: "liver",
-      thyroid_gland: "thyroid",
-      ovary: "ovary",
-      testes: "testis",
-      uterus: "smooth",
-      vagina: "oral",
-      mouth: "oral",
-      fallopian_tube: "smooth",
-      pancreas: "acinar",
-      prostate_gland: "acinar",
-      mammary_gland: "acinar",
-      urinary_bladder: "bladder",
-      urethra: "bladder",
-      penis: "vessel",
-      biliary_tree: "smooth",
-      gallbladder_: "smooth",
-      male_genital_duct: "smooth",
-    }[k] || "connective"
-  );
-}
-
-function build(type, draw) {
+function build([label, type, feature], draw) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(36, 1, 0.2, 1800);
   const light = new T.DirectionalLight(0xffefd8, 2.05),
@@ -158,12 +87,13 @@ function build(type, draw) {
   const strands = fiber(
     tissue,
     color,
-    ["neural", "bone"].includes(type) ? 8000 : 2200,
+    ["neural", "branch", "bone"].includes(type) ? 8000 : 2200,
   );
   const narrow = ["gut", "colon", "airway", "renal"].includes(type);
   const muscle = ["cardiac", "striated", "smooth", "connective"].includes(type);
   const ring = [
     "renal",
+    "duct",
     "thyroid",
     "acinar",
     "ovary",
@@ -175,22 +105,34 @@ function build(type, draw) {
     type,
   );
   const shape =
-    type === "nerve"
-      ? [15, 3.4, 3.4]
-      : muscle
-        ? [14, 4, 4]
-        : narrow
-          ? [5, 10, 5]
-          : flat
-            ? [8, 5, 6]
-            : [7, 7, 7];
+    type === "photoreceptor"
+      ? [3.6, 7.8, 3.6]
+      : type === "column"
+        ? [5.5, 9, 5.5]
+        : type === "duct"
+          ? [5.8, 6.9, 6]
+          : type === "branch"
+            ? [7, 6, 6]
+            : type === "nerve"
+              ? [15, 3.4, 3.4]
+              : muscle
+                ? [14, 4, 4]
+                : narrow
+                  ? [5, 10, 5]
+                  : flat
+                    ? [8, 5, 6]
+                    : [7, 7, 7];
   const origin = new V();
   const nu =
     type === "fat"
       ? new V(0, -5.8, 0)
       : type === "nerve"
         ? new V(0, -2.45, 0)
-        : new V(0, narrow ? -3 : 0, 0);
+        : new V(
+            0,
+            narrow || type === "column" || type === "photoreceptor" ? -3 : 0,
+            0,
+          );
   function neighbor(p, s = 1, rot) {
     put(somas, p, ...shape.map((v) => v * s), rot);
     const offset = nu.clone().applyQuaternion(rot || identity);
@@ -268,7 +210,7 @@ function build(type, draw) {
         );
       }
     }
-  } else if (type === "neural") {
+  } else if (type === "neural" || type === "branch") {
     for (let i = 0; i < 260; i++) {
       const p = new V(
         (rand() - 0.5) * 430,
@@ -303,7 +245,11 @@ function build(type, draw) {
           Math.sin(x * 0.4 + y * 0.8) * 2.3 + rand() * 1.5,
         );
         if (narrow) p.y += Math.sin(x * 0.52) * 6;
-        if (type === "lymph" || type === "fat")
+        if (
+          ["immune", "islet", "cartilage", "branch", "lymph", "fat"].includes(
+            type,
+          )
+        )
           p.add(new V(rand() * 6 - 3, rand() * 6 - 3, rand() * 9 - 4));
         if (type === "liver") p.y += Math.sin(x * 0.73) * 5;
         if (muscle) p.y += Math.sin(x * 0.6 + y * 0.2) * 2;
@@ -453,6 +399,160 @@ function build(type, draw) {
       }
     }
   }
+  // Local specializations are normalized teaching geometry. Their sizes
+  // and densities have no calibration to a particular specimen.
+  const granuleTypes = {
+    zymogen: ["Secretory granule", 0xd85565],
+    insulin: ["Insulin granule", 0x64cbbc],
+    glucagon: ["Glucagon granule", 0xf9a653],
+    mucin: ["Mucin vesicle", 0x7bc7c7],
+    pigment: ["Melanosome", 0x492b1b],
+    lysosomes: ["Lysosome", 0xc680c1],
+    glycogen: ["Glycogen cluster", 0xf4bb72],
+    secretory: ["Secretory vesicle", 0x9dc5d3],
+    histamine: ["Mast cell granule", 0x8858ae],
+    milk: ["Lipid droplet", 0xfdd585],
+  };
+  if (granuleTypes[feature]) {
+    const [name, tint] = granuleTypes[feature];
+    const vesicles = batch(inside, sphere(12), tint, 160, 0.91);
+    vesicles.name = name;
+    for (let i = 0; i < 160; i++) {
+      const p = new V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize();
+      if (["mucin", "zymogen", "milk", "secretory"].includes(feature))
+        p.y = Math.abs(p.y);
+      p.multiplyScalar(0.56 + rand() * 0.32).multiply(new V(...shape));
+      if (p.distanceTo(nu) < 3.45) continue;
+      const r =
+        (0.14 + rand() * 0.34) *
+        (feature === "glycogen" ? 0.48 : feature === "mucin" ? 1.48 : 1);
+      put(vesicles, p, r, r, r);
+    }
+  }
+  if (type === "photoreceptor") {
+    const disks = batch(
+      inside,
+      new T.CylinderGeometry(1, 1, 1, 24),
+      0x76d6cf,
+      42,
+    );
+    disks.name = "Photoreceptor outer segment";
+    for (let j = 0; j < 42; j++) {
+      const r = feature === "cone" ? 2.4 - 0.047 * j : 1.54;
+      put(disks, new V(0, 7.7 + 0.215 * j, 0), r, 0.16, r);
+    }
+    segment(fibers, new V(0, -6, 0), new V(0, -12, 0), 0.36);
+    put(batch(cell, sphere(), color, 1), new V(0, -12, 0), 1.94, 1.25, 1.92);
+  }
+  if (type === "branch") {
+    const fan = feature === "fan";
+    function branch(p, angle, length, level) {
+      const b = p
+        .clone()
+        .add(
+          new V(
+            Math.sin(angle),
+            Math.cos(angle),
+            fan ? 0.06 * (rand() - 0.5) : rand() - 0.5,
+          ).multiplyScalar(length),
+        );
+      segment(fibers, p, b, 0.105 + level * 0.097);
+      if (level)
+        for (const side of [-1, 1])
+          branch(
+            b,
+            angle + side * (0.14 + 0.51 * rand()),
+            length * 0.78,
+            level - 1,
+          );
+    }
+    const count = fan ? 3 : feature === "star" ? 11 : 6;
+    for (let i = 0; i < count; i++)
+      branch(
+        origin,
+        fan ? (i - 1) * 0.65 : (i * 2 * Math.PI) / count,
+        fan ? 15 : 10,
+        fan ? 7 : 5,
+      );
+    if (feature !== "star")
+      segment(fibers, new V(0, -5, 0), new V(3, -76, 1), 0.35);
+  }
+  if (feature === "lamellar") {
+    const layers = batch(inside, sphere(14), 0x83c6cf, 72);
+    layers.name = "Lamellar body";
+    for (let i = 0; i < 9; i++) {
+      const angle = (i * Math.PI * 2) / 9;
+      for (let j = 0; j < 8; j++) {
+        const r = 0.98 * Math.sqrt(1 - ((j - 3.5) / 4) ** 2);
+        put(
+          layers,
+          new V(
+            4.65 * Math.cos(angle),
+            4.65 * Math.sin(angle) + j * 0.2 - 0.7,
+            1.7,
+          ),
+          r,
+          0.08,
+          r,
+        );
+      }
+    }
+  }
+  if (feature === "lacuna") {
+    put(batch(cell, sphere(36), 0xa8cfdb, 1, 0.19), origin, 8.2, 8.5, 8.2);
+  }
+  if (["junction", "plaques", "channels"].includes(feature)) {
+    const sites = batch(inside, sphere(9), 0x97ded3, 120);
+    sites.name =
+      feature === "junction"
+        ? "Cell junction"
+        : feature === "plaques"
+          ? "Apical membrane plaque"
+          : "Membrane channel";
+    for (let i = 0; i < 120; i++) {
+      const p = new V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize();
+      if (feature !== "junction") p.y = Math.abs(p.y);
+      p.multiply(new V(...shape));
+      put(sites, p, feature === "plaques" ? 0.45 : 0.13, 0.1, 0.16);
+    }
+  }
+  if (feature === "collagen") {
+    for (let i = 0; i < 18; i++) {
+      let p = new V(-23, Math.sin(i) * 5, Math.cos(i) * 5);
+      for (let j = 1; j < 30; j++) {
+        const b = new V(
+          -23 + j * 1.6,
+          Math.sin(i) * 5 + 0.33 * Math.sin(j * 0.6),
+          Math.cos(i) * 5,
+        );
+        segment(fibers, p, b, 0.11);
+        p = b;
+      }
+    }
+  }
+  if (feature === "process")
+    segment(fibers, new V(0, 8, 0), new V(0.6, 40, 1), 0.65);
+  if (feature === "cilia")
+    segment(fibers, new V(0, 6, 0), new V(0.8, 11, 1), 0.24);
+  if (feature === "stereo" || feature === "taste") {
+    for (let i = 0; i < 68; i++) {
+      const p = new V(rand() * 3 - 1.5, shape[1] - 0.4, rand() * 3 - 1.5);
+      segment(
+        fibers,
+        p,
+        p
+          .clone()
+          .add(
+            new V(
+              rand() - 0.5,
+              1 + rand() * (feature === "taste" ? 1 : 4),
+              rand() - 0.5,
+            ),
+          ),
+        0.11,
+      );
+    }
+  }
   if (narrow) {
     for (let i = 0; i < 480; i++) {
       const a = rand() * Math.PI * 2,
@@ -563,11 +663,7 @@ function build(type, draw) {
       membrane.material.opacity = 0.23 + 0.49 * haze;
       const source = traced && haze > 0.01 ? "H01 trace + model" : "3D model";
       return (
-        (distance < 70 ? "Cell" : "Tissue") +
-        " · " +
-        studies[type] +
-        " · " +
-        source
+        (distance < 70 ? "Cell" : "Tissue") + " · " + label + " · " + source
       );
     },
     dispose() {
@@ -589,6 +685,7 @@ export function microView(renderer, draw) {
     ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const buffer = new T.WebGLRenderTarget(1, 1, {
     colorSpace: T.SRGBColorSpace,
+    samples: Math.min(4, renderer.capabilities.maxSamples),
   });
   const blend = new T.MeshBasicMaterial({
     map: buffer.texture,
@@ -599,8 +696,8 @@ export function microView(renderer, draw) {
   screen.add(new T.Mesh(new T.PlaneGeometry(2, 2), blend));
   let model, kind;
   const size = new T.Vector2();
-  const render = (cam, study, ratio, quick) => {
-    const type = tissueFor(study);
+  const render = (cam, study, ratio) => {
+    const type = profile(study);
     if (type !== kind) {
       model?.dispose();
       model = build(type, draw);
@@ -615,11 +712,7 @@ export function microView(renderer, draw) {
         return text;
       }
       renderer.getDrawingBufferSize(size);
-      const quality = quick ? 0.67 : 1;
-      buffer.setSize(
-        Math.round(size.x * quality),
-        Math.round(size.y * quality),
-      );
+      buffer.setSize(size.x, size.y);
       renderer.setRenderTarget(buffer);
       renderer.render(model.scene, model.camera);
       renderer.setRenderTarget(null);

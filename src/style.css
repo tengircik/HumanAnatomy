@@ -562,3 +562,26 @@ dialog:has(#scope) {
   width: auto;
   max-width: 40%;
 }
+
+#cellStudy select {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  margin: 8px 0;
+}
+#cellStudy summary {
+  cursor: pointer;
+  color: var(--text);
+  font-size: 12px;
+  margin: 9px 0;
+}
+#cellStudy details {
+  overflow-wrap: anywhere;
+}
+#cellStudy details p {
+  font-size: 12px;
+  margin: 6px 0;
+}
+#cellStudy details a {
+  font-size: 12px;
+}

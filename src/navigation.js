@@ -141,7 +141,15 @@ export function navigation(view, events, pick) {
         ? { d, start: Math.min(0.055, (view.focusDistance || full()) * 0.52) }
         : null;
     }
-    if (view.study) goal = Math.max(goal, view.study.start * 0.019);
+    if (view.study) {
+      goal = Math.max(goal, view.study.start * 0.019);
+      if (
+        !view.focused &&
+        goal < view.study.start &&
+        current >= view.study.start
+      )
+        events.inspectStudy(view.study.d);
+    }
     const peer = events.peer(sex);
     let target, delta;
     if (goal >= lock.base) {
@@ -169,6 +177,12 @@ export function navigation(view, events, pick) {
       : new Vector3();
     flight = {
       now: performance.now(),
+      // Give longer jumps enough frames to pass through the tissue scale.
+      duration: MathUtils.clamp(
+        145 + 55 * Math.abs(Math.log(goal / current)),
+        145,
+        540,
+      ),
       current,
       goal,
       start,
@@ -182,8 +196,8 @@ export function navigation(view, events, pick) {
   function step(now) {
     if (!flight) return;
     const f = flight;
-    const t = MathUtils.clamp((now - f.now) / 175, 0, 1);
-    const ease = 1 - (1 - t) ** 3;
+    const t = MathUtils.clamp((now - f.now) / f.duration, 0, 1);
+    const ease = t * (2 - t);
     const distance = f.current * Math.pow(f.goal / f.current, ease);
     controls.target.lerpVectors(f.start, f.target, ease);
     cam.position.copy(controls.target).addScaledVector(f.direction, distance);

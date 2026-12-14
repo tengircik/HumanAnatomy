@@ -1,5 +1,7 @@
 # Data attribution
 
+See [cell catalogue credits](CELLS.md) for the 33 ASCT+B distributions included in version 0.8.
+
 ## Human cortical trace in 0.7
 
 Shapson-Coe et al., [A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858), Science (2024). The [H01 release](https://h01-release.storage.googleapis.com/data.html) by the Lichtman Lab at Harvard and Google Research distributes the proofread reconstructions under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [segment metadata](https://h01-release.storage.googleapis.com/data/20210601/proofread_104/segment_properties/info) tags 3955003482 as a pyramidal neuron.

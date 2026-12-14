@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 · 2026-12-14
+
+- Preserve full drawing resolution, geometry and contact lighting while the camera moves.
+- Smooth larger zoom changes and keep 3D model selection within the same viewport.
+- Expand tissue routing to 59 representative profiles and add an offline cell catalogue from 33 pinned Human Reference Atlas tables.
+- Distinguish the kidney group from a search for its capsule and separate urinary tract regions.
+
 ## 0.7.0 · 2026-12-14
 
 - Keep 3D tissue and cellular zoom in each original viewport. Retain micrographs and plates as optional references.

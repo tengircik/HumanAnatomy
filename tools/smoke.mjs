@@ -41,6 +41,21 @@ try {
     .locator("#f .scale")
     .filter({ hasText: "Cell · Cortical neuron" })
     .waitFor({ timeout: 5000 });
+  await page.locator("#search input").fill("pancreas");
+  await page.locator("#search input").press("Enter");
+  await page.click("#cellAtlas summary");
+  await page
+    .getByLabel("ASCT+B cell record")
+    .selectOption({ label: "Beta cell · CL:0000169" });
+  await page
+    .locator("#cellAtlas p")
+    .filter({ hasText: "Insulin" })
+    .waitFor({ timeout: 5000 });
+  await page.selectOption("#modelType", "beta");
+  await page
+    .locator("#f .scale")
+    .filter({ hasText: "Cell · Pancreatic beta" })
+    .waitFor({ timeout: 8000 });
   await page.selectOption("#jump", "rectum");
   await page
     .getByRole("heading", { name: "Rectum", exact: true })
@@ -51,7 +66,7 @@ try {
   await page.click("#wall");
   await page.click("#cell");
   await page
-    .getByText("Enterocyte", { exact: true })
+    .getByRole("heading", { name: "Enterocyte", exact: true })
     .waitFor({ timeout: 5000 });
   await page.click("#resume");
   await page.click("dialog .close");

@@ -1,0 +1,134 @@
+{
+  "allen-brain": [
+    "allen-brain/v1.10/assets/asct-b-allen-brain.csv",
+    "b82efdb3b9acf2c414badf1938549e13132f7cce716da5b81221ef62aff24733"
+  ],
+  "blood-vasculature": [
+    "blood-vasculature/v1.11/assets/asct-b-vh-blood-vasculature.csv",
+    "28fcc6ed78520fa66d702538411a4b5cce67c85537d607e5e0db939beb894f7b"
+  ],
+  "bone-marrow": [
+    "bone-marrow/v1.7/assets/asct-b-vh-bone-marrow.csv",
+    "b3c6aaa083ad4fede16574af6558366fd9d10f3893e269b7e358c142ec646d9f"
+  ],
+  "eye": [
+    "eye/v1.6/assets/asct-b-vh-eye.csv",
+    "eec824183bc828f9eafcad6437136d2fae18ffe038b89743182d402651ee260a"
+  ],
+  "fallopian-tube": [
+    "fallopian-tube/v1.6/assets/asct-b-fallopian-tube.csv",
+    "64d1c0016e08931a4483aaf94a30ed3bbf672e58b8c12150ca8cb62f8f6043a0"
+  ],
+  "heart": [
+    "heart/v1.7/assets/asct-b-vh-heart.csv",
+    "dc8a162eba2525566b391e3c7aa3db41241f33ddbc84cb0d4fd433639082211d"
+  ],
+  "kidney": [
+    "kidney/v1.9/assets/asct-b-vh-kidney.csv",
+    "0f3a4537c2ea3b7ee3e57a75b44dc74e3517679e0424b8fac520745c988ffc7c"
+  ],
+  "knee": [
+    "knee/v1.4/assets/asct-b-vh-knee.csv",
+    "aee78f58db82c435bb00d1175bb86c93ac5baa5028323fbd58668bdd14ff4506"
+  ],
+  "large-intestine": [
+    "large-intestine/v1.5/assets/asct-b-vh-large-intestine.csv",
+    "3e280bb9ecde39da4946e123d8eb658e5a05279716d4554da69278f53a3595fe"
+  ],
+  "liver": [
+    "liver/v1.6/assets/asct-b-vh-liver.csv",
+    "6f7b3a58c218e383e17bb0f61f67ac60c32801e81e58c0fa4a7af095c41789da"
+  ],
+  "lung": [
+    "lung/v1.6/assets/asct-b-vh-lung.csv",
+    "3bfb30b02f84b3da06a87ff8f0e4494f32263cf24ada3081799f1b9105f51611"
+  ],
+  "lymph-node": [
+    "lymph-node/v1.4/assets/asct-b-vh-lymph-node.csv",
+    "8df2cbe29b8ca376158b28916930927ed6173df69a3f0641797586ca2e1d9ebe"
+  ],
+  "lymph-vasculature": [
+    "lymph-vasculature/v1.6/assets/asct-b-vh-lymph-vasculature.csv",
+    "39bb526d259f845e5a2f239238c02f4d33cce108308cfb314b74fe9f830cc88b"
+  ],
+  "main-bronchus": [
+    "main-bronchus/v1.4/assets/asct-b-vh-main-bronchus.csv",
+    "a69040f65e85c879099a1cda11b01ebbf14b61f9af45c58b645c589e09d23c61"
+  ],
+  "mouth": [
+    "mouth/v1.3/assets/asct-b-vh-mouth.csv",
+    "2de0769d634843e40c9b93731970f5c09c0b4d60cc3d0d4839792942f53439f9"
+  ],
+  "muscular-system": [
+    "muscular-system/v1.4/assets/asct-b-vh-muscular-system.csv",
+    "52e9aeddd9f65f101550f544c572b34d338224a0e83f548736246bde0a223cd5"
+  ],
+  "ovary": [
+    "ovary/v1.5/assets/asct-b-vh-ovary.csv",
+    "75d1a41b3612c73b6a3eb111a51b7b10cc5f0ec8b84ceb04fb58a571875657d2"
+  ],
+  "palatine-tonsil": [
+    "palatine-tonsil/v1.2/assets/asct-b-vh-palatine-tonsil.csv",
+    "e15dbc5536b823255c8bb99ccc6702fc8dfab938fafd668908dc028f7a785c3e"
+  ],
+  "pancreas": [
+    "pancreas/v1.5/assets/asct-b-vh-pancreas.csv",
+    "3eb0f92f8f4e43e75b37ae4a51aae7ba7b51d2d9fb801144a83fe62bdffa7690"
+  ],
+  "peripheral-nervous-system": [
+    "peripheral-nervous-system/v1.4/assets/asct-b-vh-peripheral-nervous-system.csv",
+    "ff837685a67d6558ee774f0a041c63f1a7a769ae9fb872492e92d2fcdc6bf91a"
+  ],
+  "prostate": [
+    "prostate/v1.2/assets/asct-b-vh-prostate.csv",
+    "543e9c3104c0f520d1e483e1a5d0090b5c4e49f7f4b3758d3edfd72ec5ab40e2"
+  ],
+  "skeleton": [
+    "skeleton/v1.4/assets/asct-b-vh-skeleton.csv",
+    "722797c81be7700590612f618fe03634a15e2f4210b7664953312a1702fc15ec"
+  ],
+  "skin": [
+    "skin/v1.7/assets/asct-b-vh-skin.csv",
+    "7f0d3d480d16be065c367db80b247b6ae545195b266f45672a9e35102f94e6b0"
+  ],
+  "small-intestine": [
+    "small-intestine/v1.5/assets/asct-b-vh-small-intestine.csv",
+    "2c9d0ea0404f83a1c3900a5983dec3955ebab520cea8faad00bdb414ebf2d309"
+  ],
+  "spinal-cord": [
+    "spinal-cord/v1.1/assets/asct-b-vh-spinal-cord.csv",
+    "44c62869ec6e461a8f0e2499d0d2a8666a31d96a93703ae075effbfe5164dfe9"
+  ],
+  "spleen": [
+    "spleen/v1.7/assets/asct-b-vh-spleen.csv",
+    "fdd4197dfa4e759a4c6000b0acfa50861576c7abafefa0852313cc4c52383937"
+  ],
+  "thymus": [
+    "thymus/v1.5/assets/asct-b-vh-thymus.csv",
+    "d16e238834ee3c89dc4e3117fd01463beb8d1299f8ceb1ca0b3af2fff37fb780"
+  ],
+  "trachea": [
+    "trachea/v1.1/assets/asct-b-vh-trachea.csv",
+    "939c1ba6a64e50550a897aeeb26deeece8a873a2203044c977ac4ac8b66a7301"
+  ],
+  "ureter": [
+    "ureter/v1.1/assets/ASCT-B_VH_Ureter.csv",
+    "652f1495e9cafa375b1fc00e00bbf89d3d2d9e05a490e6bbc5a7cc252f3949ff"
+  ],
+  "urethra-female": [
+    "urethra-female/v1.0/assets/asct-b-vh-urethra-female.csv",
+    "7a508e88b74330b4c638dca990e4945930f306137d6fc5201d1a3da2c4aba540"
+  ],
+  "urethra-male": [
+    "urethra-male/v1.0/assets/asct-b-vh-urethra-male.csv",
+    "03aeac18f7b111dcf3fefb46221d038ab418468042d31c751c2acf5bd44da23d"
+  ],
+  "urinary-bladder": [
+    "urinary-bladder/v1.1/assets/ASCT-B_VH_Urinary_Bladder.csv",
+    "0fa6496922e01e66663123a67d32bf68cf998a94f123d4f50ac69c5f7d7c6c99"
+  ],
+  "uterus": [
+    "uterus/v1.4/assets/ASCT-B_VH_Uterus.csv",
+    "5384d47a35913a71c77823dfb4b429c74b014ba7e4f83caeea3c16a6efc2bd8f"
+  ]
+}
