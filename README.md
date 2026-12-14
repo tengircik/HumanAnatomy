@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.6.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.7.0 is an educational prototype with partial anatomical coverage.
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 
@@ -27,14 +27,20 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 1. Choose **Compare**. Drag to rotate, right-drag to pan and scroll over a structure to zoom. The chain button toggles linked navigation. Overlay aligns the feet and uses the female viewport for picking.
 2. Choose a system name to view it alone. Use the eye to toggle individual layers. Use **Adipose opacity** to reveal fat surfaces. **Restore** clears individually hidden surfaces.
 3. Search for **Heart**, select **Isolate** and click a chamber. Search also accepts ontology identifiers such as UBERON:0002084. **Focus** loads higher detail. Use the ruler to select two surface points on the same body.
-4. Search for **Thyroid gland** and isolate it. Zoom in further to enter microscopy. The thyroid model and enlargement are schematic. Open **Microscopy** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
+4. Search for **Thyroid gland** and isolate it. Scroll into a 3D model of a follicle. The thyroid model and enlargement are schematic. Open **Reference** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
 5. Use the play button to animate the heart and lungs. Pause at any time or choose a speed between 0.25× and 4×. Notes stay in this browser profile. Export a text report or a PNG of the view.
 
 To package alongside a running desktop build, use `npm run package -- --versioned`. The executable and supporting files go under `release/<version>/HumanAnatomy-win32-x64/`.
 
-## New in 0.6
+## New in 0.7
 
-- Choose **Explore a region → Brain**. Scroll in to open a [cortical teaching field](docs/cortex.png). Continue past 8× to see a neuron or choose **Human cerebellum · slide** for a separate specimen. Scroll out to step back. The vertical field label measures the view at the 3D target plane. Magnification inside the study window is relative to the fitted image.
+- Choose **Explore a region → Brain**. Scroll continuously from the organ through a 3D tissue example to the [central cell](docs/cell3d.png). Drag to rotate and scroll out to return. **Zoom to 3D cell** takes you directly there. Click the nucleus, mitochondria or rough endoplasmic reticulum for a description.
+- The cortical study combines a simplified [H01 pyramidal neuron trace](docs/DATA.md) with modeled surroundings. Models use relative scales and share examples across both assemblies. The transition is visual. Individual cells have no registered position in the organs.
+- The [thoracic cage](docs/chest.png) stays opaque in combined views. Select **Thoracic cage** to inspect ribs and cartilage. Toggle **Skeletal** to expose structures beneath. The illustrative fat layer now covers shoulder caps, hands and feet.
+
+## Added in 0.6
+
+- Choose **Explore a region → Brain**. Click **Reference** to open a [cortical teaching field](docs/cortex.png). Continue past 8× to see a neuron or choose **Human cerebellum · slide** for a separate specimen. Scroll out to step back. The vertical field label measures the view at the 3D target plane. Magnification inside the study window is relative to the fitted image.
 - Choose **Small intestine** or **Colon**, then **Explore lumen**. [Move through the bowel](docs/small_intestine.png) with the wheel or W/S. Drag to turn, select a segment or scrub the position slider. **Study wall** opens a tissue example. **Return to lumen** resumes at the saved position. Each reference has its own path. Wall folds and caliber are illustrative.
 - **Adipose opacity** reveals abdominal, visceral and available mammary fat plus an illustrative layer over the trunk and limbs. Use the region menu to isolate individual studies. Moving **Skin opacity** can bring skin back over an isolated structure.
 - Every individual surface has a study entry. Coverage ranges from reference slides to specific diagrams and a shared supporting-tissue example. Microscopy does not reveal the actual cells at the selected coordinate. See [scientific scope](docs/SCIENCE.md).
@@ -49,7 +55,7 @@ To package alongside a running desktop build, use `npm run package -- --versione
 ## Added in 0.4
 
 - Click **Exterior** to load the detailed skin. Toggle **Hair** for scalp hair, eyebrows, limb hair and facial hair on the male model. Select **Hair follicle · section** for a [labeled schematic](docs/follicle.png). Skin at 100% hides internal structures unless a section is active. Use **Reset** or reduce skin opacity to return to the internal layers.
-- Choose **Heart** in **Explore a region** and scroll in to open a reference micrograph. Continue past 8× in the image to see a [cardiomyocyte diagram](docs/cardiomyocyte.png). Scroll back out to return. Relative zoom describes image magnification only. The slides are separate specimens and the diagrams are illustrative. Only the thyroid study includes a single-cell electron micrograph.
+- Choose **Heart** in **Explore a region** and click **Reference** to open a micrograph. Continue past 8× in the image to see a [cardiomyocyte diagram](docs/cardiomyocyte.png). Scroll back out to return. Relative zoom describes image magnification only. The slides are separate specimens and the diagrams are illustrative. Only the thyroid study includes a single-cell electron micrograph.
 - Search **brachial nerve plexus** or select **Right leg nerves**. The arm overlays include 40 additional surfaces per body. Each leg shows 12 selectable schematic pathways. Select a peripheral nerve to study a myelinating Schwann cell.
 - The [heart](docs/heart.png), lungs, liver, kidneys and brain use additional procedural surface detail. An approximate interior mask reduces protrusions in transparent combined views. Isolated layers preserve the original surfaces.
 
@@ -64,7 +70,7 @@ To package alongside a running desktop build, use `npm run package -- --versione
 
 - [Linked facial view](docs/face.png) and [upper limb skeleton](docs/bones.png) with [elbow comparison](docs/arms.png). Scroll over a face or an arm to compare corresponding regions. Use **Focus** for small structures. The reset control returns to the full assembly.
 - Search **left arm**, **right arm**, **humerus**, **median nerve**, **biceps brachii**, **testes** or **epididymis**. Both arm overlays adapt one male BodyParts3D template. The two upper limbs initially added 221 selectable surfaces per reference. The male reference also gains four testicular and epididymal surfaces. Placement is approximate.
-- Ten [microscopy images](docs/DATA.md) cover nine teaching topics. For supported selections, focus and scroll in or press **Microscopy**. Scroll in the viewer to enlarge the image, drag to pan and use **Fit** to reset. A label identifies the actual specimen type. A cerebellum or thick skin image illustrates one region only.
+- Ten [microscopy images](docs/DATA.md) cover nine teaching topics. For supported selections, press **Reference**. Scroll in the viewer to enlarge the image, drag to pan and use **Fit** to reset. A label identifies the actual specimen type. A cerebellum or thick skin image illustrates one region only.
 
 ## Interpretation
 

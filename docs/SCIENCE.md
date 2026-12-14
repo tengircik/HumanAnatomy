@@ -4,6 +4,14 @@ The educational summaries draw on [OpenStax Anatomy and Physiology 2e](https://o
 
 The illustrative thyroid uses approximate cricoid landmarks and three intersecting ellipsoids. Its follicular diagram shows epithelium around colloid. The enlargement control multiplies each dimension by 1.4 for visibility. It has no diagnostic threshold or hormonal output. See [NCBI thyroid anatomy](https://www.ncbi.nlm.nih.gov/books/NBK470452/), [The thyroid gland](https://www.ncbi.nlm.nih.gov/books/NBK28/) and [OpenStax 17.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland).
 
+## Continuous navigation in 0.7
+
+The transition between the atlas and a local 3D field is an educational change of scale. The millimeter label applies only to the target plane of the macroscopic camera. Local fields use representative arrangements such as rings, sheets, fibers and branching networks. Their contents, colors and dimensions cannot be used to infer cell counts, physical sizes, individual variation or sex differences. Some selections share a general tissue model. The [H01 trace](DATA.md) represents a separate human cortical specimen, including when accessed from other brain regions. No source data establish the exact cells at the cursor.
+
+Organelles are simplified for recognition. See OpenStax on [cytoplasm and organelles](https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles) and [the nucleus](https://openstax.org/books/anatomy-and-physiology-2e/pages/3-3-the-nucleus-and-dna-replication). Optional reference slides remain separate.
+
+The chest uses a display fit of the shared BodyParts3D template with different lateral, superior and anterior adjustments for the two assemblies. Its alignment with the sternum, spine and moving organs is approximate. Contact and overlap may remain. Shoulder and foot fat coverage extends the illustrative skin inset. No separate fat pads or measured boundaries are implied.
+
 ## Geometry metrics
 
 Triangle areas are summed on unanimated full detail meshes. Volume uses the absolute signed tetrahedral sum only when each directed edge appears once with one reverse edge and no self-edge. This checks orientation and closure but cannot exclude intersections, nested components or inaccurate segmentation. Of the reference surfaces, 399 female and 394 male meshes passed the edge test. No aggregation across overlapping organ parts is attempted. Ruler distances use the current rendered geometry, which may be simplified or animated.

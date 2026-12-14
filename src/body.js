@@ -1,3 +1,4 @@
+import { microView } from "./micro3d.js";
 import DecodeWorker from "./decode.worker.js?worker&inline";
 import { nailPlates, contour } from "./exterior.js";
 import penile from "./penis.json";
@@ -209,7 +210,7 @@ export async function body(sex, events) {
   const controls = new OrbitControls(cam, canvas);
   controls.zoomToCursor = false;
   controls.zoomSpeed = 1.6;
-  controls.minDistance = 0.003;
+  controls.minDistance = 0.000075;
   controls.maxDistance = 9;
   const key = new T.DirectionalLight(0xfff0e3, 2.32),
     rim = new T.DirectionalLight(0xc6dcff, 1.54);
@@ -226,6 +227,54 @@ export async function body(sex, events) {
     sex === "f" ? geometry(sex, "pelvis", pelvis) : [],
     envelope(sex),
   ]);
+  // Align the shared thorax template with each assembly's pulmonary envelope.
+  additional.forEach((g, i) => {
+    if (regions[i].region !== "chest") return;
+    const p = g.attributes.position;
+    for (let j = 0; j < p.count; j++) {
+      const x = p.getX(j),
+        y = p.getY(j),
+        z = p.getZ(j);
+      const lateral = T.MathUtils.smoothstep(Math.abs(x), 0.013, 0.068);
+      const high = T.MathUtils.smoothstep(y, 0.345, 0.53);
+      const front = T.MathUtils.smoothstep(
+        z,
+        sex === "f" ? -0.16 : -0.1,
+        sex === "f" ? -0.05 : 0.045,
+      );
+      if (sex === "f") {
+        const rise = T.MathUtils.smoothstep(y, 0.435, 0.55);
+        const lift = 0.01 * high + 0.036 * rise;
+        // Blend the medial cartilage ends into the separate HRA sternum.
+        const medial = front * (1 - lateral);
+        const right = 1 - T.MathUtils.smoothstep(x, -0.012, 0.006);
+        p.setXYZ(
+          j,
+          x +
+            (x + 0.006) * lateral * (0.048 + 0.104 * high) +
+            medial * (0.011 * right - 0.002),
+          y + 0.032 * high * (1 - front * 0.85),
+          z +
+            front * (lift * (0.37 + 0.63 * lateral) + 0.009 * lateral) -
+            0.005 * medial * (1 - rise),
+        );
+      } else {
+        const rise = T.MathUtils.smoothstep(y, 0.43, 0.53);
+        const side = T.MathUtils.smoothstep(x, -0.08, 0.09);
+        p.setXYZ(
+          j,
+          x + (0.055 * x + 0.003) * lateral,
+          y + 0.012 * high * (1 - front),
+          z +
+            front *
+              (0.008 +
+                0.007 * rise +
+                lateral * (0.003 + 0.011 * side + 0.008 * rise)),
+        );
+      }
+    }
+    g.computeVertexNormals();
+  });
   all.push(...arms.map((d, index) => ({ ...d, key: "arm-" + index })));
   geos.push(...limbs, ...additional);
   all.push(...regions.map((d) => ({ ...d })));
@@ -342,6 +391,11 @@ export async function body(sex, events) {
   }
   const ray = new T.Raycaster();
   function pick(e) {
+    if (
+      view.study &&
+      cam.position.distanceTo(controls.target) < view.study.start
+    )
+      return;
     const b = canvas.getBoundingClientRect();
     ray.setFromCamera(
       {
@@ -373,6 +427,20 @@ export async function body(sex, events) {
       e.button === 0 &&
       Math.hypot(start.clientX - e.clientX, start.clientY - e.clientY) < 5
     ) {
+      if (
+        view.study &&
+        cam.position.distanceTo(controls.target) < view.study.start * 0.37
+      ) {
+        const b = canvas.getBoundingClientRect();
+        const hit = micro.identify(
+          new T.Vector2(
+            ((e.clientX - b.left) * 2) / b.width - 1,
+            1 - ((e.clientY - b.top) * 2) / b.height,
+          ),
+        );
+        if (hit) events.hint(hit, 5500);
+        return;
+      }
       const h = pick(e);
       if (h) events.select(h);
     }
@@ -408,9 +476,12 @@ export async function body(sex, events) {
     }
     look(c, dist, dir);
     view.focused = true;
+    view.focusDistance = dist;
   }
   function look(c, dist, dir = new V(0, 0, 1)) {
     view.nav.reset();
+    view.study = null;
+    view.focusDistance = null;
     view.focused = false;
     controls.target.copy(c);
     cam.position.copy(c).addScaledVector(dir, dist);
@@ -503,10 +574,7 @@ export async function body(sex, events) {
           1 - T.MathUtils.smoothstep(state.opacity, 0.2, 0.9),
         );
       mat.emissive.set(state.selected(m) && state.context ? 0x100503 : 0);
-      const ghost =
-        state.context &&
-        ["chest", "skull"].includes(d.region) &&
-        !state.selected(m);
+      const ghost = state.context && d.region === "skull" && !state.selected(m);
       mat.opacity =
         m === skin ? state.opacity : adipose(d) ? state.fat : ghost ? 0.24 : 1;
       if (mat.transparent !== mat.opacity < 1) mat.needsUpdate = true;
@@ -532,6 +600,7 @@ export async function body(sex, events) {
             ),
           ];
   }
+  const micro = microView(renderer, events.draw);
   const shade = contactLighting(renderer, scene, cam);
   const view = {
     counterparts: new Map(
@@ -553,6 +622,16 @@ export async function body(sex, events) {
     floor,
     look,
     render: (quick = false) => {
+      const ratio = view.study
+        ? cam.position.distanceTo(controls.target) / view.study.start
+        : Infinity;
+      if (ratio > 0.37) view.macro(quick);
+      if (ratio < 1) {
+        const label = micro(cam, view.study.d, ratio, quick);
+        if (scale.textContent !== label) scale.textContent = label;
+      }
+    },
+    macro: (quick = false) => {
       const dist = cam.position.distanceTo(controls.target);
       const field =
         2 * dist * Math.tan(T.MathUtils.degToRad(cam.fov / 2)) * 1000;

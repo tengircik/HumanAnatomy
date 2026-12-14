@@ -291,7 +291,9 @@ function panel() {
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
  <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.illustrative ? "Illustrative subcutaneous layer derived from skin · no measured thickness or volume" : d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
- ${specimen(d, group) && !(group && d.arm) ? '<button class="primary" id="micro">Microscopy · ' + specimen(d, group)[1] + "</button>" : ""}
+ <button id="cellView" class="primary">Zoom to 3D cell</button>
+ <small>Representative 3D model · unregistered${k === "Allen_brain" ? " · H01 cortical trace, shared by both views" : ""}</small>
+ ${specimen(d, group) && !(group && d.arm) ? '<button id="micro">Reference · ' + specimen(d, group)[1] + "</button>" : ""}
  ${["small_intestine", "colon"].includes(k) ? '<button id="enterLumen">Explore lumen</button>' : ""}
  ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
  ${profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
@@ -346,6 +348,14 @@ function panel() {
         group ? { ...d, name: "" } : d,
         mode === "both" ? active : mode,
       );
+  $("#cellView").onclick = () => {
+    focus();
+    for (const v of visible()) {
+      if (!v.focused) continue;
+      v.nav.zoom(0.00001);
+      if (linked) break;
+    }
+  };
   if ($("#micro")) $("#micro").onclick = () => microscope();
   if (thy) {
     $("#goiter").onclick = () => {
@@ -502,6 +512,7 @@ function sync(source) {
     );
   }
   target.nav.reset();
+  target.study = source.focused && !target.focused ? null : source.study;
   target.cam.position.copy(target.controls.target).add(offset);
   target.controls.update();
   moving = false;
@@ -687,7 +698,11 @@ function bind() {
       ctx = c.getContext("2d"),
       over = $("#views").classList.contains("over");
     c.width = visible()[0].canvas.width * (over ? 1 : visible().length);
-    c.height = visible()[0].canvas.height + 44;
+    const microExport = visible().some(
+      (v) =>
+        v.study && v.cam.position.distanceTo(v.controls.target) < v.study.start,
+    );
+    c.height = visible()[0].canvas.height + (microExport ? 62 : 44);
     ctx.fillStyle = "#141e2a";
     ctx.fillRect(0, 0, c.width, c.height);
     visible().forEach((v, i) => {
@@ -697,6 +712,13 @@ function bind() {
     ctx.globalAlpha = 1;
     ctx.fillStyle = "white";
     ctx.font = "12px sans-serif";
+    if (microExport)
+      ctx.fillText(
+        "3D teaching models · Cortical trace adapted from H01, Shapson-Coe et al. · CC BY 4.0 · h01-release.storage.googleapis.com",
+        6,
+        c.height - 47,
+        c.width - 12,
+      );
     ctx.fillText(
       "BodyParts3D · DBCLS · adapted · CC BY-SA 2.1 JP",
       6,
@@ -718,7 +740,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.6.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface for fine geometry, then keep scrolling to enter microscopy. Continue past 8× for a cell example. Choose Small intestine or Colon and Explore lumen for a guided route.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.7.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Small intestine or Colon and Explore lumen for a guided route.</p><p>Partial reference atlas for education. Heart and lung motion are schematic. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#play").onclick = () => {
@@ -774,6 +796,7 @@ async function start() {
     },
     draw,
     select,
+    hint,
     error: hint,
     detail: (view, surface) => {
       view.detail(surface);
@@ -786,31 +809,11 @@ async function start() {
         if (partner) other.detail(partner);
       }
     },
-    zoom: (s, surface) => {
-      const v = views.find((v) => v.sex === s);
-      const d = v.focused ? selected : surface?.userData;
-      const at = v.cam.position.distanceTo(v.controls.target);
-      const limit =
-        !d || d.name === "skin"
-          ? 0.051
-          : v.focused &&
-              ["heart", "lungs", "liver", "Allen_brain"].includes(family(d))
-            ? 0.135
-            : 0.055;
-      if (
-        !dialog.open &&
-        specimen(d, v.focused && group) &&
-        !(v.focused && group && d.arm && !surface) &&
-        at < limit
-      ) {
-        if (v.focused && group && d.arm) microscope(surface.userData, false);
-        else microscope(d, v.focused && group);
-        dialog.addEventListener(
-          "close",
-          () => v.nav.zoom(Math.max(1.4, (limit * 1.6) / at)),
-          { once: true },
-        );
-      }
+    sync,
+    study: (v, surface) => {
+      if (v.focused)
+        return (group && selected.arm ? surface?.userData : null) || selected;
+      return surface?.userData;
     },
   };
   views = await Promise.all(["f", "m"].map((s) => body(s, events)));

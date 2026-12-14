@@ -15,13 +15,16 @@ export function mantle(all, geos) {
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
     const h = (v.y - min.y) / (max.y - min.y);
-    const depth = 0.002 + 0.004 * Math.exp(-(((h - 0.49) / 0.14) ** 2));
+    const depth =
+      h < 0.075 || (h < 0.51 && Math.abs(v.x) > 0.31)
+        ? 0.0012
+        : 0.002 + 0.004 * Math.exp(-(((h - 0.49) / 0.14) ** 2));
     v.addScaledVector(normal.fromBufferAttribute(n, i), -depth);
     p.setXYZ(i, v.x, v.y, v.z);
   }
   const keep = (i) => {
     const h = (p.getY(i) - min.y) / (max.y - min.y);
-    return h > 0.075 && h < 0.814 && !(h < 0.49 && Math.abs(p.getX(i)) > 0.31);
+    return h < 0.861;
   };
   const ids = geo.index.array;
   for (let i = 0; i < ids.length; i += 3) {

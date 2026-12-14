@@ -29,6 +29,18 @@ try {
   await page.click("#micro");
   await page.getByText("1.0×", { exact: true }).waitFor({ timeout: 10000 });
   await page.click("dialog .close");
+  await page.selectOption("#jump", "Allen_brain");
+  await page.locator("#f canvas").hover();
+  await page.mouse.wheel(0, -2900);
+  await page
+    .locator("#f .scale")
+    .filter({ hasText: "H01 trace" })
+    .waitFor({ timeout: 12000 });
+  await page.click("#cellView");
+  await page
+    .locator("#f .scale")
+    .filter({ hasText: "Cell · Cortical neuron" })
+    .waitFor({ timeout: 5000 });
   await page.selectOption("#jump", "rectum");
   await page
     .getByRole("heading", { name: "Rectum", exact: true })

@@ -32,6 +32,10 @@ During movement the preview uses 64% of each drawing-buffer dimension and omits 
 
 The exterior view uses deterministic samples and seed-based buckets. The density slider changes the indexed draw range, keeping existing roots stationary. The silhouette is a separate copy of the skin geometry. Nails use projected patches and do not contribute to source measurements.
 
+## Same-canvas navigation in 0.7
+
+The zoom controller keeps one scale threshold per study. Below it, each viewport blends its macro pass with a local camera in `src/micro3d.js`. The local camera inherits the orbit orientation. At full blend the macro pass is skipped. Each viewport owns one reusable render target and one current instanced tissue model. Changing the tissue family disposes of old geometry and materials. A shared promise loads the packed H01 trace on demand. Linked cameras explicitly synchronize at short distances, where orbit change detection can miss small displacements. Reference images remain opt-in.
+
 ## Study transitions in 0.6
 
 Wheel navigation requests the target geometry as the zoom goal crosses the detail threshold. The vertical field is computed at the orbit target plane. The microscopy viewer uses independent image coordinates. Its tissue registry in `src/histology.js` caches illustrated fields with links to cell diagrams. A general connective tissue example covers selections without a specific study.

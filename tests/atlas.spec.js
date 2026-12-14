@@ -114,8 +114,8 @@ test("search, high detail, thyroid illustration and notes", async ({
   await page.click("#goiter");
   await page.locator("#f canvas").hover();
   await page.mouse.wheel(0, -2400);
-  await expect(page.locator("dialog canvas")).toBeVisible();
-  await page.click(".close");
+  await expect(page.locator("#f .scale")).toContainText("Thyroid follicle");
+  await expect(page.locator("dialog")).not.toBeVisible();
   await page.click("#panel summary");
   await page.fill("textarea", "Study note");
   await page.click("#goiter");

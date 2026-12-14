@@ -44,6 +44,9 @@ test("Brain to neuron and both bowel routes", async ({ page }) => {
   await page.selectOption("#jump", "Allen_brain");
   await page.locator("#f canvas").hover();
   await page.mouse.wheel(0, -2900);
+  await expect(page.locator("#f .scale")).toContainText("H01 trace");
+  await expect(page.locator("dialog")).not.toBeVisible();
+  await page.click("#micro");
   await expect(page.locator("dialog h2")).toContainText("Neuron networks");
   await expect(page.locator("dialog output")).toHaveText("1.0×");
   await page.screenshot({ path: "test-results/cortex.png" });

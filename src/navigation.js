@@ -69,14 +69,13 @@ export function mapPoint(point, from, to) {
 // from a stable anchor. Repeated wheel events do not accumulate pan.
 export function navigation(view, events, pick) {
   const { controls, cam, canvas, anchors, sex } = view;
-  let flight, lock, cursor, detailTimer;
+  let flight, lock, cursor;
   const distance = () => cam.position.distanceTo(controls.target);
   const home = anchors[2];
   const full = () => Math.max(2.42, 1.12 / cam.aspect) / 0.5735;
   function reset() {
     view.pair = null;
     lock = flight = cursor = null;
-    clearTimeout(detailTimer);
   }
   function acquire(e, old) {
     const hit = e && pick(e),
@@ -121,7 +120,7 @@ export function navigation(view, events, pick) {
     events.active(sex);
     const current = distance(),
       old = flight?.goal ?? current;
-    const goal = MathUtils.clamp(
+    let goal = MathUtils.clamp(
       old * factor,
       controls.minDistance,
       Math.max(full(), controls.maxDistance),
@@ -136,6 +135,13 @@ export function navigation(view, events, pick) {
       lock = acquire(factor < 1 ? e : null, current);
       cursor = e ? { x: e.clientX, y: e.clientY } : null;
     }
+    if (factor < 1 && (!view.study || current > view.study.start)) {
+      const d = events.study(view, lock.surface);
+      view.study = d
+        ? { d, start: Math.min(0.055, (view.focusDistance || full()) * 0.52) }
+        : null;
+    }
+    if (view.study) goal = Math.max(goal, view.study.start * 0.019);
     const peer = events.peer(sex);
     let target, delta;
     if (goal >= lock.base) {
@@ -170,9 +176,7 @@ export function navigation(view, events, pick) {
       initial,
       delta,
       direction: cam.position.clone().sub(start).normalize(),
-      inward: factor < 1,
     };
-    clearTimeout(detailTimer);
     events.draw();
   }
   function step(now) {
@@ -185,19 +189,15 @@ export function navigation(view, events, pick) {
     cam.position.copy(controls.target).addScaledVector(f.direction, distance);
     view.pair = { delta: f.initial.clone().lerp(f.delta, ease), weight: 1 };
     controls.update();
+    if (distance < 0.1) events.sync(view);
     events.draw();
     if (t < 1) return;
     flight = null;
     if (f.goal >= full() * 0.98) {
       view.focused = false;
+      view.study = null;
       reset();
       return;
-    }
-    const surface = lock?.surface;
-    if (f.inward) {
-      detailTimer = setTimeout(() => {
-        if (f.goal < 0.14) events.zoom(sex, surface);
-      }, 65);
     }
   }
   canvas.addEventListener(

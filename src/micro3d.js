@@ -1,0 +1,638 @@
+import * as T from "three";
+import traceUrl from "./cortex.bin?url";
+import { adipose } from "./adipose.js";
+
+// The trace has its own coordinate system. It is never registered to an atlas voxel.
+const V = T.Vector3;
+let trace;
+const tree = () =>
+  (trace ??= fetch(traceUrl)
+    .then(async (response) => {
+      if (!response.ok) throw Error("H01 data unavailable");
+      return new Int16Array(await response.arrayBuffer());
+    })
+    .catch(() => null));
+
+const studies = {
+  neural: "Cortical neuron",
+  nerve: "Myelinated fiber",
+  cardiac: "Cardiac muscle",
+  striated: "Skeletal muscle",
+  smooth: "Smooth muscle",
+  fat: "Adipocyte",
+  bone: "Osteocyte",
+  skin: "Epidermis",
+  vessel: "Vascular lining",
+  gut: "Enterocyte",
+  colon: "Colonocyte",
+  airway: "Airway epithelium",
+  lung: "Alveolar wall",
+  renal: "Renal tubule",
+  thyroid: "Thyroid follicle",
+  acinar: "Glandular acinus",
+  liver: "Hepatocyte",
+  lymph: "Lymphoid tissue",
+  bladder: "Urothelium",
+  cornea: "Corneal epithelium",
+  ovary: "Ovarian follicle",
+  testis: "Seminiferous tubule",
+  oral: "Squamous epithelium",
+  connective: "Connective tissue",
+};
+export function tissueFor(d) {
+  const k = d.path[0];
+  if (adipose(d)) return "fat";
+  if (k === "Allen_brain") return "neural";
+  if (k === "eyes") return "cornea";
+  if (d.system === "nervous") return "nerve";
+  if (/tendon|ligament|cartilage|retinaculum|meniscus/.test(d.name))
+    return "connective";
+  if (d.system === "muscular") return "striated";
+  if (d.system === "skeletal") return "bone";
+  if (d.system === "lymphatic" || k === "palatine_tonsil") return "lymph";
+  if (k === "heart") return "cardiac";
+  if (d.system === "circulatory") return "vessel";
+  if (k === "upper_urinary_tract")
+    return /ureter/.test(d.name) ? "bladder" : "renal";
+  return (
+    {
+      skin: "skin",
+      eyes: "cornea",
+      small_intestine: "gut",
+      colon: "colon",
+      lungs: "lung",
+      tracheobronchial_tree: "airway",
+      larynx: "airway",
+      liver: "liver",
+      thyroid_gland: "thyroid",
+      ovary: "ovary",
+      testes: "testis",
+      uterus: "smooth",
+      vagina: "oral",
+      mouth: "oral",
+      fallopian_tube: "smooth",
+      pancreas: "acinar",
+      prostate_gland: "acinar",
+      mammary_gland: "acinar",
+      urinary_bladder: "bladder",
+      urethra: "bladder",
+      penis: "vessel",
+      biliary_tree: "smooth",
+      gallbladder_: "smooth",
+      male_genital_duct: "smooth",
+    }[k] || "connective"
+  );
+}
+
+function build(type, draw) {
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(36, 1, 0.2, 1800);
+  const light = new T.DirectionalLight(0xffefd8, 2.05),
+    rim = new T.DirectionalLight(0xafe7ff, 2.4);
+  light.position.set(-4, 5, 4);
+  rim.position.set(4, 2, -3);
+  camera.add(light, rim);
+  scene.add(camera, new T.HemisphereLight(0xffecdd, 0x512849, 1.17));
+  scene.background = new T.Color(0x1c101e);
+  scene.fog = new T.FogExp2(0x241523, 0.0034);
+  const tissue = new T.Group(),
+    cell = new T.Group(),
+    inside = new T.Group();
+  scene.add(tissue, cell, inside);
+  let seed = 2987;
+  const rand = () =>
+    (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const color =
+    {
+      neural: 0xe7a266,
+      fat: 0xe6b255,
+      bone: 0xe2bf99,
+      lymph: 0xbb8fc9,
+      liver: 0xc47558,
+      cardiac: 0xd06a65,
+      nerve: 0x83c9bf,
+      lung: 0xe69890,
+      skin: 0xe3a183,
+    }[type] || 0xd88c92;
+  const obj = new T.Object3D(),
+    axis = new V(0, 1, 0);
+  function batch(group, geo, tint, count, alpha = 1) {
+    const mat = new T.MeshStandardMaterial({
+      color: tint,
+      roughness: 0.46,
+      transparent: alpha < 1,
+      opacity: alpha,
+      depthWrite: alpha === 1,
+    });
+    mat.userData.alpha = alpha;
+    const mesh = new T.InstancedMesh(geo, mat, count);
+    mesh.count = 0;
+    mesh.frustumCulled = false;
+    group.add(mesh);
+    return mesh;
+  }
+  function put(mesh, p, x, y, z, q) {
+    obj.position.copy(p);
+    obj.scale.set(x, y, z);
+    obj.quaternion.copy(q || identity);
+    obj.updateMatrix();
+    mesh.setMatrixAt(mesh.count++, obj.matrix);
+  }
+  const identity = new T.Quaternion(),
+    q = new T.Quaternion(),
+    dir = new V(),
+    mid = new V();
+  function segment(mesh, a, b, r) {
+    dir.subVectors(b, a);
+    const l = dir.length();
+    if (l < 0.00001) return;
+    q.setFromUnitVectors(axis, dir.normalize());
+    put(mesh, mid.lerpVectors(a, b, 0.5), r, l + r * 0.35, r, q);
+  }
+  const sphere = (res = 12) =>
+    new T.SphereGeometry(1, res, Math.max(6, (res * 0.67) | 0));
+  const fiber = (group, c, count) =>
+    batch(group, new T.CylinderGeometry(1, 1, 1, 6, 1, true), c, count);
+  const somas = batch(tissue, sphere(), color, 2100, 0.81);
+  const nuclei = batch(tissue, sphere(9), 0x63355e, 2100);
+  const strands = fiber(
+    tissue,
+    color,
+    ["neural", "bone"].includes(type) ? 8000 : 2200,
+  );
+  const narrow = ["gut", "colon", "airway", "renal"].includes(type);
+  const muscle = ["cardiac", "striated", "smooth", "connective"].includes(type);
+  const ring = [
+    "renal",
+    "thyroid",
+    "acinar",
+    "ovary",
+    "testis",
+    "vessel",
+    "lung",
+  ].includes(type);
+  const flat = ["skin", "bladder", "oral", "cornea", "vessel", "lung"].includes(
+    type,
+  );
+  const shape =
+    type === "nerve"
+      ? [15, 3.4, 3.4]
+      : muscle
+        ? [14, 4, 4]
+        : narrow
+          ? [5, 10, 5]
+          : flat
+            ? [8, 5, 6]
+            : [7, 7, 7];
+  const origin = new V();
+  const nu =
+    type === "fat"
+      ? new V(0, -5.8, 0)
+      : type === "nerve"
+        ? new V(0, -2.45, 0)
+        : new V(0, narrow ? -3 : 0, 0);
+  function neighbor(p, s = 1, rot) {
+    put(somas, p, ...shape.map((v) => v * s), rot);
+    const offset = nu.clone().applyQuaternion(rot || identity);
+    put(
+      nuclei,
+      p.clone().addScaledVector(offset, s),
+      2.85 * s,
+      type === "fat" ? 0.68 * s : 2.5 * s,
+      2.55 * s,
+      rot,
+    );
+  }
+  if (ring) {
+    const contents = batch(
+      tissue,
+      sphere(),
+      type === "vessel" ? 0xb3293a : 0xf4c087,
+      180,
+      0.57,
+    );
+    for (let y = -3; y <= 3; y++)
+      for (let x = -4; x <= 4; x++) {
+        const radius = type === "lung" ? 30 : type === "acinar" ? 12 : 21;
+        const center = new V(
+          (x + 0.46 * (y % 2)) * (radius * 2 + 12) + radius,
+          y * (radius * 2 + 7),
+          -Math.abs(y) * 4,
+        );
+        const count = type === "lung" ? 15 : type === "acinar" ? 7 : 11;
+        if (type === "thyroid" || type === "ovary")
+          put(contents, center, 14, 14, 12);
+        if (type === "vessel")
+          for (let j = 0; j < 2; j++)
+            put(
+              contents,
+              center.clone().add(new V(j * 9 - 4, j * 7 - 4, 0)),
+              5,
+              4,
+              1.5,
+            );
+        for (let i = 0; i < count; i++) {
+          if (!x && !y && !i) continue;
+          const a = (i * 2 * Math.PI) / count;
+          const radial = new V(
+            -Math.cos(a) * radius,
+            Math.sin(a) * radius,
+            rand() * 4 - 2,
+          );
+          const spin = q.setFromAxisAngle(new V(0, 0, 1), Math.PI / 2 - a);
+          neighbor(radial.add(center), 0.97, spin);
+          neighbor(radial.clone().add(new V(1, 1, -13)), 0.95, spin);
+        }
+      }
+  } else if (type === "bone") {
+    const lamellae = fiber(tissue, 0xb9966f, 2400);
+    for (let ring = 1; ring <= 8; ring++) {
+      const r = ring * 18,
+        count = ring * 6;
+      const at = (a) => new V(Math.cos(a) * r - 36, Math.sin(a) * r, 0);
+      for (let i = 0; i < count; i++) {
+        const a = (i * 2 * Math.PI) / count;
+        if (ring !== 2 || i !== 0) neighbor(at(a), 0.7);
+        for (let j = 0; j < 6; j++)
+          segment(
+            lamellae,
+            at(a + (j * Math.PI) / (3 * count)),
+            at(a + ((j + 1) * Math.PI) / (3 * count)),
+            1.3,
+          );
+        segment(
+          strands,
+          at(a),
+          at(a).add(new V(18 * Math.cos(a), 18 * Math.sin(a), 0)),
+          0.42,
+        );
+      }
+    }
+  } else if (type === "neural") {
+    for (let i = 0; i < 260; i++) {
+      const p = new V(
+        (rand() - 0.5) * 430,
+        (rand() - 0.5) * 380,
+        -10 - rand() * 100,
+      );
+      neighbor(p, 0.46 + rand() * 0.53);
+      for (let j = 0; j < 5; j++) {
+        let a = p;
+        const axis = new V(
+          rand() - 0.5,
+          rand() - 0.5,
+          rand() - 0.5,
+        ).normalize();
+        for (let l = 0; l < 6; l++) {
+          const b = a
+            .clone()
+            .addScaledVector(axis, 5 + rand() * 5)
+            .add(new V(rand() * 4 - 2, rand() * 4 - 2, rand() * 4 - 2));
+          segment(strands, a, b, 0.82 - l * 0.115);
+          a = b;
+        }
+      }
+    }
+  } else {
+    for (let y = -12; y <= 12; y++)
+      for (let x = -19; x <= 19; x++) {
+        if (!x && !y) continue;
+        const p = new V(
+          (x + 0.45 * (y % 2)) * shape[0] * 1.95,
+          y * shape[1] * 1.91,
+          Math.sin(x * 0.4 + y * 0.8) * 2.3 + rand() * 1.5,
+        );
+        if (narrow) p.y += Math.sin(x * 0.52) * 6;
+        if (type === "lymph" || type === "fat")
+          p.add(new V(rand() * 6 - 3, rand() * 6 - 3, rand() * 9 - 4));
+        if (type === "liver") p.y += Math.sin(x * 0.73) * 5;
+        if (muscle) p.y += Math.sin(x * 0.6 + y * 0.2) * 2;
+        neighbor(p, 0.92 + rand() * 0.16);
+        neighbor(
+          p
+            .clone()
+            .add(new V(shape[0] * 0.6, shape[1] * 0.52, -shape[2] * 1.8)),
+          0.98,
+        );
+        if (type === "cardiac" && rand() < 0.19)
+          segment(strands, p, p.clone().add(new V(15, 8, -2)), 2.4);
+        if (type === "connective")
+          segment(strands, p, p.clone().add(new V(34, rand() * 5, 2)), 0.75);
+      }
+  }
+
+  const membrane = batch(cell, sphere(72), color, 1, 0.58);
+  membrane.material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `
+    float edge=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);
+    float grain=fract(sin(dot(gl_FragCoord.xy,vec2(11.23,8.9)))*2945.);
+    diffuseColor.a=clamp(diffuseColor.a*(.58+.14*grain)+.8*edge,0.,1.);
+    outgoingLight+=vec3(.5,.33,.19)*edge;
+    #include <opaque_fragment>`,
+    );
+  };
+  put(membrane, origin, ...shape);
+  const nucleus = batch(inside, sphere(38), 0x90508b, 1, 0.72);
+  put(
+    nucleus,
+    nu,
+    3.05,
+    type === "fat" || type === "nerve" ? 0.81 : 2.78,
+    type === "nerve" ? 1.26 : 2.9,
+  );
+  const dots = batch(inside, sphere(), 0xe7a4cb, 145);
+  for (let i = 0; i < 140; i++) {
+    const p = new V(rand() - 0.5, rand() - 0.5, rand() - 0.5)
+      .normalize()
+      .multiplyScalar(rand() * 2.64);
+    if (type === "fat" || type === "nerve") p.y *= 0.25;
+    if (type === "nerve") p.z *= 0.42;
+    put(dots, p.add(nu), 0.084, 0.08, 0.09);
+  }
+  put(
+    dots,
+    nu.clone().add(new V(0.46, 0.14, 1)),
+    0.79,
+    type === "fat" ? 0.28 : 0.7,
+    0.8,
+  );
+  const mito = batch(inside, sphere(16), 0xee8450, 48, 0.68);
+  const cristae = fiber(inside, 0xffcf86, 600);
+  const fibers = fiber(cell, color, 2100);
+  const mitochondrialLabel =
+    "Mitochondrion · Produces ATP through cellular respiration.";
+  mito.name = cristae.name = mitochondrialLabel;
+  nucleus.name = dots.name = "Nucleus · Contains most of the cell’s DNA.";
+  membrane.name = "Plasma membrane · Regulates exchange with the surroundings.";
+  if (type === "fat") {
+    const droplet = batch(inside, sphere(32), 0xffd983, 1);
+    droplet.name = "Lipid droplet · Stores neutral lipids.";
+    put(droplet, new V(0, 0.56, 0), 6, 5.55, 6);
+  } else if (type === "nerve") {
+    const sheath = fiber(inside, 0x3e9d9b, 8);
+    const axon = fiber(inside, 0xf59a60, 1);
+    axon.name = "Axon · Conducts electrical signals.";
+    sheath.name = "Myelin · Insulates the axon.";
+    segment(axon, new V(-21, 0, 0), new V(21, 0, 0), 1.18);
+    for (let x = -15; x < 16; x += 11)
+      segment(sheath, new V(x, 0, 0), new V(x + 9.6, 0, 0), 1.84);
+  } else {
+    // Curved cisternae and ribosomes around the nucleus.
+    const sheets = batch(inside, sphere(20), 0x61aba9, 200, 0.89);
+    const granules = batch(inside, sphere(7), 0xffcd91, 850);
+    sheets.name =
+      "Rough endoplasmic reticulum · Processes newly synthesized proteins.";
+    granules.name = "Ribosome · Translates messenger RNA into protein.";
+    for (let j = 0; j < 6; j++) {
+      for (let i = 0; i < 24; i++) {
+        const a = i * 0.105 + j * 0.3;
+        const r = 3.24 + j * 0.145 + 0.13 * Math.sin(a * 6 + j);
+        const p = new V(
+          r * Math.cos(a),
+          r * Math.sin(a),
+          0.42 * Math.sin(3 * a + j * 0.8) + 0.4 * (j - 2),
+        ).add(nu);
+        if (
+          (p.x / shape[0]) ** 2 +
+            (p.y / shape[1]) ** 2 +
+            (p.z / shape[2]) ** 2 >
+          0.81
+        )
+          continue;
+        put(
+          sheets,
+          p,
+          0.098,
+          0.45,
+          0.48,
+          q.setFromAxisAngle(new V(0, 0, 1), a),
+        );
+        for (let k = 0; k < 4; k++)
+          put(
+            granules,
+            p
+              .clone()
+              .add(
+                new V(
+                  rand() * 0.28 - 0.14,
+                  rand() * 0.28 - 0.14,
+                  rand() * 0.3 + 0.24,
+                ),
+              ),
+            0.052,
+            0.052,
+            0.052,
+          );
+      }
+    }
+    for (let i = 0; i < 520; i++) {
+      const p = new V(rand() - 0.5, rand() - 0.5, rand() - 0.5)
+        .normalize()
+        .multiplyScalar(0.57 + 0.4 * rand())
+        .multiply(new V(...shape));
+      if (p.distanceTo(nu) > 3.25) put(granules, p, 0.045, 0.045, 0.045);
+    }
+    for (let i = 0; i < 45; i++) {
+      const p = new V(rand() - 0.5, rand() - 0.5, rand() - 0.5)
+        .normalize()
+        .multiplyScalar(0.65 + rand() * 0.15);
+      p.multiply(new V(...shape));
+      if (p.distanceTo(nu) < 3.7) continue;
+      const spin = q.setFromEuler(
+        new T.Euler(rand() * 3, rand() * 3, rand() * 3),
+      );
+      put(mito, p, 0.34, 0.83, 0.36, spin);
+      for (let j = -2; j <= 2; j++) {
+        const a = new V(-0.21, j * 0.22, 0.06).applyQuaternion(spin).add(p);
+        const b = new V(0.21, j * 0.22 + 0.12, 0.06)
+          .applyQuaternion(spin)
+          .add(p);
+        segment(cristae, a, b, 0.045);
+      }
+    }
+  }
+  if (narrow) {
+    for (let i = 0; i < 480; i++) {
+      const a = rand() * Math.PI * 2,
+        r = 4.1 * Math.sqrt(rand());
+      const p = new V(
+        r * Math.cos(a),
+        10 * Math.sqrt(1 - (r * r) / 25),
+        r * Math.sin(a),
+      );
+      segment(
+        fibers,
+        p,
+        p
+          .clone()
+          .add(new V(0.12, type === "airway" ? 3 : 1.1 + rand() * 0.52, 0)),
+        0.096,
+      );
+    }
+  }
+  if (muscle || type === "nerve") {
+    for (let i = 0; i < 50; i++) {
+      const angle = i * 0.126,
+        radius = muscle ? 3.6 : 2.1;
+      if (Math.sin(angle) > 0.18) continue;
+      const p = new V(-13, radius * Math.cos(angle), radius * Math.sin(angle));
+      segment(fibers, p, p.clone().setX(13), 0.102);
+    }
+    if (type === "striated" || type === "cardiac") {
+      for (let i = -13; i <= 13; i++) {
+        const ring = new T.Mesh(
+          new T.TorusGeometry(3.65, 0.065, 6, 32, Math.PI),
+          new T.MeshStandardMaterial({ color: 0xa33e50 }),
+        );
+        ring.rotation.set(0, Math.PI / 2, -Math.PI / 2);
+        ring.position.x = i;
+        cell.add(ring);
+      }
+    }
+  }
+  if (type === "bone") {
+    for (let i = 0; i < 28; i++) {
+      const ray = new V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize();
+      let p = ray.clone().multiplyScalar(6);
+      for (let j = 0; j < 12; j++) {
+        const b = p
+          .clone()
+          .addScaledVector(ray, 2)
+          .add(new V(rand() - 0.5, rand() - 0.5, rand() - 0.5));
+        segment(fibers, p, b, 0.29 - 0.018 * j);
+        p = b;
+      }
+    }
+  }
+  let disposed = false,
+    traced = false;
+  if (type === "neural")
+    tree().then((data) => {
+      if (disposed || !data) return;
+      const branches = fiber(tissue, 0xf4b575, data.length / 5);
+      const joints = batch(tissue, sphere(9), 0xf4b575, 3800);
+      const point = (i, v) => v.fromArray(data, i * 5).multiplyScalar(0.032);
+      const a = new V(),
+        b = new V();
+      for (let i = 0; i < data.length / 5; i++) {
+        const parent = data[i * 5 + 4];
+        if (parent < 0) continue;
+        point(i, a);
+        point(parent, b);
+        if (a.length() < 6.9 || b.length() < 6.9) continue;
+        const radius = Math.min(
+          1.26,
+          Math.max(0.12, data[i * 5 + 3] * 0.00073),
+        );
+        segment(branches, a, b, radius);
+        if (radius > 0.45 && joints.count < 3800)
+          put(joints, a, radius, radius, radius);
+      }
+      traced = true;
+      draw();
+    });
+  const picker = new T.Raycaster();
+  return {
+    scene,
+    camera,
+    identify(pointer) {
+      picker.setFromCamera(pointer, camera);
+      const hits = picker.intersectObjects(inside.children, false);
+      const feature = hits.find((h) => h.object.name)?.object;
+      return (
+        feature?.name ||
+        (picker.intersectObject(membrane, false).length ? membrane.name : null)
+      );
+    },
+    update(cam, distance) {
+      camera.aspect = cam.aspect;
+      camera.updateProjectionMatrix();
+      camera.quaternion.copy(cam.quaternion);
+      camera.position.set(0, 0, distance).applyQuaternion(cam.quaternion);
+      const haze = T.MathUtils.smoothstep(distance, 32, 135);
+      scene.fog.density = 0.74 / (distance + 75);
+      tissue.visible = haze > 0.001;
+      for (const mesh of tissue.children) {
+        mesh.material.transparent = true;
+        mesh.material.depthWrite =
+          mesh.material.userData.alpha === 1 && haze > 0.88;
+        mesh.material.opacity = mesh.material.userData.alpha * haze;
+      }
+      membrane.material.opacity = 0.23 + 0.49 * haze;
+      const source = traced && haze > 0.01 ? "H01 trace + model" : "3D model";
+      return (
+        (distance < 70 ? "Cell" : "Tissue") +
+        " · " +
+        studies[type] +
+        " · " +
+        source
+      );
+    },
+    dispose() {
+      disposed = true;
+      scene.traverse((o) => {
+        if (o.isMesh) {
+          o.geometry.dispose();
+          o.material.dispose();
+          if (o.isInstancedMesh) o.dispose();
+        }
+      });
+    },
+  };
+}
+
+// Composite in the existing WebGL canvas. No extra context or dialog.
+export function microView(renderer, draw) {
+  const screen = new T.Scene(),
+    ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const buffer = new T.WebGLRenderTarget(1, 1, {
+    colorSpace: T.SRGBColorSpace,
+  });
+  const blend = new T.MeshBasicMaterial({
+    map: buffer.texture,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+  screen.add(new T.Mesh(new T.PlaneGeometry(2, 2), blend));
+  let model, kind;
+  const size = new T.Vector2();
+  const render = (cam, study, ratio, quick) => {
+    const type = tissueFor(study);
+    if (type !== kind) {
+      model?.dispose();
+      model = build(type, draw);
+      kind = type;
+    }
+    const text = model.update(cam, Math.max(27, 555 * Math.pow(ratio, 0.76)));
+    const planes = renderer.clippingPlanes;
+    renderer.clippingPlanes = [];
+    try {
+      if (ratio <= 0.37) {
+        renderer.render(model.scene, model.camera);
+        return text;
+      }
+      renderer.getDrawingBufferSize(size);
+      const quality = quick ? 0.67 : 1;
+      buffer.setSize(
+        Math.round(size.x * quality),
+        Math.round(size.y * quality),
+      );
+      renderer.setRenderTarget(buffer);
+      renderer.render(model.scene, model.camera);
+      renderer.setRenderTarget(null);
+      blend.opacity = 1 - T.MathUtils.smoothstep(ratio, 0.37, 1);
+      renderer.autoClear = false;
+      renderer.render(screen, ortho);
+      return text;
+    } finally {
+      renderer.setRenderTarget(null);
+      renderer.autoClear = true;
+      renderer.clippingPlanes = planes;
+    }
+  };
+  render.identify = (pointer) => model?.identify(pointer);
+  return render;
+}

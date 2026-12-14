@@ -1,5 +1,13 @@
 # Data attribution
 
+## Human cortical trace in 0.7
+
+Shapson-Coe et al., [A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858), Science (2024). The [H01 release](https://h01-release.storage.googleapis.com/data.html) by the Lichtman Lab at Harvard and Google Research distributes the proofread reconstructions under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [segment metadata](https://h01-release.storage.googleapis.com/data/20210601/proofread_104/segment_properties/info) tags 3955003482 as a pyramidal neuron.
+
+To regenerate `src/cortex.bin`, download the [SWC archive](https://h01-release.storage.googleapis.com/data/20210601/proofread_104/skeletons/104_proofread_neurons_swc.zip) and run `python tools/h01.py path/to/archive.zip` with NumPy. The script uses only component `3955003482.0.swc`. It centers on the widest sample, simplifies paths between branches and quantizes coordinates and radii. The renderer uses relative display units, limits branch widths and substitutes a modeled cell body. Surrounding cells, colors and internal structures are illustrative. Keep these credits with adaptations.
+
+## Reference assemblies
+
 Kristen Browne and Heidi Schlehlein (2026). HuBMAP Human Reference Atlas, [3D Reference Object Library](https://humanatlas.io/3d-reference-library), based on the National Library of Medicine Visible Human data.
 
 * [3D Reference Organ Set for United, Female, v1.10](https://doi.org/10.48539/HBM637.DWBM.744)

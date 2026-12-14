@@ -25,8 +25,8 @@ test("opaque skin, hair and regional nerve studies", async ({ page }) => {
   await page.screenshot({ path: "test-results/skin.png" });
   await page.locator("#m canvas").hover();
   await page.mouse.wheel(0, -2750);
-  await expect(page.locator("dialog h2")).toHaveText("Thick skin");
-  await page.click(".close");
+  await expect(page.locator("#m .scale")).toContainText("Epidermis");
+  await expect(page.locator("dialog")).not.toBeVisible();
   await page.selectOption("#jump", "right_lower_limb_nerves");
   await expect(page.locator("h1")).toHaveText("Right lower limb nerves");
   await expect(page.locator("#panel")).toContainText("Schematic");
@@ -39,15 +39,20 @@ test("organ to histology to cell and reverse", async ({ page }) => {
   await page.selectOption("#jump", "heart");
   await page.locator("#m canvas").hover();
   await page.mouse.wheel(0, -2900);
-  await expect(page.locator("dialog output")).toHaveText("1.0×");
-  await page.locator("dialog canvas").hover();
-  await page.mouse.wheel(0, -1600);
-  await expect(page.locator("dialog h2")).toContainText("Cardiomyocyte");
-  await expect(page.locator("dialog output")).toHaveText("1.0×");
-  await page.screenshot({ path: "test-results/cardiomyocyte.png" });
-  await page.locator("dialog canvas").hover();
-  await page.mouse.wheel(0, 240);
+  await expect(page.locator("#m .scale")).toContainText("Cardiac muscle");
+  await page.mouse.wheel(0, -3000);
+  await expect(page.locator("#m .scale")).toContainText(
+    "Cell · Cardiac muscle",
+  );
+  await expect(page.locator("dialog")).not.toBeVisible();
+  await page.mouse.wheel(0, 2100);
+  await expect(page.locator("#m .scale")).toContainText(
+    "Tissue · Cardiac muscle",
+  );
+  await page.click("#micro");
   await expect(page.locator("dialog h2")).toHaveText("Cardiac muscle");
+  await page.click("#cell");
+  await expect(page.locator("dialog h2")).toContainText("Cardiomyocyte");
   await page.click(".close");
   await page.click("#exterior");
   await page.click("#hairSection");

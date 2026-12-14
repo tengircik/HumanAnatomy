@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 · 2026-12-14
+
+- Keep 3D tissue and cellular zoom in each original viewport. Retain micrographs and plates as optional references.
+- Add a simplified H01 human neuronal trace, modeled tissue fields, selectable organelles and synchronized return to the organ.
+- Restore opaque ribs and adjust the fitted thorax. Extend the subcutaneous model across the shoulders and distal limbs.
+
 ## 0.6.0 · 2026-12-13
 
 - Restore skin opacity after isolation and refresh transparency when switching between exterior and internal views.
