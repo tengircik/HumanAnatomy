@@ -283,7 +283,7 @@ function panel() {
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
- <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${d.illustrative ? "Illustrative subcutaneous layer derived from skin · no measured thickness or volume" : d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
+ <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${k === "diaphragm" ? "Illustrative diaphragm · approximate fit to lung bases · openings and crura omitted" : d.illustrative ? "Illustrative subcutaneous layer derived from skin · no measured thickness or volume" : d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
  <section id="cellStudy"><h3>Cell study</h3></section>
  <button id="cellView" class="primary">Zoom to 3D cell</button>
  <small>Representative 3D model · unregistered${k === "Allen_brain" ? " · H01 cortical trace, shared by both views" : ""}</small>
@@ -560,8 +560,9 @@ function select({ object, point: p }) {
 }
 function bind() {
   $("#jump").onchange = (e) => {
+    const uncaged = e.target.value === "respiratory_motion";
     const study = e.target.value === "breathing";
-    const k = study ? "thoracic_cage" : e.target.value;
+    const k = study ? "thoracic_cage" : uncaged ? "lungs" : e.target.value;
     if (k.startsWith("surface_")) {
       e.target.selectedIndex = 0;
       $("#exterior").click();
@@ -598,12 +599,14 @@ function bind() {
       isolated = true;
       $("#plane").selectedIndex = 0;
       choose(entry.userData, true, true);
-      if (study) {
+      if (study || uncaged) {
         for (const v of views)
           for (const m of v.meshes)
             if (
-              family(m.userData) === "lungs" ||
-              accompanies("lungs", m.userData)
+              family(m.userData) === "diaphragm" ||
+              (study &&
+                (family(m.userData) === "lungs" ||
+                  accompanies("lungs", m.userData)))
             ) {
               hidden.delete(m);
               overlays.add(m);
@@ -760,7 +763,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.9.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Small intestine or Colon and Explore lumen for a guided route.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Select Breathing to view the ribs and lungs together. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.10.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Small intestine or Colon and Explore lumen for a guided route.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Select Breathing for the full chest or Lungs and diaphragm to see the domes move without the ribs. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#breath").oninput = (e) => {

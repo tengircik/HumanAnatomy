@@ -62,6 +62,13 @@ try {
     .locator("#phase")
     .filter({ hasText: "Inhaled" })
     .waitFor({ timeout: 8000 });
+  await page.selectOption("#jump", "respiratory_motion");
+  await page.selectOption("#jump", "diaphragm");
+  await page
+    .locator("h1")
+    .filter({ hasText: "Diaphragm" })
+    .waitFor({ timeout: 8000 });
+  await page.locator("#breath").fill("0");
   await page.selectOption("#jump", "rectum");
   await page
     .getByRole("heading", { name: "Rectum", exact: true })

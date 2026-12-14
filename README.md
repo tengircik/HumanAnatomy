@@ -1,12 +1,14 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.9.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.10.0 is an educational prototype with partial anatomical coverage.
 
 ## Breathing study
 
-Choose **Breathing · ribs and lungs** in the region menu to start playback. Rotate to a side view to see the sternum move forward. Compare the lower ribs from the front. Drag the breathing slider to pause and scrub a single cycle in both views. Press Play to resume at the selected speed. The timer tracks playback time and stays fixed while scrubbing.
+Choose **Breathing · ribs, lungs and diaphragm** in the region menu to start playback. Rotate to a side view to see the sternum move forward. Compare the lower ribs from the front. Drag the breathing slider to pause and scrub a single cycle in both views. Press Play to resume at the selected speed. The timer tracks playback time and stays fixed while scrubbing.
 
-[Compare the two assemblies during inspiration](docs/breathing.png)
+Choose **Lungs and diaphragm** to hide the rib cage or **Diaphragm** to inspect the muscle alone. Use the slider to compare the domes at the start and peak of inspiration. The pale region represents the central tendon.
+
+[View the lung bases and diaphragm](docs/lung-bases.png) · [Compare the two assemblies during inspiration](docs/breathing.png)
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 

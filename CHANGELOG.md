@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 · 2026-12-14
+
+- Add a moving diaphragm with asymmetric domes, a central tendon color zone and separate fits for the two assemblies.
+- Include the diaphragm in the breathing study and expose lung-base and isolated diaphragm views.
+
 ## 0.9.0 · 2026-12-14
 
 - Animate ribs, costal cartilage, sternum, airways, lung bases and the overlying skin and subcutaneous teaching surface together.

@@ -1,3 +1,4 @@
+import { diaphragm } from "./diaphragm.js";
 import { breathing } from "./breathing.js";
 import { microView } from "./micro3d.js";
 import DecodeWorker from "./decode.worker.js?worker&inline";
@@ -320,6 +321,7 @@ export async function body(sex, events) {
   }
   legNerves(sex, all, geos);
   mantle(all, geos);
+  diaphragm(sex, all, geos);
   const meshes = all.map((d, i) => {
     d.file = d.illustrative
       ? "model"
@@ -330,6 +332,7 @@ export async function body(sex, events) {
     geos[i].computeBoundingSphere();
     d.sex = sex;
     const mesh = new T.Mesh(geos[i], tissue(d, mask));
+    if (d.name === "diaphragm") mesh.material.vertexColors = true;
     mesh.userData = d;
     scene.add(mesh);
     return mesh;
@@ -569,7 +572,13 @@ export async function body(sex, events) {
         state.show(m) &&
         !(m === skin && state.opacity === 0) &&
         !(adipose(d) && state.fat === 0);
-      mat.color.set(state.art ? colors[d.system] : pigment(d));
+      mat.color.set(
+        d.name === "diaphragm"
+          ? "#ffffff"
+          : state.art
+            ? colors[d.system]
+            : pigment(d),
+      );
       if (m === skin)
         mat.color.lerp(
           new T.Color("#a3c9dc"),

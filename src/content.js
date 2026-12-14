@@ -203,6 +203,12 @@ profiles.skull = [
   "Head, above the cervical spine.",
   "7-2-the-skull",
 ];
+profiles.diaphragm = [
+  "Diaphragma",
+  "During inspiration the diaphragm contracts and draws its central tendon downward, increasing the vertical dimension of the thorax. The domes rise again during relaxed expiration.",
+  "Between the thorax and abdomen. The right dome typically sits higher over the liver. The pale central region represents the central tendon.",
+  "22-3-the-process-of-breathing",
+];
 profiles.thoracic_cage = [
   "Compages thoracis",
   "The ribs and sternum shield thoracic organs. Rib motion changes thoracic volume during breathing.",

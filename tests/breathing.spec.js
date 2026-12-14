@@ -72,3 +72,53 @@ test("Breathing study expands both rib cages and scrubbing pauses motion", async
   await page.click("#play");
   await expect(page.locator("#time")).not.toHaveText(time);
 });
+
+test("Diaphragm descends in both views and returns on expiration", async ({
+  page,
+}) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (e) => {
+    if (e.type() === "error") errors.push(e.text().slice(0, 250));
+  });
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  await page.selectOption("#jump", "respiratory_motion");
+  await page.waitForTimeout(1100);
+  await page.locator("#breath").fill("1.6");
+  await page
+    .locator("#views")
+    .screenshot({ path: "test-results/lung-bases.png" });
+  await page.selectOption("#jump", "diaphragm");
+  await expect(page.locator("h1")).toHaveText("Diaphragm");
+  await expect(page.locator("#panel")).toContainText("Illustrative diaphragm");
+  await page.waitForTimeout(900);
+  const top = async (t) => {
+    await page.locator("#breath").fill(t);
+    await page.waitForTimeout(200);
+    return page.locator("#views canvas").evaluateAll((cs) =>
+      cs.map((c) => {
+        const gl = c.getContext("webgl2"),
+          w = c.width,
+          h = c.height;
+        const p = new Uint8Array(w * h * 4);
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p);
+        for (let i = p.length - 1; i > 0; i -= 4)
+          if (p[i] > 128) return Math.floor(i / (4 * w));
+        return 0;
+      }),
+    );
+  };
+  const rest = await top("0");
+  await page
+    .locator("#views")
+    .screenshot({ path: "test-results/diaphragm.png" });
+  const peak = await top("1.6");
+  expect(rest).toHaveLength(2);
+  for (let i = 0; i < 2; i++) {
+    expect(peak[i]).toBeGreaterThan(0);
+    expect(peak[i]).toBeLessThan(rest[i] - 4);
+  }
+  expect(await top("4")).toEqual(rest);
+  expect(errors).toEqual([]);
+});
