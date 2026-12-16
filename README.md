@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.12.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.13.0 is an educational prototype with partial anatomical coverage.
 
 ## Upper digestive tract and inspection
 
@@ -66,7 +66,9 @@ To package alongside a running desktop build, use `npm run package -- --versione
 ## Added in 0.6
 
 - Choose **Explore a region → Brain**. Click **Reference** to open a [cortical teaching field](docs/cortex.png). Continue past 8× to see a neuron or choose **Human cerebellum · slide** for a separate specimen. Scroll out to step back. The vertical field label measures the view at the 3D target plane. Magnification inside the study window is relative to the fitted image.
-- Choose **Small intestine** or **Colon**, then **Explore lumen**. [Move through the bowel](docs/small_intestine.png) with the wheel or W/S. Drag to turn, select a segment or scrub the position slider. **Study wall** opens a tissue example. **Return to lumen** resumes at the saved position. Each reference has its own path. Wall folds and caliber are illustrative.
+- Choose **Digestive tract · start at mouth** in the region menu. Travel from the [mouth](docs/route-mouth.png) through the pharynx, esophagus, [stomach](docs/route-stomach.png), small intestine and large intestine to the anal canal in one view. **Explore lumen** also starts at supported regions.
+- Scroll or hold **W/S** to move along the route. Drag to look around. **Turn around** reverses the view while forward travel still follows the digestive sequence. Use **Play** at 0.25× to 8×, pause, jump to any of 20 segments or scrub the position slider. In supported bowel segments, **Study wall** opens a representative tissue example. **Return to lumen** restores your position and viewing direction.
+- Each reference has its own partly straightened route. Connections, lining and distances are illustrative. The percentage tracks progress along the model.
 - **Adipose opacity** reveals abdominal, visceral and available mammary fat plus an illustrative layer over the trunk and limbs. Use the region menu to isolate individual studies. Moving **Skin opacity** can bring skin back over an isolated structure.
 - Every individual surface has a study entry. Coverage ranges from reference slides to specific diagrams and a shared supporting-tissue example. Microscopy does not reveal the actual cells at the selected coordinate. See [scientific scope](docs/SCIENCE.md).
 

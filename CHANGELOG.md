@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 · 2026-12-16
+
+- Connect the mouth, pharynx, esophagus, stomach, small intestine and large intestine through the anal canal in one continuous educational tour for each reference.
+- Add oral landmarks, regional folds, junctions, segment navigation, reversible travel, adjustable playback and a saved view for bowel wall studies.
+- Test both surfaces and check that playback crosses all 20 segments on one canvas.
+
 ## 0.12.0 · 2026-12-16
 
 - Replace the short esophageal illustration with fitted reference surfaces for the esophagus and stomach. Compare the route to the duodenum and inspect three new cell examples.

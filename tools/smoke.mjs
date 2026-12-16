@@ -92,6 +92,16 @@ try {
   await page
     .getByRole("heading", { name: "Rectum", exact: true })
     .waitFor({ timeout: 5000 });
+  await page.selectOption("#jump", "digestive_tour");
+  await page.locator("#scope canvas").waitFor();
+  for (const name of ["stomach", "anal_canal"]) {
+    await page.selectOption("#segment", name);
+    await page
+      .locator("dialog h2")
+      .filter({ hasText: name.replace("_", " ") })
+      .waitFor({ timeout: 5000 });
+  }
+  await page.click("dialog .close");
   await page.selectOption("#jump", "small_intestine");
   await page.click("#enterLumen");
   await page.selectOption("#segment", "ileum");

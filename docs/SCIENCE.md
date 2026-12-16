@@ -36,7 +36,9 @@ The new illustrations use examples of [cortical neurons](https://www.histologygu
 
 Other references include [respiratory epithelium](https://www.histologyguide.com/slideview/MHS-222-trachea/02-slide-1.html), [urothelium](https://www.histologyguide.com/slideview/MHS-214-bladder/02-slide-1.html), [vascular lining](https://histologyguide.com/slideview/MHS-261-common-bile-duct/02-quiz-1.html) and [smooth muscle morphology](https://www.histologyguide.com/slideview/MH-053-smooth-muscle/04-slide-1.html). Some teaching references use animal specimens. The shared fibroblast study illustrates connective tissue only. It cannot identify an organ or establish the cell type under the pointer.
 
-The two independent bowel paths cover selected duodenal, jejunal, ileal and colonic segments. Paths are estimates. The wall, lighting, folds and radius are synthetic. Bends may intersect. Position percentages cannot be used to measure clinical length. The subcutaneous model is an inset surface, with no segmented fat volume, measured thickness or body composition estimate.
+The digestive tour uses estimated centerlines from selected duodenal, jejunal, ileal and colonic segments. Illustrative waypoints extend the route through the upper tract, ileocecal junction, rectum and anal canal. The [OpenStax small and large intestine chapter](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines) describes the bowel sequence and regional features. The camera follows a partly straightened route so distant loops do not cross the view. Oral landmarks, wall folds, caliber, illumination and patent junctions are synthetic. The route is independent of the exterior surfaces. Position percentages cannot be used to measure clinical length.
+
+The subcutaneous model is an inset surface, with no segmented fat volume, measured thickness or body composition estimate.
 
 ## External surfaces and microscopic studies in 0.4
 
@@ -58,7 +60,7 @@ The exterior preset is an artistic variation. It does not model sex-specific nor
 
 The [OpenStax stomach chapter](https://openstax.org/books/anatomy-and-physiology/pages/23-4-the-stomach) describes the anatomical connections and secretory roles. The [Columbia stomach histology guide](https://histologylab.ctl.columbia.edu/lab16/stomach/) describes gland cells. The models illustrate parietal cell canaliculi, chief cell granules and esophageal squamous epithelium. They share generic intracellular geometry. The tissue view is schematic and has no microscopic registration.
 
-At rest, the nearest stomach vertices to the approximate proximal duodenal reference points are 2.7 mm away in the female assembly and 0.8 mm in the male assembly. Tests also check for a stomach vertex within 1 mm of the distal esophageal surface and a transverse esophageal center within 5 mm of the designated hiatus center. These are internal placement checks on selected landmarks. The source surfaces can intersect or leave gaps. No continuous lumen, swallowing or gastric emptying is simulated.
+At rest, the nearest stomach vertices to the approximate proximal duodenal reference points are 2.7 mm away in the female assembly and 0.8 mm in the male assembly. Tests also check for a stomach vertex within 1 mm of the distal esophageal surface and a transverse esophageal center within 5 mm of the designated hiatus center. These are internal placement checks on selected landmarks. The source surfaces can intersect or leave gaps. The separate continuous tour does not simulate swallowing, peristalsis or gastric emptying.
 
 ## Breathing motion
 

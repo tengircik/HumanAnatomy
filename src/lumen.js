@@ -1,9 +1,10 @@
 import * as T from "three";
-import routes from "./routes.json";
+import { tract } from "./tract.js";
+import { buildWall, oralLandmarks } from "./lumenMesh.js";
 import { inspect, specimen } from "./microscopy.js";
 
 // Seamless surface relief in tube coordinates. Texture features are synthetic.
-function lining(small, length, radius) {
+function lining() {
   const size = 512,
     data = new Uint8Array(size * size * 4);
   for (let y = 0; y < size; y++)
@@ -16,16 +17,28 @@ function lining(small, length, radius) {
           Math.abs(Math.sin(u * 3 + v + wave * 0.51 + 0.08 * Math.sin(v * 23))),
       );
       const grain = Math.sin(71 * u + wave * 3) * Math.sin(67 * v + wave * 4);
-      const relief = small ? grain : Math.pow(Math.abs(grain), 4);
+      const relief =
+        grain +
+        0.35 *
+          Math.sin(137 * u + Math.sin(v * 51) * 5) *
+          Math.cos(131 * v + Math.sin(u * 61) * 4);
+      const branch = Math.exp(
+        -35 *
+          Math.abs(
+            Math.sin(
+              v * 4 + u * 6 + 0.9 * Math.cos(v * 8) + 0.7 * Math.sin(u * 10),
+            ),
+          ),
+      );
       const index = (x + y * size) * 4;
       data[index] = 226 + 10 * wave + 9 * relief;
-      data[index + 1] = 216 + 9 * wave - 64 * vessel + 12 * relief;
-      data[index + 2] = 208 + 12 * wave - 44 * vessel;
+      data[index + 1] =
+        208 + 12 * wave - 76 * vessel - 36 * branch + 13 * relief;
+      data[index + 2] = 202 + 12 * wave - 50 * vessel - 25 * branch;
       data[index + 3] = 255;
     }
   const map = new T.DataTexture(data, size, size);
   map.wrapS = map.wrapT = T.RepeatWrapping;
-  map.repeat.set(length / (Math.PI * radius), 2);
   map.generateMipmaps = true;
   map.minFilter = T.LinearMipmapLinearFilter;
   map.magFilter = T.LinearFilter;
@@ -34,176 +47,311 @@ function lining(small, length, radius) {
 }
 
 export function lumen(article, d, sex, initial) {
-  const dialog = article.closest("dialog");
-  const key = d.path[0],
-    small = key === "small_intestine";
-  const points = [],
-    sections = [];
-  let length = 0;
-  for (const [name, route] of Object.entries(routes[sex][key])) {
-    sections.push({ name, start: length });
-    for (const xyz of route) {
-      const point = new T.Vector3(...xyz),
-        last = points.at(-1);
-      if (last) {
-        const delta = last.distanceTo(point);
-        if (delta < 0.5) continue;
-        length += delta;
-      }
-      points.push(point);
-    }
-  }
-  const curve = new T.CatmullRomCurve3(points);
-  curve.arcLengthDivisions = points.length * 6;
-  const radius = small ? 6 : 10;
-  const segments = Math.ceil(length / (radius * 0.09)),
-    sides = 72;
-  const tube = new T.TubeGeometry(curve, segments, 1, sides, false);
-  const p = tube.attributes.position;
-  const v = new T.Vector3();
-  const colors = [];
-  for (let i = 0; i <= segments; i++) {
-    const center = curve.getPointAt(i / segments),
-      z = (i * length) / segments;
-    for (let j = 0; j <= sides; j++) {
-      const a = (j * Math.PI * 2) / sides,
-        index = i * (sides + 1) + j;
-      const wave =
-        z * (small ? 1.28 : 0.37) +
-        0.8 * Math.sin(a * 3 + z * 0.18) +
-        0.3 * Math.cos(5 * a - z * 0.28);
-      const fold =
-        Math.pow(0.5 + 0.5 * Math.cos(wave), 3) *
-        (0.72 + 0.28 * Math.cos(a * 2 + z * 0.13));
-      const ripple = Math.sin(a * 13 + z * 0.54) * Math.cos(z * 2 + a * 3);
-      const r =
-        radius *
-        (1 - 0.26 * fold + 0.025 * ripple + 0.06 * Math.sin(3 * a + z * 0.12));
-      v.fromBufferAttribute(p, index).sub(center).multiplyScalar(r).add(center);
-      p.setXYZ(index, v.x, v.y, v.z);
-      colors.push(
-        0.62 + 0.1 * fold,
-        0.17 + 0.085 * fold + 0.015 * ripple,
-        0.145 + 0.07 * fold,
-      );
-    }
-  }
-  tube.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  tube.computeVertexNormals();
+  const dialog = article.closest("dialog"),
+    path = tract(sex);
+  const { tube, profile, windowAt } = buildWall(path);
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(85, 1.8, 0.05, radius * 8);
-  const map = lining(small, length, radius);
+    camera = new T.PerspectiveCamera(82, 1, 0.06, 320);
+  const map = lining();
   const material = new T.MeshStandardMaterial({
     map,
     bumpMap: map,
-    bumpScale: small ? 0.045 : 0.019,
+    bumpScale: 0.038,
     vertexColors: true,
-    roughness: 0.34,
+    roughness: 0.42,
     side: T.BackSide,
   });
+  const oral = oralLandmarks(map),
+    light = new T.PointLight(0xffeee5);
   scene.add(
     new T.Mesh(tube, material),
+    oral,
     camera,
-    new T.AmbientLight(0xffb59a, 0.15),
+    new T.AmbientLight(0xffc4ab, 0.26),
   );
-  camera.add(new T.PointLight(0xffeee3, radius ** 2 * 3.9, radius * 6));
-  scene.background = new T.Color(0x270c12);
-  scene.fog = new T.Fog(0x270c12, radius * 1.1, radius * 5);
+  light.position.set(0.7, 1, -0.9);
+  camera.add(light);
+  const fill = new T.PointLight(0xffb49d);
+  scene.add(fill);
+  scene.background = new T.Color(0x23090e);
+  scene.fog = new T.Fog(0x23090e, 12, 120);
   const render = new T.WebGLRenderer({ antialias: true });
-  render.setSize(1080, 600, false);
-  article.innerHTML = `<h2>${small ? "Small intestine" : "Colon"} · ${sex === "f" ? "Female" : "Male"}</h2>
- <p>Atlas-derived route · illustrative lining and caliber · relative position</p>
- <div id="scope"></div>
- <div class="actions"><select id="segment" aria-label="Bowel segment">${sections.map((s) => `<option value="${s.name}">${s.name.replaceAll("_", " ")}</option>`).join("")}</select>
- <button id="ahead">Face forward</button><button id="wall">Study wall</button><output></output></div>
- <input id="travel" type="range" min="0" max="10000" aria-label="Position along bowel"/>
- <small>Wheel or W / S to travel · Drag to look around · Use the slider to jump</small>`;
   const c = render.domElement;
-  article.querySelector("#scope").append(c);
-  const slider = article.querySelector("#travel"),
-    menu = article.querySelector("#segment");
-  const find = (name) => sections.find((s) => s.name === name)?.start || 0;
-  let pos =
-      initial ??
-      find(
-        d.name.replace("jejenum", "jejunum").replace("horizonal", "horizontal"),
-      ),
-    yaw = 0,
-    pitch = 0,
-    frame;
+  article.innerHTML = `<div class="tractTitle"><small>Digestive tract · ${sex === "f" ? "Female" : "Male"}</small><h2></h2></div>
+ <div id="scope"><span id="landmark"></span><span id="nextStop"></span></div>
+ <div class="routePosition"><input id="travel" type="range" min="0" max="10000" step="1" aria-label="Position along digestive tract"><output></output></div>
+ <div class="actions" id="drive">
+ <select id="segment" aria-label="Digestive segment">${path.sections.map((s) => '<option value="' + s.name + '">' + s.label + "</option>").join("")}</select>
+ <button id="reverse" title="Travel backward">Back</button>
+ <button class="primary" id="cruise">Play</button>
+ <button id="forward" title="Travel forward">Forward</button>
+ <select id="pace" aria-label="Travel speed">${[0.25, 0.5, 1, 2, 4, 8].map((n) => '<option value="' + n + '" ' + (n === 1 ? "selected" : "") + ">" + n + "×</option>").join("")}</select>
+ <button id="turn">Turn around</button><button id="ahead">Face forward</button><button id="wall">Study wall</button></div>
+ <small>Scroll or hold W / S to travel · Drag to look around · Atlas-guided path with illustrative connections, lining and relative distances</small>`;
+  const el = (id) => article.querySelector("#" + id),
+    slider = el("travel"),
+    menu = el("segment"),
+    scope = el("scope");
+  c.tabIndex = 0;
+  c.setAttribute("aria-label", "Inside the digestive tract");
+  scope.prepend(c);
+  const shape = [],
+    look = new T.Vector3();
+  let pos = initial?.pos ?? path.startFor(d),
+    target = pos,
+    frame = 0,
+    last = 0,
+    held = 0,
+    auto = false;
+  let yaw = initial?.yaw ?? 0,
+    pitch = initial?.pitch ?? 0,
+    disposed = false;
+  el("pace").value = initial?.pace ?? "1";
+  const clamp = (v) => T.MathUtils.clamp(v, 0, path.length);
+  const names = {
+    mouth: "Tongue · dental arches · palate",
+    pharynx: "Passage to the esophagus",
+    esophagus: "Longitudinal folds",
+    stomach: "Gastric folds · rugae",
+    pylorus: "Pyloric outlet",
+    ileocecal_valve: "Junction with the large intestine",
+    cecum: "Cecal pouch",
+    rectum: "Rectal ampulla",
+    anal_canal: "End of the digestive tract",
+  };
   function draw() {
-    frame = 0;
-    const u = pos / length,
-      i = Math.min(segments - 1, Math.floor(u * segments));
-    curve.getPointAt(u, camera.position);
-    camera.up
-      .lerpVectors(tube.normals[i], tube.normals[i + 1], u * segments - i)
-      .normalize();
-    camera.lookAt(curve.getTangentAt(u).add(camera.position));
+    const section = path.at(pos),
+      [w, h] = profile(pos, shape),
+      r = Math.sqrt(w * h);
+    path.center(pos, camera.position);
+    path.center(pos + 4, look);
+    camera.lookAt(look);
     camera.rotateY(yaw);
     camera.rotateX(pitch);
-    // Ignore remote loops near the camera at a tight bend.
-    const span = 110;
-    const first = Math.max(0, i - span),
-      last = Math.min(segments, i + span);
-    tube.setDrawRange(first * sides * 6, (last - first) * sides * 6);
+    scene.fog.near = r * 1.25;
+    scene.fog.far = r * 6;
+    const oralFade = T.MathUtils.smoothstep(pos, 30, 90);
+    light.intensity = r * r * (2.15 + 1.2 * oralFade);
+    const ahead = pos + r * 1.95;
+    path.center(ahead, fill.position);
+    fill.intensity = r * r * 1.2;
+    fill.distance = 4 * r;
+    light.distance = r * 6;
+    oral.visible = pos < 245;
+    windowAt(pos, r);
     render.render(scene, camera);
-    menu.value = sections.findLast((s) => s.start <= pos).name;
-    slider.value = Math.round(u * 10000);
-    article.querySelector("output").textContent = (100 * u).toFixed(1) + "%";
+    if (
+      menu.value !== section.name ||
+      !article.querySelector("h2").textContent
+    ) {
+      article.querySelector("h2").textContent = section.label;
+      menu.value = section.name;
+      el("landmark").textContent =
+        names[section.name] ??
+        (section.group === "small_intestine"
+          ? "Circular folds"
+          : "Colonic folds · haustra");
+      const next = path.sections[path.sections.indexOf(section) + 1];
+      el("nextStop").textContent = next
+        ? "Next · " + next.label
+        : "Final segment";
+      el("wall").disabled =
+        !["small_intestine", "colon"].includes(section.group) ||
+        ["anal_canal", "ileocecal_valve"].includes(section.name);
+    }
+    if (!auto)
+      el("cruise").textContent = pos === path.length ? "Replay" : "Play";
+    slider.value = Math.round((pos / path.length) * 10000);
+    article.querySelector("output").textContent =
+      ((100 * pos) / path.length).toFixed(1) + "%";
   }
-  function move(value) {
-    pos = T.MathUtils.clamp(value, 0, length);
-    if (!frame) frame = requestAnimationFrame(draw);
+  function play(on) {
+    auto = on;
+    el("cruise").textContent = on
+      ? "Pause"
+      : pos === path.length
+        ? "Replay"
+        : "Play";
+    el("cruise").setAttribute("aria-pressed", String(auto));
   }
-  slider.oninput = () => move((length * slider.value) / 10000);
-  menu.onchange = () => move(find(menu.value));
+  function tick(now) {
+    frame = 0;
+    const dt = Math.min(0.08, (now - last) / 1000);
+    last = now;
+    if ((held || auto) && dt > 0) {
+      target = pos = clamp(
+        pos + (held || 1) * Math.min(8, dt * 42 * Number(el("pace").value)),
+      );
+      if (pos === path.length || pos === 0) {
+        held = 0;
+        play(false);
+      }
+    } else {
+      pos += (target - pos) * (1 - Math.exp(-dt * 25));
+      if (Math.abs(target - pos) < 0.015) pos = target;
+    }
+    draw();
+    if (held || auto || pos !== target) frame = requestAnimationFrame(tick);
+  }
+  function request() {
+    if (frame || disposed) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  function seek(value) {
+    held = 0;
+    target = pos = clamp(value);
+    play(false);
+    request();
+  }
+  function nudge(delta) {
+    held = 0;
+    target = clamp(target + delta);
+    play(false);
+    request();
+  }
+  slider.oninput = () => seek((path.length * slider.value) / 10000);
+  menu.onchange = () => {
+    const start = path.startFor({ name: menu.value, path: [] });
+    menu.value = "";
+    yaw = pitch = 0;
+    seek(start);
+    draw();
+  };
+  el("cruise").onclick = () => {
+    if (pos === path.length) {
+      pos = 0;
+      yaw = pitch = 0;
+    }
+    held = 0;
+    target = pos;
+    play(!auto);
+    request();
+  };
+  el("turn").onclick = () => {
+    yaw += Math.PI;
+    pitch = -pitch;
+    request();
+  };
+  el("ahead").onclick = () => {
+    yaw = pitch = 0;
+    request();
+  };
   c.onwheel = (e) => {
     e.preventDefault();
-    move(pos + e.deltaY * (e.deltaMode ? 1 : 0.024));
+    nudge(
+      e.deltaY * (e.deltaMode === 1 ? 1.2 : e.deltaMode === 2 ? 48 : 0.068),
+    );
   };
-  c.onpointerdown = (e) => c.setPointerCapture(e.pointerId);
+  c.onpointerdown = (e) => {
+    c.focus({ preventScroll: true });
+    c.setPointerCapture(e.pointerId);
+  };
   c.onpointermove = (e) => {
     if (!c.hasPointerCapture(e.pointerId)) return;
     yaw -= e.movementX * 0.007;
-    pitch = T.MathUtils.clamp(pitch - e.movementY * 0.007, -1.5, 1.5);
-    move(pos);
+    pitch = T.MathUtils.clamp(pitch - e.movementY * 0.007, -1.52, 1.52);
+    request();
   };
-  article.querySelector("#ahead").onclick = () => {
-    yaw = pitch = 0;
-    move(pos);
-  };
-  const keys = (e) => {
-    if (["w", "s"].includes(e.key.toLowerCase())) {
-      e.preventDefault();
-      move(pos + (e.key.toLowerCase() === "w" ? 2 : -2));
-    }
-  };
-  dialog.addEventListener("keydown", keys);
+  function hold(dir) {
+    play(false);
+    held = dir;
+    pos = target = clamp(pos + dir * 1.8);
+    request();
+  }
+  function release() {
+    held = 0;
+  }
+  for (const [id, dir] of [
+    ["reverse", -1],
+    ["forward", 1],
+  ]) {
+    const button = el(id);
+    button.onpointerdown = (e) => {
+      button.setPointerCapture(e.pointerId);
+      hold(dir);
+    };
+    button.onlostpointercapture = release;
+    button.onclick = (e) => {
+      if (!e.detail) nudge(dir * 6);
+    };
+  }
+  const key = (e) => ({ w: 1, s: -1 })[e.key.toLowerCase()];
+  function down(e) {
+    if (!key(e) || e.ctrlKey || e.altKey || e.metaKey) return;
+    e.preventDefault();
+    if (!e.repeat) hold(key(e));
+  }
+  function up(e) {
+    if (key(e) === held) release();
+  }
+  function pause() {
+    held = 0;
+    target = pos;
+    play(false);
+  }
+  const resize = new ResizeObserver(() => {
+    if (disposed || !scope.clientWidth || !scope.clientHeight) return;
+    const width = scope.clientWidth,
+      height = scope.clientHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    render.setPixelRatio(Math.min(1.75, devicePixelRatio));
+    render.setSize(width, height, false);
+    request();
+  });
+  dialog.addEventListener("keydown", down);
+  dialog.addEventListener("keyup", up);
+  window.addEventListener("blur", pause);
   function dispose() {
-    dialog.removeEventListener("keydown", keys);
-    dialog.removeEventListener("close", dispose);
+    disposed = true;
+    resize.disconnect();
     cancelAnimationFrame(frame);
-    tube.dispose();
-    material.dispose();
-    map.dispose();
+    dialog.removeEventListener("keydown", down);
+    dialog.removeEventListener("keyup", up);
+    window.removeEventListener("blur", pause);
+    dialog.removeEventListener("close", dispose);
+    const resources = new Set([map]);
+    scene.traverse((o) => {
+      if (o.isMesh) {
+        resources.add(o.geometry);
+        resources.add(o.material);
+      }
+    });
+    resources.forEach((r) => r.dispose());
     render.dispose();
     render.forceContextLoss();
   }
   dialog.addEventListener("close", dispose);
-  article.querySelector("#wall").onclick = () => {
+  el("wall").onclick = () => {
+    const section = path.at(pos);
+    const saved = { pos, yaw, pitch, pace: el("pace").value };
     dispose();
-    inspect(article, specimen(d));
+    inspect(
+      article,
+      specimen({
+        path: [section.group],
+        name: section.name,
+        system: "digestive",
+      }),
+    );
     const back = document.createElement("button");
     back.textContent = "Return to lumen";
     back.id = "resume";
-    back.onclick = () => {
+    const remove = () => {
       back.remove();
-      lumen(article, d, sex, pos);
+      dialog.removeEventListener("close", remove);
+    };
+    back.onclick = () => {
+      remove();
+      lumen(article, d, sex, saved);
     };
     article.before(back);
-    dialog.addEventListener("close", () => back.remove(), { once: true });
+    dialog.addEventListener("close", remove);
   };
   if (!dialog.open) dialog.showModal();
+  resize.observe(scope);
+  play(false);
   draw();
+  c.focus({ preventScroll: true });
 }
