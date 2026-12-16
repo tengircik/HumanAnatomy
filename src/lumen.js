@@ -1,3 +1,4 @@
+import { motility, movingWall, swallowModel, duration } from "./motility.js";
 import * as T from "three";
 import { tract } from "./tract.js";
 import { buildWall, oralLandmarks } from "./lumenMesh.js";
@@ -6,12 +7,34 @@ import { inspect, specimen } from "./microscopy.js";
 // Seamless surface relief in tube coordinates. Texture features are synthetic.
 function lining() {
   const size = 512,
-    data = new Uint8Array(size * size * 4);
+    data = new Uint8ClampedArray(size * size * 4);
+  // Periodic value noise keeps the circumferential seam continuous.
+  let seed = 177;
+  const random = () =>
+    (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  const field = Float32Array.from({ length: 256 * 256 }, () => random() - 0.5);
+  function noise(x, y, n) {
+    const u = (x * n) / size,
+      v = (y * n) / size,
+      i = Math.floor(u),
+      j = Math.floor(v);
+    const a = T.MathUtils.smoothstep(u - i, 0, 1),
+      b = T.MathUtils.smoothstep(v - j, 0, 1);
+    const at = (x, y) => field[(x % n) + 256 * (y % n)];
+    return T.MathUtils.lerp(
+      T.MathUtils.lerp(at(i, j), at(i + 1, j), a),
+      T.MathUtils.lerp(at(i, j + 1), at(i + 1, j + 1), a),
+      b,
+    );
+  }
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
       const u = (x * Math.PI * 2) / size,
         v = (y * Math.PI * 2) / size;
-      const wave = Math.sin(5 * u + 3 * v) + 0.7 * Math.sin(8 * v - 3 * u);
+      const wave =
+        2 * noise(x, y, 6) + 0.75 * noise(x, y, 18) + 0.32 * noise(x, y, 38);
+      const fleck =
+        22 * noise(x, y, 65) + 25 * noise(x, y, 155) + 14 * (random() - 0.5);
       const vessel = Math.exp(
         -32 *
           Math.abs(Math.sin(u * 3 + v + wave * 0.51 + 0.08 * Math.sin(v * 23))),
@@ -31,13 +54,13 @@ function lining() {
           ),
       );
       const index = (x + y * size) * 4;
-      data[index] = 226 + 10 * wave + 9 * relief;
+      data[index] = 224 + 18 * wave + 4 * relief + fleck;
       data[index + 1] =
-        208 + 12 * wave - 76 * vessel - 36 * branch + 13 * relief;
-      data[index + 2] = 202 + 12 * wave - 50 * vessel - 25 * branch;
+        205 + 35 * wave - 108 * vessel - 55 * branch + 4 * relief + fleck;
+      data[index + 2] = 199 + 26 * wave - 69 * vessel - 35 * branch + fleck;
       data[index + 3] = 255;
     }
-  const map = new T.DataTexture(data, size, size);
+  const map = new T.DataTexture(new Uint8Array(data.buffer), size, size);
   map.wrapS = map.wrapT = T.RepeatWrapping;
   map.generateMipmaps = true;
   map.minFilter = T.LinearMipmapLinearFilter;
@@ -49,21 +72,26 @@ function lining() {
 export function lumen(article, d, sex, initial) {
   const dialog = article.closest("dialog"),
     path = tract(sex);
-  const { tube, profile, windowAt } = buildWall(path);
+  const { tube, profile, windowAt, row } = buildWall(path);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(82, 1, 0.06, 320);
   const map = lining();
   const material = new T.MeshStandardMaterial({
     map,
     bumpMap: map,
-    bumpScale: 0.038,
+    bumpScale: 0.095,
     vertexColors: true,
-    roughness: 0.42,
+    roughnessMap: map,
+    roughness: 0.405,
     side: T.BackSide,
   });
   const oral = oralLandmarks(map),
     light = new T.PointLight(0xffeee5);
+  const model = motility(path),
+    swallow = swallowModel(path, oral, map);
+  let deform;
   scene.add(
+    swallow.food,
     new T.Mesh(tube, material),
     oral,
     camera,
@@ -87,7 +115,13 @@ export function lumen(article, d, sex, initial) {
  <button id="forward" title="Travel forward">Forward</button>
  <select id="pace" aria-label="Travel speed">${[0.25, 0.5, 1, 2, 4, 8].map((n) => '<option value="' + n + '" ' + (n === 1 ? "selected" : "") + ">" + n + "×</option>").join("")}</select>
  <button id="turn">Turn around</button><button id="ahead">Face forward</button><button id="wall">Study wall</button></div>
- <small>Scroll or hold W / S to travel · Drag to look around · Atlas-guided path with illustrative connections, lining and relative distances</small>`;
+ <div id="gutMotion" class="actions">
+ <button id="swallow">Swallow</button><button id="waves">Peristalsis</button>
+ <button id="freeze">Pause motion</button>
+ <select id="gutRate" aria-label="Motion speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+ <input type="range" aria-label="Motion time" id="gutTime" min="0" max="10" step=".01">
+ <span id="gutPhase"></span><button id="gutReset">Reset motion</button></div>
+ <small>Illustrative motion · Scroll or hold W / S to travel · Drag to look around · Atlas-guided path with illustrative connections, lining and relative distances</small>`;
   const el = (id) => article.querySelector("#" + id),
     slider = el("travel"),
     menu = el("segment"),
@@ -107,6 +141,58 @@ export function lumen(article, d, sex, initial) {
     pitch = initial?.pitch ?? 0,
     disposed = false;
   el("pace").value = initial?.pace ?? "1";
+  let motion = initial?.motion ?? "",
+    time = initial?.time ?? 0,
+    running = false,
+    follow = false;
+  const clock = el("gutTime"),
+    rate = el("gutRate");
+  rate.value = initial?.rate ?? "1";
+  function syncMotion() {
+    el("freeze").disabled = clock.disabled = !motion;
+    el("freeze").textContent = running
+      ? "Pause motion"
+      : motion === "swallow" && time >= duration
+        ? "Replay swallow"
+        : "Resume motion";
+    el("swallow").setAttribute("aria-pressed", String(motion === "swallow"));
+    el("waves").setAttribute("aria-pressed", String(motion === "waves"));
+  }
+  function startMotion(mode) {
+    motion = mode;
+    time = 0;
+    running = !!mode;
+    follow = mode === "swallow";
+    if (follow) {
+      seek(0);
+      yaw = pitch = 0;
+    } else if (
+      mode === "waves" &&
+      (pos < path.find("stomach").start || pos >= path.find("rectum").start)
+    ) {
+      seek(path.startFor({ name: "stomach" }));
+      yaw = pitch = 0;
+    }
+    syncMotion();
+    request();
+  }
+  el("swallow").onclick = () => startMotion("swallow");
+  el("waves").onclick = () => startMotion("waves");
+  el("gutReset").onclick = () => startMotion("");
+  el("freeze").onclick = () => {
+    if (!running && motion === "swallow" && time >= duration)
+      return startMotion("swallow");
+    running = !running;
+    syncMotion();
+    request();
+  };
+  clock.oninput = () => {
+    time = Number(clock.value);
+    running = false;
+    syncMotion();
+    request();
+  };
+  syncMotion();
   const clamp = (v) => T.MathUtils.clamp(v, 0, path.length);
   const names = {
     mouth: "Tongue · dental arches · palate",
@@ -120,6 +206,21 @@ export function lumen(article, d, sex, initial) {
     anal_canal: "End of the digestive tract",
   };
   function draw() {
+    const bolus = motion === "swallow" ? model.swallow(time) : null;
+    if (bolus && follow)
+      pos = target = Math.max(
+        0,
+        bolus.d -
+          31 +
+          9 *
+            T.MathUtils.smoothstep(time, 2, 3) *
+            (1 - T.MathUtils.smoothstep(time, 8, 9.5)),
+      );
+    swallow.place(bolus);
+    if (motion && !deform) deform = movingWall(path, tube, row);
+    clock.value = time;
+    el("gutPhase").textContent =
+      bolus?.phase ?? (motion ? "Propulsive waves" : "At rest");
     const section = path.at(pos),
       [w, h] = profile(pos, shape),
       r = Math.sqrt(w * h);
@@ -131,14 +232,17 @@ export function lumen(article, d, sex, initial) {
     scene.fog.near = r * 1.25;
     scene.fog.far = r * 6;
     const oralFade = T.MathUtils.smoothstep(pos, 30, 90);
-    light.intensity = r * r * (2.15 + 1.2 * oralFade);
+    light.intensity =
+      r * r * (1.85 + 1.1 * oralFade) * (bolus && follow ? 0.78 : 1);
     const ahead = pos + r * 1.95;
     path.center(ahead, fill.position);
-    fill.intensity = r * r * 1.2;
+    fill.intensity = r * r * (bolus && follow ? 0.65 : 1.2);
     fill.distance = 4 * r;
     light.distance = r * 6;
     oral.visible = pos < 245;
     windowAt(pos, r);
+    deform?.(motion, time, bolus);
+    if (!motion) deform = undefined;
     render.render(scene, camera);
     if (
       menu.value !== section.name ||
@@ -178,6 +282,17 @@ export function lumen(article, d, sex, initial) {
     frame = 0;
     const dt = Math.min(0.08, (now - last) / 1000);
     last = now;
+    if (running) {
+      time += Math.max(0, dt) * Number(rate.value);
+      if (time >= duration) {
+        if (motion === "waves") time %= duration;
+        else {
+          time = duration;
+          running = false;
+          syncMotion();
+        }
+      }
+    }
     if ((held || auto) && dt > 0) {
       target = pos = clamp(
         pos + (held || 1) * Math.min(8, dt * 42 * Number(el("pace").value)),
@@ -191,7 +306,8 @@ export function lumen(article, d, sex, initial) {
       if (Math.abs(target - pos) < 0.015) pos = target;
     }
     draw();
-    if (held || auto || pos !== target) frame = requestAnimationFrame(tick);
+    if (running || held || auto || pos !== target)
+      frame = requestAnimationFrame(tick);
   }
   function request() {
     if (frame || disposed) return;
@@ -205,13 +321,18 @@ export function lumen(article, d, sex, initial) {
     request();
   }
   function nudge(delta) {
+    follow = false;
     held = 0;
     target = clamp(target + delta);
     play(false);
     request();
   }
-  slider.oninput = () => seek((path.length * slider.value) / 10000);
+  slider.oninput = () => {
+    follow = false;
+    seek((path.length * slider.value) / 10000);
+  };
   menu.onchange = () => {
+    follow = false;
     const start = path.startFor({ name: menu.value, path: [] });
     menu.value = "";
     yaw = pitch = 0;
@@ -219,6 +340,7 @@ export function lumen(article, d, sex, initial) {
     draw();
   };
   el("cruise").onclick = () => {
+    follow = false;
     if (pos === path.length) {
       pos = 0;
       yaw = pitch = 0;
@@ -254,6 +376,7 @@ export function lumen(article, d, sex, initial) {
     request();
   };
   function hold(dir) {
+    follow = false;
     play(false);
     held = dir;
     pos = target = clamp(pos + dir * 1.8);
@@ -286,6 +409,8 @@ export function lumen(article, d, sex, initial) {
     if (key(e) === held) release();
   }
   function pause() {
+    running = false;
+    syncMotion();
     held = 0;
     target = pos;
     play(false);
@@ -325,7 +450,15 @@ export function lumen(article, d, sex, initial) {
   dialog.addEventListener("close", dispose);
   el("wall").onclick = () => {
     const section = path.at(pos);
-    const saved = { pos, yaw, pitch, pace: el("pace").value };
+    const saved = {
+      pos,
+      yaw,
+      pitch,
+      motion,
+      time,
+      rate: rate.value,
+      pace: el("pace").value,
+    };
     dispose();
     inspect(
       article,

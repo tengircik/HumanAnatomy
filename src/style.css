@@ -606,7 +606,7 @@ dialog:has(#scope) {
 }
 #scope {
   position: relative;
-  height: clamp(200px, calc(95dvh - 232px), 760px);
+  height: clamp(200px, calc(95dvh - 288px), 760px);
   overflow: hidden;
   border-radius: 12px;
   background: #23090e;
@@ -662,6 +662,37 @@ dialog:has(#scope) {
   min-width: 60px;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+#gutMotion {
+  gap: 7px;
+  margin: 0 0 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#gutMotion button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+#gutMotion :disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#gutRate {
+  width: auto;
+  margin: 0;
+  padding: 7px;
+}
+#gutTime {
+  flex: 1;
+  min-width: 90px;
+}
+#gutPhase {
+  color: var(--accent);
+  font-size: 12px;
+  min-width: 132px;
+}
+#freeze {
+  min-width: 120px;
 }
 #drive {
   margin: 0 0 9px;

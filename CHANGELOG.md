@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 · 2026-12-16
+
+- Follow a swallow from oral propulsion to gastric entry. Inspect peristaltic waves in the stomach and intestines with a separate motion clock.
+- Refine fold contours, microtexture, vascular markings and wet highlights. Update only nearby wall rings during motion.
+- Preserve paused motion during bowel wall studies and restore the complete resting surface on reset.
+
 ## 0.13.0 · 2026-12-16
 
 - Connect the mouth, pharynx, esophagus, stomach, small intestine and large intestine through the anal canal in one continuous educational tour for each reference.

@@ -60,7 +60,15 @@ The exterior preset is an artistic variation. It does not model sex-specific nor
 
 The [OpenStax stomach chapter](https://openstax.org/books/anatomy-and-physiology/pages/23-4-the-stomach) describes the anatomical connections and secretory roles. The [Columbia stomach histology guide](https://histologylab.ctl.columbia.edu/lab16/stomach/) describes gland cells. The models illustrate parietal cell canaliculi, chief cell granules and esophageal squamous epithelium. They share generic intracellular geometry. The tissue view is schematic and has no microscopic registration.
 
-At rest, the nearest stomach vertices to the approximate proximal duodenal reference points are 2.7 mm away in the female assembly and 0.8 mm in the male assembly. Tests also check for a stomach vertex within 1 mm of the distal esophageal surface and a transverse esophageal center within 5 mm of the designated hiatus center. These are internal placement checks on selected landmarks. The source surfaces can intersect or leave gaps. The separate continuous tour does not simulate swallowing, peristalsis or gastric emptying.
+At rest, the nearest stomach vertices to the approximate proximal duodenal reference points are 2.7 mm away in the female assembly and 0.8 mm in the male assembly. Tests also check for a stomach vertex within 1 mm of the distal esophageal surface and a transverse esophageal center within 5 mm of the designated hiatus center. These are internal placement checks on selected landmarks. The source surfaces can intersect or leave gaps. The continuous tour has a separate illustrative motion model.
+
+## Swallowing and digestive motility in 0.14
+
+The [NCBI Bookshelf overview of swallowing](https://www.ncbi.nlm.nih.gov/books/NBK554405/) describes the oral, pharyngeal and esophageal phases. The [NIDDK digestive system overview](https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works) describes regional mixing and propulsion. These references guide the sequence of events.
+
+**Swallow** raises the tongue and soft palate, moves a representative food bolus through the pharynx and esophagus and ends at gastric entry. A local narrowing trails the bolus and the wall expands ahead of it. **Peristalsis** runs a separate repeating demonstration of distal gastric, small intestinal and colonic waves. Each demonstration uses ten seconds of teaching time at normal playback. Speeds, amplitudes, radii, phase boundaries and surface textures are illustrative. The camera path remains open to allow inspection.
+
+The simulation prescribes motion directly. It does not solve tissue mechanics, fluid flow or pressure, reproduce airway protection, model gastric emptying or predict individual transit times. The exterior atlas is static with respect to these demonstrations.
 
 ## Breathing motion
 

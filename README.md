@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.13.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.14.0 is an educational prototype with partial anatomical coverage.
 
 ## Upper digestive tract and inspection
 
@@ -68,6 +68,8 @@ To package alongside a running desktop build, use `npm run package -- --versione
 - Choose **Explore a region → Brain**. Click **Reference** to open a [cortical teaching field](docs/cortex.png). Continue past 8× to see a neuron or choose **Human cerebellum · slide** for a separate specimen. Scroll out to step back. The vertical field label measures the view at the 3D target plane. Magnification inside the study window is relative to the fitted image.
 - Choose **Digestive tract · start at mouth** in the region menu. Travel from the [mouth](docs/route-mouth.png) through the pharynx, esophagus, [stomach](docs/route-stomach.png), small intestine and large intestine to the anal canal in one view. **Explore lumen** also starts at supported regions.
 - Scroll or hold **W/S** to move along the route. Drag to look around. **Turn around** reverses the view while forward travel still follows the digestive sequence. Use **Play** at 0.25× to 8×, pause, jump to any of 20 segments or scrub the position slider. In supported bowel segments, **Study wall** opens a representative tissue example. **Return to lumen** restores your position and viewing direction.
+- Select **Swallow** to follow a [food bolus](docs/swallow.png) from the tongue into the stomach. Moving along the route manually releases the camera from the bolus. Select **Swallow** again to restart tracking.
+- Select **Peristalsis** to see [traveling contractions](docs/waves.png) in the stomach and intestines. Starting outside these regions moves the camera to the stomach. **Pause motion** freezes the wall and bolus independently of camera travel. Scrub the lower slider to inspect a phase, adjust motion speed from 0.25× to 4× or choose **Reset motion** for a resting view.
 - Each reference has its own partly straightened route. Connections, lining and distances are illustrative. The percentage tracks progress along the model.
 - **Adipose opacity** reveals abdominal, visceral and available mammary fat plus an illustrative layer over the trunk and limbs. Use the region menu to isolate individual studies. Moving **Skin opacity** can bring skin back over an isolated structure.
 - Every individual surface has a study entry. Coverage ranges from reference slides to specific diagrams and a shared supporting-tissue example. Microscopy does not reveal the actual cells at the selected coordinate. See [scientific scope](docs/SCIENCE.md).

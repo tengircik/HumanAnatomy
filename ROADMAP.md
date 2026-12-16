@@ -27,6 +27,8 @@ Version 0.13 preserves the route position and viewing direction during bowel wal
 
 ## M5 · Physiological models
 
+Version 0.14 adds a guided swallow and regional peristaltic waves in the lumen viewer. Quantitative validation, airway coordination, gastric emptying and transport of intestinal contents remain open.
+
 Develop synchronized cardiac, respiratory and circulation models with documented units and published validation ranges. Extend to nerve signaling, muscle contraction, digestion, endocrine feedback, cellular metabolism and immune response. Test conservation constraints, pause, time scaling and numerical stability separately.
 
 ## M6 · Variation and secondary pathology

@@ -94,6 +94,10 @@ try {
     .waitFor({ timeout: 5000 });
   await page.selectOption("#jump", "digestive_tour");
   await page.locator("#scope canvas").waitFor();
+  await page.click("#swallow");
+  await page.click("#freeze");
+  await page.click("#waves");
+  await page.click("#gutReset");
   for (const name of ["stomach", "anal_canal"]) {
     await page.selectOption("#segment", name);
     await page

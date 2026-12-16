@@ -4,7 +4,7 @@ import { profiles } from "./tract.js";
 // A shared indexed surface spans every junction. Only nearby rings are drawn.
 export function buildWall(path) {
   const profile = profiles(path),
-    sides = 72,
+    sides = 96,
     row = sides + 1,
     from = -30;
   const rings = Math.ceil((path.length + 60) / 0.68),
@@ -26,11 +26,17 @@ export function buildWall(path) {
         c = Math.cos(theta),
         s = Math.sin(theta);
       const a = i * row + j;
+      const warp =
+        0.36 * Math.sin(theta * 4 + d * 0.085) +
+        0.22 * Math.cos(d * 0.16 - theta * 2);
       const ridges =
         (0.5 +
           0.5 *
             Math.sin(
-              9 * theta + 0.095 * d + 1.4 * Math.sin(4 * theta + 0.06 * d),
+              9 * theta +
+                2.2 * warp +
+                0.065 * d +
+                1.4 * Math.sin(4 * theta + 0.06 * d),
             )) **
         3;
       const fold =
@@ -38,6 +44,7 @@ export function buildWall(path) {
           0.5 *
             Math.cos(
               1.23 * d +
+                warp +
                 0.75 * Math.sin(theta * 3 + d * 0.18) +
                 0.35 * Math.cos(5 * theta - d * 0.28),
             )) **
@@ -64,8 +71,8 @@ export function buildWall(path) {
         tint * (0.146 + 0.064 * circ + 0.036 * sac + 0.105 * relief);
       colors[a * 3 + 2] =
         tint * (0.13 + 0.035 * long + 0.045 * sac + 0.045 * relief);
-      uv[2 * a] = d / 24;
-      uv[2 * a + 1] = (j * 2) / sides;
+      uv[2 * a] = d / 31 + 0.043 * warp;
+      uv[2 * a + 1] = (j * 2) / sides + 0.019 * Math.sin(d * 0.42 + theta * 4);
       if (i < rings && j < sides) {
         indices[k++] = a;
         indices[k++] = a + row;
@@ -103,7 +110,7 @@ export function buildWall(path) {
       last = Math.min(rings, i + span);
     tube.setDrawRange(first * sides * 6, (last - first) * sides * 6);
   }
-  return { tube, profile, windowAt };
+  return { tube, profile, windowAt, row };
 }
 
 export function oralLandmarks(map) {
@@ -181,7 +188,7 @@ export function oralLandmarks(map) {
     );
   }
   dorsum.computeVertexNormals();
-  part(tongue, 0, -12, -36, 18, 8, 32, dorsum);
+  part(tongue, 0, -12, -36, 18, 8, 32, dorsum).name = "tongue";
   part(pink, 0, 20, -31, 23, 6.3, 32);
   for (let i = 0; i < 5; i++)
     for (const side of [-1, 1]) {
@@ -196,7 +203,7 @@ export function oralLandmarks(map) {
       );
       ridge.rotation.y = side * 0.34;
     }
-  part(pink, 0, 13, -61, 14, 4, 9);
-  part(pink, 0, 7, -66, 2.6, 6, 3);
+  part(pink, 0, 13, -61, 14, 4, 9).name = "palate";
+  part(pink, 0, 7, -66, 2.6, 6, 3).name = "uvula";
   return group;
 }
