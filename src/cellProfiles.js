@@ -17,6 +17,9 @@ const profiles = {
   cartilage: ["Chondrocyte", "cartilage", "lacuna"],
   skin: ["Epidermis · keratinocyte", "skin", "junction"],
   vessel: ["Vascular lining · endothelium", "vessel"],
+  chief: ["Gastric chief cell", "duct", "pepsinogen"],
+  parietal: ["Gastric parietal cell", "gastric", "canaliculi"],
+  squamous: ["Esophageal squamous epithelial cell", "oral", "junction"],
   gut: ["Enterocyte", "gut"],
   colon: ["Colonocyte", "colon"],
   airway: ["Airway epithelium · ciliated cell", "airway"],
@@ -69,6 +72,8 @@ const organKeys = {
   Allen_brain: "neural",
   eyes: "cornea",
   spinal_cord: "motor",
+  stomach: "parietal",
+  esophagus: "squamous",
   small_intestine: "gut",
   colon: "colon",
   lungs: "lung",
@@ -128,7 +133,7 @@ export function keyFor(d, group = false) {
   if (/ligament|retinaculum|fascia|aponeurosis|dura_mater/.test(n))
     return "connective";
   if (/tendon/.test(n)) return "tenocyte";
-  if (k === "esophageal_segment") return "smooth";
+
   if (/smooth_muscle/.test(n)) return "smooth";
   if (k === "upper_urinary_tract") {
     if (/ureter|calyx|renal_pelvis/.test(n)) return "bladder";
@@ -182,6 +187,8 @@ const alternatives = {
   eyes: ["cone", "rod", "pigment", "cornea", "lens", "ciliary", "conjunctiva"],
   Allen_brain: ["neural", "purkinje", "glia"],
   spinal_cord: ["motor", "glia"],
+  stomach: ["parietal", "chief", "smooth"],
+  esophagus: ["squamous", "smooth", "striated"],
   small_intestine: ["gut", "goblet"],
   colon: ["colon", "goblet"],
   pancreas: ["acinar", "beta", "alpha", "pancreaticDuct"],

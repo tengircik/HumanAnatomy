@@ -76,6 +76,18 @@ try {
     .locator("#phase")
     .filter({ hasText: "Inhaled" })
     .waitFor({ timeout: 8000 });
+  await page.selectOption("#jump", "foregut");
+  await page
+    .getByRole("heading", { name: "Stomach", exact: true })
+    .waitFor({ timeout: 8000 });
+  await page.locator("#surfaceOpacity").fill("30");
+  await page.click("#clearFades");
+  await page.selectOption("#modelType", "chief");
+  await page.click("#cellView");
+  await page
+    .locator("#f .scale")
+    .filter({ hasText: "Gastric chief" })
+    .waitFor({ timeout: 8000 });
   await page.selectOption("#jump", "rectum");
   await page
     .getByRole("heading", { name: "Rectum", exact: true })

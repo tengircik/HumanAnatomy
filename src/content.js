@@ -203,10 +203,16 @@ profiles.skull = [
   "Head, above the cervical spine.",
   "7-2-the-skull",
 ];
-profiles.esophageal_segment = [
+profiles.stomach = [
+  "Gaster · Ventriculus",
+  "Stores and mixes food. Gastric glands release acid, enzymes and protective mucus. The pylorus regulates passage into the duodenum.",
+  "In the upper abdomen, between the esophagus and duodenum, beneath the left dome of the diaphragm.",
+  "23-4-the-stomach",
+];
+profiles.esophagus = [
   "Oesophagus",
-  "Carries swallowed material toward the stomach. This short model shows only the crossing at the diaphragm.",
-  "At the esophageal hiatus, anterior to the aorta.",
+  "Peristaltic contractions propel swallowed material from the pharynx to the stomach.",
+  "Behind the trachea, through the esophageal hiatus and into the upper abdomen.",
   "23-3-the-mouth-pharynx-and-esophagus",
 ];
 profiles.diaphragm = [

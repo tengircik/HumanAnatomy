@@ -53,6 +53,7 @@ export function descentWeight(x, z, female) {
 // One continuous displacement field per organ family keeps component
 // surfaces together and tapers bowel and ureter motion toward the pelvis.
 const abdominal = new Set([
+  "stomach",
   "liver",
   "pancreas",
   "biliary_tree",
@@ -66,9 +67,7 @@ const abdominal = new Set([
 export const isAbdominal = (d) =>
   abdominal.has(d.path[0]) && d.name !== "rectum";
 export const isPassage = (d) =>
-  /^(inferior_vena_cava_[ab]|descending_aorta_[ab]|esophageal_segment)$/.test(
-    d.name,
-  );
+  /^(inferior_vena_cava_[ab]|descending_aorta_[ab]|esophagus)$/.test(d.name);
 export function abdominalOffset(x, y, z, female, group, out) {
   const h = y - (female ? 0 : 0.027);
   const upper = smoothstep(h, 0.12, 0.395);
@@ -128,7 +127,7 @@ export function breathing(meshes) {
     ({ userData: d }) =>
       isAbdominal(d) ||
       d.path[0] === "diaphragm" ||
-      d.name === "esophageal_segment" ||
+      d.name === "esophagus" ||
       ["thoracic_cage", "lungs", "tracheobronchial_tree"].includes(d.path[0]) ||
       [
         "diaphragm",
@@ -179,11 +178,12 @@ export function breathing(meshes) {
           (1 - smoothstep(h, 0.26, 0.397)) *
           (1 - smoothstep(Math.abs(x), 0.106, 0.18));
       }
-      if (d.name === "esophageal_segment") {
-        offset.x = offset.z = 0;
-        offset.y =
-          -0.01 *
-          (1 - smoothstep(y, female ? 0.397 : 0.424, female ? 0.454 : 0.481));
+      if (d.name === "esophagus") {
+        abdominalOffset(x, y, z, female, "stomach", offset);
+        const distal =
+          1 - smoothstep(y, female ? 0.397 : 0.424, female ? 0.454 : 0.481);
+        offset.y *= distal;
+        offset.z *= distal;
       }
       if (d.path[0] === "diaphragm" || pulmonary) {
         const w = descentWeight(x, z, female);

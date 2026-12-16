@@ -2,6 +2,12 @@
 
 See [cell catalogue credits](CELLS.md) for the 33 ASCT+B distributions included in version 0.8.
 
+## Supplemental esophagus and stomach in 0.12
+
+BodyParts3D, © The Database Center for Life Science (DBCLS). Adapted from the [pinned 4.3 distribution](https://github.com/olivercase/body_parts_3d_api/tree/fd527e6f4daf732fd814314d9257df5877b844bc) under [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). The adapted f-foregut.bin and m-foregut.bin retain that license. The esophagus (FJ2563, FMA 7131) and stomach (FJ2564, FMA 7148) use one male template. Both fits are illustrative. The HRA data and software are separate.
+
+Run `python tools/foregut.py` with NumPy and the existing Windows download helper. The script checks source hashes, welds coincident vertices, subdivides and smooths triangles, then applies separate coordinate transforms using the hiatus, gastric impression and duodenum as guides. Each binary stores esophagus then stomach. The transformations preserve neither source scale nor clinical measurements.
+
 ## Human cortical trace in 0.7
 
 Shapson-Coe et al., [A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858), Science (2024). The [H01 release](https://h01-release.storage.googleapis.com/data.html) by the Lichtman Lab at Harvard and Google Research distributes the proofread reconstructions under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [segment metadata](https://h01-release.storage.googleapis.com/data/20210601/proofread_104/segment_properties/info) tags 3955003482 as a pyramidal neuron.

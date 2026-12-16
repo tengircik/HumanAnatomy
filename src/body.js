@@ -79,7 +79,8 @@ export function accompanies(group, d) {
 function pigment(d) {
   const name = d.name;
   if (adipose(d)) return "#edbe67";
-  if (name === "esophageal_segment") return "#c98577";
+  if (name === "stomach") return "#ba695b";
+  if (name === "esophagus") return "#c98577";
   if (name === "rectum") return "#b36657";
   if (name === "vagina") return "#b56881";
   if (family(d) === "penis" && d.system === "reproductive")
@@ -229,12 +230,22 @@ export async function body(sex, events) {
   scene.add(cam, new T.HemisphereLight(0xfff2e7, 0xb09394, 0.87));
   const all = await (await fetch("./" + sex + ".json")).json();
   const regions = sex === "f" ? femaleRegions : maleRegions;
-  const [geos, limbs, additional, hip, mask] = await Promise.all([
+  const foregut = ["esophagus", "stomach"].map((name, i) => ({
+    name,
+    system: "digestive",
+    path: [name],
+    label: title(name),
+    id: i ? "FMA:7148" : "FMA:7131",
+    external: true,
+    region: "foregut",
+  }));
+  const [geos, limbs, additional, hip, mask, upperGI] = await Promise.all([
     geometry(sex, "overview", all),
     geometry(sex, "arms", arms),
     geometry(sex, "regions", regions),
     sex === "f" ? geometry(sex, "pelvis", pelvis) : [],
     envelope(sex),
+    geometry(sex, "foregut", foregut),
   ]);
   // Align the shared thorax template with each assembly's pulmonary envelope.
   additional.forEach((g, i) => {
@@ -320,6 +331,8 @@ export async function body(sex, events) {
     geos.push(...(await geometry(sex, "penis", penile)));
     all.push(...penile.map((d) => ({ ...d })));
   }
+  all.push(...foregut);
+  geos.push(...upperGI);
   legNerves(sex, all, geos);
   mantle(all, geos);
   diaphragm(sex, all, geos);
@@ -571,6 +584,7 @@ export async function body(sex, events) {
       m.visible =
         (!exterior || m === skin) &&
         state.show(m) &&
+        state.fades.get(m) !== 0 &&
         !(m === skin && state.opacity === 0) &&
         !(adipose(d) && state.fat === 0);
       mat.color.set(
@@ -588,7 +602,11 @@ export async function body(sex, events) {
       mat.emissive.set(state.selected(m) && state.context ? 0x100503 : 0);
       const ghost = state.context && d.region === "skull" && !state.selected(m);
       mat.opacity =
-        m === skin ? state.opacity : adipose(d) ? state.fat : ghost ? 0.24 : 1;
+        m === skin
+          ? state.opacity
+          : adipose(d)
+            ? state.fat
+            : (state.fades.get(m) ?? (ghost ? 0.24 : 1));
       if (mat.transparent !== mat.opacity < 1) mat.needsUpdate = true;
       mat.transparent = mat.opacity < 1;
       m.renderOrder = m === skin ? 3 : d.illustrative ? 2 : adipose(d) ? 1 : 0;
@@ -625,6 +643,8 @@ export async function body(sex, events) {
     cam,
     controls,
     canvas,
+    clipped: (point) =>
+      renderer.clippingPlanes.some((plane) => plane.distanceToPoint(point) < 0),
     detail,
     frame,
     paint,

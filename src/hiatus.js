@@ -98,13 +98,11 @@ export function perforate(female, xyz, colors, edge) {
 export function addPassageModels(female, all, geos) {
   const {
     aorta: [ax, az],
-    esophagus: [ex, ez],
   } = passages(female);
   const base = female ? 0.399 : 0.426;
   function add(name, label, section) {
     const xyz = [],
-      ids = [],
-      tube = name === "esophageal_segment";
+      ids = [];
     for (let i = 0; i <= 40; i++) {
       const [x, y, z, w, d] = section(i / 40);
       for (let j = 0; j < 32; j++) {
@@ -115,10 +113,8 @@ export function addPassageModels(female, all, geos) {
         if (i) ids.push(k - 32, k, l, l, l - 32, k - 32);
       }
     }
-    if (!tube) {
-      for (let j = 1; j < 31; j++) {
-        ids.push(0, j + 1, j, 1280, 1280 + j, 1281 + j);
-      }
+    for (let j = 1; j < 31; j++) {
+      ids.push(0, j + 1, j, 1280, 1280 + j, 1281 + j);
     }
     const g = new BufferGeometry();
     g.setAttribute("position", new Float32BufferAttribute(xyz, 3));
@@ -127,8 +123,8 @@ export function addPassageModels(female, all, geos) {
     all.push({
       name,
       label,
-      path: tube ? [name] : ["diaphragm", name],
-      system: tube ? "digestive" : "muscular",
+      path: ["diaphragm", name],
+      system: "muscular",
       illustrative: true,
     });
     geos.push(g);
@@ -167,15 +163,4 @@ export function addPassageModels(female, all, geos) {
       },
     );
   }
-  add(
-    "esophageal_segment",
-    "Pars abdominalis and adjacent thoracic esophagus",
-    (t) => [
-      ex + 0.009 * (1 - t) ** 3,
-      base - 0.032 + 0.087 * t,
-      ez + 0.007 * (1 - t) ** 3 - 0.013 * t ** 3,
-      0.008,
-      0.0065,
-    ],
-  );
 }

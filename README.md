@@ -1,6 +1,14 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.11.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.12.0 is an educational prototype with partial anatomical coverage.
+
+## Upper digestive tract and inspection
+
+Choose **Esophagus to duodenum** to compare the [combined study](docs/foregut.png). Choose **Stomach** and scroll inward to explore representative parietal and chief cells. Both assemblies use separate fits of a shared BodyParts3D template. The joints remain approximate. The combined view shows exterior surfaces only.
+
+- **Selection opacity** affects the selected structure or group in the displayed views. Select a single body to adjust it separately. **Mixed** indicates different overrides. **Reset layers** clears all overrides. Skin and fat retain their own controls.
+- Choose the map pin, optionally type a label and click a surface. Click a label to remove it or open the tool and choose **Clear pins**. Labels belong to one body and remain for this session. Visible labels appear in PNG exports. Pins are projected over the model and can remain visible behind nearer structures.
+- **Surface register** exports both complete surface lists as CSV regardless of visibility. The file includes source, group term where available, inferred laterality and possible counterparts. A candidate requires a unique pairing within a system, group and side by identifier or, when absent, surface name. Candidates need manual review. The register reports coverage of this build only.
 
 ## Breathing study
 
@@ -8,7 +16,7 @@ Choose **Breathing · ribs, lungs and diaphragm** in the region menu to start pl
 
 Choose **Lungs and diaphragm** to hide the rib cage or **Diaphragm** to inspect the muscle alone. Use the slider to compare the domes at the start and peak of inspiration. The pale region represents the central tendon.
 
-Choose **Diaphragm · passages** for a superior view of the vena cava, esophageal segment and aorta. Rotate underneath to follow the paired lumbar crura. **Breathing · abdominal organs** shows the diaphragm and abdominal surfaces moving together. Hide overlying structures to see the kidneys or pancreas.
+Choose **Diaphragm · passages** for a superior view of the vena cava, esophagus and aorta. Rotate underneath to follow the paired lumbar crura. **Breathing · abdominal organs** shows the diaphragm and abdominal surfaces moving together. Hide overlying structures to see the kidneys or pancreas.
 
 [Inspect the passages](docs/passages.png) · [View abdominal motion](docs/abdominal_motion.png) · [View the lung bases and diaphragm](docs/lung-bases.png) · [Compare the two assemblies during inspiration](docs/breathing.png)
 
@@ -47,7 +55,7 @@ To package alongside a running desktop build, use `npm run package -- --versione
 - Rotate, pan and zoom at the same drawing resolution used for a stationary view. Loaded high-detail geometry stays active during interaction. Larger zoom steps take longer so you can follow the transition into the tissue.
 - Search **Pancreas**. Under **Cell study**, choose **Pancreatic beta cell** and rotate the [3D example](docs/beta.png). Switch to an alpha cell without leaving the current scale. Other examples include retinal rods and cones, cartilage, cerebellar Purkinje cells and ciliated cells of the uterine tube.
 - Expand **Cell records** to inspect [HuBMAP ASCT+B annotations](docs/CELLS.md). The record selector shows cell names, available Cell Ontology IDs and example markers. Select a different reference table for independent browsing. A regional match uses a name or identifier. A table overview covers a broader structure.
-- The 59 teaching profiles share geometry families. The 1,719 table entries include overlapping cell types and subtypes across sources. There are 606 distinct Cell Ontology IDs. The app does not contain 1,719 reconstructed cell meshes.
+- The 62 teaching profiles share geometry families. The 1,719 table entries include overlapping cell types and subtypes across sources. There are 606 distinct Cell Ontology IDs. The app does not contain 1,719 reconstructed cell meshes.
 
 ## Added in 0.7
 
@@ -93,6 +101,6 @@ To package alongside a running desktop build, use `npm run package -- --versione
 
 The 948 female and 918 male HRA v1.10 surfaces include subregions and overlapping surfaces. They do not represent 1,866 distinct organs. Eleven layer controls include a custom illustrative endocrine layer. Selected groups have short context profiles. Many other parts currently provide source labels and identifiers only. Missing or unmatched parts cannot establish sex differences. Tissue mode adds procedural surface variation and material-dependent lighting. Illustration mode uses a simpler palette. Neither provides measured surface textures.
 
-The atlas has no clinical validation. Motion uses periodic scaling, with no fluid solver or physiological feedback. Surface dimensions describe the models. Do not use them for diagnosis, treatment decisions or patient measurements.
+The atlas has no clinical validation. Motion uses periodic scaling and surface deformation, with no fluid solver or physiological feedback. Surface dimensions describe the models. Do not use them for diagnosis, treatment decisions or patient measurements.
 
 [Roadmap](ROADMAP.md) · [Architecture](ARCHITECTURE.md) · [Data and licenses](docs/DATA.md) · [Scientific sources](docs/SCIENCE.md) · [Changelog](CHANGELOG.md)

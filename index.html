@@ -41,6 +41,9 @@
           <option value="" disabled selected>Explore a region…</option>
           <optgroup label="Organ studies">
             <option value="Allen_brain">Brain</option>
+            <option value="foregut">Esophagus to duodenum</option>
+            <option value="esophagus">Esophagus</option>
+            <option value="stomach">Stomach</option>
             <option value="small_intestine">Small intestine</option>
             <option value="colon">Colon</option>
             <option value="subcutaneous_adipose">
@@ -153,6 +156,15 @@
             value="50"
           />
         </details>
+        <details id="register">
+          <summary>Surface register</summary>
+          <p id="registerStats"></p>
+          <small
+            >Both assemblies, including hidden surfaces. Matches are unreviewed
+            candidates. A blank term or side means unrecorded.</small
+          >
+          <button id="registerExport">Export register · CSV</button>
+        </details>
       </aside>
       <section id="stage">
         <div id="views">
@@ -170,11 +182,20 @@
             <i data-lucide="link-2"></i></button
           ><button title="Overlay models" id="overlay">
             <i data-lucide="layers-2"></i></button
+          ><button title="Pin a surface annotation" id="pin">
+            <i data-lucide="map-pin"></i></button
           ><button title="Measure distance" id="measure">
             <i data-lucide="ruler"></i></button
           ><button title="Export image" id="photo">
             <i data-lucide="camera"></i>
           </button>
+        </div>
+        <div id="pinForm" hidden>
+          <input
+            aria-label="Pin text"
+            maxlength="60"
+            placeholder="Optional label · click a surface"
+          /><button id="clearPins">Clear pins</button>
         </div>
         <div id="hint"></div>
       </section>

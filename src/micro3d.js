@@ -95,6 +95,7 @@ function build([label, type, feature], draw) {
     "renal",
     "duct",
     "thyroid",
+    "gastric",
     "acinar",
     "ovary",
     "testis",
@@ -401,7 +402,31 @@ function build([label, type, feature], draw) {
   }
   // Local specializations are normalized teaching geometry. Their sizes
   // and densities have no calibration to a particular specimen.
+  if (feature === "canaliculi") {
+    const canals = fiber(inside, 0xf6c072, 80);
+    canals.name =
+      "Intracellular canaliculi · Carry acid toward the gastric gland lumen.";
+    for (const side of [-1, 1]) {
+      let last = new V(0, 6.8, 0);
+      for (let i = 1; i <= 24; i++) {
+        const a = i * 0.102;
+        const next = new V(
+          side * 4.2 * Math.sin(a),
+          5.3 * Math.cos(a),
+          0.7 * Math.sin(a * 3),
+        );
+        segment(canals, last, next, 0.28);
+        if (i % 3 === 0)
+          segment(canals, next, next.clone().multiplyScalar(1.24), 0.16);
+        last = next;
+      }
+    }
+  }
   const granuleTypes = {
+    pepsinogen: [
+      "Zymogen granule · Stores pepsinogen, the precursor of pepsin.",
+      0xd85565,
+    ],
     zymogen: ["Secretory granule", 0xd85565],
     insulin: ["Insulin granule", 0x64cbbc],
     glucagon: ["Glucagon granule", 0xf9a653],
@@ -419,7 +444,11 @@ function build([label, type, feature], draw) {
     vesicles.name = name;
     for (let i = 0; i < 160; i++) {
       const p = new V(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize();
-      if (["mucin", "zymogen", "milk", "secretory"].includes(feature))
+      if (
+        ["mucin", "pepsinogen", "zymogen", "milk", "secretory"].includes(
+          feature,
+        )
+      )
         p.y = Math.abs(p.y);
       p.multiplyScalar(0.56 + rand() * 0.32).multiply(new V(...shape));
       if (p.distanceTo(nu) < 3.45) continue;

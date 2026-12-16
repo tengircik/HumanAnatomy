@@ -6,6 +6,8 @@ Web and Windows clients, independent and linked cameras, reference comparison, l
 
 ## M2 · Coverage and correspondence (in progress)
 
+Version 0.12 adds a runtime surface inventory with CSV export, candidate correspondence flags and upper digestive tract overlays. The register reports 1,549 female and 1,524 male surfaces. Under the current candidate rule, 135 female and 118 male entries are unmatched, with a further 157 and 149 ambiguous entries respectively. These counts include teaching geometry. Comprehensive terminology and reviewed correspondence remain open. Versions 0.9–0.11 introduced coordinated thoracic, diaphragmatic and abdominal motion.
+
 Version 0.8 adds full-resolution interaction, more tissue-specific geometry and a versioned ASCT+B catalogue. Comprehensive microscopy, expert review of the mappings and registration across scales remain open. Version 0.7 adds same-canvas 3D tissue navigation, one human cortical neuron trace and illustrative cell interiors. Region-specific volumetric microscopy and validated microscopic registration remain open. Version 0.6 adds independent adipose opacity, atlas-derived bowel routes and more tissue-to-cell examples. Organ-specific slide coverage, spatial registration, calibrated cellular scales and validated adipose volumes remain open. Version 0.5 improves exterior presentation, regional studies and interaction performance. The styled contour is an illustration. Validated body-composition models and continuous pelvic channels remain open. Version 0.4 adds skin masks, hair, nerve pathways and cell illustrations. Full peripheral nerve segmentation, registered histology and validated surface textures remain open. Version 0.3 expands lower limb, pelvic, skull and thoracic coverage and introduces regional studies. Version 0.2 adds approximate bilateral arm overlays, male gonadal anatomy, linked landmark navigation, procedural shading and a reference microscopy viewer. Expert validation, individual variation and complete coverage remain open.
 
 - Inventory every organ against an English and Latin terminology register. Track laterality, provenance, ontology mappings and unmatched structures for each body.
@@ -13,13 +15,13 @@ Version 0.8 adds full-resolution interaction, more tissue-specific geometry and 
 - Replace the schematic thyroid with independently reviewed geometry. Validate organ positions and flag overlaps. Add per-structure references, histology, supply, drainage, innervation, development and clinical context. Require expert review before marking content verified.
 - Replace name matching with reviewed correspondence tables. Preserve true scale on focus and add measured difference overlays with uncertainty.
 
-## M3 · Inspection and rendering
+## M3 · Inspection and rendering (in progress)
 
-Add capped sections, detachable structures, pinned annotations, per-surface transparency, higher fidelity materials and a dedicated line illustration renderer. Move decoding off the main thread, bound resident geometry and record frame time on named hardware. Add visual regression views and test multiple browsers.
+Version 0.12 adds session pins with PNG export and selected-surface opacity. Pins follow motion and reattach approximately after detail changes. Add capped sections, detachable structures, higher fidelity materials and a dedicated line illustration renderer. Move decoding off the main thread, bound resident geometry and record frame time on named hardware. Add visual regression views and test multiple browsers.
 
 ## M4 · Tissue to molecule
 
-Start with a licensed, annotated thyroid histology series. Link organs, tissue sections, cell types, organelles and molecular structures with explicit scale bars and source boundaries. Expand to other tissues. Use experimentally supported molecular and atomic structures where available. Never imply continuity across unrelated specimens.
+Version 0.12 includes 62 representative profiles, including three upper digestive tract examples. Start with a licensed, annotated thyroid histology series. Link organs, tissue sections, cell types, organelles and molecular structures with explicit scale bars and source boundaries. Expand to other tissues. Use experimentally supported molecular and atomic structures where available. Never imply continuity across unrelated specimens.
 
 ## M5 · Physiological models
 

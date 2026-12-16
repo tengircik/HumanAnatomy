@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 · 2026-12-16
+
+- Replace the short esophageal illustration with fitted reference surfaces for the esophagus and stomach. Compare the route to the duodenum and inspect three new cell examples.
+- Add selection opacity, session annotations with PNG export and a two-body CSV surface register.
+- Match camera field height in linked combined studies and retain their surrounding structures when clicking a surface.
+
 ## 0.11.0 · 2026-12-16
 
 - Add the caval and esophageal openings, a posterior aortic passage, paired lumbar crura and an illustrative esophageal segment.
