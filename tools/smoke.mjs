@@ -69,6 +69,13 @@ try {
     .filter({ hasText: "Diaphragm" })
     .waitFor({ timeout: 8000 });
   await page.locator("#breath").fill("0");
+  await page.selectOption("#jump", "passages");
+  await page.selectOption("#jump", "abdominal_motion");
+  await page.locator("#breath").fill("1.6");
+  await page
+    .locator("#phase")
+    .filter({ hasText: "Inhaled" })
+    .waitFor({ timeout: 8000 });
   await page.selectOption("#jump", "rectum");
   await page
     .getByRole("heading", { name: "Rectum", exact: true })

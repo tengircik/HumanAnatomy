@@ -128,6 +128,7 @@ export function keyFor(d, group = false) {
   if (/ligament|retinaculum|fascia|aponeurosis|dura_mater/.test(n))
     return "connective";
   if (/tendon/.test(n)) return "tenocyte";
+  if (k === "esophageal_segment") return "smooth";
   if (/smooth_muscle/.test(n)) return "smooth";
   if (k === "upper_urinary_tract") {
     if (/ureter|calyx|renal_pelvis/.test(n)) return "bladder";

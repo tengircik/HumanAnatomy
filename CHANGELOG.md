@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0 · 2026-12-16
+
+- Add the caval and esophageal openings, a posterior aortic passage, paired lumbar crura and an illustrative esophageal segment.
+- Couple abdominal organ and abdominal wall movement to the breathing cycle. Add views for the passages and abdominal motion.
+
 ## 0.10.0 · 2026-12-14
 
 - Add a moving diaphragm with asymmetric domes, a central tendon color zone and separate fits for the two assemblies.

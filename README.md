@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.10.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.11.0 is an educational prototype with partial anatomical coverage.
 
 ## Breathing study
 
@@ -8,7 +8,9 @@ Choose **Breathing · ribs, lungs and diaphragm** in the region menu to start pl
 
 Choose **Lungs and diaphragm** to hide the rib cage or **Diaphragm** to inspect the muscle alone. Use the slider to compare the domes at the start and peak of inspiration. The pale region represents the central tendon.
 
-[View the lung bases and diaphragm](docs/lung-bases.png) · [Compare the two assemblies during inspiration](docs/breathing.png)
+Choose **Diaphragm · passages** for a superior view of the vena cava, esophageal segment and aorta. Rotate underneath to follow the paired lumbar crura. **Breathing · abdominal organs** shows the diaphragm and abdominal surfaces moving together. Hide overlying structures to see the kidneys or pancreas.
+
+[Inspect the passages](docs/passages.png) · [View abdominal motion](docs/abdominal_motion.png) · [View the lung bases and diaphragm](docs/lung-bases.png) · [Compare the two assemblies during inspiration](docs/breathing.png)
 
 ![Two HRA reference assemblies in comparison mode](docs/atlas.png)
 

@@ -79,6 +79,7 @@ export function accompanies(group, d) {
 function pigment(d) {
   const name = d.name;
   if (adipose(d)) return "#edbe67";
+  if (name === "esophageal_segment") return "#c98577";
   if (name === "rectum") return "#b36657";
   if (name === "vagina") return "#b56881";
   if (family(d) === "penis" && d.system === "reproductive")
@@ -139,7 +140,7 @@ function acceleratePicking(mesh, partitions) {
   const cells = partitions.map(({ start, count, min, max }) => ({
     start,
     count,
-    box: new T.Box3(new V(...min), new V(...max)).expandByScalar(0.013),
+    box: new T.Box3(new V(...min), new V(...max)).expandByScalar(0.024),
   }));
   mesh.raycast = function (raycaster, hits) {
     const g = this.geometry;

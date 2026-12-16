@@ -203,10 +203,16 @@ profiles.skull = [
   "Head, above the cervical spine.",
   "7-2-the-skull",
 ];
+profiles.esophageal_segment = [
+  "Oesophagus",
+  "Carries swallowed material toward the stomach. This short model shows only the crossing at the diaphragm.",
+  "At the esophageal hiatus, anterior to the aorta.",
+  "23-3-the-mouth-pharynx-and-esophagus",
+];
 profiles.diaphragm = [
   "Diaphragma",
   "During inspiration the diaphragm contracts and draws its central tendon downward, increasing the vertical dimension of the thorax. The domes rise again during relaxed expiration.",
-  "Between the thorax and abdomen. The right dome typically sits higher over the liver. The pale central region represents the central tendon.",
+  "Between the thorax and abdomen. The right dome typically sits higher over the liver. The pale central tendon contains the caval opening (T8). The esophagus traverses the muscular hiatus (T10). The aorta passes behind the diaphragm between the lumbar crura (T12). Levels are typical landmarks.",
   "22-3-the-process-of-breathing",
 ];
 profiles.thoracic_cage = [

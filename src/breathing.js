@@ -50,9 +50,85 @@ export function descentWeight(x, z, female) {
   return 1 - smoothstep((u ** 3.5 + v ** 3.5) ** (1 / 3.5), 0.64, 1);
 }
 
+// One continuous displacement field per organ family keeps component
+// surfaces together and tapers bowel and ureter motion toward the pelvis.
+const abdominal = new Set([
+  "liver",
+  "pancreas",
+  "biliary_tree",
+  "gallbladder_",
+  "spleen",
+  "upper_urinary_tract",
+  "small_intestine",
+  "colon",
+  "visceral_adipose",
+]);
+export const isAbdominal = (d) =>
+  abdominal.has(d.path[0]) && d.name !== "rectum";
+export const isPassage = (d) =>
+  /^(inferior_vena_cava_[ab]|descending_aorta_[ab]|esophageal_segment)$/.test(
+    d.name,
+  );
+export function abdominalOffset(x, y, z, female, group, out) {
+  const h = y - (female ? 0 : 0.027);
+  const upper = smoothstep(h, 0.12, 0.395);
+  const envelope = smoothstep(h, 0.045, 0.205);
+  const w = descentWeight(x, z, female);
+  const renal = group === "upper_urinary_tract";
+  const excursion = renal ? 0.006 : group === "pancreas" ? 0.007 : 0.01;
+  const depth = excursion * envelope * (0.32 + 0.68 * upper);
+  const contact = smoothstep(h, 0.335, 0.392);
+  out.y = -depth * (1 - contact) - contact * (0.004 + 0.01 * w);
+  out.x = 0;
+  out.z = 0.003 * envelope * (1 - 0.65 * upper) * (renal ? 0.34 : 1);
+  return out;
+}
+
+// Sample the sheet in a 2 mm grid. Each vertex contributes a smooth
+// neighborhood so coarse and detailed lung surfaces share a contact zone.
+function contactField(sheet) {
+  const grid = new Float32Array(192 * 192).fill(-1);
+  const p = sheet.geometry.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i) * 500 + 96,
+      z = p.getZ(i) * 500 + 96;
+    for (let a = Math.round(x) - 5; a <= Math.round(x) + 5; a++)
+      for (let b = Math.round(z) - 5; b <= Math.round(z) + 5; b++) {
+        const k = a * 192 + b;
+        const h = p.getY(i) - 0.00024 * ((a - x) ** 2 + (b - z) ** 2);
+        grid[k] = Math.max(grid[k], h);
+      }
+  }
+  return (x, y, z) => {
+    const a = x * 500 + 96,
+      b = z * 500 + 96;
+    if (a < 0 || b < 0 || a >= 191 || b >= 191) return 0;
+    const u = Math.floor(a),
+      v = Math.floor(b),
+      i = u * 192 + v;
+    const h = MathUtils.lerp(
+      MathUtils.lerp(grid[i], grid[i + 192], a - u),
+      MathUtils.lerp(grid[i + 1], grid[i + 193], a - u),
+      b - v,
+    );
+    // Smooth the transition into unaffected tissue.
+    const penetration = h - y + 0.001;
+    return Math.min(
+      0.022,
+      Math.max(0, penetration + 0.002) ** 2 /
+        (0.004 + Math.max(0, penetration)),
+    );
+  };
+}
+
 export function breathing(meshes) {
+  const sheet = meshes.find((m) => m.userData.name === "diaphragm");
+  let clearance;
   const parts = meshes.filter(
     ({ userData: d }) =>
+      isAbdominal(d) ||
+      d.path[0] === "diaphragm" ||
+      d.name === "esophageal_segment" ||
       ["thoracic_cage", "lungs", "tracheobronchial_tree"].includes(d.path[0]) ||
       [
         "diaphragm",
@@ -68,23 +144,48 @@ export function breathing(meshes) {
     const g = mesh.geometry,
       d = mesh.userData;
     const pulmonary = ["lungs", "tracheobronchial_tree"].includes(d.path[0]);
+    const abdomen = isAbdominal(d);
+    const lung = sheet && d.path[0] === "lungs";
+    if (lung) clearance ??= contactField(sheet);
     const p = g.attributes.position;
     const delta = new BufferAttribute(new Float32Array(p.count * 3), 3);
+    const fit = lung
+      ? new BufferAttribute(new Float32Array(p.count * 3), 3)
+      : null;
     for (let i = 0; i < p.count; i++) {
-      chestOffset(
-        p.getX(i),
-        p.getY(i),
-        p.getZ(i),
-        d.sex === "f",
-        pulmonary,
-        offset,
-      );
+      const x = p.getX(i),
+        y = p.getY(i),
+        z = p.getZ(i),
+        female = d.sex === "f";
+      if (fit && y < 0.49) fit.setY(i, clearance(x, y, z));
+      if (abdomen) {
+        abdominalOffset(x, y, z, female, d.path[0], offset);
+        delta.setXYZ(i, offset.x, offset.y, offset.z);
+        continue;
+      }
+      chestOffset(x, y, z, female, pulmonary, offset);
       // The costal rim follows the cage while the central sheet descends.
-      if (d.name === "diaphragm" || pulmonary) {
-        const x = p.getX(i),
-          y = p.getY(i),
-          z = p.getZ(i),
-          female = d.sex === "f";
+      if (d.name === "skin" || d.name === "subcutaneous_fat_model") {
+        const h = y - (female ? 0 : 0.027);
+        const front = smoothstep(
+          z,
+          female ? -0.065 : 0.025,
+          female ? 0.008 : 0.099,
+        );
+        offset.z +=
+          0.006 *
+          front *
+          smoothstep(h, 0.06, 0.235) *
+          (1 - smoothstep(h, 0.26, 0.397)) *
+          (1 - smoothstep(Math.abs(x), 0.106, 0.18));
+      }
+      if (d.name === "esophageal_segment") {
+        offset.x = offset.z = 0;
+        offset.y =
+          -0.01 *
+          (1 - smoothstep(y, female ? 0.397 : 0.424, female ? 0.454 : 0.481));
+      }
+      if (d.path[0] === "diaphragm" || pulmonary) {
         const w = descentWeight(x, z, female);
         if (pulmonary) {
           const base =
@@ -92,12 +193,17 @@ export function breathing(meshes) {
           const dy = offset.y;
           chestOffset(x, y, z, female, false, offset);
           offset.y = dy + (offset.y - dy) * base * (1 - w);
-        } else offset.y = offset.y * (1 - w) - 0.014 * w;
+        } else {
+          const anchor = smoothstep(y, 0.3, female ? 0.383 : 0.41);
+          offset.x *= anchor;
+          offset.z *= anchor;
+          offset.y = (offset.y * (1 - w) - 0.014 * w) * anchor;
+        }
       }
       delta.setXYZ(i, offset.x, offset.y, offset.z);
     }
     g.morphTargetsRelative = true;
-    g.morphAttributes.position = [delta];
+    g.morphAttributes.position = fit ? [delta, fit] : [delta];
     if (d.name === "diaphragm") {
       // Change the light response as the domes flatten. Only build once.
       const peak = new BufferGeometry();
@@ -121,10 +227,17 @@ export function breathing(meshes) {
     for (const mesh of parts) {
       if (!mesh.visible) continue;
       if (!prepared.has(mesh.geometry)) {
-        if (!amount && !mesh.geometry.morphAttributes.position) continue;
+        if (
+          !amount &&
+          !mesh.geometry.morphAttributes.position &&
+          !(sheet?.visible && mesh.userData.path[0] === "lungs")
+        )
+          continue;
         prepare(mesh);
       }
       mesh.morphTargetInfluences[0] = amount;
+      if (mesh.morphTargetInfluences.length === 2)
+        mesh.morphTargetInfluences[1] = sheet.visible ? 1 : 0;
     }
   };
 }
