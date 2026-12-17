@@ -1,3 +1,4 @@
+import { fluidGrid } from "./fluid.js";
 import { MathUtils } from "three";
 import { profiles } from "./tract.js";
 import { motility } from "./motility.js";
@@ -34,30 +35,47 @@ export function mealFlow(path) {
   const sizes = Array.from({ length: count }, (_, i) =>
     i === 0 ? 0 : ((i * 37) % count) / count,
   );
-  const mass = Float64Array.from(
-    xs,
-    (x, i) => capacity[i] * (x < outlet ? 0.75 : 0.12),
-  );
+  const grid = fluidGrid(xs, capacity, outlet, step, hz),
+    mass = grid.slab;
+  const lateral = Float64Array.from(sizes, (_, j) => 0.58 * Math.sin(2.4 * j)),
+    vertical = new Float64Array(count),
+    speedAt = new Float64Array(3),
+    pumpField = new Float64Array(n);
+  const surfaces = [],
+    vectors = [];
+  function saveField() {
+    surfaces.push(grid.snapshot());
+    // Sample three columns at two depths for the optional velocity overlay.
+    const data = new Float32Array(n * 6 * 4);
+    for (let z = 0; z < n; z++)
+      for (let j = 0; j < 6; j++) {
+        const k =
+          z * grid.nx * grid.ny + Math.floor(j / 3) * grid.nx + 1 + (j % 3);
+        const b = (z * 6 + j) * 4;
+        data[b] = grid.u[k];
+        data[b + 1] = grid.v[k];
+        data[b + 2] = grid.w[k];
+        data[b + 3] = grid.mass[k] / capacity[z];
+      }
+    vectors.push(data);
+  }
   const upstream = (values) =>
     values.reduce((sum, v, i) => sum + (xs[i] < outlet ? v : 0), 0);
   const initialLiquid = upstream(mass);
-  const velocity = new Float64Array(n),
-    head = new Float64Array(n),
-    delta = new Float64Array(n);
   const d = new Float64Array(count).fill(stomach + 55);
   const history = [];
-  // Conservative upwind transport. Each cell exchanges liquid only with its two
-  // neighbors. Damped flow responds to the free surface slope and a traveling pump.
   for (let frame = 0; frame <= (mealDuration - 10) * hz; frame++) {
     const t = 10 + frame / hz,
       open = gate(t);
-    history.push({ mass: mass.slice(), d: d.slice() });
-    for (let i = 0; i < n; i++)
-      head[i] = mass[i] / (capacity[i] * wall(xs[i], t) ** 2);
-    delta.fill(0);
-    for (let i = 0; i < n - 1; i++) {
-      const x = xs[i],
-        dist = outlet - x;
+    history.push({
+      mass: mass.slice(),
+      d: d.slice(),
+      lateral: lateral.slice(),
+      vertical: vertical.slice(),
+    });
+    if (frame % 6 === 0) saveField();
+    for (let i = 0; i < n; i++) {
+      const x = xs[i];
       const antrum = smoothstep(x, stomach + 40, outlet - 36);
       const pump =
         12 +
@@ -68,25 +86,30 @@ export function mealFlow(path) {
         17 + 6 * Math.sin(x * 0.07 - t * 2),
         smoothstep(x, outlet - 5, bowel),
       );
-      const force = drive + 22 * (head[i] - head[i + 1]);
-      velocity[i] = clamp(
-        velocity[i] + ((force - velocity[i]) * 6) / hz,
-        -32,
-        32,
-      );
-      if (dist >= 0 && dist < step)
-        velocity[i] = Math.max(0, velocity[i]) * open;
-      const flux =
-        (velocity[i] * mass[velocity[i] >= 0 ? i : i + 1]) / (step * hz);
-      delta[i] -= flux;
-      delta[i + 1] += flux;
+      pumpField[i] = drive;
     }
-    for (let i = 0; i < n; i++) mass[i] += delta[i];
+    grid.advance(t, open, wall, pumpField);
     for (let j = 0; j < count; j++) {
       const x = d[j],
         i = Math.floor((x - stomach) / step),
         k = sizes[j];
-      const u = velocity[i];
+      grid.velocity(i, 2.5 + lateral[j] * 2, 1.5 + vertical[j], speedAt);
+      const u = speedAt[2];
+      lateral[j] = clamp(
+        lateral[j] +
+          (0.13 * speedAt[0] -
+            0.6 * lateral[j] +
+            0.55 * Math.sin(j + t * 1.5)) /
+            hz,
+        -0.95,
+        0.95,
+      );
+      vertical[j] = clamp(
+        vertical[j] +
+          (0.22 * speedAt[1] - 0.75 * vertical[j] + 0.4 * Math.cos(j + t)) / hz,
+        -0.9,
+        0.9,
+      );
       const fine = smoothstep(t, 14 + 7 * k, 20 + 7 * k);
       const mixing = (1 - fine) * 9 * Math.sin(1.7 * t + j);
       let speed =
@@ -106,6 +129,8 @@ export function mealFlow(path) {
     const mix = (x, j) => lerp(a[x][j], b[x][j], f - i);
     const particles = sizes.map((k, j) => ({
       d: mix("d", j),
+      x: mix("lateral", j),
+      y: mix("vertical", j),
       fine: smoothstep(t, 14 + 7 * k, 20 + 7 * k),
     }));
     const bolus = swallow(Math.min(t, 10)),
@@ -125,6 +150,19 @@ export function mealFlow(path) {
     }
     const liquid = xs.map((x, j) => mix("mass", j));
     return {
+      columns: grid.nx,
+      vector: (index) =>
+        lerp(
+          vectors[Math.floor(f / 6)][index],
+          vectors[Math.ceil(f / 6)][index],
+          (f / 6) % 1,
+        ),
+      depth: (index) =>
+        lerp(
+          surfaces[Math.floor(f / 6)][index],
+          surfaces[Math.ceil(f / 6)][index],
+          (f / 6) % 1,
+        ),
       liquidFraction: upstream(liquid) / initialLiquid,
       bolus,
       particles,

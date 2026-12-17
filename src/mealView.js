@@ -62,29 +62,38 @@ export function mealView(path, scene, map) {
     }),
   );
   liquid.frustumCulled = false;
-  group.add(crumbs, lead, liquid);
+  const arrows = new T.InstancedMesh(
+    new T.ConeGeometry(0.29, 1, 7),
+    new T.MeshBasicMaterial({ transparent: true, opacity: 0.94 }),
+    flow.xs.length * 6,
+  );
+  arrows.frustumCulled = false;
+  const direction = new T.Vector3(),
+    up = new T.Vector3(0, 1, 0),
+    color = new T.Color();
+  group.add(crumbs, lead, liquid, arrows);
   const slices = Array.from({ length: rows + 1 }, (_, i) => {
     const d = flow.stomach + i;
     const [w, h, , , , shift] = profile(d, []);
     return { d, w, h, shift, c: path.center(d, new T.Vector3()) };
   });
-  function surface(i, state, t) {
-    const s = slices[i],
-      k = flow.wall(s.d, t);
-    const j = Math.floor(i / 4),
-      next = Math.min(j + 1, state.mass.length - 1);
-    const fill =
+  function surface(i, state, t, u = 0, k = flow.wall(slices[i].d, t)) {
+    const z = i / 4,
+      j = Math.floor(z),
+      x = ((u + 1) * (state.columns - 1)) / 2,
+      l = Math.floor(x);
+    const column = (row) =>
       lerp(
-        state.mass[j] / flow.capacity[j],
-        state.mass[next] / flow.capacity[next],
-        i / 4 - j,
-      ) /
-      (k * k);
+        state.depth(row * state.columns + l),
+        state.depth(row * state.columns + Math.ceil(x)),
+        x - l,
+      );
+    const fill = lerp(column(j), column(Math.ceil(z)), z - j) / (k * k);
     const depth =
       -0.78 + 0.53 * (1 - Math.exp(-fill)) - 0.4 * (1 - smoothstep(i, 0, 24));
     return { k, depth };
   }
-  function draw(t, food) {
+  function draw(t, food, showFlow) {
     const state = flow.sample(t),
       { bolus, broken, particles } = state;
     group.visible = t >= 8.6;
@@ -92,9 +101,10 @@ export function mealView(path, scene, map) {
     const wet = Math.max(10, t);
     for (let i = 0; i <= rows; i++) {
       const { c, d, w, h, shift } = slices[i],
-        { k, depth } = surface(i, state, wet);
+        k = flow.wall(d, wet);
       for (let j = 0; j <= cols; j++) {
         const u = (2 * j) / cols - 1;
+        const { depth } = surface(i, state, wet, u, k);
         const ripple =
           0.034 * Math.sin(0.53 * d - 4 * wet + 3 * u) +
           0.018 * Math.cos(11 * u + 0.31 * d - 3 * wet) +
@@ -107,28 +117,60 @@ export function mealView(path, scene, map) {
         );
       }
     }
+    arrows.visible = showFlow && t >= 10;
+    liquid.material.opacity = arrows.visible ? 0.32 : 0.68;
+    if (arrows.visible) {
+      let count = 0;
+      for (let z = 0; z < flow.xs.length; z++) {
+        const i = 4 * z,
+          { c, w, h, shift } = slices[i];
+        for (let j = 0; j < 6; j++) {
+          const b = (z * 6 + j) * 4;
+          if (state.vector(b + 3) < 0.007) continue;
+          direction.set(
+            state.vector(b),
+            state.vector(b + 1),
+            -state.vector(b + 2),
+          );
+          const speed = direction.length();
+          if (speed < 0.4) continue;
+          const x = ((j % 3) - 1) * 0.34,
+            { k, depth } = surface(i, state, wet, x);
+          obj.position.set(
+            c.x + k * (shift + w * x),
+            c.y + k * h * lerp(-0.78, depth, j < 3 ? 0.24 : 0.88),
+            c.z,
+          );
+          obj.quaternion.setFromUnitVectors(up, direction.normalize());
+          const width = Math.min(1.6, w * k * 0.16);
+          obj.scale.set(width, 0.6 + 0.074 * speed, width);
+          obj.updateMatrix();
+          arrows.setMatrixAt(count, obj.matrix);
+          arrows.setColorAt(
+            count++,
+            color.setHex(direction.z <= 0 ? 0x46f6e7 : 0xff7799),
+          );
+        }
+      }
+      arrows.count = count;
+      arrows.instanceMatrix.needsUpdate = true;
+      if (arrows.instanceColor) arrows.instanceColor.needsUpdate = true;
+    }
     points.needsUpdate = true;
     geo.computeVertexNormals();
     const drop = smoothstep(t, 10, 12);
     function position(target, p, j) {
       const f = p.d - flow.stomach,
         i = Math.floor(f),
-        a = surface(i, state, wet),
-        b = surface(Math.min(i + 1, rows), state, wet);
+        u = p.x * (j === 0 ? 0.14 : 0.42),
+        a = surface(i, state, wet, u),
+        b = surface(Math.min(i + 1, rows), state, wet, u);
       const [w, h, , , , shift] = profile(p.d, []);
       const k = lerp(a.k, b.k, f - i),
         depth = lerp(a.depth, b.depth, f - i);
       path.center(p.d, target);
-      const angle = j * 2.4 + t * 1.4;
-      target.x +=
-        drop *
-        k *
-        (0.45 * shift + w * (j === 0 ? 0.04 : 0.31) * Math.sin(angle));
-      target.y +=
-        drop *
-        k *
-        h *
-        (depth + (j === 0 ? 0.14 : 0.044 + 0.085 * Math.cos(angle * 0.7)));
+      target.x += drop * k * (0.45 * shift + w * u);
+      target.y += drop * k * h * (depth + (j === 0 ? 0.14 : 0.05) + 0.1 * p.y);
     }
     if (t >= 10) {
       position(food.position, particles[0], 0);

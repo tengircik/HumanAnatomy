@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 · 2026-12-17
+
+- Resolve transverse, vertical and axial liquid transport on a three-dimensional grid. Inspect local directions with the flow overlay.
+- Add 19 offline micrographs and publication figures, bringing the gallery to 98. Each model opens a distinct reference. Audit catalogue matches with the coverage CSV.
+
 ## 0.15.0 · 2026-12-17
 
 - Add 79 offline microscopy references with pan, zoom and attribution. Link all 62 teaching models and provide contextual references for all 33 catalogue tables.

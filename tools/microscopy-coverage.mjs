@@ -1,0 +1,55 @@
+// Regenerate an auditable list of cell references and missing subtype evidence.
+import { writeFileSync } from "node:fs";
+import { namedField, reference } from "../src/fields.js";
+import { profiles } from "../src/cellProfiles.js";
+import catalog from "../src/catalog.json" with { type: "json" };
+import fields from "../src/fields.json" with { type: "json" };
+
+const lines = [
+  [
+    "Collection",
+    "Table",
+    "Cell",
+    "Ontology ID",
+    "Reference basis",
+    "Field",
+    "Source annotation",
+    "Source",
+  ],
+];
+function add(kind, table, label, cl, basis, key) {
+  const field = fields[key];
+  if (!field) throw Error("Missing field for " + label);
+  lines.push([kind, table, label, cl, basis, key, field.label, field.source]);
+}
+for (const [key, [name]] of Object.entries(profiles)) {
+  add("3D model", key, name, "", "Selected example", reference(key));
+}
+let matches = 0,
+  total = 0;
+for (const [table, { cells }] of Object.entries(catalog)) {
+  for (const [name, id] of cells) {
+    const term = namedField(table, name);
+    matches += Number(!!term);
+    total++;
+    add(
+      "ASCT+B",
+      table,
+      name,
+      id,
+      term ? "Name match" : "Tissue context",
+      reference(table, name),
+    );
+  }
+}
+const quote = (value) => '"' + String(value).replaceAll('"', '""') + '"';
+writeFileSync(
+  "docs/microscopy-coverage.csv",
+  lines.map((row) => row.map(quote).join(",")).join("\n") + "\n",
+);
+console.log({
+  models: Object.keys(profiles).length,
+  records: total,
+  nameMatches: matches,
+  tissueContext: total - matches,
+});

@@ -70,13 +70,15 @@ The [NCBI Bookshelf overview of swallowing](https://www.ncbi.nlm.nih.gov/books/N
 
 The standalone **Swallow** and **Peristalsis** modes prescribe motion directly. The exterior atlas is static with respect to these demonstrations.
 
-## Following a meal in 0.15
+## Following a meal in 0.16
 
 The [review of gastric emptying and its regulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6615897/) describes antral grinding, retention of larger solids and transfer of smaller particles. **Follow meal** combines the ten-second swallow with thirty seconds of accelerated mixing, intermittent emptying and intestinal transport. A representative golden fragment guides the camera. The other particles empty in batches. The model stops in the jejunum.
 
-Liquid moves through a one-dimensional chain of compartments. Local fill, changing wall caliber, a prescribed traveling pump and damping determine exchange velocities. Upwind flux transfers equal and opposite amounts between adjacent compartments. The pyloric gate restricts downstream flow. The two outer boundaries are closed, so total modeled liquid remains constant. The displayed percentage uses the initial liquid upstream of the gate as its denominator. A translucent surface visualizes local fill, with decorative ripples. Its rendered volume is uncalibrated.
+The liquid domain extends from the stomach into the jejunum. Each longitudinal station contains five lateral columns and four vertical layers. Each voxel has a liquid amount and exchanges fluid across its six faces. A fill-dependent pressure proxy, prescribed pumping, lateral forcing, downward bias and damping drive the three velocity components. An upwind scheme transfers equal and opposite amounts across a shared face. At the model step of 1/60 second, the velocity cap keeps total outgoing flux below the donor amount. The two ends are sealed. A one-way pyloric gate restricts downstream flux. The displayed percentage measures the fraction of original gastric liquid remaining upstream.
 
-The 56 fragments are visual tracers with prescribed size reduction, mixing and drift influenced by simulated flow. Only sufficiently reduced tracers can exit through an open gate. Their count measures simulated passage, not digested mass. The model omits secretions, absorption, chemical digestion, pressure calibration, full three-dimensional fluid mechanics and individual transit prediction. Timing, fractional liquid retention and gate motion are teaching parameters.
+The camera shows a surface reconstructed from weighted column fill with decorative ripples. Optional arrows sample velocities at two depths and three lateral positions per station. Their colors encode the sign of axial velocity. Coordinates are relative to the partially straightened channel. The grid uses approximate regional capacity and normalized cross sections. It does not resolve the individual folds or impose an incompressibility constraint. The display has no clinical velocity or pressure units.
+
+The 56 fragments are visual tracers with prescribed size reduction, mixing and drift influenced by simulated flow. Only sufficiently reduced tracers can exit through an open gate. Their count measures simulated passage, not digested mass. The model omits secretions, absorption, chemical digestion, pressure calibration, validated tissue and fluid coupling and individual transit prediction. Timing, fractional liquid retention and gate motion are teaching parameters.
 
 ## Breathing motion
 

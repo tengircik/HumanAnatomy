@@ -2,10 +2,11 @@ import fields from "./fields.json" with { type: "json" };
 
 const modelFields = {
   nerve: "schwann",
-  cone: "retina",
+  bone: "osteocytes",
+  tenocyte: "tenocytes",
+  thymus: "thymic",
   rod: "retina",
   pigment: "iris",
-  ciliary: "iris",
 };
 const contexts = {
   "allen-brain": "neural",
@@ -43,6 +44,41 @@ const contexts = {
   uterus: "endometrium",
 };
 const terms = {
+  "b cell": "bcell",
+  "t cell": "tcell",
+  "natural killer cell": "nk",
+  "nk cell": "nk",
+  "langerhans cell": "langerhans",
+  eosinophil: "eosinophil",
+  neutrophil: "neutrophil",
+  basophil: "basophil",
+  pericyte: "pericyte",
+  monocyte: "monocyte",
+  platelet: "platelet",
+  erythroblast: "erythroblast",
+  myelocyte: "myelocyte",
+  osteoclast: "osteoclast",
+  melanocyte: "melanocyte",
+  "retinal cone cell": "cone",
+  "retinal rod cell": "retina",
+  "lens epithelial cell": "lens",
+  "iris pigment epithelial cell": "iris",
+  "non-pigmented ciliary epithelial cell": "ciliary",
+  "pigmented ciliary epithelial cell": "ciliary",
+  "corneal epithelial cell": "cornea",
+  "alveolar type i cell": "alveolar",
+  "alveolar type ii cell": "lung",
+  lymphocyte: "lymph",
+  "pancreatic beta cell": "beta",
+  "pancreatic alpha cell": "alpha",
+  "blood vessel endothelial cell": "vessel",
+  "blood vessel smooth muscle cell": "smooth",
+  "tracheobronchial chondrocyte": "cartilage",
+  "tracheobronchial goblet cell": "goblet",
+  "lung multiciliated cell": "airway",
+  spermatogonium: "testis",
+  tenocyte: "tenocytes",
+
   "alpha cell": "alpha",
   "beta cell": "beta",
   "acinar cell": "acinar",
@@ -65,7 +101,7 @@ const terms = {
   megakaryocyte: "mega",
   adipocyte: "fat",
   fibroblast: "connective",
-  osteocyte: "bone",
+  osteocyte: "osteocytes",
   chondrocyte: "cartilage",
   astrocyte: "glia",
   macrophage: "macrophage",
@@ -78,15 +114,18 @@ const terms = {
   "type i pneumocyte": "alveolar",
   "type ii pneumocyte": "lung",
 };
+export function namedField(key, record) {
+  const normalized = record.toLowerCase().trim();
+  if (
+    key !== "pancreas" &&
+    ["acinar cell", "alpha cell", "beta cell"].includes(normalized)
+  )
+    return;
+  return Object.hasOwn(terms, normalized) ? terms[normalized] : undefined;
+}
 export function reference(key, record) {
   if (!record) return modelFields[key] ?? key;
-  const normalized = record.toLowerCase().trim();
-  return (
-    ((key === "pancreas" ||
-      !["acinar cell", "alpha cell", "beta cell"].includes(normalized)) &&
-      terms[normalized]) ||
-    contexts[key]
-  );
+  return namedField(key, record) ?? contexts[key];
 }
 
 async function loadImage(file) {

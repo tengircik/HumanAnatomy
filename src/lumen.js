@@ -108,7 +108,7 @@ export function lumen(article, d, sex, initial) {
   const render = new T.WebGLRenderer({ antialias: true });
   const c = render.domElement;
   article.innerHTML = `<div class="tractTitle"><small>Digestive tract · ${sex === "f" ? "Female" : "Male"}</small><h2></h2></div>
- <div id="scope"><span id="landmark"></span><span id="nextStop"></span><button id="mealStatus" hidden></button></div>
+ <div id="scope"><span id="landmark"></span><span id="nextStop"></span><button id="flowVectors" hidden>Flow vectors</button><button id="mealStatus" hidden></button></div>
  <div class="routePosition"><input id="travel" type="range" min="0" max="10000" step="1" aria-label="Position along digestive tract"><output></output></div>
  <div class="actions" id="drive">
  <select id="segment" aria-label="Digestive segment">${path.sections.map((s) => '<option value="' + s.name + '">' + s.label + "</option>").join("")}</select>
@@ -151,7 +151,18 @@ export function lumen(article, d, sex, initial) {
     rate = el("gutRate");
   rate.value = initial?.rate ?? "1";
   const total = () => (motion === "meal" ? mealDuration : duration);
+  let vectors = initial?.vectors ?? false;
+  el("flowVectors").onclick = () => {
+    vectors = !vectors;
+    syncMotion();
+    request();
+  };
   function syncMotion() {
+    el("flowVectors").hidden = motion !== "meal";
+    el("flowVectors").setAttribute("aria-pressed", String(vectors));
+    el("flowVectors").textContent = vectors
+      ? "Teal · forward / Pink · reverse"
+      : "Flow vectors";
     clock.max = total();
     el("meal").setAttribute("aria-pressed", String(motion === "meal"));
     el("mealStatus").hidden = motion !== "meal";
@@ -228,7 +239,7 @@ export function lumen(article, d, sex, initial) {
         ? model.swallow(Math.min(time, 10))
         : null;
     swallow.place(bolus);
-    const state = tracking ? meal.draw(time, swallow.food) : null;
+    const state = tracking ? meal.draw(time, swallow.food, vectors) : null;
     if (state) {
       Object.assign(bolus, state.bolus);
       const passed = state.particles.filter(
@@ -509,6 +520,7 @@ export function lumen(article, d, sex, initial) {
       pitch,
       motion,
       time,
+      vectors,
       rate: rate.value,
       pace: el("pace").value,
     };

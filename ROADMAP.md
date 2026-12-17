@@ -23,11 +23,11 @@ Version 0.12 adds session pins with PNG export and selected-surface opacity. Pin
 
 ## M4 · Tissue to molecule
 
-Version 0.15 links 62 models to 79 offline microscopy references. Exact cell subtype verification, review of field selection and registration to the 3D specimens remain open. Version 0.13 preserves the route position and viewing direction during bowel wall studies. Version 0.12 includes 62 representative profiles, including three upper digestive tract examples. Start with a licensed, annotated thyroid histology series. Link organs, tissue sections, cell types, organelles and molecular structures with explicit scale bars and source boundaries. Expand to other tissues. Use experimentally supported molecular and atomic structures where available. Never imply continuity across unrelated specimens.
+Version 0.16 assigns 62 distinct examples from a 98-field gallery. The catalogue includes 187 name matches and 1,532 contextual references. Exact cell subtype verification, review of field selection and registration to the 3D specimens remain open. Version 0.13 preserves the route position and viewing direction during bowel wall studies. Version 0.12 includes 62 representative profiles, including three upper digestive tract examples. Start with a licensed, annotated thyroid histology series. Link organs, tissue sections, cell types, organelles and molecular structures with explicit scale bars and source boundaries. Expand to other tissues. Use experimentally supported molecular and atomic structures where available. Never imply continuity across unrelated specimens.
 
 ## M5 · Physiological models
 
-Version 0.15 extends the guided swallow and peristaltic waves from 0.14 with an illustrative gastric emptying model, conservative axial liquid transfer and tracking into the jejunum. Quantitative validation, airway coordination, biochemical digestion and coupled three-dimensional fluid mechanics remain open.
+Version 0.16 adds a three-dimensional liquid grid and velocity overlay. Version 0.15 extends the guided swallow and peristaltic waves from 0.14 with an illustrative gastric emptying model, conservative axial liquid transfer and tracking into the jejunum. Quantitative validation, airway coordination, biochemical digestion and validated coupling of tissue and fluid mechanics remain open.
 
 Develop synchronized cardiac, respiratory and circulation models with documented units and published validation ranges. Extend to nerve signaling, muscle contraction, digestion, endocrine feedback, cellular metabolism and immune response. Test conservation constraints, pause, time scaling and numerical stability separately.
 

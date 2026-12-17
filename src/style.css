@@ -623,6 +623,17 @@ dialog:has(#scope) {
 #scope canvas:active {
   cursor: grabbing;
 }
+#flowVectors {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 12px;
+  background: #0b1d29d4;
+  color: #6ff0df;
+}
+#flowVectors[hidden] {
+  display: none;
+}
 #mealStatus {
   position: absolute;
   bottom: 12px;

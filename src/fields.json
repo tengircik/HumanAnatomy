@@ -709,5 +709,176 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180992/#ijms-23-05977-f002",
     "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/cbd9/9180992/0c549c8349ad/ijms-23-05977-g002.jpg"
+  },
+  "langerhans": {
+    "file": "langerhans.jpg",
+    "label": "Epidermal Langerhans cells",
+    "author": "Haymanj",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Dendritic_cells.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Dendritic_cells.jpg"
+  },
+  "eosinophil": {
+    "file": "eosinophil.jpg",
+    "label": "Eosinophil \u00b7 blood smear",
+    "author": "Bobjgalindo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eosinophil_blood_smear.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Eosinophil_blood_smear.JPG"
+  },
+  "tcell": {
+    "file": "tcell.jpg",
+    "label": "Human T lymphocyte \u00b7 SEM",
+    "author": "NIAID/NIH",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Healthy_Human_T_Cell.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Healthy_Human_T_Cell.jpg"
+  },
+  "myelocyte": {
+    "file": "myelocyte.jpg",
+    "label": "Myelocyte among erythrocytes",
+    "author": "El*Falaf",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hem1Myelocyte.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Hem1Myelocyte.jpg"
+  },
+  "nk": {
+    "file": "nk.jpg",
+    "label": "Human natural killer cell \u00b7 SEM",
+    "author": "NIAID",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_Natural_Killer_Cell_(29120480442).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Human_Natural_Killer_Cell_%2829120480442%29.jpg"
+  },
+  "melanocyte": {
+    "file": "melanocyte.jpg",
+    "label": "Epidermal melanocytes",
+    "author": "Setijanti H.B., Rusmawati E., Fitria R., Erlina T., Adriany R., Murtiningsih",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Micrograph_of_melanocytes_in_the_epidermis.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Micrograph_of_melanocytes_in_the_epidermis.jpg"
+  },
+  "pericyte": {
+    "file": "pericyte.jpg",
+    "label": "Pericytes \u00b7 microvessel \u00b7 TEM",
+    "author": "Robert M. Hunt",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Microvessel.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Microvessel.jpg"
+  },
+  "monocyte": {
+    "file": "monocyte.jpg",
+    "label": "Monocytes \u00b7 Giemsa",
+    "author": "Dr Graham Beards",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monocytes,_a_type_of_white_blood_cell_(Giemsa_stained).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Monocytes%2C_a_type_of_white_blood_cell_%28Giemsa_stained%29.jpg"
+  },
+  "neutrophil": {
+    "file": "neutrophil.jpg",
+    "label": "Neutrophils",
+    "author": "Dr Graham Beards",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neutrophils.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Neutrophils.jpg"
+  },
+  "erythroblast": {
+    "file": "erythroblast.jpg",
+    "label": "Nucleated red cells",
+    "author": "Osaretin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nucleated_red_cells.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Nucleated_red_cells.jpg"
+  },
+  "osteoclast": {
+    "file": "osteoclast.jpg",
+    "label": "Osteoclast \u00b7 multinucleated",
+    "author": "Robert M. Hunt at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Osteoclast.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Osteoclast.jpg"
+  },
+  "platelet": {
+    "file": "platelet.jpg",
+    "label": "Platelets \u00b7 Giemsa",
+    "author": "Dr Graham Beards",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Platelets2.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Platelets2.JPG"
+  },
+  "basophil": {
+    "file": "basophil.jpg",
+    "label": "Basophils \u00b7 blood smear",
+    "author": "Makysm",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B7%D0%BE%D1%84%D1%96%D0%BB%D0%B8.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/%D0%91%D0%B0%D0%B7%D0%BE%D1%84%D1%96%D0%BB%D0%B8.jpg"
+  },
+  "bcell": {
+    "file": "bcell.jpg",
+    "label": "Human B lymphocyte \u00b7 TEM",
+    "author": "NIAID",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Human_B_Lymphocyte_(28942386960).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Human_B_Lymphocyte_%2828942386960%29.jpg"
+  },
+  "ciliary": {
+    "file": "ciliary.jpg",
+    "label": "Human ciliary epithelium \u00b7 immunofluorescence \u00b7 panel B \u00b7 Fig. 2",
+    "author": "Lou et al.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9512889/#Fig2",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7e9e/9512889/94e0d306ecb3/18_2022_4559_Fig2_HTML.jpg"
+  },
+  "cone": {
+    "file": "cone.jpg",
+    "label": "Retinal explant \u00b7 cone arrestin in red \u00b7 panel a \u00b7 Fig. 4",
+    "author": "Westhaus et al.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713676/#Fig4",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a809/10713676/eab00492f5e5/41598_2023_49112_Fig4_HTML.jpg"
+  },
+  "osteocytes": {
+    "file": "osteocytes.jpg",
+    "label": "Human osteocytes \u00b7 cultured construct \u00b7 panel A \u00b7 Fig. 3",
+    "author": "Knowles et al.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10200954/#f3",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d821/10200954/a7a7427a65f9/fendo-14-1167734-g003.jpg"
+  },
+  "tenocytes": {
+    "file": "tenocytes.jpg",
+    "label": "Cultured human tenocytes \u00b7 Hoechst stain \u00b7 panel a \u00b7 Fig. 1",
+    "author": "Randelli et al.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12248775/#cells-14-00988-f001",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9813/12248775/16606c8f8cb8/cells-14-00988-g001.jpg"
+  },
+  "thymic": {
+    "file": "thymic.jpg",
+    "label": "Human thymus \u00b7 IBEX confocal microscopy \u00b7 Extended Data \u00b7 Fig. 5",
+    "author": "Yayon et al.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11578893/#Fig11",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e8d6/11578893/d6c1a8272c1b/41586_2024_7944_Fig11_ESM.jpg"
   }
 }

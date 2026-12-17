@@ -17,7 +17,7 @@ try {
     .locator("dialog output")
     .filter({ hasText: "1.0×" })
     .waitFor({ timeout: 8000 });
-  await page.selectOption("#fields", "beta");
+  await page.selectOption("#fields", "cone");
   await page
     .locator("dialog output")
     .filter({ hasText: "1.0×" })
@@ -106,6 +106,8 @@ try {
   await page.selectOption("#jump", "digestive_tour");
   await page.locator("#scope canvas").waitFor();
   await page.click("#meal");
+  await page.click("#flowVectors");
+  await page.locator('#flowVectors[aria-pressed="true"]').waitFor();
   await page.locator("#gutTime").press("End");
   await page
     .locator("#gutPhase")
