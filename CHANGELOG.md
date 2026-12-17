@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.0 · 2026-12-17
+
+- Split terminal starch hydrolysis into competing maltose and isomaltose equivalents using four measured human domain and substrate pairs.
+- Add two offline rotatable crystal structure traces with a nanometre scale, inhibitor focus and live rates.
+
 ## 0.19.0 · 2026-12-17
 
 - Select five solid meal profiles and vary the portion between 50 and 500 g. Compare energy, reference emptying time and nutrient pools at the same stage.

@@ -1,4 +1,5 @@
 import { elapsed, environment } from "./physiology.js";
+import { hydrolysis, branchShare } from "./brush.js";
 import { baseline } from "./food.js";
 import { conversion, enzymeSupply, molecularWeights } from "./catalysis.js";
 export const nutrients = [
@@ -31,7 +32,8 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     outlet = path.find("duodenum_descending").start;
   const pools = nutrients.map(() => new Float64Array(count * 4));
   const supply = enzymeSupply(food);
-  const stride = 57,
+  const branches = new Float64Array(count);
+  const stride = 63,
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
     const t = frame / hz,
@@ -50,12 +52,14 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       // All tracers in a compartment compete for one enzyme pool.
       let upstream = 0,
         downstream = 0,
-        short = 0;
+        short = 0,
+        branched = 0;
       for (let i = 0; i < count; i++) {
         if (positions[i] < bulb) upstream += p[4 * i];
         if (positions[i] >= outlet) {
           downstream += p[4 * i];
           short += p[4 * i + 1];
+          if (!k) branched += branches[i];
         }
       }
       const stomach = conversion(
@@ -84,8 +88,24 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         1,
         dt,
       );
-      const finish =
-        k === 2
+      let branchFinish = 0;
+      const brush =
+        k === 0
+          ? hydrolysis(
+              grams * Math.max(0, short - branched),
+              grams * branched,
+              bowelVolume,
+              dt,
+            )
+          : null;
+      if (brush) {
+        output.set(brush.concentrations, offset + 57);
+        output.set(brush.rates, offset + 59);
+        branchFinish = brush.fractions[1];
+      }
+      const finish = brush
+        ? brush.fractions[0]
+        : k === 2
           ? pancreas
           : conversion(id + 2, secondary, bowelVolume, sites[id + 2], 1, dt);
       const uptake = -Math.expm1((-Math.LN2 * dt) / n.absorb);
@@ -96,7 +116,12 @@ export function digestiveHistory(path, history, hz, food = baseline) {
           const intestinal = positions[i] >= outlet;
           const converted =
             p[j] * (intestinal ? pancreas : positions[i] < bulb ? stomach : 0);
-          const breakdown = intestinal ? p[j + 1] * finish : 0;
+          const branch = k === 0 ? branches[i] : 0;
+          const split = intestinal ? branch * branchFinish : 0;
+          const breakdown = intestinal
+            ? Math.max(0, p[j + 1] - branch) * finish + split
+            : 0;
+          if (!k) branches[i] += converted * branchShare - split;
           const absorbed = intestinal ? p[j + 2] * uptake : 0;
           p[j] -= converted;
           p[j + 1] += converted - breakdown;
@@ -127,6 +152,10 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       secretion: vector(21),
       secreted: vector(30),
       sites: vector(39),
+      brush: {
+        concentrations: [read(57), read(58)],
+        rates: [read(59), read(60), read(61), read(62)],
+      },
       substrate: vector(48),
       environment: environment(time, food.scale),
       time,

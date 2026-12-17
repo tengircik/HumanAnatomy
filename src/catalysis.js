@@ -1,3 +1,4 @@
+import { brushSites } from "./brush.js";
 // Lumped substrate equivalents. Parameters are scenario assumptions, not
 // purified enzyme constants. One unit of turnover moves one equivalent.
 export const molecularWeights = [162, 110, 885];
@@ -5,7 +6,7 @@ export const molecularWeights = [162, 110, 885];
 export const kinetics = [
   [100, 200, 4000],
   [80, 200, 1450],
-  [60, 165, 1450],
+  [null, null, brushSites],
   [150, 40, 310],
   [80, 65, 1160],
   [60, 55, 1250],

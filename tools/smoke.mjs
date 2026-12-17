@@ -106,6 +106,14 @@ try {
   await page.selectOption("#jump", "digestive_tour");
   await page.locator("#scope canvas").waitFor();
   await page.click("#meal");
+  await page.click("#brushToggle");
+  await page.locator("#molecules canvas").waitFor({ timeout: 5000 });
+  await page.getByText("ntSI", { exact: true }).click();
+  await page
+    .locator(".crystal")
+    .filter({ hasText: "3LPP" })
+    .waitFor({ timeout: 5000 });
+  await page.click("#enzymeToggle");
   await page.selectOption("#recipe", "rice");
   await page.locator("#portion").press("End");
   await page

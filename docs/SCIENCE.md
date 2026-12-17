@@ -100,6 +100,23 @@ The assumed masses of starch residues, amino acid residues and triglyceride equi
 
 Reference gastric transfer is checked against the approximate scale of [pepsin contribution](https://naspghan.org/files/documents/pdfs/training/curriculum-resources/physiology-series/Protein_Digestion_NASPGHAN.pdf#page=11) and [gastric lipolysis](https://pubmed.ncbi.nlm.nih.gov/8359655/). The latter measures acyl chains in a liquid meal. These measurements do not validate absolute modeled enzyme amounts. Differences between assemblies reflect simulated paths and have no interpretation as sex-specific absorption rates. The sequence ends while digestion is still in progress.
 
+### Brush-border catalysis
+
+The terminal starch step uses the recombinant human N-terminal domain measurements of [Sim et al., 2010, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878540/#T2), also indexed in [CatLog](https://catlog.structf.studio/paper/20356844). The assay conditions were pH 6.5 and 37 °C. The constants come from separate substrate assays.
+
+| Domain | Substrate | Km (mM) | kcat (s⁻¹) |
+| --- | --- | ---: | ---: |
+| ntMGAM | Maltose | 4.3 | 111 |
+| ntMGAM | Isomaltose | 227 | 13 |
+| ntSI | Maltose | 7.1 | 137 |
+| ntSI | Isomaltose | 11.1 | 97 |
+
+The simulation approximates short carbohydrates with 95% linear and 5% branch-derived disaccharide equivalents by dry starch mass. It tracks both fractions separately on every tracer. Each substrate weight is its compartment concentration divided by its Km for that domain. The modeled rate is proportional to that weight divided by one plus the sum of both weights. Each domain has 725 nmol of modeled sites. The competition rule, pool sizes and split are assumptions. No other catalytic domains are resolved. Protein and fat pathways continue to use illustrative parameters.
+
+The displayed rates are mg of dry starch equivalent per physiological minute. Each disaccharide equivalent represents two glucose residues (324 g/mol on this basis). The model excludes added water mass. At each step both rates for a substrate share the same depletion correction. Their sum over both substrates equals the transfer to the glucose pool before uptake. These estimates cannot establish an individual's enzyme activity.
+
+The structural viewer shows a separate experimental specimen. Gold marks crystallographic inhibitors, which have no effect on simulated food conversion. The Cα trace omits side chains and the viewer does not predict binding or reaction trajectories.
+
 ### Meal tracers
 
 The 56 fragments are visual tracers with prescribed size reduction, mixing and drift influenced by simulated flow. Only sufficiently reduced tracers can exit through an open gate. Their count measures simulated passage, not digested mass. The transport model omits secretion volumes, pressure calibration, validated tissue and fluid coupling and individual transit prediction. Timing, fractional liquid retention and gate motion are teaching parameters.

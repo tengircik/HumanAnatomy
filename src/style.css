@@ -687,6 +687,7 @@ dialog:has(#scope) {
   display: none;
 }
 .enzymeHead,
+#molecules,
 #enzymeList {
   background: #091824f5;
   pointer-events: auto;
@@ -698,6 +699,47 @@ dialog:has(#scope) {
   align-items: center;
   justify-content: space-between;
   padding: 3px;
+}
+.switchDomain {
+  display: flex;
+  justify-content: space-between;
+}
+.switchDomain button,
+.enzymeHead button {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+.switchDomain button[aria-pressed="true"] {
+  background: #22514e;
+  color: #85f5df;
+}
+.domainName,
+.brushRate {
+  color: #86e9dc;
+  margin: 7px 0;
+}
+#molecules canvas {
+  height: auto;
+  border-radius: 8px;
+}
+#molecules table {
+  width: 100%;
+  font-size: 12px;
+  color: #d3e2ed;
+  font-variant-numeric: tabular-nums;
+}
+#molecules td,
+#molecules th {
+  padding: 4px 2px;
+  text-align: right;
+}
+#molecules td:first-child,
+#molecules th:first-child {
+  text-align: left;
+}
+#molecules td:last-child,
+.crystal {
+  color: #ffda86;
 }
 .enzymeHead button {
   font-size: 12px;
@@ -712,6 +754,7 @@ dialog:has(#scope) {
   font-variant-numeric: tabular-nums;
   color: #ffdc98;
 }
+#molecules,
 #enzymeList {
   max-height: calc(100% - 52px);
   overflow: auto;

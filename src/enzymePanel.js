@@ -1,3 +1,4 @@
+import { brushView } from "./brushView.js";
 import { kinetics, saturation } from "./catalysis.js";
 import { formatElapsed } from "./physiology.js";
 
@@ -116,7 +117,9 @@ export function enzymePanel(scope, initial, request) {
     toggle.setAttribute("aria-expanded", String(open));
   }
   show(initial?.enzymes ?? true);
+  const molecular = brushView(box, initial, request);
   toggle.onclick = () => {
+    molecular.hide();
     show(list.hidden);
     request();
   };
@@ -143,7 +146,7 @@ export function enzymePanel(scope, initial, request) {
   rows.forEach((row) => (row.ontoggle = request));
   return {
     real: () => real,
-    save: () => ({ real, enzymes: !list.hidden }),
+    save: () => ({ real, enzymes: !list.hidden, ...molecular.save() }),
     sync(active) {
       box.hidden = !active;
     },
@@ -156,7 +159,9 @@ export function enzymePanel(scope, initial, request) {
       secreted,
       sites,
       substrate,
+      brush,
     }) {
+      molecular.draw({ food, brush });
       write(clock, formatElapsed(time, food.scale));
       if (list.hidden) return;
       const stomach = time >= 8.6,
@@ -184,7 +189,14 @@ export function enzymePanel(scope, initial, request) {
         if (row.classList.contains("working") !== on)
           row.classList.toggle("working", on);
         const [value, site, dose, info, bar] = refs[i];
-        if (id !== null) {
+        if (id === 2) {
+          write(dose, "Brush border · two catalytic domains");
+          write(
+            info,
+            "Maltose and isomaltose compete for each domain. Choose 3D to inspect the measured constants and modeled rates.",
+          );
+          bar.hidden = true;
+        } else if (id !== null) {
           const [km, kcat] = kinetics[id];
           const local = id === 2 || id === 5;
           const source =
