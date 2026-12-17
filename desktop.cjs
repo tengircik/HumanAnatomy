@@ -38,7 +38,7 @@ app.whenReady().then(() => {
   win.webContents.on("will-navigate", (event) => event.preventDefault());
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (
-      /^https:\/\/(cdn\.humanatlas\.io|commons\.wikimedia\.org|openstax\.org|(?:www|pmc)\.ncbi\.nlm\.nih\.gov|doi\.org|creativecommons\.org|www\.proteinatlas\.org|artlibre\.org)\//.test(
+      /^https:\/\/(www\.academia\.edu|patentimages\.storage\.googleapis\.com|cdn\.humanatlas\.io|commons\.wikimedia\.org|openstax\.org|(?:www|pmc)\.ncbi\.nlm\.nih\.gov|doi\.org|creativecommons\.org|www\.proteinatlas\.org|artlibre\.org)\//.test(
         url,
       )
     )

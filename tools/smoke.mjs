@@ -113,7 +113,17 @@ try {
     .locator(".crystal")
     .filter({ hasText: "3LPP" })
     .waitFor({ timeout: 5000 });
+  await page.click("#mdStep");
+  await page
+    .locator("#mdInfo")
+    .filter({ hasText: "0.01 ps" })
+    .waitFor({ timeout: 5000 });
   await page.click("#enzymeToggle");
+  await page.selectOption("#recipe", "full");
+  await page
+    .locator("#foodSummary")
+    .filter({ hasText: "94.1" })
+    .waitFor({ timeout: 5000 });
   await page.selectOption("#recipe", "rice");
   await page.locator("#portion").press("End");
   await page

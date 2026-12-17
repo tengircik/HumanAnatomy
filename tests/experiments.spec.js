@@ -1,0 +1,91 @@
+import { test, expect } from "@playwright/test";
+import { mealProfile } from "../src/food.js";
+import { mealFlow } from "../src/meal.js";
+import { tract } from "../src/tract.js";
+import { referenceMeals, elapsed, tourTime } from "../src/physiology.js";
+import { trajectory } from "../src/dynamics.js";
+import { assays } from "../src/assays.js";
+import { mgPerNmol } from "../src/catalysis.js";
+
+test("Every assay has an individual substrate, source and kinetic pair", () => {
+  expect(new Set(assays.map((a) => a[1])).size).toBe(11);
+  for (const [, name, substrate, km, turnover, source] of assays) {
+    expect(name && substrate && source.startsWith("https://")).toBeTruthy();
+    expect(km).toBeGreaterThan(0);
+    expect(turnover).toBeGreaterThan(0);
+  }
+});
+test("Reference timing, secretion and tracer balance", () => {
+  const flow = mealFlow(tract("f"));
+  const { secreted } = flow.sample(40);
+  expect(secreted[6] * mgPerNmol).toBeCloseTo(15.2, 1);
+  expect(secreted[7] * mgPerNmol).toBeCloseTo(202.9, 1);
+  for (const key of Object.keys(referenceMeals)) {
+    const food = mealProfile(key);
+    flow.setFood(food);
+    expect(elapsed(27.2, food.timing) / 60).toBeCloseTo(food.study[2], 6);
+    for (let t = 0; t <= 40; t += 0.25) {
+      expect(tourTime(elapsed(t, food.timing), food.timing)).toBeCloseTo(t, 7);
+      const s = flow.sample(t);
+      expect(s.flux.every((x) => Number.isFinite(x) && x >= 0)).toBe(true);
+    }
+  }
+});
+test("Both bodies reproduce the fitted retention points within three percentage points", () => {
+  for (const sex of ["f", "m"]) {
+    const flow = mealFlow(tract(sex));
+    for (const key of Object.keys(referenceMeals)) {
+      const food = mealProfile(key);
+      flow.setFood(food);
+      for (const [i, m] of [30, 60, 120, 180, 240].entries()) {
+        const { particles } = flow.sample(tourTime(m * 60, food.timing));
+        expect(particles).toHaveLength(56);
+        const retained = particles.filter((x) => x.d < flow.outlet).length / 56;
+        expect(Math.abs(retained - food.study[4][i] / 100)).toBeLessThan(0.03);
+      }
+    }
+  }
+});
+test("Both pocket trajectories have finite coordinates and intact bonds", () => {
+  for (const index of [0, 1]) {
+    const md = trajectory(index);
+    expect(md.total).toBeGreaterThan(13000);
+    expect(md.count).toBe(101);
+    for (let i = 0; i < md.count; i++) {
+      const s = md.sample(i);
+      expect(s.rms).toBeLessThan(2);
+      if (i) expect(s.rms).toBeGreaterThan(0);
+      for (const [a, b] of s.bonds) {
+        const d = Math.hypot(...s.points[a].map((v, k) => v - s.points[b][k]));
+        if (!(d > 0.6 && d < 2.5)) throw Error("Invalid bond distance " + d);
+      }
+    }
+  }
+});
+test("Switch meal, assay and independent atom playback", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  await page.selectOption("#jump", "digestive_tour");
+  await page.click("#meal");
+  await page.locator("#gutTime").evaluate((el) => {
+    el.value = 27.2;
+    el.dispatchEvent(new Event("input"));
+  });
+  await page.selectOption("#recipe", "half");
+  await expect(page.locator("#physClock")).toHaveText("01:06:36");
+  await page.getByText("Pancreatic proteases", { exact: true }).click();
+  await page
+    .locator("details[open] .assay select")
+    .selectOption({ label: "Elastase · CELA3B" });
+  await expect(page.locator("details[open] .assay")).toContainText("24.8");
+  await page.click("#brushToggle");
+  await page.click("#mdStep");
+  await expect(page.locator("#mdInfo")).toContainText("0.01 ps");
+  await page.click("#mdPlay");
+  await expect(page.locator("#mdInfo")).toContainText("1.00 ps", {
+    timeout: 15000,
+  });
+  await expect(page.locator("#physClock")).toHaveText("01:06:36");
+  await page.click("#mdReset");
+  await expect(page.locator(".crystal")).toContainText("2QMJ");
+});

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0 · 2026-12-17
+
+- Add three solid gastric emptying curves with study means, dispersion and source links.
+- Anchor lipase output and capacity to test-meal observations and expose eleven individual enzyme assays with independent substrate controls.
+- Add short all-atom OpenMM trajectories for both brush-border domains, with local pocket playback and displacement readouts.
+
 ## 0.20.0 · 2026-12-17
 
 - Split terminal starch hydrolysis into competing maltose and isomaltose equivalents using four measured human domain and substrate pairs.

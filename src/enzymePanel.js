@@ -1,5 +1,6 @@
+import { referenceCard, bindAssays } from "./assays.js";
 import { brushView } from "./brushView.js";
-import { kinetics, saturation } from "./catalysis.js";
+import { kinetics, saturation, mgPerNmol } from "./catalysis.js";
 import { formatElapsed } from "./physiology.js";
 
 const pancreas =
@@ -101,9 +102,10 @@ export function enzymePanel(scope, initial, request) {
    .join("")}
  </svg>
  <div class="enzymeHint">% of starting nutrient per minute · select for modeled site equivalents and assumed kinetics</div>
- ${routes.map(([name, , route, site, note]) => `<details><summary><strong>${name}</strong><b></b><div class="enzymePath">${route}</div><div class="enzymeSite">${site}</div></summary><span class="enzymeDose"></span><div class="enzymeNote">${note}<span class="kineticInfo"></span>${name.startsWith("Bile") ? "" : '<progress max="1" aria-label="Substrate saturation"></progress>'}</div></details>`).join("")}
+ ${routes.map(([name, id, route, site, note]) => `<details><summary><strong>${name}</strong><b></b><div class="enzymePath">${route}</div><div class="enzymeSite">${site}</div></summary><span class="enzymeDose"></span><div class="enzymeNote">${note}<span class="kineticInfo"></span>${name.startsWith("Bile") ? "" : '<progress max="1" aria-label="Substrate saturation"></progress>'}${referenceCard(id)}</div></details>`).join("")}
  </section>`;
   scope.append(box);
+  bindAssays(box);
   const list = box.querySelector("section"),
     toggle = box.querySelector("#enzymeToggle"),
     mode = box.querySelector("#realTime"),
@@ -145,9 +147,11 @@ export function enzymePanel(scope, initial, request) {
   ]);
   rows.forEach((row) => (row.ontoggle = request));
   return {
+    pause: molecular.pause,
     real: () => real,
     save: () => ({ real, enzymes: !list.hidden, ...molecular.save() }),
     sync(active) {
+      if (!active) molecular.pause();
       box.hidden = !active;
     },
     draw({
@@ -162,7 +166,7 @@ export function enzymePanel(scope, initial, request) {
       brush,
     }) {
       molecular.draw({ food, brush });
-      write(clock, formatElapsed(time, food.scale));
+      write(clock, formatElapsed(time, food.timing));
       if (list.hidden) return;
       const stomach = time >= 8.6,
         active = flux[1] > 0 || flux[4] > 0 || flux[7] > 0;
@@ -202,13 +206,19 @@ export function enzymePanel(scope, initial, request) {
           const source =
             id === 8
               ? "Shared pancreatic lipase pool"
-              : local
-                ? "Local enzyme · no duct"
-                : "Model secretion ≈ " +
-                  secretion[id].toFixed(1) +
-                  " nmol/min · Σ " +
-                  secreted[id].toFixed(0) +
-                  " nmol";
+              : id >= 6
+                ? "Model secretion ≈ " +
+                  (secretion[id] * mgPerNmol).toFixed(3) +
+                  " mg/min · Σ " +
+                  (secreted[id] * mgPerNmol).toFixed(2) +
+                  " mg"
+                : local
+                  ? "Local enzyme · no duct"
+                  : "Model secretion ≈ " +
+                    secretion[id].toFixed(1) +
+                    " nmol/min · Σ " +
+                    secreted[id].toFixed(0) +
+                    " nmol";
           write(dose, source);
           const fraction = saturation(substrate[id], km);
           if (row.open) bar.value = fraction;
@@ -220,7 +230,7 @@ export function enzymePanel(scope, initial, request) {
               (fraction * 100).toFixed(1) +
               "% · apparent Km " +
               km +
-              " mM · kcat " +
+              " mM · model turnover " +
               kcat +
               " s⁻¹ · " +
               sites[id].toFixed(1) +

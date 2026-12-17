@@ -84,4 +84,8 @@ The [wwPDB archive](https://www.wwpdb.org/about/usage-policies) distributes coor
 - [2QMJ](https://doi.org/10.2210/pdb2QMJ/pdb), human maltase-glucoamylase N-terminal domain, chain A with acarbose residues GLC and AC1 on chain B. X-ray resolution 1.90 angstroms. [Sim et al.](https://doi.org/10.1016/j.jmb.2007.10.069)
 - [3LPP](https://doi.org/10.2210/pdb3LPP/pdb), human sucrase-isomaltase N-terminal domain, chain B with kotalanol KTL on chain B. X-ray resolution 2.15 angstroms. [Sim et al.](https://doi.org/10.1074/jbc.M109.078980)
 
+### Molecular trajectory data
+
+The two protein-only trajectories derive from the same structures. Rebuild them with `python tools/pocket_md.py` in a separate environment with Python 3.13, OpenMM 8.6.1, PDBFixer 1.12.0 and NumPy 2.5.5. The script uses local PDB files under `release/` if available, otherwise downloads the archive entries. See [OpenMM](https://openmm.org/) and [PDBFixer](https://github.com/openmm/pdbfixer). Fixed seeds aid repeatability but minimization, hardware and parallel force accumulation can change the trajectory.
+
 The renderer breaks the backbone trace across distances greater than or equal to 4.4 angstroms. Its orthographic scale bar measures projected distance. Colors distinguish the domains and inhibitors. Backbone thickness and marker radii are display choices.

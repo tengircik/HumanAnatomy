@@ -1,3 +1,4 @@
+import { referenceMeals, studyClock } from "./physiology.js";
 // Teaching recipes, in grams of modeled substrates per 100 g of prepared food.
 export const recipes = {
   mixed: ["Mixed plate", 20, 8, 2],
@@ -7,6 +8,21 @@ export const recipes = {
   pasta: ["Pasta with oil", 24, 5, 8],
 };
 export function mealProfile(key = "mixed", grams = 200) {
+  if (Object.hasOwn(referenceMeals, key)) {
+    const row = referenceMeals[key],
+      fraction = row[1];
+    // Preserve the experimental portion fraction. Carbohydrate as starch is a proxy.
+    const food = mealProfile("mixed", 200 * fraction);
+    return {
+      ...food,
+      key,
+      study: row,
+      timing: studyClock(row),
+      kcal: 255 * fraction,
+      mass: [45.9, 15.3, 5.1 / 9].map((x) => x * fraction),
+      scale: row[2] / 86.4,
+    };
+  }
   if (
     !Object.hasOwn(recipes, key) ||
     !Number.isFinite(grams) ||
@@ -23,6 +39,6 @@ export function mealProfile(key = "mixed", grams = 200) {
   const drive =
     (response(kcal) / response(260)) * (1 + 0.22 * (fatty - 36 / 260));
   const volume = 0.2 + grams * 0.001;
-  return { key, grams, mass, kcal, scale, volume, drive };
+  return { key, grams, mass, kcal, scale, timing: scale, volume, drive };
 }
 export const baseline = mealProfile();

@@ -1,8 +1,18 @@
+import { lipases } from "./assays.js";
 import { brushSites } from "./brush.js";
 // Lumped substrate equivalents. Parameters are scenario assumptions, not
 // purified enzyme constants. One unit of turnover moves one equivalent.
 export const molecularWeights = [162, 110, 885];
 // [apparent Km (mM), effective turnover (1/s), peak active sites (nmol)]
+// Convert micromoles of FFA per minute per mg to equivalent events
+// per second at an assumed 50 kDa. Reference integrated secretion at
+// one nmol/min peak is 124.759 min gastric and 171.944 min pancreatic.
+export const mgPerNmol = 0.05;
+const lipid = (i, km, minutes, residence) => [
+  km,
+  (lipases[i].activity * 1000 * mgPerNmol) / 60,
+  ((lipases[i].mg / mgPerNmol) * residence) / minutes,
+];
 export const kinetics = [
   [100, 200, 4000],
   [80, 200, 1450],
@@ -10,9 +20,9 @@ export const kinetics = [
   [150, 40, 310],
   [80, 65, 1160],
   [60, 55, 1250],
-  [10, 12, 27],
-  [8, 25, 320],
-  [8, 25, 320],
+  lipid(0, 10, 124.759, 9),
+  lipid(1, 8, 171.944, 6),
+  lipid(1, 8, 171.944, 6),
 ];
 export const saturation = (s, km) => s / (km + s);
 export function conversion(id, grams, liters, sites, activity, minutes) {

@@ -37,12 +37,16 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
     const t = frame / hz,
-      dt = (elapsed(t, food.scale) - elapsed(t - 1 / hz, food.scale)) / 60;
+      dt = (elapsed(t, food.timing) - elapsed(t - 1 / hz, food.timing)) / 60;
     const positions = history[Math.max(0, frame - 10 * hz)].d;
-    const env = environment(t, food.scale),
+    const env = environment(t, food.scale, food.timing),
       offset = frame * stride;
     const sites = supply(t, dt, env, output, offset + 21);
-    const activity = [t <= 8.6 ? 1 : 0.09 * env.saliva, env.pepsin, env.lipase];
+    const activity = [
+      t <= 8.6 ? 1 : 0.09 * env.saliva,
+      env.pepsin,
+      0.55 * env.lipase,
+    ];
     for (const [k, n] of nutrients.entries()) {
       const grams = food.mass[k];
       if (!grams) continue;
@@ -157,7 +161,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         rates: [read(59), read(60), read(61), read(62)],
       },
       substrate: vector(48),
-      environment: environment(time, food.scale),
+      environment: environment(time, food.scale, food.timing),
       time,
     };
   };

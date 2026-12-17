@@ -1,6 +1,6 @@
 import { mealProfile, recipes } from "./food.js";
 import { enzymePanel } from "./enzymePanel.js";
-import { elapsed, tourTime } from "./physiology.js";
+import { elapsed, tourTime, referenceMeals } from "./physiology.js";
 import { digestionPanel } from "./digestionPanel.js";
 import { fieldViewer } from "./fields.js";
 import { mealView } from "./mealView.js";
@@ -114,7 +114,10 @@ export function lumen(article, d, sex, initial) {
   const c = render.domElement;
   article.innerHTML = `<div class="tractTitle"><small>Digestive tract · ${sex === "f" ? "Female" : "Male"}</small><h2></h2></div>
  <div id="foodControls" hidden>
-<select id="recipe" aria-label="Food type">${Object.entries(recipes)
+<select id="recipe" aria-label="Food type">${Object.entries({
+    ...recipes,
+    ...referenceMeals,
+  })
     .map(([key, [name]]) => '<option value="' + key + '">' + name + "</option>")
     .join("")}</select>
 <label>Portion <input id="portion" type="range" min="50" max="500" step="25"><span id="portionLabel"></span></label>
@@ -174,6 +177,18 @@ export function lumen(article, d, sex, initial) {
       request();
     }
     const [s, p, f] = food.mass.map((x) => Number(x.toFixed(1)));
+    el("portion").parentElement.hidden = !!food.study;
+    if (food.study) {
+      el("foodSummary").innerHTML =
+        '<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11972169/" target="_blank" rel="noopener">Scintigraphy ↗</a> · ' +
+        food.kcal +
+        " kcal · 50% emptied " +
+        food.study[2] +
+        " ± " +
+        food.study[3] +
+        ' min (mean ± SD, n = 24) · nutrient proxies <span id="retained"></span>';
+      return;
+    }
     el("portionLabel").textContent = food.grams + " g";
     el("foodSummary").textContent =
       "≈ " +
@@ -184,8 +199,8 @@ export function lumen(article, d, sex, initial) {
       p +
       " g · Fat " +
       f +
-      " g · 50% emptied ≈ " +
-      Math.round(85.33 * food.scale) +
+      " g · Model midpoint ≈ " +
+      Math.round(elapsed(27.2, food.timing) / 60) +
       " min";
   }
   el("recipe").onchange = updateFood;
@@ -289,6 +304,15 @@ export function lumen(article, d, sex, initial) {
     swallow.place(bolus);
     const state = tracking ? meal.draw(time, swallow.food, vectors) : null;
     if (state) {
+      if (food.study)
+        el("retained").textContent =
+          " · " +
+          Math.round(
+            (100 *
+              state.particles.filter((p) => p.d < meal.flow.outlet).length) /
+              state.particles.length,
+          ) +
+          "% before pylorus";
       enzymes.draw(state);
       panel.draw(state);
       Object.assign(bolus, state.bolus);
@@ -401,9 +425,9 @@ export function lumen(article, d, sex, initial) {
       time =
         motion === "meal" && enzymes.real()
           ? tourTime(
-              elapsed(time, food.scale) +
+              elapsed(time, food.timing) +
                 Math.max(0, (now - lastTick) / 1000) * Number(rate.value),
-              food.scale,
+              food.timing,
             )
           : time + advance;
       if (time >= total()) {
@@ -551,6 +575,7 @@ export function lumen(article, d, sex, initial) {
   dialog.addEventListener("keyup", up);
   window.addEventListener("blur", pause);
   function dispose() {
+    enzymes.pause();
     disposed = true;
     resize.disconnect();
     cancelAnimationFrame(frame);

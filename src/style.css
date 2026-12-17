@@ -617,6 +617,9 @@ dialog:has(#scope) {
   font-size: 12px;
   padding: 6px 10px;
 }
+#foodControls label[hidden] {
+  display: none;
+}
 #foodControls label {
   display: flex;
   align-items: center;
@@ -641,6 +644,30 @@ dialog:has(#scope) {
   margin-top: 4px;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+}
+.assay {
+  margin-top: 8px;
+  padding: 9px;
+  background: #162d40;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+.assay span,
+.assay select,
+.assay a {
+  display: block;
+  margin-top: 4px;
+}
+.assay select {
+  width: 100%;
+  font-size: 12px;
+}
+.assay div,
+#mdInfo {
+  color: #83ebdb;
+}
+#mdTime {
+  margin: 5px 0;
 }
 #enzymeList progress {
   width: 100%;

@@ -24,9 +24,14 @@ function interpolate(table, x, axis = 0) {
 }
 // Scale only post-swallow residence. The tour coordinate stays reversible.
 const stretch = (s, scale) => (s <= 22 ? s : 22 + (s - 22) * scale);
-export const elapsed = (t, scale = 1) => stretch(interpolate(clock, t), scale);
+export const elapsed = (t, scale = 1) =>
+  Array.isArray(scale)
+    ? interpolate(scale, t)
+    : stretch(interpolate(clock, t), scale);
 export const tourTime = (seconds, scale = 1) =>
-  interpolate(clock, stretch(seconds, 1 / scale), 1);
+  Array.isArray(scale)
+    ? interpolate(scale, seconds, 1)
+    : interpolate(clock, stretch(seconds, 1 / scale), 1);
 export const formatElapsed = (t, scale = 1) =>
   new Date(Math.round(elapsed(t, scale)) * 1000).toISOString().slice(11, 19);
 
@@ -42,8 +47,34 @@ export function passage(rank, count) {
   const t = tourTime(60 * interpolate(emptied, (rank + 0.5) / count));
   return 21.7 + Math.round((t - 21.7) * 2) / 2;
 }
-export function environment(t, scale = 1) {
-  const min = elapsed(t, scale) / 60;
+// Parkman et al., PMID 39971826, Table 1. Step anchors refer to the
+// continuous gastric emptying curve, before quantizing the 56 visible tracers.
+export const referenceMeals = {
+  full: ["Egg sandwich · full", 1, 94.1, 21.3, [90.1, 74.5, 30.5, 9.5, 2.2]],
+  half: ["Egg sandwich · half", 0.5, 66.6, 19.3, [85.5, 53, 14.6, 3.3, 1.9]],
+  quarter: [
+    "Egg sandwich · quarter",
+    0.25,
+    68.6,
+    28.5,
+    [81, 52.1, 18.3, 4.6, 3.2],
+  ],
+};
+export function studyClock(row) {
+  const anchors = row[4].map((retained, i) => [
+    tourTime(60 * interpolate(emptied, 1 - retained / 100)),
+    60 * [30, 60, 120, 180, 240][i],
+  ]);
+  return [
+    ...clock.slice(0, 5),
+    ...anchors.slice(0, 2),
+    [27.2, 60 * row[2]],
+    ...anchors.slice(2),
+    [40, 16200],
+  ];
+}
+export function environment(t, scale = 1, timing = scale) {
+  const min = elapsed(t, timing) / 60;
   const gastricPH = interpolate(
     [
       [0, 6.7],
