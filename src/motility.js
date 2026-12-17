@@ -92,7 +92,7 @@ export function movingWall(path, tube, row) {
   );
   const { scale } = motility(path);
 
-  return (mode, t, bolus) => {
+  return (mode, t, bolus, mealWall) => {
     if (!mode) {
       pos.array.set(xyz);
       normal.array.set(normals);
@@ -105,7 +105,8 @@ export function movingWall(path, tube, row) {
     const stride = (row - 1) * 6,
       first = tube.drawRange.start / stride,
       last = first + tube.drawRange.count / stride;
-    const factor = (d) => scale(d, t, bolus);
+    const factor = (d) =>
+      mealWall && t >= 10 ? mealWall(d, t) : scale(d, t, bolus);
     for (let i = first; i <= last; i++) {
       const d = -xyz[3 * i * row + 2],
         k = factor(d),

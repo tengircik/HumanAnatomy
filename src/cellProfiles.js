@@ -1,9 +1,9 @@
 import { adipose } from "./adipose.js";
-import catalog from "./catalog.json";
+import catalog from "./catalog.json" with { type: "json" };
 
 // label, geometry family, optional specialization. Example morphology is not
 // inferred from marker expression or a cell ontology ID.
-const profiles = {
+export const profiles = {
   neural: ["Cortical neuron", "neural"],
   purkinje: ["Cerebellar Purkinje cell", "branch", "fan"],
   motor: ["Spinal motor neuron", "branch", "motor"],
@@ -244,7 +244,7 @@ export function lookup(d, group) {
     .sort(([a], [b]) => a.localeCompare(b, "en"));
   return { table, version: data.version, cells, regional: !!region };
 }
-export function cellControls(host, d, group, choose) {
+export function cellControls(host, d, group, choose, microscopy) {
   const key = keyFor(d, group),
     k = d.path[0];
   const options = [...new Set([key, ...(alternatives[k] || [])])];
@@ -255,12 +255,22 @@ export function cellControls(host, d, group, choose) {
   select.onchange = () => choose(select.value);
   select.disabled = options.length === 1;
   host.append(select);
+  const image = document.createElement("button");
+  image.id = "modelField";
+  image.textContent = "View micrograph";
+  image.onclick = () => microscopy(select.value, profiles[select.value][0]);
+  host.append(image);
   const result = lookup(d, group);
   const details = document.createElement("details");
   details.id = "cellAtlas";
   details.innerHTML =
     '<summary></summary><select aria-label="Reference table"></select><small></small><select aria-label="ASCT+B cell record"></select><p></p><a target="_blank" rel="noopener">HRA · ASCT+B ↗</a>';
   const [tables, list] = details.querySelectorAll("select");
+  const context = document.createElement("button");
+  context.id = "recordField";
+  context.textContent = "Related microscopy";
+  context.hidden = true;
+  details.querySelector("a").before(context);
   const summary = details.querySelector("summary");
   summary.textContent = result
     ? "Cell records (" + result.cells.length + ")"
@@ -293,6 +303,8 @@ export function cellControls(host, d, group, choose) {
     );
     list.onchange = () => {
       const [label, id, markers] = cells[list.selectedIndex];
+      context.hidden = false;
+      context.onclick = () => microscopy(name, label, true);
       details.querySelector("p").textContent = [
         label,
         id,

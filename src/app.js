@@ -9,6 +9,7 @@ import {
 } from "./breathing.js";
 import { cellControls, keyFor } from "./cellProfiles.js";
 import { inspect, specimen } from "./microscopy.js";
+import { fieldViewer, reference } from "./fields.js";
 import { adipose } from "./adipose.js";
 import { lumen } from "./lumen.js";
 import { plate } from "./cells.js";
@@ -387,17 +388,31 @@ function panel() {
         group && k !== "rectum" ? { ...d, name: "" } : d,
         mode === "both" ? active : mode,
       );
-  cellControls($("#cellStudy"), d, group, (cellKey) => {
-    const current = visible().filter(
-      (v) =>
-        v.study &&
-        (v.focused || v.study.d.name === d.name) &&
-        v.cam.position.distanceTo(v.controls.target) < v.study.start,
-    );
-    if (!current.length) return $("#cellView").click();
-    for (const v of current) v.study = { ...v.study, d: { ...d, cellKey } };
-    draw();
-  });
+  cellControls(
+    $("#cellStudy"),
+    d,
+    group,
+    (cellKey) => {
+      const current = visible().filter(
+        (v) =>
+          v.study &&
+          (v.focused || v.study.d.name === d.name) &&
+          v.cam.position.distanceTo(v.controls.target) < v.study.start,
+      );
+      if (!current.length) return $("#cellView").click();
+      for (const v of current) v.study = { ...v.study, d: { ...d, cellKey } };
+      draw();
+    },
+    (key, title, record = false) => {
+      fieldViewer(
+        article,
+        reference(key, record ? title : null),
+        title,
+        record,
+      );
+      dialog.showModal();
+    },
+  );
   $("#cellView").onclick = () => {
     focus();
     for (const v of visible()) {
@@ -946,7 +961,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.14.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Use the map pin tool to label a point. Click a label to remove it. Pins last for this session and appear in PNG exports. Use Selection opacity to see deeper layers. Reset layers clears all surface overrides. Choose Esophagus to duodenum for a combined view. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Digestive tract · start at mouth to explore the entire route. Play moves forward automatically. Scroll, hold W or S, or use the slider to move in either direction. Drag to look around. The wall is illustrative.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Choose Breathing for the full chest, Lungs and diaphragm for the lung bases, or Breathing · abdominal organs for the view below the diaphragm. Diaphragm · passages shows the major openings from above. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax, esophagus, stomach and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.15.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Use the map pin tool to label a point. Click a label to remove it. Pins last for this session and appear in PNG exports. Use Selection opacity to see deeper layers. Reset layers clears all surface overrides. Choose Esophagus to duodenum for a combined view. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Digestive tract · start at mouth to explore the entire route. Play moves forward automatically. Scroll, hold W or S, or use the slider to move in either direction. Drag to look around. The wall is illustrative.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Choose Breathing for the full chest, Lungs and diaphragm for the lung bases, or Breathing · abdominal organs for the view below the diaphragm. Diaphragm · passages shows the major openings from above. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax, esophagus, stomach and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#breath").oninput = (e) => {

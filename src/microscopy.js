@@ -1,4 +1,30 @@
 import { teaching } from "./histology.js";
+import { fieldViewer } from "./fields.js";
+import fields from "./fields.json" with { type: "json" };
+const slideFields = {
+  8: "liver",
+  13: "renal",
+  25: "skin",
+  26: "lung",
+  2: "testis",
+  31: "cardiac",
+  34: "striated",
+  neuron: "neural",
+  nerve: "schwann",
+  adipocyte: "fat",
+  small: "gut",
+  smallCell: "gut",
+  colonCell: "colon",
+  ciliated: "airway",
+  uro: "bladder",
+  umbrella: "bladder",
+  smoothCell: "smooth",
+  vesselCell: "vessel",
+  osteocyte: "bone",
+  lymphocyte: "lymph",
+  acinus: "acinar",
+  fibroblast: "connective",
+};
 import { plate } from "./cells.js";
 import { follicle } from "./content.js";
 const slides = {
@@ -94,6 +120,17 @@ export function inspect(article, slide, previous = null) {
  <p>Scroll to magnify · Drag to pan · Relative zoom ${next ? "· Continue past 8× to enter the cell view." : "· Scroll out at 1× to go back."}</p>
  <small><a href="https://commons.wikimedia.org/wiki/File:${diagram ? "" : encodeURIComponent(file)}" target="_blank">${diagram ? "" : file}</a> · ${author} · <a href="https://creativecommons.org/${id === 34 ? "publicdomain" : "licenses"}/${license}/" target="_blank">${id === 34 ? "CC0" : "CC " + license.toUpperCase().replace("/", " ")}</a></small>`;
   if (diagram) {
+    const key = slideFields[id] ?? id;
+    if (fields[key]) {
+      const button = document.createElement("button");
+      button.id = "plateField";
+      button.textContent = "View micrograph";
+      button.onclick = () =>
+        fieldViewer(article, key, name, false, () =>
+          inspect(article, slide, previous),
+        );
+      article.querySelector(".actions").append(button);
+    }
     article.querySelector("small").textContent =
       "Original teaching illustration. Cell shape and organelle positions are generalized.";
   }

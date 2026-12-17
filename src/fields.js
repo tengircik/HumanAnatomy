@@ -1,0 +1,227 @@
+import fields from "./fields.json" with { type: "json" };
+
+const modelFields = {
+  nerve: "schwann",
+  cone: "retina",
+  rod: "retina",
+  pigment: "iris",
+  ciliary: "iris",
+};
+const contexts = {
+  "allen-brain": "neural",
+  "blood-vasculature": "vessel",
+  "bone-marrow": "marrow",
+  eye: "retinaLayer",
+  "fallopian-tube": "tube",
+  heart: "cardiac",
+  kidney: "renal",
+  knee: "knee",
+  "large-intestine": "colon",
+  liver: "liver",
+  lung: "lung",
+  "lymph-node": "node",
+  "lymph-vasculature": "node",
+  "main-bronchus": "airway",
+  mouth: "oral",
+  "muscular-system": "striated",
+  ovary: "ovary",
+  "palatine-tonsil": "tonsil",
+  pancreas: "islet",
+  "peripheral-nervous-system": "nerve",
+  prostate: "prostate",
+  skeleton: "bone",
+  skin: "skin",
+  "small-intestine": "gut",
+  "spinal-cord": "motor",
+  spleen: "spleen",
+  thymus: "thymus",
+  trachea: "trachea",
+  ureter: "ureter",
+  "urethra-female": "urethra",
+  "urethra-male": "urethra",
+  "urinary-bladder": "bladder",
+  uterus: "endometrium",
+};
+const terms = {
+  "alpha cell": "alpha",
+  "beta cell": "beta",
+  "acinar cell": "acinar",
+  "cardiac muscle cell": "cardiac",
+  cardiomyocyte: "cardiac",
+  "schwann cell": "schwann",
+  "motor neuron": "motor",
+  "purkinje cell": "purkinje",
+  "mast cell": "mast",
+  "smooth muscle cell": "smooth",
+  "goblet cell": "goblet",
+  "paneth cell": "paneth",
+  "plasma cell": "plasma",
+  "kupffer cell": "kupffer",
+  "sertoli cell": "sertoli",
+  "leydig cell": "leydig",
+  podocyte: "podocyte",
+  hepatocyte: "liver",
+  erythrocyte: "red",
+  megakaryocyte: "mega",
+  adipocyte: "fat",
+  fibroblast: "connective",
+  osteocyte: "bone",
+  chondrocyte: "cartilage",
+  astrocyte: "glia",
+  macrophage: "macrophage",
+  enterocyte: "gut",
+  oocyte: "oocyte",
+  cholangiocyte: "duct",
+  keratinocyte: "skin",
+  "endothelial cell": "vessel",
+  "basal cell": "basal",
+  "type i pneumocyte": "alveolar",
+  "type ii pneumocyte": "lung",
+};
+export function reference(key, record) {
+  if (!record) return modelFields[key] ?? key;
+  const normalized = record.toLowerCase().trim();
+  return (
+    ((key === "pancreas" ||
+      !["acinar cell", "alpha cell", "beta cell"].includes(normalized)) &&
+      terms[normalized]) ||
+    contexts[key]
+  );
+}
+
+async function loadImage(file) {
+  const image = new Image();
+  image.src = "./fields/" + file;
+  await image.decode();
+  return image;
+}
+export async function fieldImage(id) {
+  const field = fields[id];
+  if (field.file) return loadImage(field.file);
+  const images = await Promise.all(
+    Array.from({ length: 9 }, (_, i) => loadImage(id + "-" + i + ".jpg")),
+  );
+  // Deep Zoom tiles share a one-pixel border. Retain the original field pixels.
+  const mosaic = document.createElement("canvas");
+  mosaic.width = mosaic.height = 762;
+  const ctx = mosaic.getContext("2d");
+  images.forEach((image, i) =>
+    ctx.drawImage(
+      image,
+      1,
+      1,
+      254,
+      254,
+      (i % 3) * 254,
+      Math.floor(i / 3) * 254,
+      254,
+      254,
+    ),
+  );
+  return mosaic;
+}
+
+export function fieldViewer(article, id, title, record = false, back) {
+  const field = fields[id];
+  article.innerHTML = `<h2></h2><p></p><canvas width="1440" height="840" aria-label="Reference micrograph"></canvas>
+ <div class="actions"><button id="fit">Fit</button><button id="closer">Zoom in</button><output>Loading…</output>
+ <select id="fields" aria-label="Browse microscopy"></select></div>
+ <p>Scroll to magnify · Drag to pan · Relative zoom · Separate specimen</p>
+ <small><a target="_blank" rel="noopener">Source ↗</a> · <span></span> · <a target="_blank" rel="noopener"></a></small>`;
+  article.querySelector("h2").textContent = title;
+  const caption = field.tissue
+    ? field.tissue.replaceAll("+", " ") + " · " + field.label
+    : field.label;
+  article.querySelector("p").textContent =
+    (record
+      ? "Related field only · record subtype unverified · "
+      : "Reference field · ") + caption;
+  const [source, license] = article.querySelectorAll("small a");
+  source.href = field.source;
+  article.querySelector("small span").textContent =
+    field.author ?? "Human Protein Atlas · normal histology · selected field";
+  license.textContent = field.license ?? "CC BY 4.0";
+  license.href =
+    field.licenseUrl ||
+    (field.license
+      ? field.source
+      : "https://creativecommons.org/licenses/by/4.0/");
+  const select = article.querySelector("#fields");
+  for (const [key, v] of Object.entries(fields).sort((a, b) =>
+    a[1].label.localeCompare(b[1].label),
+  ))
+    select.add(new Option(v.label, key));
+  select.value = id;
+  select.onchange = () =>
+    fieldViewer(article, select.value, fields[select.value].label, false, back);
+  if (back) {
+    const button = document.createElement("button");
+    button.textContent = "Back to model";
+    button.id = "backToPlate";
+    button.onclick = back;
+    select.after(button);
+  }
+  const canvas = article.querySelector("canvas"),
+    out = article.querySelector("output");
+  const ctx = canvas.getContext("2d");
+  let image,
+    x = 0,
+    y = 0,
+    zoom = 1;
+  function draw() {
+    if (!image) return;
+    const scale =
+      zoom * Math.min(canvas.width / image.width, canvas.height / image.height);
+    const w = image.width * scale,
+      h = image.height * scale;
+    const limit = (v, s) =>
+      Math.sign(v) * Math.min(Math.abs(v), Math.max(0, s / 2));
+    x = limit(x, w - canvas.width);
+    y = limit(y, h - canvas.height);
+    ctx.fillStyle = "#10131a";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(
+      image,
+      (canvas.width - w) / 2 + x,
+      (canvas.height - h) / 2 + y,
+      w,
+      h,
+    );
+    out.textContent = zoom.toFixed(1) + "×";
+  }
+  function magnify(factor, a = 0, b = 0) {
+    const next = Math.max(1, Math.min(12, zoom * factor));
+    x = a - ((a - x) * next) / zoom;
+    y = b - ((b - y) * next) / zoom;
+    zoom = next;
+    draw();
+  }
+  canvas.onwheel = (e) => {
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    magnify(
+      Math.exp(-e.deltaY * 0.0015),
+      ((e.clientX - r.left) / r.width - 0.5) * canvas.width,
+      ((e.clientY - r.top) / r.height - 0.5) * canvas.height,
+    );
+  };
+  canvas.onpointerdown = (e) => canvas.setPointerCapture(e.pointerId);
+  canvas.onpointermove = (e) => {
+    if (!canvas.hasPointerCapture(e.pointerId)) return;
+    x += (e.movementX * canvas.width) / canvas.clientWidth;
+    y += (e.movementY * canvas.height) / canvas.clientHeight;
+    draw();
+  };
+  article.querySelector("#fit").onclick = () => {
+    zoom = 1;
+    x = y = 0;
+    draw();
+  };
+  article.querySelector("#closer").onclick = () => magnify(1.6);
+  fieldImage(id)
+    .then((value) => {
+      image = value;
+      draw();
+    })
+    .catch(() => (out.textContent = "Micrograph unavailable"));
+}

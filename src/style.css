@@ -623,6 +623,24 @@ dialog:has(#scope) {
 #scope canvas:active {
   cursor: grabbing;
 }
+#mealStatus {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #170c08cf;
+  color: #ffda99;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  #mealStatus {
+    bottom: 48px;
+    max-width: 90%;
+    font-size: 11px;
+  }
+}
+#mealStatus[hidden] {
+  display: none;
+}
 #nextStop {
   position: absolute;
   top: 12px;
@@ -736,6 +754,20 @@ dialog:has(#scope) {
   max-width: 40%;
 }
 
+#modelField,
+#recordField {
+  color: var(--accent);
+  width: 100%;
+  margin-bottom: 8px;
+}
+#recordField[hidden] {
+  display: none;
+}
+#fields {
+  max-width: min(48vw, 410px);
+  margin: 0;
+  font-size: 12px;
+}
 #cellStudy select {
   display: block;
   width: 100%;

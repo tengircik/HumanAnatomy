@@ -1,0 +1,713 @@
+{
+  "neural": {
+    "tissue": "cerebral+cortex",
+    "label": "Pyramidal neuron",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/cerebral+cortex",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbc37a92939942766250.dzi",
+    "z": 16,
+    "x": 140,
+    "y": 55
+  },
+  "purkinje": {
+    "tissue": "cerebellum",
+    "label": "Purkinje cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/cerebellum",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbb3dce6022592461088.dzi",
+    "z": 17,
+    "x": 300,
+    "y": 170
+  },
+  "glia": {
+    "tissue": "cerebellum",
+    "label": "Astrocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/cerebellum",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbb3dce6022592461088.dzi",
+    "z": 17,
+    "x": 309,
+    "y": 161
+  },
+  "nerve": {
+    "tissue": "adipose+tissue",
+    "label": "Peripheral nerve",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/adipose+tissue",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebaba76566a5401778440.dzi",
+    "z": 15,
+    "x": 38,
+    "y": 27
+  },
+  "cardiac": {
+    "tissue": "heart+muscle",
+    "label": "Cardiomyocyte nuclei",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/heart+muscle",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd3d3e061e0903596864.dzi",
+    "z": 17,
+    "x": 240,
+    "y": 155
+  },
+  "striated": {
+    "tissue": "skeletal+muscle",
+    "label": "Myocyte nuclei",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/skeletal+muscle",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd42aa4fe4e044699853.dzi",
+    "z": 17,
+    "x": 71,
+    "y": 69
+  },
+  "smooth": {
+    "tissue": "smooth+muscle",
+    "label": "Smooth muscle cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/smooth+muscle",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd4c14810b1078563387.dzi",
+    "z": 16,
+    "x": 168,
+    "y": 57
+  },
+  "fat": {
+    "tissue": "adipose+tissue",
+    "label": "Adipocytes",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/adipose+tissue",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebaba76566a5401778440.dzi",
+    "z": 15,
+    "x": 65,
+    "y": 28
+  },
+  "cartilage": {
+    "tissue": "bronchus",
+    "label": "Chondrocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/bronchus",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f4e01222bc9d568079076.dzi",
+    "z": 16,
+    "x": 101,
+    "y": 73
+  },
+  "vessel": {
+    "tissue": "bone+marrow",
+    "label": "Endothelial cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/bone+marrow",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebabcd1cb253234900562.dzi",
+    "z": 15,
+    "x": 18,
+    "y": 16
+  },
+  "chief": {
+    "tissue": "stomach",
+    "label": "Chief cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/stomach",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999bb7de2ed268599831.dzi",
+    "z": 17,
+    "x": 225,
+    "y": 125
+  },
+  "parietal": {
+    "tissue": "stomach",
+    "label": "Parietal cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/stomach",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999bb7de2ed268599831.dzi",
+    "z": 17,
+    "x": 223,
+    "y": 124
+  },
+  "squamous": {
+    "tissue": "esophagus",
+    "label": "Squamous epithelial cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/esophagus",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e9ead0354d20610399668.dzi",
+    "z": 15,
+    "x": 20,
+    "y": 23
+  },
+  "gut": {
+    "tissue": "small+intestine",
+    "label": "Enterocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/small+intestine",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999d30cda49319915832.dzi",
+    "z": 17,
+    "x": 356,
+    "y": 98
+  },
+  "colon": {
+    "tissue": "colon",
+    "label": "Enterocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/colon",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e9f0102597ae655481068.dzi",
+    "z": 17,
+    "x": 293,
+    "y": 90
+  },
+  "airway": {
+    "tissue": "bronchus",
+    "label": "Ciliated cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/bronchus",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f4e01222bc9d568079076.dzi",
+    "z": 16,
+    "x": 106,
+    "y": 52
+  },
+  "lung": {
+    "tissue": "lung",
+    "label": "Alveolar cells type 2",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/lung",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e998cc3050ef333190901.dzi",
+    "z": 17,
+    "x": 51,
+    "y": 166
+  },
+  "alveolar": {
+    "tissue": "lung",
+    "label": "Alveolar cells type 1",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/lung",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e998cc3050ef333190901.dzi",
+    "z": 17,
+    "x": 52,
+    "y": 166
+  },
+  "renal": {
+    "tissue": "kidney",
+    "label": "Proximal tubules",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 33,
+    "y": 133
+  },
+  "collecting": {
+    "tissue": "kidney",
+    "label": "Collecting duct",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 99,
+    "y": 73
+  },
+  "thyroid": {
+    "tissue": "thyroid+gland",
+    "label": "Follicular cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/thyroid+gland",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbf958005df256832693.dzi",
+    "z": 17,
+    "x": 242,
+    "y": 103
+  },
+  "acinar": {
+    "tissue": "pancreas",
+    "label": "Exocrine acini",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/pancreas",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb986535b8a5956243229.dzi",
+    "z": 17,
+    "x": 242,
+    "y": 117
+  },
+  "islet": {
+    "tissue": "pancreas",
+    "label": "Islet of Langerhans",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/pancreas",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb986535b8a5956243229.dzi",
+    "z": 17,
+    "x": 256,
+    "y": 106
+  },
+  "liver": {
+    "tissue": "liver",
+    "label": "Hepatocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/liver",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb56adb412e1847438951.dzi",
+    "z": 17,
+    "x": 138,
+    "y": 136
+  },
+  "lymph": {
+    "tissue": "spleen",
+    "label": "Lymphocytes",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/spleen",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebacb77d891a050777989.dzi",
+    "z": 17,
+    "x": 44,
+    "y": 29
+  },
+  "tonsil": {
+    "tissue": "tonsil",
+    "label": "B-cell follicle",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/tonsil",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebac30fe81ae808185437.dzi",
+    "z": 17,
+    "x": 310,
+    "y": 51
+  },
+  "bladder": {
+    "tissue": "urinary+bladder",
+    "label": "Umbrella cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/urinary+bladder",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebaa17e379a7989345256.dzi",
+    "z": 17,
+    "x": 127,
+    "y": 115
+  },
+  "ovary": {
+    "tissue": "ovary",
+    "label": "Cuboidal granulosa cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/ovary",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06f2bcd55af304062036.dzi",
+    "z": 16,
+    "x": 91,
+    "y": 235
+  },
+  "testis": {
+    "tissue": "testis",
+    "label": "Spermatogonium",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/testis",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06fc18edb78237925031.dzi",
+    "z": 17,
+    "x": 206,
+    "y": 140
+  },
+  "oral": {
+    "tissue": "oral+mucosa",
+    "label": "Stratum spinosum",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/oral+mucosa",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f466d2362fed039882135.dzi",
+    "z": 15,
+    "x": 52,
+    "y": 7
+  },
+  "connective": {
+    "tissue": "adipose+tissue",
+    "label": "Fibroblast",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/adipose+tissue",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebaba76566a5401778440.dzi",
+    "z": 15,
+    "x": 41,
+    "y": 26
+  },
+  "duct": {
+    "tissue": "liver",
+    "label": "Bile duct",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/liver",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb56adb412e1847438951.dzi",
+    "z": 17,
+    "x": 136,
+    "y": 135
+  },
+  "pancreaticDuct": {
+    "tissue": "pancreas",
+    "label": "Intercalated duct",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/pancreas",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb986535b8a5956243229.dzi",
+    "z": 17,
+    "x": 237,
+    "y": 116
+  },
+  "gall": {
+    "tissue": "gallbladder",
+    "label": "Simple columnar epithelium",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/gallbladder",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb562531fd5b014875186.dzi",
+    "z": 17,
+    "x": 146,
+    "y": 135
+  },
+  "tube": {
+    "tissue": "fallopian+tube",
+    "label": "Ciliated cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/fallopian+tube",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e8614ce9ca9f213804177.dzi",
+    "z": 16,
+    "x": 78,
+    "y": 30
+  },
+  "cervix": {
+    "tissue": "cervix",
+    "label": "Columnar epithelium",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/cervix",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebc07f45f9b6540379471.dzi",
+    "z": 16,
+    "x": 20,
+    "y": 83
+  },
+  "vaginal": {
+    "tissue": "vagina",
+    "label": "Intermediate layer",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/vagina",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd210750965614708421.dzi",
+    "z": 16,
+    "x": 40,
+    "y": 11
+  },
+  "prostate": {
+    "tissue": "prostate",
+    "label": "Prostatic glandular cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/prostate",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9bf9680f074282451440.dzi",
+    "z": 17,
+    "x": 232,
+    "y": 139
+  },
+  "breast": {
+    "tissue": "breast",
+    "label": "Glandular cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/breast",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebc016066dfd241198334.dzi",
+    "z": 17,
+    "x": 223,
+    "y": 18
+  },
+  "salivary": {
+    "tissue": "salivary+gland",
+    "label": "Serous acini",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/salivary+gland",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999702d6c85081739928.dzi",
+    "z": 17,
+    "x": 73,
+    "y": 37
+  },
+  "epididymis": {
+    "tissue": "epididymis",
+    "label": "Principal cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/epididymis",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd2c7669849581627371.dzi",
+    "z": 17,
+    "x": 134,
+    "y": 112
+  },
+  "seminal": {
+    "tissue": "seminal+vesicle",
+    "label": "Glandular epithelium",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/seminal+vesicle",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd3789c535d473950068.dzi",
+    "z": 16,
+    "x": 63,
+    "y": 65
+  },
+  "goblet": {
+    "tissue": "colon",
+    "label": "Goblet cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/colon",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e9f0102597ae655481068.dzi",
+    "z": 17,
+    "x": 295,
+    "y": 89
+  },
+  "endometrium": {
+    "tissue": "endometrium",
+    "label": "Endometrial epithelium",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/endometrium",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebc0d76eefaf862356006.dzi",
+    "z": 17,
+    "x": 194,
+    "y": 189
+  },
+  "macrophage": {
+    "tissue": "lung",
+    "label": "Macrophage",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/lung",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e998cc3050ef333190901.dzi",
+    "z": 17,
+    "x": 51,
+    "y": 164
+  },
+  "marrow": {
+    "tissue": "bone+marrow",
+    "label": "Hematopoietic cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/bone+marrow",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebabcd1cb253234900562.dzi",
+    "z": 15,
+    "x": 56,
+    "y": 38
+  },
+  "node": {
+    "tissue": "lymph+node",
+    "label": "B-cell-rich non-GC",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/lymph+node",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebac1c9f212b414431794.dzi",
+    "z": 17,
+    "x": 175,
+    "y": 68
+  },
+  "spleen": {
+    "tissue": "spleen",
+    "label": "White pulp",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/spleen",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebacb77d891a050777989.dzi",
+    "z": 17,
+    "x": 72,
+    "y": 35
+  },
+  "red": {
+    "tissue": "bone+marrow",
+    "label": "Erythrocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/bone+marrow",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebabcd1cb253234900562.dzi",
+    "z": 15,
+    "x": 58,
+    "y": 37
+  },
+  "mega": {
+    "tissue": "bone+marrow",
+    "label": "Megakaryocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/bone+marrow",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebabcd1cb253234900562.dzi",
+    "z": 15,
+    "x": 57,
+    "y": 38
+  },
+  "podocyte": {
+    "tissue": "kidney",
+    "label": "Podocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 35,
+    "y": 136
+  },
+  "paneth": {
+    "tissue": "small+intestine",
+    "label": "Paneth cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/small+intestine",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999d30cda49319915832.dzi",
+    "z": 17,
+    "x": 355,
+    "y": 99
+  },
+  "kupffer": {
+    "tissue": "liver",
+    "label": "Kupffer cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/liver",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb56adb412e1847438951.dzi",
+    "z": 17,
+    "x": 138,
+    "y": 136
+  },
+  "plasma": {
+    "tissue": "colon",
+    "label": "Plasma cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/colon",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e9f0102597ae655481068.dzi",
+    "z": 17,
+    "x": 296,
+    "y": 89
+  },
+  "basal": {
+    "tissue": "bronchus",
+    "label": "Basal cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/bronchus",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f4e01222bc9d568079076.dzi",
+    "z": 16,
+    "x": 105,
+    "y": 52
+  },
+  "sertoli": {
+    "tissue": "testis",
+    "label": "Sertoli cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/testis",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06fc18edb78237925031.dzi",
+    "z": 17,
+    "x": 206,
+    "y": 139
+  },
+  "leydig": {
+    "tissue": "testis",
+    "label": "Leydig cells",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/testis",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06fc18edb78237925031.dzi",
+    "z": 17,
+    "x": 205,
+    "y": 140
+  },
+  "oocyte": {
+    "tissue": "ovary",
+    "label": "Oocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/ovary",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06f2bcd55af304062036.dzi",
+    "z": 16,
+    "x": 90,
+    "y": 233
+  },
+  "skin": {
+    "tissue": "skin",
+    "label": "Stratified squamous epithelium",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/skin",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ecd108688b6c993471583.dzi",
+    "z": 15,
+    "x": 27,
+    "y": 17
+  },
+  "alpha": {
+    "file": "alpha.jpg",
+    "label": "Glucagon immunostain \u00b7 alpha cells",
+    "author": "Afferent",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alfa-cells_of_islets_of_Langerhans.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Alfa-cells_of_islets_of_Langerhans.jpg"
+  },
+  "beta": {
+    "file": "beta.jpg",
+    "label": "Insulin immunostain \u00b7 beta cells",
+    "author": "Afferent",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beta-cells_of_islets_of_Langerhans.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Beta-cells_of_islets_of_Langerhans.jpg"
+  },
+  "motor": {
+    "file": "motor.jpg",
+    "label": "Spinal cord motor neuron \u00b7 smear",
+    "author": "Berkshire Community College Bioscience Image Library",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Nervous_Tissue_Spinal_Cord_Motor_Neuron_(41850849912).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Nervous_Tissue_Spinal_Cord_Motor_Neuron_%2841850849912%29.jpg"
+  },
+  "tooth": {
+    "file": "tooth.jpg",
+    "label": "Developing tooth \u00b7 odontoblasts",
+    "author": "Dozenist",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Enamelmineralization11-17-05.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Enamelmineralization11-17-05.jpg"
+  },
+  "schwann": {
+    "file": "schwann.jpg",
+    "label": "Cultured Schwann cell \u00b7 actin stain",
+    "author": "Ucbtbej",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cultured_schwann_cell.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Cultured_schwann_cell.jpg"
+  },
+  "lens": {
+    "file": "lens.jpg",
+    "label": "Human lens epithelium \u00b7 confocal microscopy \u00b7 Fig. 2",
+    "author": "Saranya et al.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10706574/#cells-12-02727-f002",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3ec4/10706574/3c310447f334/cells-12-02727-g002.jpg"
+  },
+  "tenocyte": {
+    "file": "tenocyte.jpg",
+    "label": "Tendon \u00b7 H&E \u00b7 surgical specimen",
+    "author": "Nephron",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tendon_-_add_-_high_mag.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Tendon_-_add_-_high_mag.jpg"
+  },
+  "mast": {
+    "file": "mast.jpg",
+    "label": "Mast cells \u00b7 Wright stain",
+    "author": "Vortioxetine",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mast_cells_in_bone_marrow.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Mast_cells_in_bone_marrow.jpg"
+  },
+  "knee": {
+    "file": "knee.jpg",
+    "label": "Articular head \u00b7 section",
+    "author": "Doc. RNDr. Josef Reischig, CSc.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Articular_head_(254_03)_Section.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Articular_head_%28254_03%29_Section.jpg"
+  },
+  "trachea": {
+    "file": "trachea.jpg",
+    "label": "Tracheal histology",
+    "author": "Athikhun.suw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trachea_histology_2014.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Trachea_histology_2014.jpg"
+  },
+  "bone": {
+    "file": "bone.jpg",
+    "label": "Compact bone",
+    "author": "Athikhun.suw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Compact_bone_histology_2014.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Compact_bone_histology_2014.jpg"
+  },
+  "conjunctiva": {
+    "file": "conjunctiva.jpg",
+    "label": "Human conjunctival goblet cells \u00b7 Fig. 2",
+    "author": "Meng et al.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13384578/#F2",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8837/13384578/cc3a6eba1f63/medi-105-e49647-g002.jpg"
+  },
+  "taste": {
+    "file": "taste.jpg",
+    "label": "Human circumvallate papilla",
+    "author": "Jpogi at Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Circuvallate_papilla.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Circuvallate_papilla.JPG"
+  },
+  "urethra": {
+    "file": "urethra.jpg",
+    "label": "Female urethral epithelium",
+    "author": "Athikhun.suw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Female_urethra_histology.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Female_urethra_histology.jpg"
+  },
+  "ureter": {
+    "file": "ureter.jpg",
+    "label": "Ureter",
+    "author": "Netha Hussain",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ureter-Histology.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ureter-Histology.jpg"
+  },
+  "thymus": {
+    "file": "thymus.jpg",
+    "label": "Thymus \u00b7 Hassall's corpuscle \u00b7 H&E",
+    "author": "Nephron",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thymic_corpuscle.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Thymic_corpuscle.jpg"
+  },
+  "cornea": {
+    "file": "cornea.png",
+    "label": "Cornea",
+    "author": "Maiaeg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cornea_corte_histol%C3%B3gico.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Cornea_corte_histol%C3%B3gico.png"
+  },
+  "retina": {
+    "file": "retina.jpg",
+    "label": "Rods and cones \u00b7 SEM \u00b7 yellow and orange rods",
+    "author": "Ralph C. Eagle",
+    "license": "FAL",
+    "licenseUrl": "https://artlibre.org/licence/lal/en",
+    "source": "https://commons.wikimedia.org/wiki/File:ScanEMphoto.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/ScanEMphoto.jpg"
+  },
+  "retinaLayer": {
+    "file": "retinaLayer.jpg",
+    "label": "Retinal layers \u00b7 green photoreceptor layer",
+    "author": "National Institutes of Health (NIH)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Layers_of_nerve_cells_in_the_retina.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Layers_of_nerve_cells_in_the_retina.jpg"
+  },
+  "iris": {
+    "file": "iris.jpg",
+    "label": "Iris pigment and ciliary epithelia \u00b7 control and PEX eyes \u00b7 Fig. 2",
+    "author": "Zenkel et al. (2022)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9180992/#ijms-23-05977-f002",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/cbd9/9180992/0c549c8349ad/ijms-23-05977-g002.jpg"
+  }
+}

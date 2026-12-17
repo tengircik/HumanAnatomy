@@ -12,6 +12,17 @@ try {
   await page.locator("#focus").waitFor({ timeout: 30000 });
   await page.locator("#search input").fill("thyroid gland");
   await page.locator("#hits button").first().click();
+  await page.click("#modelField");
+  await page
+    .locator("dialog output")
+    .filter({ hasText: "1.0×" })
+    .waitFor({ timeout: 8000 });
+  await page.selectOption("#fields", "beta");
+  await page
+    .locator("dialog output")
+    .filter({ hasText: "1.0×" })
+    .waitFor({ timeout: 8000 });
+  await page.click("dialog .close");
   await page.locator("#micro").click();
   await page.getByText("1.0×", { exact: true }).waitFor({ timeout: 10000 });
   await page.click("#cell");
@@ -94,6 +105,12 @@ try {
     .waitFor({ timeout: 5000 });
   await page.selectOption("#jump", "digestive_tour");
   await page.locator("#scope canvas").waitFor();
+  await page.click("#meal");
+  await page.locator("#gutTime").press("End");
+  await page
+    .locator("#gutPhase")
+    .filter({ hasText: "Intestinal transit" })
+    .waitFor({ timeout: 5000 });
   await page.click("#swallow");
   await page.click("#freeze");
   await page.click("#waves");

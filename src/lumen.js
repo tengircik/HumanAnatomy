@@ -1,3 +1,5 @@
+import { mealView } from "./mealView.js";
+import { mealDuration } from "./meal.js";
 import { motility, movingWall, swallowModel, duration } from "./motility.js";
 import * as T from "three";
 import { tract } from "./tract.js";
@@ -89,7 +91,7 @@ export function lumen(article, d, sex, initial) {
     light = new T.PointLight(0xffeee5);
   const model = motility(path),
     swallow = swallowModel(path, oral, map);
-  let deform;
+  let deform, meal;
   scene.add(
     swallow.food,
     new T.Mesh(tube, material),
@@ -106,7 +108,7 @@ export function lumen(article, d, sex, initial) {
   const render = new T.WebGLRenderer({ antialias: true });
   const c = render.domElement;
   article.innerHTML = `<div class="tractTitle"><small>Digestive tract · ${sex === "f" ? "Female" : "Male"}</small><h2></h2></div>
- <div id="scope"><span id="landmark"></span><span id="nextStop"></span></div>
+ <div id="scope"><span id="landmark"></span><span id="nextStop"></span><button id="mealStatus" hidden></button></div>
  <div class="routePosition"><input id="travel" type="range" min="0" max="10000" step="1" aria-label="Position along digestive tract"><output></output></div>
  <div class="actions" id="drive">
  <select id="segment" aria-label="Digestive segment">${path.sections.map((s) => '<option value="' + s.name + '">' + s.label + "</option>").join("")}</select>
@@ -116,7 +118,7 @@ export function lumen(article, d, sex, initial) {
  <select id="pace" aria-label="Travel speed">${[0.25, 0.5, 1, 2, 4, 8].map((n) => '<option value="' + n + '" ' + (n === 1 ? "selected" : "") + ">" + n + "×</option>").join("")}</select>
  <button id="turn">Turn around</button><button id="ahead">Face forward</button><button id="wall">Study wall</button></div>
  <div id="gutMotion" class="actions">
- <button id="swallow">Swallow</button><button id="waves">Peristalsis</button>
+ <button id="meal" title="Follow a meal from swallowing through gastric emptying">Follow meal</button><button id="swallow">Swallow</button><button id="waves">Peristalsis</button>
  <button id="freeze">Pause motion</button>
  <select id="gutRate" aria-label="Motion speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
  <input type="range" aria-label="Motion time" id="gutTime" min="0" max="10" step=".01">
@@ -148,13 +150,19 @@ export function lumen(article, d, sex, initial) {
   const clock = el("gutTime"),
     rate = el("gutRate");
   rate.value = initial?.rate ?? "1";
+  const total = () => (motion === "meal" ? mealDuration : duration);
   function syncMotion() {
+    clock.max = total();
+    el("meal").setAttribute("aria-pressed", String(motion === "meal"));
+    el("mealStatus").hidden = motion !== "meal";
     el("freeze").disabled = clock.disabled = !motion;
     el("freeze").textContent = running
       ? "Pause motion"
-      : motion === "swallow" && time >= duration
-        ? "Replay swallow"
-        : "Resume motion";
+      : motion === "meal" && time >= mealDuration
+        ? "Replay meal"
+        : motion === "swallow" && time >= duration
+          ? "Replay swallow"
+          : "Resume motion";
     el("swallow").setAttribute("aria-pressed", String(motion === "swallow"));
     el("waves").setAttribute("aria-pressed", String(motion === "waves"));
   }
@@ -162,7 +170,7 @@ export function lumen(article, d, sex, initial) {
     motion = mode;
     time = 0;
     running = !!mode;
-    follow = mode === "swallow";
+    follow = mode === "swallow" || mode === "meal";
     if (follow) {
       seek(0);
       yaw = pitch = 0;
@@ -176,12 +184,18 @@ export function lumen(article, d, sex, initial) {
     syncMotion();
     request();
   }
+  el("meal").onclick = () => startMotion("meal");
+  el("mealStatus").onclick = () => {
+    seek(pos);
+    follow = true;
+    yaw = pitch = 0;
+  };
   el("swallow").onclick = () => startMotion("swallow");
   el("waves").onclick = () => startMotion("waves");
   el("gutReset").onclick = () => startMotion("");
   el("freeze").onclick = () => {
-    if (!running && motion === "swallow" && time >= duration)
-      return startMotion("swallow");
+    if (!running && time >= total() && motion !== "waves")
+      return startMotion(motion);
     running = !running;
     syncMotion();
     request();
@@ -206,7 +220,30 @@ export function lumen(article, d, sex, initial) {
     anal_canal: "End of the digestive tract",
   };
   function draw() {
-    const bolus = motion === "swallow" ? model.swallow(time) : null;
+    const tracking = motion === "meal";
+    if (tracking && !meal) meal = mealView(path, scene, map);
+    if (meal && !tracking) meal.group.visible = false;
+    const bolus =
+      motion === "swallow" || tracking
+        ? model.swallow(Math.min(time, 10))
+        : null;
+    swallow.place(bolus);
+    const state = tracking ? meal.draw(time, swallow.food) : null;
+    if (state) {
+      Object.assign(bolus, state.bolus);
+      const passed = state.particles.filter(
+        (p) => p.d >= meal.flow.bowel,
+      ).length;
+      el("mealStatus").textContent =
+        (follow ? "Tracking" : "Refocus") +
+        " · " +
+        passed +
+        "/" +
+        state.particles.length +
+        " in bowel · " +
+        Math.round(100 * state.liquidFraction) +
+        "% gastric liquid left";
+    }
     if (bolus && follow)
       pos = target = Math.max(
         0,
@@ -216,7 +253,18 @@ export function lumen(article, d, sex, initial) {
             T.MathUtils.smoothstep(time, 2, 3) *
             (1 - T.MathUtils.smoothstep(time, 8, 9.5)),
       );
-    swallow.place(bolus);
+    if (tracking && follow && time > 10) {
+      const gap = T.MathUtils.lerp(
+        31,
+        11,
+        T.MathUtils.smoothstep(
+          bolus.d,
+          meal.flow.outlet - 65,
+          meal.flow.outlet + 5,
+        ),
+      );
+      pos = target = bolus.d - gap;
+    }
     if (motion && !deform) deform = movingWall(path, tube, row);
     clock.value = time;
     el("gutPhase").textContent =
@@ -226,6 +274,10 @@ export function lumen(article, d, sex, initial) {
       r = Math.sqrt(w * h);
     path.center(pos, camera.position);
     path.center(pos + 4, look);
+    if (tracking && follow && time > 10) {
+      const subject = state.broken === 1 ? meal.lead : swallow.food;
+      look.lerp(subject.position, T.MathUtils.smoothstep(time, 10, 11));
+    }
     camera.lookAt(look);
     camera.rotateY(yaw);
     camera.rotateX(pitch);
@@ -241,7 +293,7 @@ export function lumen(article, d, sex, initial) {
     light.distance = r * 6;
     oral.visible = pos < 245;
     windowAt(pos, r);
-    deform?.(motion, time, bolus);
+    deform?.(motion, time, bolus, tracking ? meal.flow.wall : null);
     if (!motion) deform = undefined;
     render.render(scene, camera);
     if (
@@ -284,10 +336,10 @@ export function lumen(article, d, sex, initial) {
     last = now;
     if (running) {
       time += Math.max(0, dt) * Number(rate.value);
-      if (time >= duration) {
+      if (time >= total()) {
         if (motion === "waves") time %= duration;
         else {
-          time = duration;
+          time = total();
           running = false;
           syncMotion();
         }
@@ -439,6 +491,7 @@ export function lumen(article, d, sex, initial) {
     const resources = new Set([map]);
     scene.traverse((o) => {
       if (o.isMesh) {
+        if (o.isInstancedMesh) resources.add(o);
         resources.add(o.geometry);
         resources.add(o.material);
       }

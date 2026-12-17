@@ -68,7 +68,15 @@ The [NCBI Bookshelf overview of swallowing](https://www.ncbi.nlm.nih.gov/books/N
 
 **Swallow** raises the tongue and soft palate, moves a representative food bolus through the pharynx and esophagus and ends at gastric entry. A local narrowing trails the bolus and the wall expands ahead of it. **Peristalsis** runs a separate repeating demonstration of distal gastric, small intestinal and colonic waves. Each demonstration uses ten seconds of teaching time at normal playback. Speeds, amplitudes, radii, phase boundaries and surface textures are illustrative. The camera path remains open to allow inspection.
 
-The simulation prescribes motion directly. It does not solve tissue mechanics, fluid flow or pressure, reproduce airway protection, model gastric emptying or predict individual transit times. The exterior atlas is static with respect to these demonstrations.
+The standalone **Swallow** and **Peristalsis** modes prescribe motion directly. The exterior atlas is static with respect to these demonstrations.
+
+## Following a meal in 0.15
+
+The [review of gastric emptying and its regulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6615897/) describes antral grinding, retention of larger solids and transfer of smaller particles. **Follow meal** combines the ten-second swallow with thirty seconds of accelerated mixing, intermittent emptying and intestinal transport. A representative golden fragment guides the camera. The other particles empty in batches. The model stops in the jejunum.
+
+Liquid moves through a one-dimensional chain of compartments. Local fill, changing wall caliber, a prescribed traveling pump and damping determine exchange velocities. Upwind flux transfers equal and opposite amounts between adjacent compartments. The pyloric gate restricts downstream flow. The two outer boundaries are closed, so total modeled liquid remains constant. The displayed percentage uses the initial liquid upstream of the gate as its denominator. A translucent surface visualizes local fill, with decorative ripples. Its rendered volume is uncalibrated.
+
+The 56 fragments are visual tracers with prescribed size reduction, mixing and drift influenced by simulated flow. Only sufficiently reduced tracers can exit through an open gate. Their count measures simulated passage, not digested mass. The model omits secretions, absorption, chemical digestion, pressure calibration, full three-dimensional fluid mechanics and individual transit prediction. Timing, fractional liquid retention and gate motion are teaching parameters.
 
 ## Breathing motion
 

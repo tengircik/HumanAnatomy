@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0 · 2026-12-17
+
+- Add 79 offline microscopy references with pan, zoom and attribution. Link all 62 teaching models and provide contextual references for all 33 catalogue tables.
+
+- Follow the same meal from the mouth to the jejunum, with fragmentation, intermittent pyloric passage and a refocus control.
+- Add conservative liquid exchange between compartments, a moving liquid surface and counters for gastric retention and fragment passage.
+- Check both reference assemblies for liquid conservation, trajectory continuity and premature emptying.
+
 ## 0.14.0 · 2026-12-16
 
 - Follow a swallow from oral propulsion to gastric entry. Inspect peristaltic waves in the stomach and intestines with a separate motion clock.
