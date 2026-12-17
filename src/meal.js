@@ -1,3 +1,4 @@
+import { digestiveHistory } from "./digestion.js";
 import { fluidGrid } from "./fluid.js";
 import { MathUtils } from "three";
 import { profiles } from "./tract.js";
@@ -121,6 +122,7 @@ export function mealFlow(path) {
       d[j] = clamp(x + speed / hz, stomach + 22, finish - 12 * k);
     }
   }
+  const chemistry = digestiveHistory(path, history, hz);
   function sample(t) {
     const f = clamp((t - 10) * hz, 0, history.length - 1),
       i = Math.floor(f),
@@ -163,6 +165,7 @@ export function mealFlow(path) {
           surfaces[Math.ceil(f / 6)][index],
           (f / 6) % 1,
         ),
+      nutrients: chemistry(t),
       liquidFraction: upstream(liquid) / initialLiquid,
       bolus,
       particles,

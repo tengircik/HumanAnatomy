@@ -623,6 +623,109 @@ dialog:has(#scope) {
 #scope canvas:active {
   cursor: grabbing;
 }
+#chemistry {
+  position: absolute;
+  inset: 12px auto 48px 12px;
+  width: min(290px, calc(100% - 24px));
+  pointer-events: none;
+  color: #edf6ff;
+  font-size: 12px;
+}
+#chemistry[hidden],
+#pools[hidden] {
+  display: none;
+}
+#chemistry button,
+#pools {
+  pointer-events: auto;
+}
+#chemistry #digestion {
+  margin-left: 105px;
+  background: #0b1d29ed;
+  color: #70efdf;
+  font-size: 12px;
+}
+#chemistry #digestion[aria-expanded="true"] {
+  color: #082627;
+  background: #70efdf;
+}
+#pools {
+  margin-top: 6px;
+  max-height: calc(100% - 42px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border: 1px solid #54707c;
+  background: #0b1824f5;
+  border-radius: 10px;
+  line-height: 1.45;
+}
+#pools select,
+#enzymeField {
+  width: 100%;
+  font-size: 12px;
+}
+.poolCaption {
+  margin: 9px 0 6px;
+  color: #bacad6;
+}
+.poolBar {
+  display: flex;
+  height: 7px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+.poolRow {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 2px 0;
+}
+.poolRow b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.poolRow::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.poolRow:nth-of-type(3)::before,
+.poolBar i:first-child {
+  background: #f2b565;
+}
+.poolRow:nth-of-type(4)::before,
+.poolBar i:nth-child(2) {
+  background: #be9cf6;
+}
+.poolRow:nth-of-type(5)::before,
+.poolBar i:nth-child(3) {
+  background: #74b6ff;
+}
+.poolRow:nth-of-type(6)::before,
+.poolBar i:last-child {
+  background: #52e1c8;
+}
+#fragmentStage {
+  margin: 9px 0 4px;
+  border-top: 1px solid #374858;
+  padding-top: 9px;
+  color: #70efdf;
+  font-weight: bold;
+}
+#enzymeField {
+  margin-top: 9px;
+}
+#scope:has(#flowVectors[aria-pressed="true"]) #digestion {
+  margin-left: 0;
+  margin-top: 40px;
+}
+#scope:has(#flowVectors[aria-pressed="true"]) #pools {
+  max-height: calc(100% - 82px);
+}
 #flowVectors {
   position: absolute;
   top: 12px;

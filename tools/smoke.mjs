@@ -108,6 +108,10 @@ try {
   await page.click("#meal");
   await page.click("#flowVectors");
   await page.locator('#flowVectors[aria-pressed="true"]').waitFor();
+  await page.click("#digestion");
+  await page.selectOption("#nutrient", "2");
+  await page.getByText("Absorbed · Lymph via lacteals").waitFor();
+  await page.click("#digestion");
   await page.locator("#gutTime").press("End");
   await page
     .locator("#gutPhase")

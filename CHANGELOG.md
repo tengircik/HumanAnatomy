@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.0 · 2026-12-17
+
+- Track four pools for each of three nutrients during meal playback and scrubbing. Each fragment enters intestinal processing on its own trajectory.
+- Link five stage-specific microscopy fields and preserve meal tracking, selected nutrient and playback position when returning.
+
 ## 0.16.0 · 2026-12-17
 
 - Resolve transverse, vertical and axial liquid transport on a three-dimensional grid. Inspect local directions with the flow overlay.

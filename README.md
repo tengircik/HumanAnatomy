@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.16.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.17.0 is an educational prototype with partial anatomical coverage.
 
 ## Upper digestive tract and inspection
 
@@ -70,6 +70,7 @@ To package alongside a running desktop build, use `npm run package -- --versione
 - Choose **Digestive tract · start at mouth** in the region menu. Travel from the [mouth](docs/route-mouth.png) through the pharynx, esophagus, [stomach](docs/route-stomach.png), small intestine and large intestine to the anal canal in one view. **Explore lumen** also starts at supported regions.
 - Scroll or hold **W/S** to move along the route. Drag to look around. **Turn around** reverses the view while forward travel still follows the digestive sequence. Use **Play** at 0.25× to 8×, pause, jump to any of 20 segments or scrub the position slider. In supported bowel segments, **Study wall** opens a representative tissue example. **Return to lumen** restores your position and viewing direction.
 - Choose **Follow meal** for a continuous 40-second teaching sequence. Watch the bolus enter the stomach, [break into fragments](docs/meal.png) and pass through the pylorus in batches. The camera follows one golden fragment through the duodenum into the jejunum. The heading identifies the camera region. The lower phase label follows the food.
+- Open [**Digestion**](docs/digestion.png) during **Follow meal** and choose starch, protein or long-chain fat. The bar tracks the entire meal. The text below follows one fragment. Scrub to compare stages, then choose **Microscopy** to inspect a separate reference specimen. **Return to lumen** restores the paused study.
 - Select [**Flow vectors**](docs/flow.png) during **Follow meal**. Teal arrows show local forward flow and pink arrows show reverse flow. Arrow direction includes sideways and vertical motion. Pause or scrub after gastric entry to compare phases.
 - The overlay counts simulated fragments in the small intestine and shows the fraction of starting gastric liquid still upstream. Move freely, then click **Refocus** on that overlay to reacquire the fragment. Use the lower slider to rewind. These are illustrative model values with compressed timing.
 - Select **Swallow** to follow a [food bolus](docs/swallow.png) from the tongue into the stomach. Moving along the route manually releases the camera from the bolus. Select **Swallow** again to restart tracking.
@@ -109,6 +110,6 @@ To package alongside a running desktop build, use `npm run package -- --versione
 
 The 948 female and 918 male HRA v1.10 surfaces include subregions and overlapping surfaces. They do not represent 1,866 distinct organs. Eleven layer controls include a custom illustrative endocrine layer. Selected groups have short context profiles. Many other parts currently provide source labels and identifiers only. Missing or unmatched parts cannot establish sex differences. Tissue mode adds procedural surface variation and material-dependent lighting. Illustration mode uses a simpler palette. Neither provides measured surface textures.
 
-The atlas has no clinical validation. Motion uses periodic scaling and surface deformation, with no fluid solver or physiological feedback. Surface dimensions describe the models. Do not use them for diagnosis, treatment decisions or patient measurements.
+The atlas has no clinical validation. Motion uses periodic scaling and surface deformation. The meal simulation adds a simplified liquid grid and illustrative nutrient transfers. Neither predicts individual physiology. Surface dimensions describe the models. Do not use them for diagnosis, treatment decisions or patient measurements.
 
 [Roadmap](ROADMAP.md) · [Architecture](ARCHITECTURE.md) · [Data and licenses](docs/DATA.md) · [Scientific sources](docs/SCIENCE.md) · [Changelog](CHANGELOG.md)

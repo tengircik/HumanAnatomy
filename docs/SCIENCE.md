@@ -78,7 +78,17 @@ The liquid domain extends from the stomach into the jejunum. Each longitudinal s
 
 The camera shows a surface reconstructed from weighted column fill with decorative ripples. Optional arrows sample velocities at two depths and three lateral positions per station. Their colors encode the sign of axial velocity. Coordinates are relative to the partially straightened channel. The grid uses approximate regional capacity and normalized cross sections. It does not resolve the individual folds or impose an incompressibility constraint. The display has no clinical velocity or pressure units.
 
-The 56 fragments are visual tracers with prescribed size reduction, mixing and drift influenced by simulated flow. Only sufficiently reduced tracers can exit through an open gate. Their count measures simulated passage, not digested mass. The model omits secretions, absorption, chemical digestion, pressure calibration, validated tissue and fluid coupling and individual transit prediction. Timing, fractional liquid retention and gate motion are teaching parameters.
+### Nutrient conversion and uptake
+
+The [OpenStax overview of chemical digestion and absorption](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look) informs the pathways. Salivary amylase begins starch digestion. Gastric pepsin produces peptides. The intestinal stage groups pancreatic and brush-border reactions. Glucose and amino acid equivalents follow a portal route. Long-chain fat passes through an emulsified pool and lipase products before uptake and packaging into chylomicrons for lymphatic transport. The route label describes the subsequent pathway. The simulation stops counting transfers at uptake.
+
+The model assigns each fragment an equal share of each nutrient. Percentages describe the whole meal for one nutrient at a time. The mouth and stomach use scripted entry times. Each fragment starts intestinal processing at the beginning of the descending duodenum, a simplified proxy for exposure to pancreatic juice and bile. No lipase activity is modeled before that point. The tracked fragment determines the explanatory text and related reference specimen. The pancreatic field illustrates the source of digestive enzymes, separate from the duodenal lining.
+
+Rate constants are illustrative per playback second. No measured pH, enzyme concentrations, transporter saturation, caloric values or clinical times are implied. Differences between assemblies reflect simulated paths and have no interpretation as sex-specific absorption rates. The sequence ends while digestion is still in progress.
+
+### Meal tracers
+
+The 56 fragments are visual tracers with prescribed size reduction, mixing and drift influenced by simulated flow. Only sufficiently reduced tracers can exit through an open gate. Their count measures simulated passage, not digested mass. The transport model omits secretion volumes, pressure calibration, validated tissue and fluid coupling and individual transit prediction. Timing, fractional liquid retention and gate motion are teaching parameters.
 
 ## Breathing motion
 

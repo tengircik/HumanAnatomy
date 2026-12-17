@@ -1,3 +1,5 @@
+import { digestionPanel } from "./digestionPanel.js";
+import { fieldViewer } from "./fields.js";
 import { mealView } from "./mealView.js";
 import { mealDuration } from "./meal.js";
 import { motility, movingWall, swallowModel, duration } from "./motility.js";
@@ -146,11 +148,12 @@ export function lumen(article, d, sex, initial) {
   let motion = initial?.motion ?? "",
     time = initial?.time ?? 0,
     running = false,
-    follow = false;
+    follow = initial?.follow ?? false;
   const clock = el("gutTime"),
     rate = el("gutRate");
   rate.value = initial?.rate ?? "1";
   const total = () => (motion === "meal" ? mealDuration : duration);
+  const panel = digestionPanel(scope, path, initial, request, study);
   let vectors = initial?.vectors ?? false;
   el("flowVectors").onclick = () => {
     vectors = !vectors;
@@ -158,6 +161,7 @@ export function lumen(article, d, sex, initial) {
     request();
   };
   function syncMotion() {
+    panel.sync(motion === "meal");
     el("flowVectors").hidden = motion !== "meal";
     el("flowVectors").setAttribute("aria-pressed", String(vectors));
     el("flowVectors").textContent = vectors
@@ -241,6 +245,7 @@ export function lumen(article, d, sex, initial) {
     swallow.place(bolus);
     const state = tracking ? meal.draw(time, swallow.food, vectors) : null;
     if (state) {
+      panel.draw(state);
       Object.assign(bolus, state.bolus);
       const passed = state.particles.filter(
         (p) => p.d >= meal.flow.bowel,
@@ -512,7 +517,8 @@ export function lumen(article, d, sex, initial) {
     render.forceContextLoss();
   }
   dialog.addEventListener("close", dispose);
-  el("wall").onclick = () => {
+  el("wall").onclick = () => study();
+  function study(field) {
     const section = path.at(pos);
     const saved = {
       pos,
@@ -521,18 +527,22 @@ export function lumen(article, d, sex, initial) {
       motion,
       time,
       vectors,
+      follow,
+      ...panel.save(),
       rate: rate.value,
       pace: el("pace").value,
     };
     dispose();
-    inspect(
-      article,
-      specimen({
-        path: [section.group],
-        name: section.name,
-        system: "digestive",
-      }),
-    );
+    if (field) fieldViewer(article, field, "Digestive histology");
+    else
+      inspect(
+        article,
+        specimen({
+          path: [section.group],
+          name: section.name,
+          system: "digestive",
+        }),
+      );
     const back = document.createElement("button");
     back.textContent = "Return to lumen";
     back.id = "resume";
@@ -546,7 +556,7 @@ export function lumen(article, d, sex, initial) {
     };
     article.before(back);
     dialog.addEventListener("close", remove);
-  };
+  }
   if (!dialog.open) dialog.showModal();
   resize.observe(scope);
   play(false);
