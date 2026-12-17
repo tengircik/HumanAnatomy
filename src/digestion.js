@@ -1,14 +1,12 @@
 import { elapsed, environment } from "./physiology.js";
-// Effective half-times in physiological minutes. See docs/SCIENCE.md.
+import { baseline } from "./food.js";
+import { conversion, enzymeSupply, molecularWeights } from "./catalysis.js";
 export const nutrients = [
   {
     name: "Starch",
     intermediate: "Shorter carbohydrates",
     product: "Glucose",
     route: "Portal blood",
-    gastric: 40,
-    pancreatic: 9,
-    finish: 8,
     absorb: 12,
   },
   {
@@ -16,9 +14,6 @@ export const nutrients = [
     intermediate: "Peptides",
     product: "Amino acids",
     route: "Portal blood",
-    gastric: 220,
-    pancreatic: 13,
-    finish: 12,
     absorb: 15,
   },
   {
@@ -26,57 +21,88 @@ export const nutrients = [
     intermediate: "Partial glycerides",
     product: "Fatty acids + monoacylglycerols",
     route: "Lymph via lacteals",
-    gastric: 360,
-    pancreatic: 15,
-    finish: 12,
     absorb: 20,
   },
 ];
-
-export function digestiveHistory(path, history, hz) {
+export function digestiveHistory(path, history, hz, food = baseline) {
   const count = history[0].d.length,
     end = 10 * hz + history.length - 1;
   const bulb = path.find("duodenum_superior").start,
     outlet = path.find("duodenum_descending").start;
   const pools = nutrients.map(() => new Float64Array(count * 4));
-  // Store four pools and three conversion fluxes per nutrient. Fluxes are
-  // percentage points of the initial nutrient per physiological minute.
-  const stride = 21,
+  const supply = enzymeSupply(food);
+  const stride = 57,
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
     const t = frame / hz,
-      dt = (elapsed(t) - elapsed(t - 1 / hz)) / 60;
+      dt = (elapsed(t, food.scale) - elapsed(t - 1 / hz, food.scale)) / 60;
     const positions = history[Math.max(0, frame - 10 * hz)].d;
-    const env = environment(t);
-    const fraction = (half, activity = 1) =>
-      -Math.expm1((-Math.LN2 * dt * activity) / half);
+    const env = environment(t, food.scale),
+      offset = frame * stride;
+    const sites = supply(t, dt, env, output, offset + 21);
+    const activity = [t <= 8.6 ? 1 : 0.09 * env.saliva, env.pepsin, env.lipase];
     for (const [k, n] of nutrients.entries()) {
+      const grams = food.mass[k];
+      if (!grams) continue;
       const p = pools[k],
-        offset = frame * stride,
-        flux = offset + 12 + k * 3;
-      const stomach =
-        t <= 8.6
-          ? k === 0
-            ? fraction(4)
-            : 0
-          : fraction(n.gastric, [env.saliva, env.pepsin, env.lipase][k]);
-      const pancreas = fraction(n.pancreatic, env.delivery);
-      const finish = fraction(n.finish, k === 2 ? env.delivery : 1),
-        uptake = fraction(n.absorb);
+        id = k * 3,
+        flux = offset + 12 + id;
+      // All tracers in a compartment compete for one enzyme pool.
+      let upstream = 0,
+        downstream = 0,
+        short = 0;
+      for (let i = 0; i < count; i++) {
+        if (positions[i] < bulb) upstream += p[4 * i];
+        if (positions[i] >= outlet) {
+          downstream += p[4 * i];
+          short += p[4 * i + 1];
+        }
+      }
+      const stomach = conversion(
+        id,
+        grams * upstream,
+        food.volume,
+        sites[id],
+        activity[k],
+        dt,
+      );
+      const bowelVolume = food.volume * 0.65;
+      const primary = grams * downstream,
+        secondary = grams * short;
+      const factor = 1000 / molecularWeights[k];
+      output[offset + 48 + id] = (factor * grams * upstream) / food.volume;
+      output[offset + 49 + id] =
+        (factor * (primary + (k === 2 ? secondary : 0))) / bowelVolume;
+      output[offset + 50 + id] =
+        k === 2 ? output[offset + 49 + id] : (factor * secondary) / bowelVolume;
+      // Both lipid steps draw on the same enzyme and substrate-binding capacity.
+      const pancreas = conversion(
+        id + 1,
+        primary + (k === 2 ? secondary : 0),
+        bowelVolume,
+        sites[id + 1],
+        1,
+        dt,
+      );
+      const finish =
+        k === 2
+          ? pancreas
+          : conversion(id + 2, secondary, bowelVolume, sites[id + 2], 1, dt);
+      const uptake = -Math.expm1((-Math.LN2 * dt) / n.absorb);
       for (let i = 0; i < count; i++) {
         const j = i * 4;
         if (!frame) p[j] = 1 / count;
         else {
           const intestinal = positions[i] >= outlet;
-          const conversion =
+          const converted =
             p[j] * (intestinal ? pancreas : positions[i] < bulb ? stomach : 0);
           const breakdown = intestinal ? p[j + 1] * finish : 0;
           const absorbed = intestinal ? p[j + 2] * uptake : 0;
-          p[j] -= conversion;
-          p[j + 1] += conversion - breakdown;
+          p[j] -= converted;
+          p[j + 1] += converted - breakdown;
           p[j + 2] += breakdown - absorbed;
           p[j + 3] += absorbed;
-          output[flux + Number(intestinal)] += (100 * conversion) / dt;
+          output[flux + Number(intestinal)] += (100 * converted) / dt;
           output[flux + 2] += (100 * breakdown) / dt;
         }
         for (let b = 0; b < 4; b++) output[offset + k * 4 + b] += p[j + b];
@@ -90,12 +116,19 @@ export function digestiveHistory(path, history, hz) {
     const read = (b) =>
       output[i * stride + b] +
       (output[j * stride + b] - output[i * stride + b]) * (f - i);
+    const vector = (start) =>
+      Array.from({ length: 9 }, (_, b) => read(start + b));
     return {
+      food,
       nutrients: nutrients.map((_, k) =>
         [0, 1, 2, 3].map((n) => read(k * 4 + n)),
       ),
-      flux: Array.from({ length: 9 }, (_, b) => read(12 + b)),
-      environment: environment(time),
+      flux: vector(12),
+      secretion: vector(21),
+      secreted: vector(30),
+      sites: vector(39),
+      substrate: vector(48),
+      environment: environment(time, food.scale),
       time,
     };
   };

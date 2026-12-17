@@ -22,10 +22,13 @@ function interpolate(table, x, axis = 0) {
   }
   return table.at(-1)[j];
 }
-export const elapsed = (t) => interpolate(clock, t);
-export const tourTime = (seconds) => interpolate(clock, seconds, 1);
-export const formatElapsed = (t) =>
-  new Date(Math.round(elapsed(t)) * 1000).toISOString().slice(11, 19);
+// Scale only post-swallow residence. The tour coordinate stays reversible.
+const stretch = (s, scale) => (s <= 22 ? s : 22 + (s - 22) * scale);
+export const elapsed = (t, scale = 1) => stretch(interpolate(clock, t), scale);
+export const tourTime = (seconds, scale = 1) =>
+  interpolate(clock, stretch(seconds, 1 / scale), 1);
+export const formatElapsed = (t, scale = 1) =>
+  new Date(Math.round(elapsed(t, scale)) * 1000).toISOString().slice(11, 19);
 
 // Quantile of the solid fraction crossing the pylorus. Group nearby exits into pulses.
 const emptied = [
@@ -39,8 +42,8 @@ export function passage(rank, count) {
   const t = tourTime(60 * interpolate(emptied, (rank + 0.5) / count));
   return 21.7 + Math.round((t - 21.7) * 2) / 2;
 }
-export function environment(t) {
-  const min = elapsed(t) / 60;
+export function environment(t, scale = 1) {
+  const min = elapsed(t, scale) / 60;
   const gastricPH = interpolate(
     [
       [0, 6.7],
@@ -49,7 +52,7 @@ export function environment(t) {
       [60, 2.7],
       [110, 1.7],
     ],
-    min,
+    min / Math.sqrt(scale),
   );
   // Relative secretion envelope, not an assay of enzyme concentration.
   const delivery = interpolate(
@@ -62,7 +65,7 @@ export function environment(t) {
       [240, 0.35],
       [270, 0.25],
     ],
-    min,
+    min <= 60 ? min : 60 + (min - 60) / scale,
   );
   const saliva = interpolate(
     [

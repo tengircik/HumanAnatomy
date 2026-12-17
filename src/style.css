@@ -604,6 +604,54 @@ dialog:has(#scope) {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+#foodControls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+#foodControls select {
+  width: auto;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+#foodControls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#portion {
+  width: 110px;
+}
+#portionLabel {
+  min-width: 42px;
+  color: var(--accent);
+}
+#foodSummary {
+  font-variant-numeric: tabular-nums;
+}
+#foodControls:not([hidden]) + #scope {
+  height: clamp(260px, calc(95dvh - 331px), 720px);
+}
+.enzymeDose {
+  display: block;
+  color: #abd7ed;
+  margin-top: 4px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+#enzymeList progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+.kineticInfo {
+  display: block;
+  margin-top: 5px;
+  color: #9ce4d9;
+}
 #scope {
   position: relative;
   height: clamp(200px, calc(95dvh - 288px), 760px);

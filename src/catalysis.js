@@ -1,0 +1,65 @@
+// Lumped substrate equivalents. Parameters are scenario assumptions, not
+// purified enzyme constants. One unit of turnover moves one equivalent.
+export const molecularWeights = [162, 110, 885];
+// [apparent Km (mM), effective turnover (1/s), peak active sites (nmol)]
+export const kinetics = [
+  [100, 200, 4000],
+  [80, 200, 1450],
+  [60, 165, 1450],
+  [150, 40, 310],
+  [80, 65, 1160],
+  [60, 55, 1250],
+  [10, 12, 27],
+  [8, 25, 320],
+  [8, 25, 320],
+];
+export const saturation = (s, km) => s / (km + s);
+export function conversion(id, grams, liters, sites, activity, minutes) {
+  if (!grams || !sites || !minutes) return 0;
+  const [km, kcat] = kinetics[id],
+    mw = molecularWeights[Math.floor(id / 3)];
+  const substrate = (1000 * grams) / (mw * liters);
+  const capacity = kcat * sites * 60 * mw * 1e-9 * activity;
+  // Integrate the specific rate over this short interval without overdrawing a pool.
+  return -Math.expm1((-minutes * capacity * saturation(substrate, km)) / grams);
+}
+
+// Secreted activity is delivered to a finite pool with first-order clearance.
+// Indices 2 and 5 represent membrane/local activity. Index 8 shares lipase.
+export function enzymeSupply(food) {
+  const sites = new Float64Array(9),
+    cumulative = new Float64Array(9);
+  const pancreatic = food.drive;
+  const oral = (food.grams / 200) ** 0.45;
+  const gastric = Math.sqrt(food.drive);
+  return (t, dt, env, output, start) => {
+    const rates = [
+      t <= 1.6 ? oral : 0,
+      pancreatic * env.delivery,
+      0,
+      t > 8.6 ? gastric * Math.exp(-env.min / (150 * food.scale)) : 0,
+      pancreatic * env.delivery,
+      0,
+      t > 8.6 ? gastric * Math.exp(-env.min / (150 * food.scale)) : 0,
+      pancreatic * env.delivery,
+      0,
+    ];
+    for (let i = 0; i < 8; i++) {
+      const local = i === 2 || i === 5;
+      const residence = i === 0 ? 0.12 : i % 3 === 0 ? 9 : 6;
+      const peak = kinetics[i][2];
+      const rate = (peak * rates[i]) / residence;
+      cumulative[i] += rate * dt;
+      if (local) sites[i] = peak;
+      else if (i === 0 && t > 1.6) sites[i] *= Math.exp(-dt / 70);
+      else
+        sites[i] += (peak * rates[i] - sites[i]) * -Math.expm1(-dt / residence);
+      output[start + i] = rate;
+      output[start + 9 + i] = cumulative[i];
+      output[start + 18 + i] = sites[i];
+    }
+    sites[8] = sites[7];
+    output[start + 26] = sites[8];
+    return sites;
+  };
+}

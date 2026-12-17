@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.0 · 2026-12-17
+
+- Select five solid meal profiles and vary the portion between 50 and 500 g. Compare energy, reference emptying time and nutrient pools at the same stage.
+- Model saturable conversion, shared enzyme pools, delivery and clearance. Inspect effective kinetic parameters and secretion totals in each enzyme row.
+
 ## 0.18.0 · 2026-12-17
 
 - Add a switchable physiological clock and timed pyloric passages based on reference solid retention.

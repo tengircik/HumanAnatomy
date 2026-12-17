@@ -47,9 +47,19 @@ export function digestionPanel(scope, path, initial, request, study) {
     },
     draw(state) {
       if (panel.hidden) return;
+      for (const option of select.options)
+        option.disabled = !state.food.mass[option.value];
+      if (!state.food.mass[select.value])
+        select.value = String(state.food.mass.findIndex((x) => x > 0));
       const index = Number(select.value),
         n = nutrients[index],
         values = state.nutrients[index];
+      write(
+        panel.querySelector(".poolCaption"),
+        "Whole meal · " +
+          state.food.mass[index].toFixed(1) +
+          " g · estimated shares",
+      );
       const labels = [
         "Intact " + n.name.toLowerCase(),
         n.intermediate,

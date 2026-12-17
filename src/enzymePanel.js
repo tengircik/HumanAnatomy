@@ -1,3 +1,4 @@
+import { kinetics, saturation } from "./catalysis.js";
 import { formatElapsed } from "./physiology.js";
 
 const pancreas =
@@ -98,8 +99,8 @@ export function enzymePanel(scope, initial, request) {
    )
    .join("")}
  </svg>
- <div class="enzymeHint">Estimated % of starting nutrient converted per minute · whole meal · select for details</div>
- ${routes.map(([name, , route, site, note]) => `<details><summary><strong>${name}</strong><b></b><div class="enzymePath">${route}</div><div class="enzymeSite">${site}</div></summary><div class="enzymeNote">${note}</div></details>`).join("")}
+ <div class="enzymeHint">% of starting nutrient per minute · select for modeled site equivalents and assumed kinetics</div>
+ ${routes.map(([name, , route, site, note]) => `<details><summary><strong>${name}</strong><b></b><div class="enzymePath">${route}</div><div class="enzymeSite">${site}</div></summary><span class="enzymeDose"></span><div class="enzymeNote">${note}<span class="kineticInfo"></span>${name.startsWith("Bile") ? "" : '<progress max="1" aria-label="Substrate saturation"></progress>'}</div></details>`).join("")}
  </section>`;
   scope.append(box);
   const list = box.querySelector("section"),
@@ -135,15 +136,28 @@ export function enzymePanel(scope, initial, request) {
   const refs = rows.map((row) => [
     row.querySelector("b"),
     row.querySelector(".enzymeSite"),
+    row.querySelector(".enzymeDose"),
+    row.querySelector(".kineticInfo"),
+    row.querySelector("progress"),
   ]);
+  rows.forEach((row) => (row.ontoggle = request));
   return {
     real: () => real,
     save: () => ({ real, enzymes: !list.hidden }),
     sync(active) {
       box.hidden = !active;
     },
-    draw({ time, flux, environment: env }) {
-      write(clock, formatElapsed(time));
+    draw({
+      time,
+      flux,
+      environment: env,
+      food,
+      secretion,
+      secreted,
+      sites,
+      substrate,
+    }) {
+      write(clock, formatElapsed(time, food.scale));
       if (list.hidden) return;
       const stomach = time >= 8.6,
         active = flux[1] > 0 || flux[4] > 0 || flux[7] > 0;
@@ -153,8 +167,8 @@ export function enzymePanel(scope, initial, request) {
           ? "Gastric pH ≈ " + env.gastricPH.toFixed(1)
           : "Oral phase & transit") +
           " · Pancreatic delivery ≈ " +
-          Math.round(env.delivery * 100) +
-          "% of peak",
+          Math.round(env.delivery * food.drive * 100) +
+          "% of reference peak",
       );
       [flux[0], flux[3] + flux[6], active, active, flux[2] + flux[5]].forEach(
         (v, i) => {
@@ -169,7 +183,40 @@ export function enzymePanel(scope, initial, request) {
         const on = rate > 0;
         if (row.classList.contains("working") !== on)
           row.classList.toggle("working", on);
-        const [value, site] = refs[i];
+        const [value, site, dose, info, bar] = refs[i];
+        if (id !== null) {
+          const [km, kcat] = kinetics[id];
+          const local = id === 2 || id === 5;
+          const source =
+            id === 8
+              ? "Shared pancreatic lipase pool"
+              : local
+                ? "Local enzyme · no duct"
+                : "Model secretion ≈ " +
+                  secretion[id].toFixed(1) +
+                  " nmol/min · Σ " +
+                  secreted[id].toFixed(0) +
+                  " nmol";
+          write(dose, source);
+          const fraction = saturation(substrate[id], km);
+          if (row.open) bar.value = fraction;
+          write(
+            info,
+            "Substrate " +
+              substrate[id].toFixed(1) +
+              " mM · saturation " +
+              (fraction * 100).toFixed(1) +
+              "% · apparent Km " +
+              km +
+              " mM · kcat " +
+              kcat +
+              " s⁻¹ · " +
+              sites[id].toFixed(1) +
+              " nmol sites · " +
+              ((rate * food.mass[Math.floor(id / 3)]) / 100).toFixed(3) +
+              " g/min",
+          );
+        }
         write(
           value,
           !on

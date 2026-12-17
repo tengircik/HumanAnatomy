@@ -106,6 +106,13 @@ try {
   await page.selectOption("#jump", "digestive_tour");
   await page.locator("#scope canvas").waitFor();
   await page.click("#meal");
+  await page.selectOption("#recipe", "rice");
+  await page.locator("#portion").press("End");
+  await page
+    .locator("#portionLabel")
+    .filter({ hasText: "500 g" })
+    .waitFor({ timeout: 5000 });
+  await page.selectOption("#recipe", "mixed");
   await page.locator("#physClock").waitFor({ timeout: 5000 });
   await page.click("#realTime");
   await page

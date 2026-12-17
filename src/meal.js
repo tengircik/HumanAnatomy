@@ -11,7 +11,7 @@ const hz = 60,
   count = 56,
   step = 4,
   tau = 2 * Math.PI;
-export function mealFlow(path) {
+export function mealFlow(path, food) {
   const stomach = path.find("stomach").start,
     outlet = path.find("pylorus").start,
     bowel = path.find("duodenum_superior").start,
@@ -130,7 +130,10 @@ export function mealFlow(path) {
       d[j] = clamp(x + speed / hz, stomach + 22, finish - 12 * k);
     }
   }
-  const chemistry = digestiveHistory(path, history, hz);
+  let chemistry = digestiveHistory(path, history, hz, food);
+  function setFood(next) {
+    chemistry = digestiveHistory(path, history, hz, next);
+  }
   function sample(t) {
     const f = clamp((t - 10) * hz, 0, history.length - 1),
       i = Math.floor(f),
@@ -182,5 +185,15 @@ export function mealFlow(path) {
       mass: liquid,
     };
   }
-  return { sample, wall, xs, capacity, stomach, outlet, bowel, finish };
+  return {
+    setFood,
+    sample,
+    wall,
+    xs,
+    capacity,
+    stomach,
+    outlet,
+    bowel,
+    finish,
+  };
 }

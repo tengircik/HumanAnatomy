@@ -1,3 +1,4 @@
+import { mealProfile, recipes } from "./food.js";
 import { enzymePanel } from "./enzymePanel.js";
 import { elapsed, tourTime } from "./physiology.js";
 import { digestionPanel } from "./digestionPanel.js";
@@ -112,7 +113,14 @@ export function lumen(article, d, sex, initial) {
   const render = new T.WebGLRenderer({ antialias: true });
   const c = render.domElement;
   article.innerHTML = `<div class="tractTitle"><small>Digestive tract · ${sex === "f" ? "Female" : "Male"}</small><h2></h2></div>
- <div id="scope"><span id="landmark"></span><span id="nextStop"></span><button id="flowVectors" hidden>Flow vectors</button><button id="mealStatus" hidden></button></div>
+ <div id="foodControls" hidden>
+<select id="recipe" aria-label="Food type">${Object.entries(recipes)
+    .map(([key, [name]]) => '<option value="' + key + '">' + name + "</option>")
+    .join("")}</select>
+<label>Portion <input id="portion" type="range" min="50" max="500" step="25"><span id="portionLabel"></span></label>
+<span id="foodSummary"></span>
+</div>
+<div id="scope"><span id="landmark"></span><span id="nextStop"></span><button id="flowVectors" hidden>Flow vectors</button><button id="mealStatus" hidden></button></div>
  <div class="routePosition"><input id="travel" type="range" min="0" max="10000" step="1" aria-label="Position along digestive tract"><output></output></div>
  <div class="actions" id="drive">
  <select id="segment" aria-label="Digestive segment">${path.sections.map((s) => '<option value="' + s.name + '">' + s.label + "</option>").join("")}</select>
@@ -155,6 +163,37 @@ export function lumen(article, d, sex, initial) {
     rate = el("gutRate");
   rate.value = initial?.rate ?? "1";
   const total = () => (motion === "meal" ? mealDuration : duration);
+  let food = initial?.food ?? mealProfile();
+  el("recipe").value = food.key;
+  el("portion").value = food.grams;
+  function updateFood() {
+    const next = mealProfile(el("recipe").value, Number(el("portion").value));
+    if (food.key !== next.key || food.grams !== next.grams) {
+      food = next;
+      meal?.flow.setFood(food);
+      request();
+    }
+    const [s, p, f] = food.mass.map((x) => Number(x.toFixed(1)));
+    el("portionLabel").textContent = food.grams + " g";
+    el("foodSummary").textContent =
+      "≈ " +
+      Math.round(food.kcal) +
+      " kcal · Starch " +
+      s +
+      " g · Protein " +
+      p +
+      " g · Fat " +
+      f +
+      " g · 50% emptied ≈ " +
+      Math.round(85.33 * food.scale) +
+      " min";
+  }
+  el("recipe").onchange = updateFood;
+  el("portion").oninput = () => {
+    el("portionLabel").textContent = el("portion").value + " g";
+  };
+  el("portion").onchange = updateFood;
+  updateFood();
   const enzymes = enzymePanel(scope, initial, request);
   const panel = digestionPanel(scope, path, initial, request, study);
   let vectors = initial?.vectors ?? false;
@@ -164,6 +203,7 @@ export function lumen(article, d, sex, initial) {
     request();
   };
   function syncMotion() {
+    el("foodControls").hidden = motion !== "meal";
     enzymes.sync(motion === "meal");
     panel.sync(motion === "meal");
     el("flowVectors").hidden = motion !== "meal";
@@ -240,7 +280,7 @@ export function lumen(article, d, sex, initial) {
   };
   function draw() {
     const tracking = motion === "meal";
-    if (tracking && !meal) meal = mealView(path, scene, map);
+    if (tracking && !meal) meal = mealView(path, scene, map, food);
     if (meal && !tracking) meal.group.visible = false;
     const bolus =
       motion === "swallow" || tracking
@@ -361,8 +401,9 @@ export function lumen(article, d, sex, initial) {
       time =
         motion === "meal" && enzymes.real()
           ? tourTime(
-              elapsed(time) +
+              elapsed(time, food.scale) +
                 Math.max(0, (now - lastTick) / 1000) * Number(rate.value),
+              food.scale,
             )
           : time + advance;
       if (time >= total()) {
@@ -543,6 +584,7 @@ export function lumen(article, d, sex, initial) {
       follow,
       ...panel.save(),
       ...enzymes.save(),
+      food,
       rate: rate.value,
       pace: el("pace").value,
     };

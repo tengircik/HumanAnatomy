@@ -3,8 +3,8 @@ import { mealFlow } from "./meal.js";
 import { profiles } from "./tract.js";
 
 const { smoothstep, lerp } = T.MathUtils;
-export function mealView(path, scene, map) {
-  const flow = mealFlow(path),
+export function mealView(path, scene, map, food) {
+  const flow = mealFlow(path, food),
     profile = profiles(path),
     group = new T.Group();
   scene.add(group);
