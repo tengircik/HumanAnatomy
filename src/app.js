@@ -1,4 +1,5 @@
-import { register, csv } from "./register.js";
+import { sectionCap } from "./section.js";
+import { register, csv, registerBrowser } from "./register.js";
 import { placePin, updatePins, clearPins, exportPins } from "./pins.js";
 import {
   isAbdominal,
@@ -41,7 +42,7 @@ import {
   Focus,
   Box,
 } from "lucide";
-import { Mesh, SphereGeometry, MeshBasicMaterial, Vector3 } from "three";
+import { Box3, Mesh, SphereGeometry, MeshBasicMaterial, Vector3 } from "three";
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 const icons = () =>
@@ -132,7 +133,35 @@ function paint() {
   $("#groom").hidden = opacity !== 1;
   $("#densityValue").textContent = $("#density").value + "%";
   $("#pct").textContent = Math.round(opacity * 100) + "%";
-  for (const v of views)
+  const axis = $("#plane").selectedIndex - 1;
+  const offsets = [];
+  for (const v of views) {
+    let offset = 0;
+    if (axis >= 0) {
+      let lo = -[0.55, 1, 0.25][axis],
+        hi = -lo;
+      const local = $("#localCut").checked;
+      if (local) {
+        const box = new Box3();
+        for (const m of v.meshes) if (match(m)) box.expandByObject(m);
+        if (box.isEmpty()) {
+          offset = null;
+        } else {
+          lo = box.min.getComponent(axis);
+          hi = box.max.getComponent(axis);
+        }
+      }
+      if (offset !== null)
+        offset = lo + ((hi - lo) * Number($("#cut").value)) / 100;
+      if (visible().includes(v))
+        offsets.push(
+          (v.sex === "f" ? "F" : "M") +
+            " " +
+            (offset === null ? "no match" : (offset * 1000).toFixed(1) + " mm"),
+        );
+    }
+    if (v.el.hidden) $("#cap" + v.sex).hidden = true;
+    v.section = { axis, offset, reverse: $("#reverseCut").checked };
     v.paint({
       show: (m) =>
         !hidden.has(m) &&
@@ -147,9 +176,13 @@ function paint() {
       context: !isolated && enabled.size > 1,
       art,
       selected: match,
-      plane: $("#plane").selectedIndex,
-      cut: +$("#cut").value / 100,
+      plane: offset === null ? 0 : axis + 1,
+      offset,
+      reverse: $("#reverseCut").checked,
     });
+  }
+  $("#cutPosition").textContent =
+    axis < 0 ? "" : offsets.join(" · ") + " · atlas origin";
   draw();
 }
 function layers() {
@@ -182,7 +215,8 @@ function layers() {
   icons();
   paint();
 }
-let moving = false;
+let moving = false,
+  scrubbing = false;
 function home() {
   moving = true;
   for (const v of visible()) {
@@ -262,9 +296,11 @@ function microscope(d = selected, asGroup = group) {
 }
 function comparison() {
   if (group || !selected.metrics) return "";
+  const measured = [];
   const rows = views.map((v) => {
     const list = v.meshes.filter(match);
     const metrics = list.length === 1 ? list[0].userData.metrics : null;
+    measured.push(metrics);
     return (
       "<tr><td>" +
       (v.sex === "f" ? "Female" : "Male") +
@@ -278,7 +314,19 @@ function comparison() {
   return (
     "<h3>Surface comparison</h3><table><thead><tr><th>Set</th><th>cm²</th><th>mL</th></tr></thead><tbody>" +
     rows.join("") +
-    "</tbody></table><small>Reference meshes only. A dash indicates an ambiguous match, missing data or an unverified enclosure.</small>"
+    "</tbody></table>" +
+    (measured.length === 2 && measured.every(Boolean)
+      ? "<small>Male − female · " +
+        (measured[1].area - measured[0].area).toPrecision(3) +
+        " cm²" +
+        (measured.every((m) => m.volume)
+          ? " · " +
+            (measured[1].volume - measured[0].volume).toPrecision(3) +
+            " mL"
+          : "") +
+        " · candidate pair, uncertainty unknown</small>"
+      : "") +
+    "<small>Reference meshes only. A dash indicates an ambiguous match, missing data or an unverified enclosure.</small>"
   );
 }
 function panel() {
@@ -672,13 +720,25 @@ function bind() {
       );
     });
     $("#registerStats").textContent = summary.join("\n");
-    $("#registerExport").onclick = () => {
+    const exportRows = (rows) => {
       const url = URL.createObjectURL(
         new Blob([csv(rows)], { type: "text/csv;charset=utf-8" }),
       );
       download(url, "surface-register.csv");
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
+    $("#registerExport").onclick = () => exportRows(rows);
+    registerBrowser(
+      rows,
+      (r) => {
+        const v = views.find(
+          (v) => v.sex === (r.body === "Female" ? "f" : "m"),
+        );
+        if (mode !== v.sex) setMode(v.sex);
+        choose(v.meshes[r.index - 1].userData, false, true);
+      },
+      exportRows,
+    );
   };
   $("#jump").onchange = (e) => {
     if (e.target.value === "digestive_tour") {
@@ -853,7 +913,21 @@ function bind() {
       $("#opacity").value = 18;
     reveal(e.target, adipose);
   };
-  $("#plane").onchange = $("#cut").oninput = paint;
+  let cutTimer;
+  $("#cut").oninput = () => {
+    scrubbing = true;
+    clearTimeout(cutTimer);
+    paint();
+    cutTimer = setTimeout(() => {
+      scrubbing = false;
+      draw();
+    }, 120);
+  };
+  $("#cap").onchange =
+    $("#localCut").onchange =
+    $("#reverseCut").onchange =
+    $("#plane").onchange =
+      paint;
   $$("#style button").forEach(
     (b, i) =>
       (b.onclick = () => {
@@ -961,7 +1035,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.21.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Use the map pin tool to label a point. Click a label to remove it. Pins last for this session and appear in PNG exports. Use Selection opacity to see deeper layers. Reset layers clears all surface overrides. Choose Esophagus to duodenum for a combined view. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Digestive tract · start at mouth to explore the entire route. Play moves forward automatically. Scroll, hold W or S, or use the slider to move in either direction. Drag to look around. The wall is illustrative.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Choose Breathing for the full chest, Lungs and diaphragm for the lung bases, or Breathing · abdominal organs for the view below the diaphragm. Diaphragm · passages shows the major openings from above. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax, esophagus, stomach and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.24.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Use the map pin tool to label a point. Click a label to remove it. Pins last for this session and appear in PNG exports. Use Selection opacity to see deeper layers. Reset layers clears all surface overrides. Choose Esophagus to duodenum for a combined view. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Digestive tract · start at mouth to explore the entire route. Play moves forward automatically. Scroll, hold W or S, or use the slider to move in either direction. Drag to look around. The wall is illustrative.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Choose Breathing for the full chest, Lungs and diaphragm for the lung bases, or Breathing · abdominal organs for the view below the diaphragm. Diaphragm · passages shows the major openings from above. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax, esophagus, stomach and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#breath").oninput = (e) => {
@@ -973,6 +1047,7 @@ function bind() {
   $("#play").onclick = () => {
     playing = !playing;
     updatePlay();
+    draw();
   };
   for (const rate of [0.25, 0.5, 1, 2, 4]) {
     const b = document.createElement("button");
@@ -1024,6 +1099,32 @@ function loop(now) {
     );
     for (const v of visible()) {
       v.animate(time, enlarged, amount);
+      const section = v.section;
+      if (section) {
+        const on = $("#cap").checked && section.axis >= 0;
+        const list =
+          on && !playing && !scrubbing
+            ? v.meshes.filter((m) => m.visible && match(m))
+            : [];
+        if (on && !v.cap) v.cap = sectionCap(v.scene);
+        const result = v.cap?.(
+          list.length === 1 ? list[0] : null,
+          section.axis,
+          section.offset,
+          section.reverse,
+        );
+        const text = on
+          ? playing
+            ? "Pause motion to inspect"
+            : scrubbing
+              ? "Updating section…"
+              : result || "Select one visible surface"
+          : "";
+        const label = $("#cap" + v.sex);
+        label.hidden = !on;
+        const caption = (v.sex === "f" ? "F · " : "M · ") + text;
+        if (label.textContent !== caption) label.textContent = caption;
+      }
       v.render();
       updatePins(v);
     }

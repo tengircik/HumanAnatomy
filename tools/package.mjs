@@ -10,6 +10,7 @@ for (const file of [
   "dist",
   "docs/DATA.md",
   "docs/SCIENCE.md",
+  "docs/calibration.csv",
   "docs/CELLS.md",
 ])
   await cp(file, dir + "/" + file, { recursive: true });

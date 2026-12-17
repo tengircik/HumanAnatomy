@@ -157,12 +157,38 @@
             type="range"
             aria-label="Section position"
             id="cut"
+            step="0.1"
             value="50"
           />
+          <label
+            ><input type="checkbox" id="localCut" /> Fit to selection</label
+          >
+          <label><input type="checkbox" id="reverseCut" /> Reverse cut</label>
+          <small id="cutPosition"></small>
+          <label><input id="cap" type="checkbox" /> Fill single surface</label>
+          <small id="capf" hidden></small><small id="capm" hidden></small>
         </details>
         <details id="register">
           <summary>Surface register</summary>
           <p id="registerStats"></p>
+          <input
+            id="regQuery"
+            type="search"
+            placeholder="Surface, term or ID"
+            aria-label="Filter surfaces"
+          />
+          <select id="regMatch" aria-label="Correspondence status">
+            <option value="">All matches</option>
+            <option>Unmatched</option>
+            <option>Ambiguous</option>
+            <option>ID candidate</option>
+            <option>Name candidate</option>
+          </select>
+          <div id="regCount"></div>
+          <div id="regResults"></div>
+          <button id="regPrev">Previous</button
+          ><button id="regNext">Next</button>
+          <button id="filteredExport">Export filtered · CSV</button>
           <small
             >Both assemblies, including hidden surfaces. Matches are unreviewed
             candidates. A blank term or side means unrecorded.</small

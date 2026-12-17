@@ -76,11 +76,31 @@ export const lipases = [
   { label: "Pancreatic lipase", activity: 15, mg: 202.9, sd: 96.1 },
 ];
 
-export function referenceCard(id) {
+export const lipidRefs = [
+  { name: "Solid · purified", data: lipases },
+  {
+    name: "Solid · digestive juice",
+    data: lipases.map((r, i) => ({ ...r, activity: [33, 12][i] })),
+  },
+  ...[
+    [34, 43],
+    [32, 47],
+  ].map((rates, j) => ({
+    name: "Liquid · " + (j ? "digestive juice" : "purified"),
+    data: lipases.map((r, i) => ({
+      ...r,
+      activity: rates[i],
+      mg: [21.6, 253.5][i],
+      sd: [14.5, 95.5][i],
+    })),
+  })),
+];
+export function referenceCard(id, refIndex = 0) {
   if (id === null || id === 2) return "";
   if (id >= 6) {
-    const ref = lipases[Number(id !== 6)];
-    return `<div class="assay"><a target="_blank" rel="noopener" href="https://doi.org/10.1053/gast.2000.18140">Solid meal reference ↗</a><br>Purified enzyme · ${ref.activity} µmol FFA/min/mg<br>Reported output · ${ref.mg} ± ${ref.sd} mg</div>`;
+    const profile = lipidRefs[refIndex],
+      ref = profile.data[Number(id !== 6)];
+    return `<div class="assay"><a target="_blank" rel="noopener" href="https://doi.org/10.1053/gast.2000.18140">${profile.name} ↗</a><br>Activity · ${ref.activity} µmol FFA/min/mg<br>Reported output · ${ref.mg} ± ${ref.sd} mg</div>`;
   }
   const options = assays
     .map(([group, name], i) =>

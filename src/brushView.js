@@ -1,3 +1,4 @@
+import activeSites from "./activeSites.json" with { type: "json" };
 import { contactPanel } from "./contacts.js";
 import reactions from "./reactions.json" with { type: "json" };
 import { trajectory } from "./dynamics.js";
@@ -26,7 +27,7 @@ function orbit(canvas) {
   function draw() {
     const { trace, ligand, center, focus, radius } = entries[index];
     const scale = frame
-      ? (frame.pairs ? 49 : (frame.scale ?? 18)) * zoom
+      ? (frame.site ? 27 : frame.pairs ? 49 : (frame.scale ?? 18)) * zoom
       : (195 * zoom) / radius;
     const origin = frame
       ? [0, 0, 0]
@@ -135,6 +136,23 @@ function orbit(canvas) {
         ctx.fill();
       }
     }
+    if (frame?.site) {
+      ctx.save();
+      ctx.font = "bold 20px system-ui";
+      for (const [atom, name] of [
+        [3, "Asp " + frame.site[0].split(" ").at(-1)],
+        [10, "Asp " + frame.site[1].split(" ").at(-1)],
+      ]) {
+        const [x, y] = project(frame.points[atom]);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#071421";
+        const left = x > 438 ? x - ctx.measureText(name).width - 14 : x + 14;
+        ctx.strokeText(name, left, y - 10);
+        ctx.fillStyle = "#ffe290";
+        ctx.fillText(name, left, y - 10);
+      }
+      ctx.restore();
+    }
     if (frame?.selected) {
       const { i, j } = frame.selected;
       const [a, b] = [i, j].map((k) => project(frame.points[k]));
@@ -197,12 +215,12 @@ export function brushView(box, initial, request) {
  <div class="domainName"></div>
  <canvas width="560" height="424" aria-label="Rotatable enzyme backbone"></canvas>
 <div id="bondScan" hidden>
- <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option></select>
+ <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup></select>
  <div class="switchDomain"><button id="playScan">Play scan</button><button id="resetScan">Reset scan</button></div>
  <input type="range" aria-label="Reaction coordinate" min="0" max="24" value="0">
  <svg id="orderPlot" role="img" aria-label="Breaking and forming heavy atom bond orders" viewBox="0 0 260 64"></svg><div id="bondReadout"></div>
- <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br>Constrained models without enzyme. Steps do not represent elapsed time. Drag to rotate.</div></div>
- <div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div></div><div id="proteinView"><div class="crystal"></div>
+ <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span> Steps do not represent elapsed time. Drag to rotate.</div></div>
+ <div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div><button id="siteChemistry">Model active-site reaction</button></div><div id="proteinView"><div class="crystal"></div>
 <div class="switchDomain"><button id="mdPlay">Play MD</button><button id="mdStep">+10 fs</button><button id="mdReset">Reset</button></div>
 <input type="range" id="mdTime" aria-label="Molecular trajectory" min="0" max="100" value="0">
 <div id="mdInfo" class="enzymeHint">Pocket MD · 310 K · independent clock</div>
@@ -238,13 +256,27 @@ export function brushView(box, initial, request) {
     runScan.textContent = "Play scan";
   }
   function renderScan() {
-    const model = reactions[+select.value],
+    const model = [...reactions, ...activeSites][+select.value],
       frame = model.frames[+coord.value];
-    animate({ ...frame, elements: model.elements, pairs: model.pairs });
-    viewer.querySelector(".domainName").textContent =
-      ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
-        +select.value
-      ] + " + H₂O";
+    const site = !!model.residues;
+    animate({
+      ...frame,
+      elements: model.elements,
+      pairs: model.pairs,
+      site: model.residues,
+    });
+    rx.querySelector("#scanNote").textContent = site
+      ? "α-Maltose model · two capped Asp groups · restrained attack. " +
+        (model.step === 1
+          ? "Intermediate forms as glucose leaves."
+          : "Water replaces glucose between scans. The catalyst is regenerated.")
+      : "Constrained models without enzyme.";
+
+    viewer.querySelector(".domainName").textContent = site
+      ? model.code + " · " + model.residues.join(" / ")
+      : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
+          +select.value
+        ] + " + H₂O";
     const x = 5 + (250 * coord.value) / 24;
     rx.querySelector("#orderPlot").innerHTML =
       '<path stroke="#455f72" d="M5 16H255M5 59H255"/>' +
@@ -301,6 +333,10 @@ export function brushView(box, initial, request) {
     renderScan();
   }
   switcher.onclick = () => (rx.hidden ? startScan() : choose(index));
+  viewer.querySelector("#siteChemistry").onclick = () => {
+    select.value = String(3 + 2 * index);
+    startScan();
+  };
   select.onchange = rx.querySelector("#resetScan").onclick = startScan;
   coord.oninput = () => {
     stopScan();

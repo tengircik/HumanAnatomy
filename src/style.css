@@ -1310,3 +1310,58 @@ details[open] .enzymeSite {
   width: auto;
   vertical-align: middle;
 }
+
+#regResults {
+  max-height: 245px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#regResults button,
+#regQuery,
+#regMatch,
+#siteChemistry,
+#filteredExport {
+  width: 100%;
+  margin: 4px 0;
+  padding: 6px;
+  border-radius: 5px;
+  background: #16313e;
+  color: #88eee2;
+}
+#regResults button {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#regResults small,
+#cutPosition,
+#regCount {
+  display: block;
+  font-size: 11px;
+  color: #a9c0d1;
+  line-height: 1.5;
+}
+#regQuery {
+  box-sizing: border-box;
+}
+
+#capf:not([hidden]),
+#capm:not([hidden]) {
+  display: block;
+  color: #efa963;
+}
+#regPrev,
+#regNext {
+  padding: 5px 9px;
+}
+
+#regResults small {
+  white-space: normal;
+}
+#siteChemistry {
+  cursor: pointer;
+}
+#siteChemistry:hover,
+#regResults button:hover {
+  background: #235065;
+}

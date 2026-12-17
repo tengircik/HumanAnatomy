@@ -1,3 +1,4 @@
+import { lipidRefs } from "./assays.js";
 import { pastaFits } from "./matrix.js";
 import { mealProfile, recipes } from "./food.js";
 import { enzymePanel } from "./enzymePanel.js";
@@ -122,6 +123,7 @@ export function lumen(article, d, sex, initial) {
     .map(([key, [name]]) => '<option value="' + key + '">' + name + "</option>")
     .join("")}</select>
 <select id="pastaPrep" aria-label="Pasta preparation" hidden>${pastaFits.map((fit, i) => '<option value="' + i + '">' + fit.name + "</option>").join("")}</select>
+<select id="lipidRef" aria-label="Lipase calibration" title="Transfer test-meal lipase activity and output to this scenario. Transit stays fixed.">${lipidRefs.map((r, i) => '<option value="' + i + '">Lipase · ' + r.name + "</option>").join("")}</select>
 <label>Portion <input id="portion" type="range" min="50" max="500" step="25"><span id="portionLabel"></span></label>
 <span id="foodSummary"></span>
 </div>
@@ -169,6 +171,8 @@ export function lumen(article, d, sex, initial) {
   rate.value = initial?.rate ?? "1";
   const total = () => (motion === "meal" ? mealDuration : duration);
   let food = initial?.food ?? mealProfile();
+  el("lipidRef").value = food.lipidRef ?? 0;
+  el("lipidRef").onchange = updateFood;
   el("recipe").value = food.key;
   el("pastaPrep").value = food.preparation ?? 0;
   el("pastaPrep").onchange = updateFood;
@@ -179,8 +183,10 @@ export function lumen(article, d, sex, initial) {
       Number(el("portion").value),
       +el("pastaPrep").value,
     );
+    next.lipidRef = +el("lipidRef").value;
     el("pastaPrep").hidden = next.key !== "pasta";
     if (
+      food.lipidRef !== next.lipidRef ||
       food.preparation !== next.preparation ||
       food.key !== next.key ||
       food.grams !== next.grams

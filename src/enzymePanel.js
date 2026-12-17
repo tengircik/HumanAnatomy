@@ -1,7 +1,7 @@
 import { matrixFit, evidence, chickenFits } from "./matrix.js";
 import { referenceCard, bindAssays, milkPanel } from "./assays.js";
 import { brushView } from "./brushView.js";
-import { kinetics, saturation, mgPerNmol } from "./catalysis.js";
+import { parameters, saturation, mgPerNmol } from "./catalysis.js";
 import { formatElapsed } from "./physiology.js";
 
 const pancreas =
@@ -195,6 +195,14 @@ export function enzymePanel(scope, initial, request) {
         });
       if (lastFood !== food) {
         lastFood = food;
+        rows.forEach((row, i) => {
+          const id = routes[i][1];
+          if (id >= 6)
+            row.querySelector(".assay").outerHTML = referenceCard(
+              id,
+              food.lipidRef,
+            );
+        });
         rows.forEach(
           (r, i) =>
             (r.querySelector(".matrixEvidence").innerHTML = evidence(
@@ -236,7 +244,7 @@ export function enzymePanel(scope, initial, request) {
           );
           bar.hidden = true;
         } else if (id !== null) {
-          const [km, kcat] = kinetics[id];
+          const [km, kcat] = parameters(food)[id];
           const local = id === 2 || id === 5;
           const source =
             id === 8

@@ -2,7 +2,12 @@ import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
 import { elapsed, environment } from "./physiology.js";
 import { hydrolysis, branchShare } from "./brush.js";
 import { baseline } from "./food.js";
-import { conversion, enzymeSupply, molecularWeights } from "./catalysis.js";
+import {
+  parameters,
+  conversion,
+  enzymeSupply,
+  molecularWeights,
+} from "./catalysis.js";
 export const nutrients = [
   {
     name: "Starch",
@@ -32,7 +37,8 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const bulb = path.find("duodenum_superior").start,
     outlet = path.find("duodenum_descending").start;
   const pools = nutrients.map(() => new Float64Array(count * 4));
-  const supply = enzymeSupply(food);
+  const supply = enzymeSupply(food),
+    model = parameters(food);
   const fits = Array.from({ length: 9 }, (_, i) => matrixFit(food, i));
   const inaccessible = new Float64Array(count);
   const entered = new Uint8Array(count);
@@ -92,6 +98,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
             sites[id],
             activity[k],
             dt,
+            model,
           );
       const bowelVolume = food.volume * 0.65;
       const primary = grams * downstream,
@@ -113,6 +120,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
             sites[id + 1],
             1,
             dt,
+            model,
           );
       let branchFinish = 0;
       const brush =

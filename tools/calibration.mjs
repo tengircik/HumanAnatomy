@@ -1,0 +1,95 @@
+import { writeFileSync } from "node:fs";
+import { assays, lipases } from "../src/assays.js";
+import { recipes, mealProfile } from "../src/food.js";
+import { referenceMeals } from "../src/physiology.js";
+import { domains } from "../src/brush.js";
+import { pastaFits, matrixFit } from "../src/matrix.js";
+const enzymes = [
+  ...assays,
+  ...domains.map((d) => [
+    2,
+    d.name + " · N-terminal",
+    "Maltose and isomaltose",
+    null,
+    null,
+    "https://doi.org/10.1074/jbc.M109.078980",
+  ]),
+  ...lipases.map((l, i) => [
+    6 + i,
+    l.label,
+    "Test-meal triglycerides",
+    null,
+    null,
+    "https://pubmed.ncbi.nlm.nih.gov/11040182/",
+  ]),
+  [
+    4,
+    "Trypsin-2 · PRSS2",
+    "α-Lactalbumin and β-casein",
+    null,
+    null,
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5920921/",
+  ],
+];
+const rows = [
+  [
+    "Scenario",
+    "Enzyme",
+    "Meal evidence",
+    "Phase k per minute",
+    "Limiting fraction",
+    "Phase reference",
+    "Separate assay substrate",
+    "Assay source",
+  ],
+];
+for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
+  for (const [i, prep] of (key === "pasta" ? pastaFits : [null]).entries()) {
+    const food = mealProfile(key, 200, i);
+    for (const [id, enzyme, substrate, , , url] of enzymes) {
+      const fit = matrixFit(food, id);
+      let status = "No food-specific fit",
+        ref = fit?.url,
+        apply = !!fit;
+      if (enzyme === "Enteropeptidase") {
+        status = "Activation only";
+        apply = false;
+        ref = "";
+      } else if (!food.mass[Math.floor(id / 3)])
+        status = "No modeled substrate";
+      else if (id >= 6) {
+        status = "Transferred test-meal activity";
+        ref = url;
+      } else if (id === 2) {
+        status = "Disaccharide assay applied to modeled pools";
+        ref = url;
+      } else if (key === "chicken" && [3, 4].includes(id)) {
+        status = "Separate peptide bond assay at phase level";
+        ref = "https://pmc.ncbi.nlm.nih.gov/articles/PMC13185868/";
+      } else if (fit)
+        status =
+          id === 0
+            ? "Oral endpoint with assumed duration"
+            : id === 1 && key === "pasta"
+              ? "Porcine enzyme fit on pasta"
+              : "Combined phase fit only";
+      rows.push([
+        name + (prep ? " · " + prep.name : ""),
+        enzyme,
+        status,
+        apply ? fit.k : "",
+        apply ? fit.limit : "",
+        ref || "",
+        substrate,
+        url,
+      ]);
+    }
+  }
+}
+writeFileSync(
+  new URL("../docs/calibration.csv", import.meta.url),
+  rows
+    .map((r) => r.map((x) => JSON.stringify(String(x))).join(","))
+    .join("\n") + "\n",
+);
+console.log(rows.length - 1, "enzyme and scenario pairs");

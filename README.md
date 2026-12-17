@@ -1,8 +1,17 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.23.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.24.0 is an educational prototype with partial anatomical coverage.
+
+## Surface review and sections
+
+Open **Surface register** to filter by body, source, anatomy, identifier or correspondence status. Select a row to focus its reference body. Export the entire register or the filtered subset. In **Section plane**, choose an axis and enable **Fit to selection** to align the slider range to each selected bounding box. **Reverse cut** reveals the opposite side. Pause motion and select one visible surface per body to use **Fill single surface**. Open or branching contours do not receive an area.
 
 ## Food kinetics and bond changes
+
+The **Lipase** selector transfers one of four test-meal calibrations to the current recipe without changing its transit. The [coverage table](docs/calibration.csv) records the evidence and gaps for 16 enzymes or domains across 13 scenarios.
+
+In **3D → Binding site**, choose **Model active-site reaction** to inspect the α-maltose model. Step 1 shows the covalent intermediate. Step 2 starts after glucose has been exchanged for water. Both use constrained catalytic fragments. The initial substrate pose is modeled and the two steps have separate atom inventories.
+
 
 Start **Digestive tract → Follow meal**. Choose rice, pasta, an egg sandwich or salmon and expand the relevant enzyme in **Enzymes** to see the fit and its source. Choose chicken to compare peptide bond hydrolysis for three cooking methods. Open **Pancreatic proteases** for a separate human trypsin-2 time course on milk proteins.
 

@@ -1,4 +1,4 @@
-import { lipases } from "./assays.js";
+import { lipases, lipidRefs } from "./assays.js";
 import { brushSites } from "./brush.js";
 // Lumped substrate equivalents. Parameters are scenario assumptions, not
 // purified enzyme constants. One unit of turnover moves one equivalent.
@@ -8,10 +8,10 @@ export const molecularWeights = [162, 110, 885];
 // per second at an assumed 50 kDa. Reference integrated secretion at
 // one nmol/min peak is 124.759 min gastric and 171.944 min pancreatic.
 export const mgPerNmol = 0.05;
-const lipid = (i, km, minutes, residence) => [
+const lipid = (i, km, minutes, residence, refs = lipases) => [
   km,
-  (lipases[i].activity * 1000 * mgPerNmol) / 60,
-  ((lipases[i].mg / mgPerNmol) * residence) / minutes,
+  (refs[i].activity * 1000 * mgPerNmol) / 60,
+  ((refs[i].mg / mgPerNmol) * residence) / minutes,
 ];
 export const kinetics = [
   [100, 200, 4000],
@@ -24,10 +24,25 @@ export const kinetics = [
   lipid(1, 8, 171.944, 6),
   lipid(1, 8, 171.944, 6),
 ];
+const sets = lipidRefs.map(({ data }) => [
+  ...kinetics.slice(0, 6),
+  lipid(0, 10, 124.759, 9, data),
+  lipid(1, 8, 171.944, 6, data),
+  lipid(1, 8, 171.944, 6, data),
+]);
+export const parameters = (food) => sets[food.lipidRef ?? 0];
 export const saturation = (s, km) => s / (km + s);
-export function conversion(id, grams, liters, sites, activity, minutes) {
+export function conversion(
+  id,
+  grams,
+  liters,
+  sites,
+  activity,
+  minutes,
+  model = kinetics,
+) {
   if (!grams || !sites || !minutes) return 0;
-  const [km, kcat] = kinetics[id],
+  const [km, kcat] = model[id],
     mw = molecularWeights[Math.floor(id / 3)];
   const substrate = (1000 * grams) / (mw * liters);
   const capacity = kcat * sites * 60 * mw * 1e-9 * activity;
@@ -58,7 +73,7 @@ export function enzymeSupply(food) {
     for (let i = 0; i < 8; i++) {
       const local = i === 2 || i === 5;
       const residence = i === 0 ? 0.12 : i % 3 === 0 ? 9 : 6;
-      const peak = kinetics[i][2];
+      const peak = parameters(food)[i][2];
       const rate = (peak * rates[i]) / residence;
       cumulative[i] += rate * dt;
       if (local) sites[i] = peak;

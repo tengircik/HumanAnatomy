@@ -80,3 +80,71 @@ export function csv(rows) {
     ].join("\r\n")
   );
 }
+
+export function registerBrowser(rows, open, exportRows) {
+  const get = (id) => document.getElementById(id);
+  const index = rows.map((r) => [r, Object.values(r).join(" ").toLowerCase()]);
+  const query = get("regQuery"),
+    match = get("regMatch"),
+    list = get("regResults");
+  let filtered,
+    start = 0;
+  function render() {
+    const terms = query.value.toLowerCase().trim().split(/\s+/);
+    filtered = index
+      .filter(
+        ([r, s]) =>
+          (!match.value || match.value === r.match) &&
+          terms.every((t) =>
+            ["female", "male"].includes(t)
+              ? r.body.toLowerCase() === t
+              : s.includes(t),
+          ),
+      )
+      .map(([r]) => r);
+    get("regCount").textContent =
+      filtered.length +
+      " results" +
+      (filtered.length > 40
+        ? " · " + (start + 1) + "–" + Math.min(start + 40, filtered.length)
+        : "");
+    get("regPrev").disabled = !start;
+    get("regNext").disabled = start + 40 >= filtered.length;
+    get("filteredExport").disabled = !filtered.length;
+    list.replaceChildren(
+      ...filtered.slice(start, start + 40).map((r) => {
+        const b = document.createElement("button");
+        b.textContent = r.body + " #" + r.index + " · " + r.surface;
+        const info = document.createElement("small");
+        info.textContent = [
+          r.match + (r.otherIndex ? " → #" + r.otherIndex : ""),
+          r.laterality,
+          r.ontologyId,
+          r.source,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        b.append(info);
+        b.onclick = () => open(r);
+        return b;
+      }),
+    );
+  }
+  query.oninput = match.onchange = () => {
+    start = 0;
+    list.scrollTop = 0;
+    render();
+  };
+  get("regPrev").onclick = () => {
+    start -= 40;
+    render();
+    list.scrollTop = 0;
+  };
+  get("regNext").onclick = () => {
+    start += 40;
+    render();
+    list.scrollTop = 0;
+  };
+  get("filteredExport").onclick = () => exportRows(filtered);
+  render();
+}

@@ -91,7 +91,7 @@ export function evidence(food, id) {
   if (id === 2)
     return "Measured disaccharide kinetics · estimated meal exposure.";
   if (id >= 6)
-    return "Solid-meal activity reference · estimated transfer to this recipe.";
+    return "Test-meal activity reference · estimated transfer to this recipe.";
   return id === null
     ? ""
     : "Estimated meal rate · no matched food assay applied.";

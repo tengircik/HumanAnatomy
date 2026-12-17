@@ -118,7 +118,11 @@ try {
     .locator("#contactPanel span")
     .filter({ hasText: "6 water" })
     .waitFor({ timeout: 5000 });
-  await page.click("#reactionToggle");
+  await page.click("#siteChemistry");
+  await page
+    .locator("#scanNote")
+    .filter({ hasText: "two capped Asp" })
+    .waitFor({ timeout: 5000 });
   await page.selectOption("#bondScan select", "2");
   await page
     .locator("#bondReadout")

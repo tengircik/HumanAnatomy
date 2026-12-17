@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0 · 2026-12-17
+
+- Inspect reference surfaces by search and match status, export subsets and compare candidate measurements.
+- Reverse anatomical sections, align cuts to a selection and fill closed cross sections of single meshes while paused.
+- Explore two-step catalytic models for ntMGAM and ntSI.
+- Compare solid and liquid test-meal lipase assays and generate a food-by-enzyme evidence inventory.
+
 ## 0.23.0 · 2026-12-17
 
 - Inspect inhibitor contacts in 2QMJ and 3LPP with atom labels, distance guides and optional water oxygens.

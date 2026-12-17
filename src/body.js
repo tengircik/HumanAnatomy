@@ -625,8 +625,8 @@ export async function body(sex, events) {
         ? []
         : [
             new T.Plane(
-              new V().setComponent(axis, -1),
-              (state.cut - 0.5) * [1.1, 2, 0.5][axis],
+              new V().setComponent(axis, state.reverse ? 1 : -1),
+              state.offset * (state.reverse ? -1 : 1),
             ),
           ];
   }
