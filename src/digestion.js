@@ -1,3 +1,4 @@
+import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
 import { elapsed, environment } from "./physiology.js";
 import { hydrolysis, branchShare } from "./brush.js";
 import { baseline } from "./food.js";
@@ -32,8 +33,13 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     outlet = path.find("duodenum_descending").start;
   const pools = nutrients.map(() => new Float64Array(count * 4));
   const supply = enzymeSupply(food);
+  const fits = Array.from({ length: 9 }, (_, i) => matrixFit(food, i));
+  const inaccessible = new Float64Array(count);
+  const entered = new Uint8Array(count);
   const branches = new Float64Array(count);
-  const stride = 63,
+  const gastricMinutes = new Float64Array(count),
+    bowelMinutes = new Float64Array(count);
+  const stride = 66,
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
     const t = frame / hz,
@@ -41,6 +47,15 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     const positions = history[Math.max(0, frame - 10 * hz)].d;
     const env = environment(t, food.scale, food.timing),
       offset = frame * stride;
+    if (food.key === "chicken" && t > 8.6) {
+      for (let i = 0; i < count; i++) {
+        if (positions[i] < bulb) gastricMinutes[i] += dt;
+        if (positions[i] >= outlet) bowelMinutes[i] += dt;
+        for (let j = 0; j < 3; j++)
+          output[offset + 63 + j] +=
+            degree(chickenFits[j], gastricMinutes[i], bowelMinutes[i]) / count;
+      }
+    }
     const sites = supply(t, dt, env, output, offset + 21);
     const activity = [
       t <= 8.6 ? 1 : 0.09 * env.saliva,
@@ -66,14 +81,18 @@ export function digestiveHistory(path, history, hz, food = baseline) {
           if (!k) branched += branches[i];
         }
       }
-      const stomach = conversion(
-        id,
-        grams * upstream,
-        food.volume,
-        sites[id],
-        activity[k],
-        dt,
-      );
+      const upstreamFit =
+        (id === 0 && t > 1.6) || (id === 3 && t <= 8.6) ? null : fits[id];
+      const stomach = upstreamFit
+        ? fraction(upstreamFit, dt)
+        : conversion(
+            id,
+            grams * upstream,
+            food.volume,
+            sites[id],
+            activity[k],
+            dt,
+          );
       const bowelVolume = food.volume * 0.65;
       const primary = grams * downstream,
         secondary = grams * short;
@@ -84,14 +103,17 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       output[offset + 50 + id] =
         k === 2 ? output[offset + 49 + id] : (factor * secondary) / bowelVolume;
       // Both lipid steps draw on the same enzyme and substrate-binding capacity.
-      const pancreas = conversion(
-        id + 1,
-        primary + (k === 2 ? secondary : 0),
-        bowelVolume,
-        sites[id + 1],
-        1,
-        dt,
-      );
+      const intestinalFit = fits[id + 1];
+      const pancreas = intestinalFit
+        ? fraction(intestinalFit, dt)
+        : conversion(
+            id + 1,
+            primary + (k === 2 ? secondary : 0),
+            bowelVolume,
+            sites[id + 1],
+            1,
+            dt,
+          );
       let branchFinish = 0;
       const brush =
         k === 0
@@ -118,8 +140,15 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         if (!frame) p[j] = 1 / count;
         else {
           const intestinal = positions[i] >= outlet;
-          const converted =
-            p[j] * (intestinal ? pancreas : positions[i] < bulb ? stomach : 0);
+          if (!k && intestinal && !entered[i] && intestinalFit) {
+            entered[i] = 1;
+            inaccessible[i] = p[j] * (1 - intestinalFit.limit);
+          }
+          const converted = intestinal
+            ? Math.max(0, p[j] - (k ? 0 : inaccessible[i])) * pancreas
+            : positions[i] < bulb
+              ? p[j] * stomach
+              : 0;
           const branch = k === 0 ? branches[i] : 0;
           const split = intestinal ? branch * branchFinish : 0;
           const breakdown = intestinal
@@ -161,6 +190,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         rates: [read(59), read(60), read(61), read(62)],
       },
       substrate: vector(48),
+      cleavage: [read(63), read(64), read(65)],
       environment: environment(time, food.scale, food.timing),
       time,
     };

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 · 2026-12-17
+
+- Apply food-specific starch and salmon protein fits to meal tracers. Show sources and distinguish measured endpoints from estimated rates.
+- Compare chicken peptide bond hydrolysis for three preparations and isolated milk protein hydrolysis by human trypsin-2.
+- Inspect three constrained GFN2-xTB hydrolysis scans with bond lengths, bond orders, an independent slider and heavy-atom plots.
+
 ## 0.21.0 · 2026-12-17
 
 - Add three solid gastric emptying curves with study means, dispersion and source links.

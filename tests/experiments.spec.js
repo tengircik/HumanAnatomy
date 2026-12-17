@@ -77,7 +77,9 @@ test("Switch meal, assay and independent atom playback", async ({ page }) => {
   await page
     .locator("details[open] .assay select")
     .selectOption({ label: "Elastase · CELA3B" });
-  await expect(page.locator("details[open] .assay")).toContainText("24.8");
+  await expect(page.locator("details[open] .assay:has(select)")).toContainText(
+    "24.8",
+  );
   await page.click("#brushToggle");
   await page.click("#mdStep");
   await expect(page.locator("#mdInfo")).toContainText("0.01 ps");

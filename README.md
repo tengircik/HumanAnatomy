@@ -1,6 +1,14 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.21.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.22.0 is an educational prototype with partial anatomical coverage.
+
+## Food kinetics and bond changes
+
+Start **Digestive tract → Follow meal**. Choose rice, pasta, an egg sandwich or salmon and expand the relevant enzyme in **Enzymes** to see the fit and its source. Choose chicken to compare peptide bond hydrolysis for three cooking methods. Open **Pancreatic proteases** for a separate human trypsin-2 time course on milk proteins.
+
+Choose **3D → Hydrolysis · bond changes**. Select a model and press **Play scan**, drag the slider or rotate the molecule. Amber marks bonds being broken and green marks bonds being formed. The plot follows the two heavy-atom bonds. The readout includes hydrogen transfer. These constrained small-molecule calculations omit enzymes. See [assumptions and reproducibility](docs/SCIENCE.md#food-specific-kinetics-and-bond-scans).
+
+![Amide hydrolysis scan](docs/hydrolysis.png)
 
 ## Upper digestive tract and inspection
 

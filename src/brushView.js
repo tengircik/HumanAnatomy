@@ -1,3 +1,4 @@
+import reactions from "./reactions.json" with { type: "json" };
 import { trajectory } from "./dynamics.js";
 import structures from "./brushStructures.json" with { type: "json" };
 import { domains } from "./brush.js";
@@ -23,7 +24,9 @@ function orbit(canvas) {
   let frame = null;
   function draw() {
     const { trace, ligand, center, focus, radius } = entries[index];
-    const scale = frame ? 18 * zoom : (195 * zoom) / radius;
+    const scale = frame
+      ? (frame.pairs ? 49 : 18) * zoom
+      : (195 * zoom) / radius;
     const origin = frame
       ? [0, 0, 0]
       : center.map(
@@ -47,10 +50,14 @@ function orbit(canvas) {
     const pieces = [];
     if (frame) {
       const points = frame.points.map(project);
-      for (const [i, j] of frame.bonds) {
+      for (const [i, j, order] of frame.bonds) {
         const a = points[i],
           b = points[j];
-        pieces.push({ a, b, z: (a[2] + b[2]) / 2, bond: true });
+        const role = frame.pairs?.findIndex(
+          ([x, y]) => (i === x && j === y) || (i === y && j === x),
+        );
+        if (order !== undefined && order < 0.08) continue;
+        pieces.push({ a, b, z: (a[2] + b[2]) / 2, bond: true, role, order });
       }
       points.forEach((a, i) =>
         pieces.push({ a, z: a[2], protein: frame.elements[i] }),
@@ -74,13 +81,18 @@ function orbit(canvas) {
       }
     }
     ctx.lineCap = "round";
-    for (const { a, b, z, protein, bond } of pieces.sort((x, y) => x.z - y.z)) {
+    for (const { a, b, z, protein, bond, role, order } of pieces.sort(
+      (x, y) => x.z - y.z,
+    )) {
       const depth = Math.min(1, Math.max(0, 0.5 + z / (2 * radius)));
       if (b) {
         ctx.lineWidth = scale * (bond ? 0.22 : 1.45);
         ctx.strokeStyle =
           "hsl(" + (index ? 213 : 172) + " 58% " + (20 + depth * 54) + "%)";
-        if (bond) ctx.strokeStyle = "#8ba9bd";
+        if (bond)
+          ctx.strokeStyle =
+            role >= 0 ? (role % 2 ? "#64f8bd" : "#ffbc52") : "#8ba9bd";
+        if (order !== undefined) ctx.lineWidth = scale * 0.19 * order;
         ctx.beginPath();
         ctx.moveTo(a[0], a[1]);
         ctx.lineTo(b[0], b[1]);
@@ -116,7 +128,7 @@ function orbit(canvas) {
       }
     }
     ctx.fillStyle = "#fff";
-    const length = scale > 30 ? 5 : 10;
+    const length = scale > 90 ? 1 : scale > 30 ? 5 : 10;
     ctx.fillRect(22, 399, scale * length, 3);
     ctx.font = "20px system-ui";
     ctx.fillText(length / 10 + " nm", 22, 389);
@@ -155,9 +167,16 @@ export function brushView(box, initial, request) {
   const viewer = document.createElement("section");
   viewer.id = "molecules";
   viewer.innerHTML = `<div class="switchDomain"><button>ntMGAM</button><button>ntSI</button><button>Binding site</button></div>
+ <button id="reactionToggle" aria-pressed="false">Hydrolysis · bond changes</button>
  <div class="domainName"></div>
  <canvas width="560" height="424" aria-label="Rotatable enzyme backbone"></canvas>
- <div class="crystal"></div>
+<div id="bondScan" hidden>
+ <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option></select>
+ <div class="switchDomain"><button id="playScan">Play scan</button><button id="resetScan">Reset scan</button></div>
+ <input type="range" aria-label="Reaction coordinate" min="0" max="24" value="0">
+ <svg id="orderPlot" role="img" aria-label="Breaking and forming heavy atom bond orders" viewBox="0 0 260 64"></svg><div id="bondReadout"></div>
+ <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br>Constrained models without enzyme. Steps do not represent elapsed time. Drag to rotate.</div></div>
+ <div id="proteinView"><div class="crystal"></div>
 <div class="switchDomain"><button id="mdPlay">Play MD</button><button id="mdStep">+10 fs</button><button id="mdReset">Reset</button></div>
 <input type="range" id="mdTime" aria-label="Molecular trajectory" min="0" max="100" value="0">
 <div id="mdInfo" class="enzymeHint">Pocket MD · 310 K · independent clock</div>
@@ -165,7 +184,7 @@ export function brushView(box, initial, request) {
  <table><thead><tr><th>Substrate</th><th>Km</th><th>kcat</th><th>mg/min</th></tr></thead>
  <tbody><tr><td>Maltose</td><td></td><td></td><td></td></tr><tr><td>Isomaltose</td><td></td><td></td><td></td></tr></tbody></table>
  <div class="enzymeHint">Km in mM · kcat in s⁻¹ · <a href="https://doi.org/10.1074/jbc.M109.078980" target="_blank" rel="noopener">Assay at pH 6.5, 37 °C ↗</a></div>
- <div class="brushRate"></div><div class="enzymeHint">Estimated starch equivalents · whole meal</div>`;
+ <div class="brushRate"></div><div class="enzymeHint">Estimated starch equivalents · whole meal</div></div>`;
   box.append(viewer);
   const toggle = document.createElement("button");
   toggle.id = "brushToggle";
@@ -179,6 +198,101 @@ export function brushView(box, initial, request) {
     info = viewer.querySelector("#mdInfo");
   const slider = viewer.querySelector("#mdTime"),
     crystal = viewer.querySelector(".crystal");
+  const rx = viewer.querySelector("#bondScan"),
+    protein = viewer.querySelector("#proteinView"),
+    switcher = viewer.querySelector("#reactionToggle"),
+    select = rx.querySelector("select"),
+    coord = rx.querySelector("input"),
+    runScan = rx.querySelector("#playScan");
+  let scanTimer;
+  function stopScan() {
+    clearInterval(scanTimer);
+    scanTimer = null;
+    runScan.textContent = "Play scan";
+  }
+  function renderScan() {
+    const model = reactions[+select.value],
+      frame = model.frames[+coord.value];
+    animate({ ...frame, elements: model.elements, pairs: model.pairs });
+    viewer.querySelector(".domainName").textContent =
+      ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
+        +select.value
+      ] + " + H₂O";
+    const x = 5 + (250 * coord.value) / 24;
+    rx.querySelector("#orderPlot").innerHTML =
+      '<path stroke="#455f72" d="M5 16H255M5 59H255"/>' +
+      [0, 1]
+        .map(
+          (i) =>
+            '<polyline fill="none" stroke="' +
+            (i ? "#64f8bd" : "#ffbc52") +
+            '" stroke-width="2" points="' +
+            model.frames
+              .map((f, j) =>
+                [5 + (250 * j) / 24, 59 - 42 * f.order[i]].join(","),
+              )
+              .join(" ") +
+            '"/>',
+        )
+        .join("") +
+      '<path stroke="#fff" d="M' +
+      x +
+      ' 2V61"/>';
+    rx.querySelector("#bondReadout").innerHTML = model.pairs
+      .map(([a, b], i) => {
+        const dist = Math.hypot(
+          ...frame.points[a].map((v, k) => v - frame.points[b][k]),
+        );
+        return (
+          "<div><span>" +
+          (i % 2 ? "Form " : "Break ") +
+          model.elements[a] +
+          (a + 1) +
+          "–" +
+          model.elements[b] +
+          (b + 1) +
+          "</span><span>" +
+          dist.toFixed(2) +
+          " Å</span><span>" +
+          (frame.order[i] ? frame.order[i].toFixed(2) : "≤0.04") +
+          "</span></div>"
+        );
+      })
+      .join("");
+  }
+  function startScan() {
+    pause();
+    reset(index, false);
+    coord.value = "0";
+    rx.hidden = false;
+    viewer.scrollTop = 0;
+    protein.hidden = true;
+    switcher.setAttribute("aria-pressed", "true");
+    switcher.textContent = "Return to protein";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    renderScan();
+  }
+  switcher.onclick = () => (rx.hidden ? startScan() : choose(index));
+  select.onchange = rx.querySelector("#resetScan").onclick = startScan;
+  coord.oninput = () => {
+    stopScan();
+    renderScan();
+  };
+  runScan.onclick = () => {
+    if (scanTimer) return stopScan();
+    if (+coord.value === 24) {
+      coord.value = "0";
+      renderScan();
+    }
+    runScan.textContent = "Pause scan";
+    scanTimer = setInterval(() => {
+      if (!canvas.isConnected || !canvas.getClientRects().length)
+        return stopScan();
+      coord.stepUp();
+      renderScan();
+      if (+coord.value === 24) stopScan();
+    }, 180);
+  };
   let system = null,
     tick = 0;
   slider.oninput = () => {
@@ -187,6 +301,7 @@ export function brushView(box, initial, request) {
     pause();
   };
   function pause() {
+    stopScan();
     cancelAnimationFrame(tick);
     tick = 0;
     play.textContent = system
@@ -241,6 +356,10 @@ export function brushView(box, initial, request) {
   let index = initial?.domain ?? 0,
     close = false;
   function choose(i) {
+    rx.hidden = true;
+    protein.hidden = false;
+    switcher.setAttribute("aria-pressed", "false");
+    switcher.textContent = "Hydrolysis · bond changes";
     system = null;
     slider.value = "0";
     pause();
@@ -269,7 +388,7 @@ export function brushView(box, initial, request) {
   function show(on) {
     pause();
     viewer.hidden = !on;
-    if (on) viewer.querySelector(".crystal").before(canvas);
+    if (on) viewer.querySelector("#bondScan").before(canvas);
     else canvas.remove();
     toggle.setAttribute("aria-pressed", String(on));
     if (on) {

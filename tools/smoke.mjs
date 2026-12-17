@@ -113,6 +113,13 @@ try {
     .locator(".crystal")
     .filter({ hasText: "3LPP" })
     .waitFor({ timeout: 5000 });
+  await page.click("#reactionToggle");
+  await page.selectOption("#bondScan select", "2");
+  await page
+    .locator("#bondReadout")
+    .filter({ hasText: "Break C2–O4" })
+    .waitFor();
+  await page.click("#reactionToggle");
   await page.click("#mdStep");
   await page
     .locator("#mdInfo")

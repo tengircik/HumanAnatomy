@@ -1,4 +1,5 @@
-import { referenceCard, bindAssays } from "./assays.js";
+import { matrixFit, evidence, chickenFits } from "./matrix.js";
+import { referenceCard, bindAssays, milkPanel } from "./assays.js";
 import { brushView } from "./brushView.js";
 import { kinetics, saturation, mgPerNmol } from "./catalysis.js";
 import { formatElapsed } from "./physiology.js";
@@ -86,7 +87,7 @@ export function enzymePanel(scope, initial, request) {
   box.hidden = true;
   box.innerHTML = `<div class="enzymeHead"><button id="enzymeToggle" aria-controls="enzymeList">Enzymes</button><time id="physClock"></time><button id="realTime" title="Toggle between an accelerated tour and physiological time at the selected speed"></button></div>
  <section id="enzymeList" aria-label="Enzyme activity">
- <div id="conditions"></div>
+ <div id="conditions"></div><div id="cleavage" hidden></div>
  <svg viewBox="0 0 280 94" id="routes" role="img" aria-label="Highlighted pathways have substrate in the model">
  ${[
    ["Salivary", "Salivary ducts", "Bolus"],
@@ -102,7 +103,7 @@ export function enzymePanel(scope, initial, request) {
    .join("")}
  </svg>
  <div class="enzymeHint">% of starting nutrient per minute · select for modeled site equivalents and assumed kinetics</div>
- ${routes.map(([name, id, route, site, note]) => `<details><summary><strong>${name}</strong><b></b><div class="enzymePath">${route}</div><div class="enzymeSite">${site}</div></summary><span class="enzymeDose"></span><div class="enzymeNote">${note}<span class="kineticInfo"></span>${name.startsWith("Bile") ? "" : '<progress max="1" aria-label="Substrate saturation"></progress>'}${referenceCard(id)}</div></details>`).join("")}
+ ${routes.map(([name, id, route, site, note]) => `<details><summary><strong>${name}</strong><b></b><div class="enzymePath">${route}</div><div class="enzymeSite">${site}</div></summary><span class="enzymeDose"></span><div class="enzymeNote">${note}<div class="matrixEvidence"></div><span class="kineticInfo"></span>${name.startsWith("Bile") ? "" : '<progress max="1" aria-label="Substrate saturation"></progress>'}${referenceCard(id)}</div></details>`).join("")}
  </section>`;
   scope.append(box);
   bindAssays(box);
@@ -111,8 +112,22 @@ export function enzymePanel(scope, initial, request) {
     mode = box.querySelector("#realTime"),
     clock = box.querySelector("time"),
     conditions = box.querySelector("#conditions");
+  const cleavageBox = box.querySelector("#cleavage");
+  cleavageBox.innerHTML =
+    "Peptide bonds cleaved · fitted estimate" +
+    chickenFits
+      .map(
+        (f) =>
+          "<div>" +
+          f.label +
+          '<progress max="100"></progress><span></span></div>',
+      )
+      .join("") +
+    "<small>Each phase capped at 60 min of exposure</small>";
+  const bars = [...cleavageBox.querySelectorAll("progress")];
   const branches = [...box.querySelectorAll("svg g")];
   const rows = [...list.querySelectorAll("details")];
+  let lastFood;
   let real = initial?.real ?? false;
   function show(open) {
     list.hidden = !open;
@@ -145,6 +160,9 @@ export function enzymePanel(scope, initial, request) {
     row.querySelector(".kineticInfo"),
     row.querySelector("progress"),
   ]);
+  milkPanel(
+    rows[routes.findIndex(([, id]) => id === 4)].querySelector(".enzymeNote"),
+  );
   rows.forEach((row) => (row.ontoggle = request));
   return {
     pause: molecular.pause,
@@ -159,6 +177,7 @@ export function enzymePanel(scope, initial, request) {
       flux,
       environment: env,
       food,
+      cleavage,
       secretion,
       secreted,
       sites,
@@ -168,6 +187,22 @@ export function enzymePanel(scope, initial, request) {
       molecular.draw({ food, brush });
       write(clock, formatElapsed(time, food.timing));
       if (list.hidden) return;
+      cleavageBox.hidden = food.key !== "chicken";
+      if (!cleavageBox.hidden)
+        bars.forEach((b, i) => {
+          b.value = cleavage[i];
+          write(b.nextElementSibling, cleavage[i].toFixed(2) + "%");
+        });
+      if (lastFood !== food.key) {
+        lastFood = food.key;
+        rows.forEach(
+          (r, i) =>
+            (r.querySelector(".matrixEvidence").innerHTML = evidence(
+              food,
+              routes[i][1],
+            )),
+        );
+      }
       const stomach = time >= 8.6,
         active = flux[1] > 0 || flux[4] > 0 || flux[7] > 0;
       write(
@@ -221,22 +256,28 @@ export function enzymePanel(scope, initial, request) {
                     " nmol";
           write(dose, source);
           const fraction = saturation(substrate[id], km);
+          const fitted = matrixFit(food, id) && (id !== 0 || time <= 1.6);
+          bar.hidden = !!fitted;
           if (row.open) bar.value = fraction;
           write(
             info,
-            "Substrate " +
-              substrate[id].toFixed(1) +
-              " mM · saturation " +
-              (fraction * 100).toFixed(1) +
-              "% · apparent Km " +
-              km +
-              " mM · model turnover " +
-              kcat +
-              " s⁻¹ · " +
-              sites[id].toFixed(1) +
-              " nmol sites · " +
-              ((rate * food.mass[Math.floor(id / 3)]) / 100).toFixed(3) +
-              " g/min",
+            fitted
+              ? "Matrix model · " +
+                  ((rate * food.mass[Math.floor(id / 3)]) / 100).toFixed(3) +
+                  " g/min · supply tracked separately"
+              : "Substrate " +
+                  substrate[id].toFixed(1) +
+                  " mM · saturation " +
+                  (fraction * 100).toFixed(1) +
+                  "% · apparent Km " +
+                  km +
+                  " mM · model turnover " +
+                  kcat +
+                  " s⁻¹ · " +
+                  sites[id].toFixed(1) +
+                  " nmol sites · " +
+                  ((rate * food.mass[Math.floor(id / 3)]) / 100).toFixed(3) +
+                  " g/min",
           );
         }
         write(

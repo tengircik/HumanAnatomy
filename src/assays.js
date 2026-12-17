@@ -118,3 +118,39 @@ export function bindAssays(list) {
     update();
   }
 }
+
+// Recombinant human trypsin-2. Normalized second-order pH-stat fit.
+export const dairyFits = [
+  ["α-Lactalbumin", 0.0011, 6.8],
+  ["β-Casein", 0.0064, 5.3],
+];
+export function milkHydrolysis([, k, limit], seconds) {
+  const x = k * seconds;
+  return {
+    degree: (limit * x) / (1 + x),
+    rate: (60 * limit * k) / (1 + x) ** 2,
+  };
+}
+export function milkPanel(parent) {
+  const block = document.createElement("div");
+  block.className = "assay";
+  block.innerHTML =
+    '<strong>Human trypsin-2 · milk proteins</strong><a target="_blank" rel="noopener" href="' +
+    pmc(5920921) +
+    '">Isolated proteins · 37 °C · pH 8 ↗</a><label>Assay time · <output></output><input aria-label="Milk assay minutes" type="range" min="0" max="180" value="10"></label><div></div><small>Cleaved bonds · change in percentage points/min. Separate from the meal and PRSS1 assay.</small>';
+  parent.append(block);
+  const slider = block.querySelector("input");
+  function update() {
+    block.querySelector("output").textContent = slider.value + " min";
+    block.querySelector("div").innerHTML = dairyFits
+      .map((f) => {
+        const { degree, rate } = milkHydrolysis(f, 60 * slider.value);
+        return (
+          f[0] + " · " + degree.toFixed(2) + "% · +" + rate.toFixed(4) + "/min"
+        );
+      })
+      .join("<br>");
+  }
+  slider.oninput = update;
+  update();
+}

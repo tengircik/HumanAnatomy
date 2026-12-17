@@ -1207,3 +1207,92 @@ details[open] .enzymeSite {
     display: none;
   }
 }
+
+.matrixEvidence {
+  color: #92daca;
+  margin: 6px 0;
+}
+#reactionToggle,
+#bondScan select,
+#bondScan input {
+  width: 100%;
+  margin: 6px 0;
+}
+#reactionToggle {
+  color: #76e6ce;
+  background: #183443;
+  padding: 6px;
+  border-radius: 5px;
+}
+#bondScan select {
+  background: #122b38;
+  color: #eef9ff;
+  padding: 6px;
+}
+#bondReadout {
+  font-variant-numeric: tabular-nums;
+}
+#bondReadout div {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 0.7fr;
+  padding: 4px;
+  color: #ffbc52;
+}
+#bondReadout div:nth-child(even) {
+  color: #64f8bd;
+}
+#bondReadout span:not(:first-child) {
+  text-align: right;
+}
+
+#cleavage {
+  background: #122b38;
+  padding: 8px;
+  color: #a4ebe0;
+  border-radius: 6px;
+}
+#cleavage div {
+  display: grid;
+  grid-template-columns: 78px 1fr 51px;
+  gap: 4px;
+  align-items: center;
+  text-align: right;
+}
+#cleavage progress {
+  min-width: 0;
+  width: 100%;
+  accent-color: #62dcca;
+}
+#orderPlot {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+#molecules:has(#bondScan:not([hidden])) > .switchDomain {
+  display: none;
+}
+@media (min-width: 1000px) {
+  #enzymes:has(#bondScan:not([hidden])):has(#molecules:not([hidden])) {
+    width: 610px;
+    max-width: calc(100% - 24px);
+  }
+  #molecules:has(#bondScan:not([hidden])):not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 15px;
+    align-items: center;
+  }
+  #molecules:has(#bondScan:not([hidden])) canvas {
+    grid-area: 3/1;
+    width: 100%;
+  }
+  #bondScan {
+    grid-area: 1/2/5/3;
+  }
+  #reactionToggle {
+    grid-area: 1/1;
+  }
+  #molecules:has(#bondScan:not([hidden])) .domainName {
+    grid-area: 2/1;
+  }
+}
