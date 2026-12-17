@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 · 2026-12-17
+
+- Inspect inhibitor contacts in 2QMJ and 3LPP with atom labels, distance guides and optional water oxygens.
+- Compare six pasta preparation scenarios while retaining the current portion and meal clock.
+- Summarize implementation and evidence gaps by milestone.
+
 ## 0.22.0 · 2026-12-17
 
 - Apply food-specific starch and salmon protein fits to meal tracers. Show sources and distinguish measured endpoints from estimated rates.

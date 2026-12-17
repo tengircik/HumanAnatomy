@@ -1,3 +1,4 @@
+import { pastaFits } from "./matrix.js";
 import { referenceMeals, studyClock } from "./physiology.js";
 // Teaching recipes, in grams of modeled substrates per 100 g of prepared food.
 export const recipes = {
@@ -7,7 +8,7 @@ export const recipes = {
   salmon: ["Salmon fillet", 0, 22, 13],
   pasta: ["Pasta with oil", 24, 5, 8],
 };
-export function mealProfile(key = "mixed", grams = 200) {
+export function mealProfile(key = "mixed", grams = 200, preparation = 0) {
   if (Object.hasOwn(referenceMeals, key)) {
     const row = referenceMeals[key],
       fraction = row[1];
@@ -25,6 +26,8 @@ export function mealProfile(key = "mixed", grams = 200) {
   }
   if (
     !Object.hasOwn(recipes, key) ||
+    (key === "pasta" &&
+      (!Number.isInteger(preparation) || !pastaFits[preparation])) ||
     !Number.isFinite(grams) ||
     grams < 50 ||
     grams > 500
@@ -39,6 +42,16 @@ export function mealProfile(key = "mixed", grams = 200) {
   const drive =
     (response(kcal) / response(260)) * (1 + 0.22 * (fatty - 36 / 260));
   const volume = 0.2 + grams * 0.001;
-  return { key, grams, mass, kcal, scale, timing: scale, volume, drive };
+  return {
+    key,
+    preparation: key === "pasta" ? preparation : 0,
+    grams,
+    mass,
+    kcal,
+    scale,
+    timing: scale,
+    volume,
+    drive,
+  };
 }
 export const baseline = mealProfile();

@@ -113,6 +113,11 @@ try {
     .locator(".crystal")
     .filter({ hasText: "3LPP" })
     .waitFor({ timeout: 5000 });
+  await page.getByText("Binding site", { exact: true }).click();
+  await page
+    .locator("#contactPanel span")
+    .filter({ hasText: "6 water" })
+    .waitFor({ timeout: 5000 });
   await page.click("#reactionToggle");
   await page.selectOption("#bondScan select", "2");
   await page

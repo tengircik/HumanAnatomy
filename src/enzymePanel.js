@@ -193,8 +193,8 @@ export function enzymePanel(scope, initial, request) {
           b.value = cleavage[i];
           write(b.nextElementSibling, cleavage[i].toFixed(2) + "%");
         });
-      if (lastFood !== food.key) {
-        lastFood = food.key;
+      if (lastFood !== food) {
+        lastFood = food;
         rows.forEach(
           (r, i) =>
             (r.querySelector(".matrixEvidence").innerHTML = evidence(

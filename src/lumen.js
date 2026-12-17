@@ -1,3 +1,4 @@
+import { pastaFits } from "./matrix.js";
 import { mealProfile, recipes } from "./food.js";
 import { enzymePanel } from "./enzymePanel.js";
 import { elapsed, tourTime, referenceMeals } from "./physiology.js";
@@ -120,6 +121,7 @@ export function lumen(article, d, sex, initial) {
   })
     .map(([key, [name]]) => '<option value="' + key + '">' + name + "</option>")
     .join("")}</select>
+<select id="pastaPrep" aria-label="Pasta preparation" hidden>${pastaFits.map((fit, i) => '<option value="' + i + '">' + fit.name + "</option>").join("")}</select>
 <label>Portion <input id="portion" type="range" min="50" max="500" step="25"><span id="portionLabel"></span></label>
 <span id="foodSummary"></span>
 </div>
@@ -168,10 +170,21 @@ export function lumen(article, d, sex, initial) {
   const total = () => (motion === "meal" ? mealDuration : duration);
   let food = initial?.food ?? mealProfile();
   el("recipe").value = food.key;
+  el("pastaPrep").value = food.preparation ?? 0;
+  el("pastaPrep").onchange = updateFood;
   el("portion").value = food.grams;
   function updateFood() {
-    const next = mealProfile(el("recipe").value, Number(el("portion").value));
-    if (food.key !== next.key || food.grams !== next.grams) {
+    const next = mealProfile(
+      el("recipe").value,
+      Number(el("portion").value),
+      +el("pastaPrep").value,
+    );
+    el("pastaPrep").hidden = next.key !== "pasta";
+    if (
+      food.preparation !== next.preparation ||
+      food.key !== next.key ||
+      food.grams !== next.grams
+    ) {
       food = next;
       meal?.flow.setFood(food);
       request();

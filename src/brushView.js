@@ -1,3 +1,4 @@
+import { contactPanel } from "./contacts.js";
 import reactions from "./reactions.json" with { type: "json" };
 import { trajectory } from "./dynamics.js";
 import structures from "./brushStructures.json" with { type: "json" };
@@ -25,7 +26,7 @@ function orbit(canvas) {
   function draw() {
     const { trace, ligand, center, focus, radius } = entries[index];
     const scale = frame
-      ? (frame.pairs ? 49 : 18) * zoom
+      ? (frame.pairs ? 49 : (frame.scale ?? 18)) * zoom
       : (195 * zoom) / radius;
     const origin = frame
       ? [0, 0, 0]
@@ -60,7 +61,13 @@ function orbit(canvas) {
         pieces.push({ a, b, z: (a[2] + b[2]) / 2, bond: true, role, order });
       }
       points.forEach((a, i) =>
-        pieces.push({ a, z: a[2], protein: frame.elements[i] }),
+        pieces.push({
+          a,
+          z: a[2],
+          protein: frame.elements[i],
+          color:
+            i < frame.ligand ? "#ffbf54" : i >= frame.dry ? "#61d8ff" : null,
+        }),
       );
     } else {
       let prev;
@@ -81,7 +88,7 @@ function orbit(canvas) {
       }
     }
     ctx.lineCap = "round";
-    for (const { a, b, z, protein, bond, role, order } of pieces.sort(
+    for (const { a, b, z, protein, color, bond, role, order } of pieces.sort(
       (x, y) => x.z - y.z,
     )) {
       const depth = Math.min(1, Math.max(0, 0.5 + z / (2 * radius)));
@@ -108,6 +115,7 @@ function orbit(canvas) {
             H: "#f1f5ff",
             S: "#faca57",
           }[protein];
+        if (color) ctx.fillStyle = color;
         const r = (frame ? (protein === "H" ? 0.23 : 0.43) : 1.3) * scale;
         if (protein) {
           const light = ctx.createRadialGradient(
@@ -126,6 +134,24 @@ function orbit(canvas) {
         ctx.arc(a[0], a[1], r, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
+    if (frame?.selected) {
+      const { i, j } = frame.selected;
+      const [a, b] = [i, j].map((k) => project(frame.points[k]));
+      ctx.save();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 3;
+      for (const p of [a, b]) {
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], scale * 0.57, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.setLineDash([6, 5]);
+      ctx.moveTo(...a.slice(0, 2));
+      ctx.lineTo(...b.slice(0, 2));
+      ctx.stroke();
+      ctx.restore();
     }
     ctx.fillStyle = "#fff";
     const length = scale > 90 ? 1 : scale > 30 ? 5 : 10;
@@ -176,7 +202,7 @@ export function brushView(box, initial, request) {
  <input type="range" aria-label="Reaction coordinate" min="0" max="24" value="0">
  <svg id="orderPlot" role="img" aria-label="Breaking and forming heavy atom bond orders" viewBox="0 0 260 64"></svg><div id="bondReadout"></div>
  <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br>Constrained models without enzyme. Steps do not represent elapsed time. Drag to rotate.</div></div>
- <div id="proteinView"><div class="crystal"></div>
+ <div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div></div><div id="proteinView"><div class="crystal"></div>
 <div class="switchDomain"><button id="mdPlay">Play MD</button><button id="mdStep">+10 fs</button><button id="mdReset">Reset</button></div>
 <input type="range" id="mdTime" aria-label="Molecular trajectory" min="0" max="100" value="0">
 <div id="mdInfo" class="enzymeHint">Pocket MD · 310 K · independent clock</div>
@@ -194,6 +220,7 @@ export function brushView(box, initial, request) {
   box.querySelector(".enzymeHead button").after(toggle);
   const canvas = viewer.querySelector("canvas");
   const { reset, animate } = orbit(canvas);
+  const displayContacts = contactPanel(viewer, animate);
   const play = viewer.querySelector("#mdPlay"),
     info = viewer.querySelector("#mdInfo");
   const slider = viewer.querySelector("#mdTime"),
@@ -261,6 +288,7 @@ export function brushView(box, initial, request) {
       .join("");
   }
   function startScan() {
+    displayContacts(index, false);
     pause();
     reset(index, false);
     coord.value = "0";
@@ -312,6 +340,7 @@ export function brushView(box, initial, request) {
   }
   function advance(step = 1) {
     if (!system) {
+      displayContacts(index, false);
       reset(index, false);
       system = trajectory(index);
       crystal.textContent =
@@ -349,7 +378,10 @@ export function brushView(box, initial, request) {
     advance();
     pause();
   };
-  viewer.querySelector("#mdReset").onclick = () => choose(index);
+  viewer.querySelector("#mdReset").onclick = () => {
+    close = false;
+    choose(index);
+  };
   canvas.remove();
   const buttons = viewer.querySelectorAll(".switchDomain:first-child button"),
     rows = viewer.querySelectorAll("tbody tr");
@@ -382,7 +414,8 @@ export function brushView(box, initial, request) {
       r.cells[1].textContent = entry.pairs[j][0];
       r.cells[2].textContent = entry.pairs[j][1];
     });
-    reset(i, close);
+    reset(i, false);
+    displayContacts(i, close);
     request();
   }
   function show(on) {

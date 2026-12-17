@@ -1296,3 +1296,17 @@ details[open] .enzymeSite {
     grid-area: 2/1;
   }
 }
+
+#contactPanel select {
+  display: block;
+  width: 100%;
+  background: #112737;
+  color: #fbde96;
+  padding: 6px;
+  margin: 5px 0;
+  font-size: 12px;
+}
+#contactPanel input {
+  width: auto;
+  vertical-align: middle;
+}

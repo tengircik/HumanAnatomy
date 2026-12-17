@@ -10,6 +10,22 @@ const oral = (fraction, name) => ({
     Math.round(100 * fraction) +
     "% starch affected after chewing. Model assumes 15 s.",
 });
+export const pastaFits = [
+  ["Dry · boiled", 0.029, 0.446],
+  ["Dry · refrigerated", 0.031, 0.408],
+  ["Dry · reheated", 0.022, 0.444],
+  ["Fresh · boiled", 0.034, 0.579],
+  ["Fresh · refrigerated", 0.027, 0.391],
+  ["Fresh · reheated", 0.021, 0.422],
+].map(([name, k, limit]) => ({
+  name,
+  k,
+  limit,
+  url: "https://doi.org/10.1039/D0FO00849D",
+  note:
+    name +
+    " pasta · 2 mm · porcine pancreatic α-amylase. Oil omitted in assay.",
+}));
 const bread = { 0: oral(0.13, "White bread proxy") };
 export const matrices = {
   full: bread,
@@ -17,12 +33,7 @@ export const matrices = {
   quarter: bread,
   pasta: {
     0: oral(0.15, "Pasta"),
-    1: {
-      k: 0.029,
-      limit: 0.446,
-      url: "https://doi.org/10.1039/D0FO00849D",
-      note: "Boiled dry pasta · 2 mm · porcine pancreatic α-amylase. Oil omitted in assay.",
-    },
+    1: pastaFits[0],
   },
   rice: {
     1: {
@@ -48,6 +59,7 @@ export const matrices = {
   },
 };
 export function matrixFit(food, id) {
+  if (food.key === "pasta" && id === 1) return pastaFits[food.preparation ?? 0];
   return matrices[food.key]?.[id];
 }
 export function fraction(fit, dt) {

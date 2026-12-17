@@ -195,3 +195,20 @@ Run `python tools/reactions.py` with xTB 6.8.0 on PATH, Python 3.13, RDKit 2026.
 - Methyl acetate models an ester linkage. The neutral products are acetic acid and methanol.
 
 The scans impose cleavage, nucleophilic approach and proton transfer. They illustrate changes in electronic bonding on a prescribed path. They do not locate a transition state, establish a catalytic mechanism, simulate an enzyme-bound substrate, or measure a reaction time or barrier. Playback speed is arbitrary. The OpenMM pocket trajectories remain independent. Tests check atom counts, finite coordinates, endpoint connectivity, fitted endpoints and rewinding.
+
+## Crystal contacts and pasta preparation
+
+**Binding site** reads observed heavy atoms from [2QMJ](https://doi.org/10.2210/pdb2QMJ/pdb) chain A with acarbose and [3LPP](https://doi.org/10.2210/pdb3LPP/pdb) chain B with kotalanol. Run `python tools/contacts.py` to rebuild the contact shells. The extractor accepts blank and A alternate locations. Each complete displayed residue has at least one deposited atom within 3.5 Å of an inhibitor atom. Only deposited atoms are retained. The view includes 11 and 9 protein residues respectively, plus six nearby water oxygens per structure. The selector lists the shortest heavy-atom separation per residue or water in the deposited coordinates. It does not include symmetry mates. Sticks infer local connectivity from proximity. Distance alone does not establish a hydrogen bond, binding energy or catalytic role. Ordered water positions are distinct from simulation solvent.
+
+The [pasta digestion experiment](https://doi.org/10.1039/D0FO00849D) reports porcine pancreatic amylase fits for small particles. Values below apply to the fraction of incoming intestinal starch. Refrigeration lasted 24 hours. Reheating used a microwave after refrigeration.
+
+| Preparation | k (per minute) | Limiting extent (%) |
+| --- | ---: | ---: |
+| Dry, boiled | 0.029 | 44.6 |
+| Dry, refrigerated | 0.031 | 40.8 |
+| Dry, reheated | 0.022 | 44.4 |
+| Fresh, boiled | 0.034 | 57.9 |
+| Fresh, refrigerated | 0.027 | 39.1 |
+| Fresh, reheated | 0.021 | 42.2 |
+
+The scenarios use group point estimates. The paper found no significant treatment or pasta-type effect on the rate constant. The modeled contrast also depends on the limiting extent. The atlas holds portion, recipe, transit and oral processing fixed to isolate this comparison. Oil and individual differences were not calibrated. These are experimental scenarios and do not predict an individual's glycemic response.
