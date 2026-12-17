@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.17.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.18.0 is an educational prototype with partial anatomical coverage.
 
 ## Upper digestive tract and inspection
 
@@ -70,6 +70,8 @@ To package alongside a running desktop build, use `npm run package -- --versione
 - Choose **Digestive tract · start at mouth** in the region menu. Travel from the [mouth](docs/route-mouth.png) through the pharynx, esophagus, [stomach](docs/route-stomach.png), small intestine and large intestine to the anal canal in one view. **Explore lumen** also starts at supported regions.
 - Scroll or hold **W/S** to move along the route. Drag to look around. **Turn around** reverses the view while forward travel still follows the digestive sequence. Use **Play** at 0.25× to 8×, pause, jump to any of 20 segments or scrub the position slider. In supported bowel segments, **Study wall** opens a representative tissue example. **Return to lumen** restores your position and viewing direction.
 - Choose **Follow meal** for a continuous 40-second teaching sequence. Watch the bolus enter the stomach, [break into fragments](docs/meal.png) and pass through the pylorus in batches. The camera follows one golden fragment through the duodenum into the jejunum. The heading identifies the camera region. The lower phase label follows the food.
+- **Follow meal** opens [**Enzymes**](docs/enzymes.png). Read the clock in hours, minutes and seconds. Switch **Fast tour** to **Real time** for physiological time at the selected playback multiplier. At 1× the study spans 4 h 30 min. Pause or use the nonlinear time slider to jump between stages.
+- Highlighted paths show where modeled conversions occur across the meal. Scroll to review all enzymes and select any row to inspect its origin, route and role. Rates are estimated fractions of the original nutrient per physiological minute. See [assumptions and calibration](docs/SCIENCE.md#nutrient-conversion-and-uptake).
 - Open [**Digestion**](docs/digestion.png) during **Follow meal** and choose starch, protein or long-chain fat. The bar tracks the entire meal. The text below follows one fragment. Scrub to compare stages, then choose **Microscopy** to inspect a separate reference specimen. **Return to lumen** restores the paused study.
 - Select [**Flow vectors**](docs/flow.png) during **Follow meal**. Teal arrows show local forward flow and pink arrows show reverse flow. Arrow direction includes sideways and vertical motion. Pause or scrub after gastric entry to compare phases.
 - The overlay counts simulated fragments in the small intestine and shows the fraction of starting gastric liquid still upstream. Move freely, then click **Refocus** on that overlay to reacquire the fragment. Use the lower slider to rewind. These are illustrative model values with compressed timing.

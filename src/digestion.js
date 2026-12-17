@@ -1,85 +1,85 @@
-// Each nutrient starts with one normalized unit distributed across the meal.
-// Rates are illustrative per playback second. Pools track nutrient equivalents,
-// not molecular weights, calories or an individual's absorption efficiency.
+import { elapsed, environment } from "./physiology.js";
+// Effective half-times in physiological minutes. See docs/SCIENCE.md.
 export const nutrients = [
   {
     name: "Starch",
     intermediate: "Shorter carbohydrates",
     product: "Glucose",
     route: "Portal blood",
-    oral: 0.15,
-    gastric: 0,
-    pancreatic: 0.43,
-    finish: 0.62,
-    absorb: 0.31,
+    gastric: 40,
+    pancreatic: 9,
+    finish: 8,
+    absorb: 12,
   },
   {
     name: "Protein",
     intermediate: "Peptides",
     product: "Amino acids",
     route: "Portal blood",
-    oral: 0,
-    gastric: 0.068,
-    pancreatic: 0.3,
-    finish: 0.38,
-    absorb: 0.25,
+    gastric: 220,
+    pancreatic: 13,
+    finish: 12,
+    absorb: 15,
   },
   {
     name: "Long-chain fat",
-    intermediate: "Emulsified fat",
+    intermediate: "Partial glycerides",
     product: "Fatty acids + monoacylglycerols",
     route: "Lymph via lacteals",
-    oral: 0,
-    gastric: 0,
-    pancreatic: 0.32,
-    finish: 0.29,
-    absorb: 0.19,
+    gastric: 360,
+    pancreatic: 15,
+    finish: 12,
+    absorb: 20,
   },
 ];
 
 export function digestiveHistory(path, history, hz) {
   const count = history[0].d.length,
-    size = nutrients.length * 4;
-  const end = 10 * hz + history.length - 1;
-  const output = new Float64Array((end + 1) * size);
-  const bulb = path.find("duodenum_superior").start;
-  const outlet = path.find("duodenum_descending").start;
-  // From here onward the model includes pancreatic enzymes and bile.
+    end = 10 * hz + history.length - 1;
+  const bulb = path.find("duodenum_superior").start,
+    outlet = path.find("duodenum_descending").start;
   const pools = nutrients.map(() => new Float64Array(count * 4));
-  const rates = nutrients.map((n) =>
-    [n.oral, n.gastric, n.pancreatic, n.finish, n.absorb].map(
-      (k) => -Math.expm1(-k / hz),
-    ),
-  );
+  // Store four pools and three conversion fluxes per nutrient. Fluxes are
+  // percentage points of the initial nutrient per physiological minute.
+  const stride = 21,
+    output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
-    const t = frame / hz;
+    const t = frame / hz,
+      dt = (elapsed(t) - elapsed(t - 1 / hz)) / 60;
     const positions = history[Math.max(0, frame - 10 * hz)].d;
-    for (let k = 0; k < nutrients.length; k++) {
+    const env = environment(t);
+    const fraction = (half, activity = 1) =>
+      -Math.expm1((-Math.LN2 * dt * activity) / half);
+    for (const [k, n] of nutrients.entries()) {
       const p = pools[k],
-        a = rates[k],
-        offset = frame * size + k * 4;
+        offset = frame * stride,
+        flux = offset + 12 + k * 3;
+      const stomach =
+        t <= 8.6
+          ? k === 0
+            ? fraction(4)
+            : 0
+          : fraction(n.gastric, [env.saliva, env.pepsin, env.lipase][k]);
+      const pancreas = fraction(n.pancreatic, env.delivery);
+      const finish = fraction(n.finish, k === 2 ? env.delivery : 1),
+        uptake = fraction(n.absorb);
       for (let i = 0; i < count; i++) {
         const j = i * 4;
         if (!frame) p[j] = 1 / count;
         else {
           const intestinal = positions[i] >= outlet;
           const conversion =
-            p[j] *
-            (intestinal
-              ? a[2]
-              : t <= 1.6
-                ? a[0]
-                : t > 8.6 && positions[i] < bulb
-                  ? a[1]
-                  : 0);
-          const breakdown = intestinal ? p[j + 1] * a[3] : 0;
-          const uptake = intestinal ? p[j + 2] * a[4] : 0;
+            p[j] * (intestinal ? pancreas : positions[i] < bulb ? stomach : 0);
+          const breakdown = intestinal ? p[j + 1] * finish : 0;
+          const absorbed = intestinal ? p[j + 2] * uptake : 0;
           p[j] -= conversion;
           p[j + 1] += conversion - breakdown;
-          p[j + 2] += breakdown - uptake;
-          p[j + 3] += uptake;
+          p[j + 2] += breakdown - absorbed;
+          p[j + 3] += absorbed;
+          output[flux + Number(intestinal)] += (100 * conversion) / dt;
+          output[flux + 2] += (100 * breakdown) / dt;
         }
-        for (let b = 0; b < 4; b++) output[offset + b] += p[j + b];
+        for (let b = 0; b < 4; b++) output[offset + k * 4 + b] += p[j + b];
       }
     }
   }
@@ -87,12 +87,17 @@ export function digestiveHistory(path, history, hz) {
     const f = Math.min(end, Math.max(0, time * hz)),
       i = Math.floor(f),
       j = Math.min(i + 1, end);
-    return nutrients.map((_, k) =>
-      Array.from({ length: 4 }, (_, n) => {
-        const m = i * size + k * 4 + n;
-        return output[m] + (output[j * size + k * 4 + n] - output[m]) * (f - i);
-      }),
-    );
+    const read = (b) =>
+      output[i * stride + b] +
+      (output[j * stride + b] - output[i * stride + b]) * (f - i);
+    return {
+      nutrients: nutrients.map((_, k) =>
+        [0, 1, 2, 3].map((n) => read(k * 4 + n)),
+      ),
+      flux: Array.from({ length: 9 }, (_, b) => read(12 + b)),
+      environment: environment(time),
+      time,
+    };
   };
 }
 
@@ -103,23 +108,23 @@ export function digestiveStage(path, distance, index) {
       [
         "Salivary amylase begins starch breakdown.",
         "Chewing breaks food into smaller pieces.",
-        "This example begins lipid processing in the small intestine.",
+        "Chewing disperses fat. This model starts lipid hydrolysis in the stomach.",
       ][index],
       "salivary",
     ];
   if (distance < path.find("stomach").start)
     return [
       "Swallowing",
-      "The bolus moves toward the stomach. Chemical conversion pauses in this model.",
+      "The bolus carries saliva into the stomach. Salivary amylase can continue acting during transit.",
       "squamous",
     ];
   if (distance < path.find("duodenum_superior").start)
     return [
       "Stomach",
       [
-        "Acid limits salivary amylase activity.",
-        "Acid activates pepsin, which cleaves proteins into peptides.",
-        "Contractions disperse fat droplets. Gastric lipase is omitted here.",
+        "Salivary amylase continues acting until acidity inhibits it.",
+        "As pH falls, acid activates pepsin, which cleaves proteins into peptides.",
+        "Gastric lipase begins hydrolysis while contractions disperse fat droplets.",
       ][index],
       "chief",
     ];

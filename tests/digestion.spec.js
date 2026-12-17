@@ -12,9 +12,10 @@ for (const sex of ["f", "m"])
       gastric = at(17);
     expect(early[0][1]).toBeGreaterThan(0);
     expect(early[1][1]).toBe(0);
-    expect(gastric[1][1]).toBeGreaterThan(0);
-    expect(gastric[2][1]).toBe(0);
-    expect(gastric[0]).toEqual(early[0]);
+    expect(gastric[1][1]).toBe(0);
+    expect(at(23)[1][1]).toBeGreaterThan(0);
+    expect(gastric[2][1]).toBeGreaterThan(0);
+    expect(gastric[0][1]).toBeGreaterThan(early[0][1]);
     const outlet = path.find("duodenum_descending").start;
     let prior = at(0);
     for (let i = 0; i <= mealDuration * 5; i++) {
@@ -33,7 +34,7 @@ for (const sex of ["f", "m"])
     expect(prior.every((p) => p[3] > 0 && p[3] < 1)).toBeTruthy();
     expect(at(17)).toEqual(gastric);
     expect(
-      [0, 4, 17, 30, 39].map(
+      [0, 4, 17, 26, 39].map(
         (t) => digestiveStage(path, flow.sample(t).bolus.d, 1)[2],
       ),
     ).toEqual(["salivary", "squamous", "chief", "acinar", "gut"]);

@@ -106,6 +106,12 @@ try {
   await page.selectOption("#jump", "digestive_tour");
   await page.locator("#scope canvas").waitFor();
   await page.click("#meal");
+  await page.locator("#physClock").waitFor({ timeout: 5000 });
+  await page.click("#realTime");
+  await page
+    .locator('#realTime[aria-pressed="true"]')
+    .waitFor({ timeout: 5000 });
+  await page.click("#realTime");
   await page.click("#flowVectors");
   await page.locator('#flowVectors[aria-pressed="true"]').waitFor();
   await page.click("#digestion");

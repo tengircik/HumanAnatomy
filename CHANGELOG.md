@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0 · 2026-12-17
+
+- Add a switchable physiological clock and timed pyloric passages based on reference solid retention.
+- Drive nutrient transfer with elapsed minutes, gastric acidification and a pancreatic delivery curve. Include gastric lipolysis and continued salivary activity.
+- Show simultaneous whole-meal fluxes, highlighted routes, activation steps and local brush-border reactions.
+
 ## 0.17.0 · 2026-12-17
 
 - Track four pools for each of three nutrients during meal playback and scrubbing. Each fragment enters intestinal processing on its own trajectory.

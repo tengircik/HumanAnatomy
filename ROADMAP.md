@@ -27,7 +27,7 @@ Version 0.16 assigns 62 distinct examples from a 98-field gallery. The catalogue
 
 ## M5 · Physiological models
 
-Version 0.17 tracks starch, protein and long-chain fat conversion and uptake per fragment, with links to digestive histology. Version 0.16 adds a three-dimensional liquid grid and velocity overlay. Version 0.15 extends the guided swallow and peristaltic waves from 0.14 with an illustrative gastric emptying model, conservative axial liquid transfer and tracking into the jejunum. Quantitative validation, airway coordination, pH and enzyme kinetics and validated coupling of tissue and fluid mechanics remain open.
+Version 0.18 adds reference solid retention, physiological playback, a gastric pH curve and live enzyme routes. Version 0.17 tracks starch, protein and long-chain fat conversion and uptake per fragment, with links to digestive histology. Version 0.16 adds a three-dimensional liquid grid and velocity overlay. Version 0.15 extends the guided swallow and peristaltic waves from 0.14 with an illustrative gastric emptying model, conservative axial liquid transfer and tracking into the jejunum. Quantitative validation, airway coordination, meal-specific pH, measured enzyme kinetics and validated coupling of tissue and fluid mechanics remain open.
 
 Develop synchronized cardiac, respiratory and circulation models with documented units and published validation ranges. Extend to nerve signaling, muscle contraction, digestion, endocrine feedback, cellular metabolism and immune response. Test conservation constraints, pause, time scaling and numerical stability separately.
 

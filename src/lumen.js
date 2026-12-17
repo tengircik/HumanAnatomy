@@ -1,3 +1,5 @@
+import { enzymePanel } from "./enzymePanel.js";
+import { elapsed, tourTime } from "./physiology.js";
 import { digestionPanel } from "./digestionPanel.js";
 import { fieldViewer } from "./fields.js";
 import { mealView } from "./mealView.js";
@@ -153,6 +155,7 @@ export function lumen(article, d, sex, initial) {
     rate = el("gutRate");
   rate.value = initial?.rate ?? "1";
   const total = () => (motion === "meal" ? mealDuration : duration);
+  const enzymes = enzymePanel(scope, initial, request);
   const panel = digestionPanel(scope, path, initial, request, study);
   let vectors = initial?.vectors ?? false;
   el("flowVectors").onclick = () => {
@@ -161,6 +164,7 @@ export function lumen(article, d, sex, initial) {
     request();
   };
   function syncMotion() {
+    enzymes.sync(motion === "meal");
     panel.sync(motion === "meal");
     el("flowVectors").hidden = motion !== "meal";
     el("flowVectors").setAttribute("aria-pressed", String(vectors));
@@ -245,6 +249,7 @@ export function lumen(article, d, sex, initial) {
     swallow.place(bolus);
     const state = tracking ? meal.draw(time, swallow.food, vectors) : null;
     if (state) {
+      enzymes.draw(state);
       panel.draw(state);
       Object.assign(bolus, state.bolus);
       const passed = state.particles.filter(
@@ -348,10 +353,18 @@ export function lumen(article, d, sex, initial) {
   }
   function tick(now) {
     frame = 0;
+    const lastTick = last;
     const dt = Math.min(0.08, (now - last) / 1000);
     last = now;
     if (running) {
-      time += Math.max(0, dt) * Number(rate.value);
+      const advance = Math.max(0, dt) * Number(rate.value);
+      time =
+        motion === "meal" && enzymes.real()
+          ? tourTime(
+              elapsed(time) +
+                Math.max(0, (now - lastTick) / 1000) * Number(rate.value),
+            )
+          : time + advance;
       if (time >= total()) {
         if (motion === "waves") time %= duration;
         else {
@@ -529,6 +542,7 @@ export function lumen(article, d, sex, initial) {
       vectors,
       follow,
       ...panel.save(),
+      ...enzymes.save(),
       rate: rate.value,
       pace: el("pace").value,
     };

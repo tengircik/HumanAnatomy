@@ -623,6 +623,152 @@ dialog:has(#scope) {
 #scope canvas:active {
   cursor: grabbing;
 }
+#enzymes {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  bottom: 52px;
+  width: min(314px, calc(100% - 24px));
+  color: #e1eaf3;
+  font-size: 12px;
+  pointer-events: none;
+}
+#enzymes[hidden],
+#enzymeList[hidden],
+#scope:has(#enzymes:not([hidden])) #nextStop {
+  display: none;
+}
+.enzymeHead,
+#enzymeList {
+  background: #091824f5;
+  pointer-events: auto;
+  border: 1px solid #486373;
+  border-radius: 10px;
+}
+.enzymeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px;
+}
+.enzymeHead button {
+  font-size: 12px;
+  color: #75ebd9;
+}
+.enzymeHead button[aria-expanded="true"],
+.enzymeHead button[aria-pressed="true"] {
+  background: #22514e;
+}
+#physClock {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #ffdc98;
+}
+#enzymeList {
+  max-height: calc(100% - 52px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-top: 6px;
+  padding: 10px 12px;
+  line-height: 1.4;
+  scrollbar-width: thin;
+}
+#enzymeList strong {
+  display: block;
+  min-width: 0;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+#routes {
+  height: auto;
+  display: block;
+  width: 100%;
+  margin: 6px auto;
+  font-size: 11px;
+  fill: #8fa0b3;
+}
+#routes path {
+  stroke: #5e7183;
+  fill: none;
+}
+#routes .lit {
+  fill: #83f3df;
+}
+#routes .lit path {
+  stroke: #83f3df;
+  stroke-width: 1.6;
+}
+#enzymeList summary {
+  padding: 0;
+}
+#conditions {
+  color: #89efdc;
+}
+.enzymeHint {
+  color: #a9bfd2;
+  margin: 4px 0 8px;
+  font-size: 11px;
+}
+#enzymeList details {
+  border-top: 1px solid #304451;
+  padding: 7px 0;
+  margin: 0;
+}
+#enzymeList summary {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px;
+  font-size: 12px;
+  color: #9eafbc;
+}
+#enzymeList b {
+  font-variant-numeric: tabular-nums;
+}
+#enzymeList .working strong {
+  color: #f2f6ff;
+}
+#enzymeList .working b {
+  color: #73edd5;
+}
+.enzymePath,
+.enzymeSite {
+  grid-column: 1/-1;
+  font-weight: 400;
+  display: none;
+}
+.working .enzymePath,
+.working .enzymeSite,
+details[open] .enzymePath,
+details[open] .enzymeSite {
+  display: block;
+}
+.enzymePath {
+  border-left: 2px solid #517b90;
+  padding-left: 7px;
+  color: #bed1e1;
+}
+.enzymeSite {
+  color: #f8ce89;
+}
+.enzymeSite::before {
+  content: "↳ ";
+}
+.enzymeNote {
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  #enzymes {
+    top: 57px;
+    bottom: 84px;
+  }
+  #scope:has(#digestion[aria-expanded="true"]) #enzymes {
+    display: none;
+  }
+  #scope:has(#flowVectors[aria-pressed="true"]) #enzymes {
+    top: 96px;
+  }
+}
 #chemistry {
   position: absolute;
   inset: 12px auto 48px 12px;

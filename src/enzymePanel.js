@@ -1,0 +1,195 @@
+import { formatElapsed } from "./physiology.js";
+
+const pancreas =
+  "Pancreatic acini → main pancreatic duct (Wirsung) → major papilla in D2";
+const chief = "Chief cells → gastric glands → pits → stomach lumen";
+const border = "Enterocytes → apical membrane · no duct";
+const intestinal = "Duodenum & jejunum";
+const routes = [
+  [
+    "Salivary α-amylase",
+    0,
+    "Parotid → Stensen duct · Submandibular → Wharton duct",
+    "Mouth",
+    "Starch → dextrins and maltose. Swallowed with the bolus. Acid progressively inactivates the enzyme.",
+  ],
+  [
+    "Pepsin",
+    3,
+    chief,
+    "Stomach",
+    "Parietal cells release HCl locally. Acid activates pepsinogen. Pepsin cleaves proteins into peptides.",
+  ],
+  [
+    "Gastric lipase",
+    6,
+    chief,
+    "Stomach",
+    "Triglycerides → diglycerides and free fatty acids.",
+  ],
+  [
+    "Pancreatic α-amylase",
+    1,
+    pancreas,
+    intestinal,
+    "Starch → maltose, maltotriose and limit dextrins. Duct cells supply bicarbonate to buffer gastric acid.",
+  ],
+  [
+    "Maltase-glucoamylase · sucrase-isomaltase",
+    2,
+    border,
+    "Intestinal brush border",
+    "Short starch fragments → glucose at the microvilli.",
+  ],
+  [
+    "Pancreatic proteases",
+    4,
+    pancreas,
+    intestinal,
+    "Brush-border enteropeptidase activates trypsinogen. Trypsin activates more trypsinogen, chymotrypsinogen, proelastase and procarboxypeptidases. Proteins → peptides.",
+  ],
+  [
+    "Peptidases",
+    5,
+    border,
+    "Brush border & enterocytes",
+    "Aminopeptidases and intracellular peptidases help convert peptides to amino acids. Small peptides can enter cells before cleavage.",
+  ],
+  [
+    "Pancreatic lipase + colipase",
+    7,
+    pancreas,
+    intestinal,
+    "Trypsin activates procolipase. Colipase anchors lipase to fat droplets. Lipase releases fatty acids and monoacylglycerols.",
+  ],
+  [
+    "Lipase · second cleavage",
+    8,
+    pancreas,
+    intestinal,
+    "Further hydrolysis of partial glycerides yields absorbable products. These two lipase rates are consecutive transfers.",
+  ],
+  [
+    "Bile salts · nonenzymatic",
+    null,
+    "Liver → hepatic ducts · gallbladder via cystic duct → common bile duct → major papilla",
+    intestinal,
+    "Bile salts aid emulsification and mixed micelle formation. They do not hydrolyze fat.",
+  ],
+];
+export function enzymePanel(scope, initial, request) {
+  const box = document.createElement("div");
+  box.id = "enzymes";
+  box.hidden = true;
+  box.innerHTML = `<div class="enzymeHead"><button id="enzymeToggle" aria-controls="enzymeList">Enzymes</button><time id="physClock"></time><button id="realTime" title="Toggle between an accelerated tour and physiological time at the selected speed"></button></div>
+ <section id="enzymeList" aria-label="Enzyme activity">
+ <div id="conditions"></div>
+ <svg viewBox="0 0 280 94" id="routes" role="img" aria-label="Highlighted pathways have substrate in the model">
+ ${[
+   ["Salivary", "Salivary ducts", "Bolus"],
+   ["Gastric", "Glands & pits", "Stomach"],
+   ["Pancreas", "Main duct", "Duodenum"],
+   ["Liver / GB", "Bile duct", "Duodenum"],
+   ["Enterocyte", "Membrane", "Brush border"],
+ ]
+   .map(
+     ([from, via, to], i) =>
+       `<g transform="translate(0 ${i * 19 + 9})"><text y="4">${from}</text><path d="M63 0h27m-4 -3l4 3-4 3M177 0h27m-4 -3l4 3-4 3"/><text x="133" y="4" text-anchor="middle">${via}</text><text x="210" y="4">${to}</text></g>`,
+   )
+   .join("")}
+ </svg>
+ <div class="enzymeHint">Estimated % of starting nutrient converted per minute · whole meal · select for details</div>
+ ${routes.map(([name, , route, site, note]) => `<details><summary><strong>${name}</strong><b></b><div class="enzymePath">${route}</div><div class="enzymeSite">${site}</div></summary><div class="enzymeNote">${note}</div></details>`).join("")}
+ </section>`;
+  scope.append(box);
+  const list = box.querySelector("section"),
+    toggle = box.querySelector("#enzymeToggle"),
+    mode = box.querySelector("#realTime"),
+    clock = box.querySelector("time"),
+    conditions = box.querySelector("#conditions");
+  const branches = [...box.querySelectorAll("svg g")];
+  const rows = [...list.querySelectorAll("details")];
+  let real = initial?.real ?? false;
+  function show(open) {
+    list.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  show(initial?.enzymes ?? true);
+  toggle.onclick = () => {
+    show(list.hidden);
+    request();
+  };
+  function setMode() {
+    mode.textContent = real ? "Real time" : "Fast tour";
+    mode.setAttribute("aria-pressed", String(real));
+  }
+  setMode();
+  mode.onclick = () => {
+    real = !real;
+    setMode();
+    request();
+  };
+  const write = (node, value) => {
+    if (node.textContent !== value) node.textContent = value;
+  };
+  const refs = rows.map((row) => [
+    row.querySelector("b"),
+    row.querySelector(".enzymeSite"),
+  ]);
+  return {
+    real: () => real,
+    save: () => ({ real, enzymes: !list.hidden }),
+    sync(active) {
+      box.hidden = !active;
+    },
+    draw({ time, flux, environment: env }) {
+      write(clock, formatElapsed(time));
+      if (list.hidden) return;
+      const stomach = time >= 8.6,
+        active = flux[1] > 0 || flux[4] > 0 || flux[7] > 0;
+      write(
+        conditions,
+        (stomach
+          ? "Gastric pH ≈ " + env.gastricPH.toFixed(1)
+          : "Oral phase & transit") +
+          " · Pancreatic delivery ≈ " +
+          Math.round(env.delivery * 100) +
+          "% of peak",
+      );
+      [flux[0], flux[3] + flux[6], active, active, flux[2] + flux[5]].forEach(
+        (v, i) => {
+          const g = branches[i];
+          if (g.classList.contains("lit") !== !!v)
+            g.classList.toggle("lit", !!v);
+        },
+      );
+      rows.forEach((row, i) => {
+        const id = routes[i][1];
+        const rate = id === null ? Number(active) : flux[id];
+        const on = rate > 0;
+        if (row.classList.contains("working") !== on)
+          row.classList.toggle("working", on);
+        const [value, site] = refs[i];
+        write(
+          value,
+          !on
+            ? "No flux"
+            : id === null
+              ? "Present"
+              : rate < 0.01
+                ? "<0.01%"
+                : rate.toFixed(2) + "%",
+        );
+        if (!i)
+          write(
+            site,
+            stomach
+              ? "Buffered food in stomach"
+              : time < 1.6
+                ? "Mouth"
+                : "Swallowed bolus",
+          );
+      });
+    },
+  };
+}

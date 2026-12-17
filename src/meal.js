@@ -1,3 +1,4 @@
+import { passage } from "./physiology.js";
 import { digestiveHistory } from "./digestion.js";
 import { fluidGrid } from "./fluid.js";
 import { MathUtils } from "three";
@@ -22,7 +23,9 @@ export function mealFlow(path) {
   const capacity = xs.map((x) => Math.max(0.55, profile(x, [])[1] / 15));
   const gate = (t) =>
     smoothstep(t, 19, 21) *
-    smoothstep(Math.cos((tau * (t - 22)) / 6), -0.26, 0.6);
+    (t < 21.7
+      ? smoothstep(t, 20, 21.7)
+      : smoothstep(Math.cos(tau * (t - 21.7) * 2), -0.9, 0.1));
   function wall(x, t) {
     if (t < 10) return scale(x, t, swallow(t));
     const pinch = Math.exp(-(((x - outlet - 5) / 11) ** 2));
@@ -36,6 +39,7 @@ export function mealFlow(path) {
   const sizes = Array.from({ length: count }, (_, i) =>
     i === 0 ? 0 : ((i * 37) % count) / count,
   );
+  const exits = sizes.map((k) => passage(Math.round(k * count), count));
   const grid = fluidGrid(xs, capacity, outlet, step, hz),
     mass = grid.slab;
   const lateral = Float64Array.from(sizes, (_, j) => 0.58 * Math.sin(2.4 * j)),
@@ -115,10 +119,14 @@ export function mealFlow(path) {
       const mixing = (1 - fine) * 9 * Math.sin(1.7 * t + j);
       let speed =
         x < outlet ? 0.51 * u + 7 + mixing - 4 * k : 15 + u * 0.42 - 5 * k;
-      if (x < outlet && (fine < 1 || open < 0.35)) {
+      const remaining = exits[j] - t;
+      if (x < outlet && remaining <= 1.8) {
+        // Approach the scheduled opening continuously from the mixing pool.
+        speed = clamp((outlet - x) / Math.max(remaining, 1 / hz), 0, 54);
+      } else if (x < outlet) {
         const near = smoothstep(x, outlet - 45, outlet - 6);
         speed = lerp(speed, -9 - (1 - open) * 6, near);
-      } else if (x < outlet) speed += 12 * open;
+      } else speed = clamp(speed + 30 * smoothstep(t, 22.7, 24), 12, 54);
       d[j] = clamp(x + speed / hz, stomach + 22, finish - 12 * k);
     }
   }
@@ -165,7 +173,7 @@ export function mealFlow(path) {
           surfaces[Math.ceil(f / 6)][index],
           (f / 6) % 1,
         ),
-      nutrients: chemistry(t),
+      ...chemistry(t),
       liquidFraction: upstream(liquid) / initialLiquid,
       bolus,
       particles,
