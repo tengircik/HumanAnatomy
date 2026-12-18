@@ -76,6 +76,18 @@ test("Switch meal, assay and independent atom playback", async ({ page }) => {
   await expect(page.locator("#foodSummary")).toContainText(
     "Starch proxy 13.7 g",
   );
+  const assay = page.locator("#eggStudy");
+  await expect(assay.locator("output")).toContainText(
+    "% peptide bonds cleaved",
+  );
+  const travel = page.locator(".routePosition output");
+  await expect(travel).toHaveText(/^\d+\.\d%$/);
+  const position = await travel.textContent();
+  const before = await assay.locator("output").textContent();
+  await assay.locator("select").selectOption("0");
+  await expect(assay.locator("output")).not.toHaveText(before);
+  await expect(page.locator("#physClock")).toHaveText("01:06:36");
+  await expect(travel).toHaveText(position);
   await page.getByText("Pancreatic proteases", { exact: true }).click();
   await page
     .locator("details[open] .assay select")
@@ -93,4 +105,30 @@ test("Switch meal, assay and independent atom playback", async ({ page }) => {
   await expect(page.locator("#physClock")).toHaveText("01:06:36");
   await page.click("#mdReset");
   await expect(page.locator(".crystal")).toContainText("2QMJ");
+});
+
+import { eggDegree, eggFits } from "../src/egg.js";
+test("Pepsin assay follows fragment exposure, caps each tracer and supports rewind", () => {
+  expect(eggDegree(eggFits[2], 60)).toBeCloseTo(
+    Math.log(1 + 85.84 * 1.264 * 60) / 1.264,
+    10,
+  );
+  expect(eggDegree(eggFits[0], 250)).toBe(eggDegree(eggFits[0], 180));
+  for (const sex of ["f", "m"]) {
+    const flow = mealFlow(tract(sex));
+    for (const key of ["full", "half", "quarter"]) {
+      flow.setFood(mealProfile(key));
+      expect(flow.sample(8.6).egg).toEqual(eggFits.map(() => 0));
+      const snapshot = flow.sample(27.2).egg;
+      expect(snapshot[0]).toBeLessThan(snapshot[3]);
+      const end = flow.sample(40).egg;
+      for (const [j, value] of end.entries()) {
+        expect(value).toBeGreaterThanOrEqual(snapshot[j]);
+        expect(value).toBeLessThanOrEqual(eggDegree(eggFits[j], 180) + 1e-8);
+      }
+      expect(flow.sample(27.2).egg).toEqual(snapshot);
+    }
+    flow.setFood(mealProfile("rice"));
+    expect(flow.sample(27).egg).toBeNull();
+  }
 });

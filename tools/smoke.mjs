@@ -126,6 +126,11 @@ try {
     .locator("#scanNote")
     .filter({ hasText: "two capped Asp" })
     .waitFor({ timeout: 5000 });
+  await page.click("#shellView");
+  await page
+    .locator("#pocketDistance")
+    .filter({ hasText: "Max gradient" })
+    .waitFor({ timeout: 5000 });
   await page.selectOption("#bondScan select", "2");
   await page
     .locator("#bondReadout")
@@ -139,6 +144,10 @@ try {
     .waitFor({ timeout: 5000 });
   await page.click("#enzymeToggle");
   await page.selectOption("#recipe", "full");
+  await page
+    .locator("#eggStudy output")
+    .filter({ hasText: "peptide bonds cleaved" })
+    .waitFor({ timeout: 5000 });
   await page
     .locator("#foodSummary")
     .filter({ hasText: "94.1" })

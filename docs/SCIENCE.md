@@ -231,9 +231,9 @@ Run `node tools/calibration.mjs` to produce [the evidence table](calibration.csv
 
 The [M-CSA mechanism](https://www.ebi.ac.uk/thornton-srv/m-csa/entry/976/) identifies Asp443 as nucleophile and Asp542 as acid/base in human ntMGAM. The corresponding ntSI residues are Asp472 and Asp571 in the [ntSI complex study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878540/). The geometry anchors come from chains A of 2QMJ and B of 3LPP. Their crystallographic inhibitors and waters are removed. The model retains two acetate-like side chains, fixing the β and γ carbon coordinates of each. The starting pair consists of one carboxylate and one carboxylic acid. Overall charge is −1.
 
-The [α-maltose structure](https://www.ebi.ac.uk/chebi/CHEBI:18167) is embedded with explicit hydrogens, seed 731 and MMFF relaxation. Version 0.25 ranks rigid orientations against capped groups and nearby dry protein atoms. A least-squares refinement varies translation, rotation and two glycosidic torsions. The objective penalizes close contacts, departure from the initial attack angle and deviations from donor and acceptor distance targets. Selected sugar carbons remain fixed during the cluster scans. The shell guides placement only. Step 1 models departure of glucose and a glucosyl–aspartate intermediate. Step 2 removes the leaving glucose and inserts water near the former glycosidic oxygen. These separate systems contain 60 and 39 atoms. The exchanged oxygen position is a starting guess. There is no continuous molecular trajectory across the exchange.
+The [α-maltose structure](https://www.ebi.ac.uk/chebi/CHEBI:18167) is embedded with explicit hydrogens, seed 731 and MMFF relaxation. Version 0.25 ranks rigid orientations against capped groups and nearby dry protein atoms. A least-squares refinement varies translation, rotation and two glycosidic torsions. The objective penalizes close contacts, departure from the initial attack angle and deviations from donor and acceptor distance targets. Selected sugar carbons remain fixed during the seed scans. Version 0.26 relaxes these positions during a second optimization against a frozen contact shell. Step 1 models departure of glucose and a glucosyl–aspartate intermediate. Step 2 removes the leaving glucose and inserts water near the former glycosidic oxygen. These separate systems contain 60 and 39 atoms. The exchanged oxygen position is a starting guess. There is no continuous molecular trajectory across the exchange.
 
-Rebuild from the contact shells using `python -B tools/maltose.py` with the xTB setup above and SciPy. Each scan has 25 relaxed GFN2-xTB geometries with ALPB water. Four distance targets guide the heavy-atom exchange and proton transfer. The leaving oxygen, anomeric carbon and incoming oxygen have a 155° angle restraint. In an exploratory distance-only scan, the ntSI cluster changed connectivity without stereochemical inversion. This motivated the angular constraint. Signed volumes at C1 test inversion in each step and retention overall. These are internal consistency checks on a prescribed mechanism. The quantum calculation omits the protein environment beyond two side chains, thermal sampling and experimental substrate coordinates. Neither activation barriers nor reaction rates are inferred from the scans.
+Generate seed frames from the contact shells using `python -B tools/maltose.py` with the xTB setup above and SciPy. Each scan has 25 relaxed GFN2-xTB geometries with ALPB water. Four distance targets guide the heavy-atom exchange and proton transfer. The leaving oxygen, anomeric carbon and incoming oxygen have a 155° angle restraint. In an exploratory distance-only scan, the ntSI cluster changed connectivity without stereochemical inversion. This motivated the angular constraint. Signed volumes at C1 test inversion in each step and retention overall. These are internal consistency checks on a prescribed mechanism. The quantum calculation omits the protein environment beyond two side chains, thermal sampling and experimental substrate coordinates. Neither activation barriers nor reaction rates are inferred from the scans.
 
 ## Cardiac terminology and surface selection
 
@@ -251,14 +251,30 @@ For each of 100 frames, align the fixed nucleophile CB to its deposited position
 
 | Model and stage | Minimum separation (Å) | Frames below 2 Å out of 25 |
 | --- | ---: | ---: |
-| ntMGAM intermediate | 1.783 | 10 |
-| ntMGAM water attack | 2.545 | 0 |
-| ntSI intermediate | 2.262 | 0 |
-| ntSI water attack | 1.779 | 11 |
+| ntMGAM intermediate | 2.583 | 0 |
+| ntMGAM water attack | 2.721 | 0 |
+| ntSI intermediate | 2.630 | 0 |
+| ntSI water attack | 2.663 | 0 |
 
-Run `node tools/pocket-audit.mjs` to regenerate the [frame report](pocket-audit.csv). Across all four scans, 75 frames trigger the 2.5 Å warning. At a Wiberg threshold of 0.5, no bonds beyond the four prescribed exchanges per stage change connectivity in any saved frame.
+### Frozen-shell refinement in 0.26
 
-The earlier two-group pose had contacts below 2 Å in all 100 frames. Residual collisions invalidate interpretation as a bound trajectory. Explicit environmental forces, solvent and independent pose assessment remain open.
+Each saved geometry comes from a separate L-BFGS-B optimization. The quantum region uses GFN2-xTB, charge −1 and ALPB water. The two Asp CB and CG pairs remain fixed. The external potential adds harmonic terms with the following spring constants in Hartree/Å² for distances and Hartree/rad² for angles.
+
+- Four exchange distances use 2.8 with the same linear targets as the seed scan. The attack angle uses 1.5 at 155 degrees.
+- Non-exchanging sugar atoms use 0.012 relative to their seed positions. The catalytic fragments have no positional tether beyond the anchors.
+- Reactant atoms experience one-sided repulsion of 0.22 against heavy atoms of the non-catalytic dry shell within 2.85 Å for heavy atoms and 1.95 Å for hydrogen. The displayed shell shows these fixed reference positions and approximate within-residue connections.
+
+These are modeling choices. The surrounding residues do not relax, exchange charge or participate in the quantum calculation. Separate minima can jump between conformations. The two steps still use different atom sets.
+
+From the project root, run `python tools/maltose.py` and then `python tools/refine_pocket.py release/seed-sites.json release/refined` with xTB on PATH. The second script writes a candidate activeSites.json into the output directory. After copying it to src, run `python tools/check_refinement.py`, `node tools/pocket-audit.mjs` and the active-site tests. The [frame report](pocket-audit.csv) includes the largest absolute free-coordinate gradient component before coordinate rounding. All 100 frames were below 0.002 Hartree/Å. At each stage midpoint a finite-difference test checked every external term together and a separate random direction checked the xTB gradient. Maximum absolute discrepancies were below 2e−10 and 2e−6 Hartree/Å respectively.
+
+The v0.25 baseline had 75 frames with contacts below 2.5 Å. The current scans have zero. At a Wiberg threshold of 0.5 no bonds outside the four prescribed exchanges changed connectivity within a stage. The contact threshold is a diagnostic on selected atom pairs and cannot validate experimental binding, catalytic rates or free energies.
+
+## Egg white comparator in 0.26
+
+[Pepsin kinetics, Eq. 20 and Table 1](https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf) supply eight coefficient pairs from the 35 °C concentration series for heat-denatured egg white in porcine pepsin at pH 2. The comparator uses h(t) = ln(1 + abt) / b in percentage points, with t in minutes. Only the enzyme and substrate series are used. The separate temperature series reports a different fit at 105 g/L substrate and 0.50 g/L enzyme.
+
+Run `node tools/calibration.mjs` to export the [assay coefficients and predicted degrees of hydrolysis](egg-assays.csv). Each of the 56 tracers accumulates time in the stomach. The model averages h over the tracer exposures, each capped at 180 min. The study condition is selectable independently of the three sandwich portion clocks. This accounts for differing residence times. It does not measure the meal's enzyme concentration or the digestion of intact cooked sandwich protein. The assay is separate from the protein mass balance. All three entries in the coverage table use this single comparator.
 
 ## Food measurements in 0.25
 

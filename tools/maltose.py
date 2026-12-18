@@ -166,6 +166,7 @@ if __name__ == "__main__":
     data = scan(shells[0], ["ASP A 443", "ASP A 542"]) + scan(
         shells[1], ["ASP B 472", "ASP B 571"]
     )
-    (ROOT / "src/activeSites.json").write_bytes(
+    (ROOT / "release").mkdir(exist_ok=True)
+    (ROOT / "release/seed-sites.json").write_bytes(
         (json.dumps(data, separators=(",", ":")) + "\n").encode()
     )

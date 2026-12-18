@@ -1,4 +1,4 @@
-import { pocketCheck } from "./pocketCheck.js";
+import { pocketCheck, frozenShell } from "./pocketCheck.js";
 import activeSites from "./activeSites.json" with { type: "json" };
 import { contactPanel } from "./contacts.js";
 import reactions from "./reactions.json" with { type: "json" };
@@ -52,6 +52,42 @@ function orbit(canvas) {
     ctx.fillRect(0, 0, 560, 424);
     const pieces = [];
     if (frame) {
+      if (frame.shell) {
+        const env = frame.shell.map((a) => project(a.point));
+        ctx.save();
+        ctx.lineWidth = 2.5;
+        for (let j = 0; j < env.length; j++) {
+          const atom = frame.shell[j],
+            [x, y, z] = env[j];
+          ctx.globalAlpha = Math.max(0.16, Math.min(0.55, 0.32 + z * 0.035));
+          ctx.strokeStyle = "#8caccb";
+          for (let i = 0; i < j; i++) {
+            const prev = frame.shell[i];
+            if (prev.residue !== atom.residue) continue;
+            const len = Math.hypot(
+              ...prev.point.map((v, k) => v - atom.point[k]),
+            );
+            if (
+              len > (prev.element === "S" || atom.element === "S" ? 1.96 : 1.78)
+            )
+              continue;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(env[i][0], env[i][1]);
+            ctx.stroke();
+          }
+          ctx.fillStyle =
+            atom.element === "O"
+              ? "#ff8684"
+              : atom.element === "N"
+                ? "#89b0ff"
+                : "#98b7c8";
+          ctx.beginPath();
+          ctx.arc(x, y, 0.18 * scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
       const points = frame.points.map(project);
       for (const [i, j, order] of frame.bonds) {
         const a = points[i],
@@ -226,7 +262,7 @@ export function brushView(box, initial, request) {
  <div class="switchDomain"><button id="playScan">Play scan</button><button id="resetScan">Reset scan</button></div>
  <input type="range" aria-label="Reaction coordinate" min="0" max="24" value="0">
  <svg id="orderPlot" role="img" aria-label="Breaking and forming heavy atom bond orders" viewBox="0 0 260 64"></svg><div id="bondReadout"></div>
- <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span><div id="pocketDistance"></div> Steps do not represent elapsed time. Drag to rotate.</div></div>
+ <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span><button id="shellView" aria-pressed="true" hidden>Hide protein shell</button><div id="pocketDistance"></div> Steps do not represent elapsed time. Drag to rotate.</div></div>
  <div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div><button id="siteChemistry">Model active-site reaction</button></div><div id="proteinView"><div class="crystal"></div>
 <div class="switchDomain"><button id="mdPlay">Play MD</button><button id="mdStep">+10 fs</button><button id="mdReset">Reset</button></div>
 <input type="range" id="mdTime" aria-label="Molecular trajectory" min="0" max="100" value="0">
@@ -262,11 +298,23 @@ export function brushView(box, initial, request) {
     scanTimer = null;
     runScan.textContent = "Play scan";
   }
+  const shellToggle = rx.querySelector("#shellView");
+  let shellShown = true;
+  shellToggle.onclick = () => {
+    shellShown = !shellShown;
+    shellToggle.setAttribute("aria-pressed", String(shellShown));
+    shellToggle.textContent = shellShown
+      ? "Hide protein shell"
+      : "Show protein shell";
+    renderScan();
+  };
   function renderScan() {
     const model = [...reactions, ...activeSites][+select.value],
       frame = model.frames[+coord.value];
     const site = !!model.residues;
-    const near = site ? pocketCheck(model, frame) : null;
+    shellToggle.hidden = !site;
+    const shell = site ? frozenShell(model, frame) : null;
+    const near = site ? pocketCheck(model, frame, shell) : null;
     rx.querySelector("#pocketDistance").textContent = near
       ? "Closest shell atom · " +
         near.residue +
@@ -279,12 +327,15 @@ export function brushView(box, initial, request) {
         near.distance.toFixed(2) +
         " Å. " +
         (near.distance < 2.5 ? "Possible overlap. " : "") +
-        "Static comparison only, excluded from forces."
+        "Frozen shell · short-range repulsion. Max gradient " +
+        frame.maxGradient.toExponential(2) +
+        " Eₕ/Å."
       : "";
     animate({
       ...frame,
       points: near ? [...frame.points, near.point] : frame.points,
       elements: near ? [...model.elements, near.element] : model.elements,
+      shell: shellShown ? shell : null,
       neighbor: near ? model.elements.length : null,
       selected: near ? { i: near.i, j: model.elements.length } : null,
       pairs: model.pairs,

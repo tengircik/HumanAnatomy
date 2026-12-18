@@ -426,7 +426,7 @@ export function lumen(article, d, sex, initial) {
     if (!auto)
       el("cruise").textContent = pos === path.length ? "Replay" : "Play";
     slider.value = Math.round((pos / path.length) * 10000);
-    article.querySelector("output").textContent =
+    article.querySelector(".routePosition output").textContent =
       ((100 * pos) / path.length).toFixed(1) + "%";
   }
   function play(on) {

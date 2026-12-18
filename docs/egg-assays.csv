@@ -1,0 +1,9 @@
+Protein g/L,Porcine pepsin g/L,pH,Temperature C,a per min,b,Computed DH percent 0 min,Computed DH percent 5 min,Computed DH percent 15 min,Computed DH percent 30 min,Computed DH percent 60 min,Computed DH percent 90 min,Computed DH percent 120 min,Computed DH percent 180 min,Equation 20 and Table 1
+87.5,0.1,2,35,19.82,1.257,0.00000,3.84475,4.71451,5.26488,5.81578,6.13817,6.36694,6.68942,https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf
+87.5,0.3,2,35,49.07,1.269,0.00000,4.52649,5.39054,5.93634,6.48234,6.80178,7.02845,7.34793,https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf
+87.5,0.5,2,35,85.84,1.264,0.00000,4.98263,5.85082,6.39895,6.94720,7.26794,7.49552,7.81628,https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf
+87.5,0.8,2,35,113.5,1.248,0.00000,5.25977,6.13932,6.69453,7.24985,7.57471,7.80520,8.13008,https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf
+105,0.5,2,35,72.74,1.245,0.00000,4.91379,5.79503,6.35148,6.90808,7.23370,7.46475,7.79040,https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf
+175,0.5,2,35,50.27,1.226,0.00000,4.67687,5.57120,6.13614,6.70129,7.03194,7.26655,7.59724,https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf
+262.5,0.5,2,35,32.85,1.204,0.00000,4.39542,5.30510,5.88010,6.45545,6.79210,7.03098,7.36769,https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf
+350,0.5,2,35,18.76,1.178,0.00000,4.00169,4.92921,5.51634,6.10411,6.44810,6.69220,7.03629,https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf

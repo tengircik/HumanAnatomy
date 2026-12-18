@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.25.0
+## Status at 0.26.0
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -17,8 +17,8 @@ Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 - M2 uses reciprocal singleton candidates for linked selection and navigation. It provides a searchable, paginated register with filtered exports and candidate differences. Independent correspondence review and anatomy corrections are outstanding.
 - M3 includes localized cuts, reverse clipping and paused single-surface caps. Static dissection offsets and depth contours are available. Dynamic capping, irregular mesh validation and broader material studies remain open.
-- M4 flags short contacts against the dry pocket and includes constrained active-site cluster calculations for two catalytic pairs. Full protein simulations of catalysis, substrate pose validation and independent cell subtype checks remain open.
-- M5 couples a shared six-compartment circulation to breathing and includes a rice oral endpoint, a five-food saliva study, four lipase references and an [enzyme coverage inventory](docs/calibration.csv). Of 208 enzyme and scenario pairs, 103 have no food-specific fit. Three sandwich entries use one transferred bread fit. Other rows include transferred or pooled measurements, missing substrates and activation only. Whole-meal validation and additional organ systems remain open.
+- M4 includes repulsion against a frozen pocket and includes constrained active-site cluster calculations for two catalytic pairs. Full protein simulations of catalysis, substrate pose validation and independent cell subtype checks remain open.
+- M5 couples a shared six-compartment circulation to breathing and includes a rice oral endpoint, a five-food saliva study, four lipase references and an [enzyme coverage inventory](docs/calibration.csv). Of 208 enzyme and scenario pairs, 100 have no food-specific fit. Three sandwich pepsin entries share an egg white comparator. Three sandwich entries use one transferred bread fit. Other rows include transferred or pooled measurements, missing substrates and activation only. Whole-meal validation and additional organ systems remain open.
 
 ## M1 · Reference viewer (implemented)
 

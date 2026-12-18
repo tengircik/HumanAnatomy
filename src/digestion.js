@@ -1,3 +1,4 @@
+import { eggFits, eggDegree } from "./egg.js";
 import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
 import { elapsed, environment } from "./physiology.js";
 import { hydrolysis, branchShare } from "./brush.js";
@@ -45,7 +46,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const branches = new Float64Array(count);
   const gastricMinutes = new Float64Array(count),
     bowelMinutes = new Float64Array(count);
-  const stride = 66,
+  const stride = food.study ? 66 + eggFits.length : 66,
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
     const t = frame / hz,
@@ -53,9 +54,15 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     const positions = history[Math.max(0, frame - 10 * hz)].d;
     const env = environment(t, food.scale, food.timing),
       offset = frame * stride;
-    if (food.key === "chicken" && t > 8.6) {
+    if ((food.study || food.key === "chicken") && t > 8.6) {
       for (let i = 0; i < count; i++) {
         if (positions[i] < bulb) gastricMinutes[i] += dt;
+        if (food.study) {
+          for (let j = 0; j < eggFits.length; j++)
+            output[offset + 66 + j] +=
+              eggDegree(eggFits[j], gastricMinutes[i]) / count;
+          continue;
+        }
         if (positions[i] >= outlet) bowelMinutes[i] += dt;
         for (let j = 0; j < 3; j++)
           output[offset + 63 + j] +=
@@ -198,6 +205,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         rates: [read(59), read(60), read(61), read(62)],
       },
       substrate: vector(48),
+      egg: food.study ? eggFits.map((_, j) => read(66 + j)) : null,
       cleavage: [read(63), read(64), read(65)],
       environment: environment(time, food.scale, food.timing),
       time,

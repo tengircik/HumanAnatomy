@@ -126,6 +126,12 @@ test("Active-site scans, lipid profiles and protein playback coexist", async ({
   await page.click("#siteChemistry");
   await expect(page.locator(".domainName")).toContainText("443");
   await expect(page.locator("#pocketDistance")).toContainText("Å");
+  await page.click("#shellView");
+  await expect(page.locator("#shellView")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await page.click("#shellView");
   await page.selectOption("#bondScan select", "6");
   await page.locator("#bondScan input").press("End");
   await expect(page.locator("#scanNote")).toContainText("Water replaces");

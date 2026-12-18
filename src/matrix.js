@@ -97,6 +97,8 @@ export function evidence(food, id) {
           "% of incoming starch"
         : "")
     );
+  if (food.study && id === 3)
+    return "See Egg white · pepsin assay for a separate porcine enzyme comparison. Protein mass conversion remains estimated.";
   if (food.key === "chicken" && [3, 4].includes(id))
     return (
       '<a href="' +

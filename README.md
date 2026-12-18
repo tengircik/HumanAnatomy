@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.25.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.26.0 is an educational prototype with partial anatomical coverage.
 
 ## Heart, lungs and circulation
 
@@ -14,7 +14,9 @@ Open **Surface register** to filter by body, source, anatomy, identifier or corr
 
 ## Food kinetics and bond changes
 
-Under **Enzymes**, expand **Salivary α-amylase** to compare collected samples across five foods. The rice bowl uses a separate in vitro endpoint. In **3D**, select **Binding site** and then **Model active-site reaction**. Gold marks the closest dry-shell atom outside the modeled catalytic pair. Short contacts remain in these constrained trial poses. See [the evidence inventory](docs/calibration.csv) for missing fits.
+Select an egg sandwich portion in the digestive tour to compare eight porcine pepsin assays with the simulated gastric exposure times.
+
+Under **Enzymes**, expand **Salivary α-amylase** to compare collected samples across five foods. The rice bowl uses a separate in vitro endpoint. In **3D**, select **Binding site** and then **Model active-site reaction**. Gold marks the closest dry-shell atom outside the modeled catalytic pair. Toggle the frozen protein shell to inspect its relationship to the two modeled residues. The poses lack experimental validation. See [the evidence inventory](docs/calibration.csv) for missing fits.
 
 The **Lipase** selector transfers one of four test-meal calibrations to the current recipe without changing its transit. The [coverage table](docs/calibration.csv) records the evidence and gaps for 16 enzymes or domains across 13 scenarios.
 

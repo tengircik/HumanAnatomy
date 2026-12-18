@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.0 · 2026-12-18
+
+- Refine all 100 catalytic-pair frames with a frozen protein environment and show the shell during playback.
+- Report residual gradients and check force calculations with finite differences.
+- Compare eight egg white hydrolysis conditions using the individual gastric exposure of each tracer.
+
 ## 0.25.0 · 2026-12-18
 
 - Use reciprocal surface candidates for linked selection and navigation.

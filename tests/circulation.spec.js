@@ -102,7 +102,8 @@ test("Check both catalytic pairs against the dry protein shell at every step", (
     for (const frame of model.frames) {
       const n = pocketCheck(model, frame);
       expect(model.residues).not.toContain(n.residue);
-      expect(n.distance).toBeGreaterThan(1.75);
+      expect(n.distance).toBeGreaterThan(2.5);
+      expect(frame.maxGradient).toBeLessThan(0.002);
       expect(n.distance).toBeLessThan(10);
     }
 });

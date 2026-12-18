@@ -1,3 +1,4 @@
+import { eggSource, eggFits, eggDegree } from "../src/egg.js";
 import { writeFileSync } from "node:fs";
 import { assays, lipases } from "../src/assays.js";
 import { recipes, mealProfile } from "../src/food.js";
@@ -63,6 +64,9 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
       } else if (id === 2) {
         status = "Disaccharide assay applied to modeled pools";
         ref = url;
+      } else if (food.study && id === 3) {
+        status = "Egg white bond hydrolysis · porcine pepsin comparator";
+        ref = eggSource;
       } else if (key === "chicken" && [3, 4].includes(id)) {
         status = "Separate peptide bond assay at phase level";
         ref = "https://pmc.ncbi.nlm.nih.gov/articles/PMC13185868/";
@@ -97,3 +101,35 @@ writeFileSync(
     .join("\n") + "\n",
 );
 console.log(rows.length - 1, "enzyme and scenario pairs");
+
+// The fitted curve and experimental inputs stay distinct in the export.
+const minutes = [0, 5, 15, 30, 60, 90, 120, 180];
+const eggTable = [
+  [
+    "Protein g/L",
+    "Porcine pepsin g/L",
+    "pH",
+    "Temperature C",
+    "a per min",
+    "b",
+    ...minutes.map((m) => "Computed DH percent " + m + " min"),
+    "Equation 20 and Table 1",
+  ],
+];
+for (const fit of eggFits) {
+  const [s, e, a, b] = fit;
+  eggTable.push([
+    s,
+    e,
+    2,
+    35,
+    a,
+    b,
+    ...minutes.map((t) => eggDegree(fit, t).toFixed(5)),
+    eggSource,
+  ]);
+}
+writeFileSync(
+  new URL("../docs/egg-assays.csv", import.meta.url),
+  eggTable.map((r) => r.join(",")).join("\n") + "\n",
+);
