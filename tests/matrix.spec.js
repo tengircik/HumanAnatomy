@@ -15,12 +15,31 @@ test("Measured endpoints and compartment gates", () => {
     flow.setFood(mealProfile(key));
     expect(flow.sample(1.6).nutrients[0][1]).toBeCloseTo(target, 6);
   }
+  for (const key of ["full", "half", "quarter"]) {
+    const food = mealProfile(key);
+    const [starch, protein, fat] = food.mass;
+    expect(
+      4 * (starch + protein + food.jamCarbohydrate) + 9 * fat + food.fiberKcal,
+    ).toBeCloseTo(food.kcal, 9);
+    expect(starch).toBeCloseTo(27.4 * food.study[1], 9);
+    const fit = matrices[key][1];
+    expect(fit.limit * fraction(fit, 30)).toBeCloseTo(
+      0.868 * (1 - Math.exp(-1.14)),
+      9,
+    );
+  }
   flow.setFood(mealProfile("salmon"));
   expect(flow.sample(8).nutrients[1][0]).toBeCloseTo(1, 8);
   const intact = 1 - fraction(matrices.salmon[3], 120);
   expect(intact).toBeCloseTo(0.4103, 6);
   expect(intact * (1 - fraction(matrices.salmon[4], 60))).toBeCloseTo(
     0.0982,
+    6,
+  );
+  expect(fraction(matrices.rice[0], 2)).toBeCloseTo(0.0382, 10);
+  flow.setFood(mealProfile("rice"));
+  expect(flow.sample(1.6).nutrients[0][1]).toBeCloseTo(
+    1 - 0.9618 ** (1 / 8),
     6,
   );
   for (const key of ["pasta", "rice"]) {

@@ -110,7 +110,7 @@ Reference gastric transfer is checked against the approximate scale of [pepsin c
 | Half | 66.6 ± 19.3 | 85.5% | 53.0% | 14.6% | 3.3% | 1.9% |
 | Quarter | 68.6 ± 28.5 | 81.0% | 52.1% | 18.3% | 4.6% | 3.2% |
 
-The clock inverts the existing continuous emptied fraction at those retention levels and adds the midpoint of the 56-tracer sequence. The visible counts are rounded by batching. This is a fit to the same data. The scripted leading lag, end of the tour and intestinal travel are outside these measurements. The full test meal supplies 255 kcal. The simulator uses all carbohydrate as starch and ignores the fiber fraction. Secretion drive and effective volume use a mixed-meal proxy at the same portion fraction.
+The clock inverts the existing continuous emptied fraction at those retention levels and adds the midpoint of the 56-tracer sequence. The visible counts are rounded by batching. This is a fit to the same data. The scripted leading lag, end of the tour and intestinal travel are outside these measurements. The full test meal supplies 255 kcal. The simulator treats 74 kcal from jam as a separate carbohydrate proxy outside the amylase model. The remaining carbohydrate is a starch proxy. The study's 2% fiber allocation is retained as a separate energy term. Fiber and jam sugar digestion are omitted. Secretion drive and effective volume use a mixed-meal proxy at the same portion fraction.
 
 The following counts give the number of tracers still upstream of the pylorus out of 56. Both atlas bodies use the same group data. The largest absolute difference from the fitted observations is 2.6 percentage points across 15 comparisons. This measures numerical agreement after discretization and gives no estimate of prediction error for another meal or person.
 
@@ -231,6 +231,58 @@ Run `node tools/calibration.mjs` to produce [the evidence table](calibration.csv
 
 The [M-CSA mechanism](https://www.ebi.ac.uk/thornton-srv/m-csa/entry/976/) identifies Asp443 as nucleophile and Asp542 as acid/base in human ntMGAM. The corresponding ntSI residues are Asp472 and Asp571 in the [ntSI complex study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878540/). The geometry anchors come from chains A of 2QMJ and B of 3LPP. Their crystallographic inhibitors and waters are removed. The model retains two acetate-like side chains, fixing the β and γ carbon coordinates of each. The starting pair consists of one carboxylate and one carboxylic acid. Overall charge is −1.
 
-The [α-maltose structure](https://www.ebi.ac.uk/chebi/CHEBI:18167) is embedded with explicit hydrogens, seed 731 and MMFF relaxation. Rigid orientation sampling minimizes a simple short-contact penalty against the capped groups. The generated pose lacks a whole-pocket fit. Step 1 models departure of glucose and a glucosyl–aspartate intermediate. Step 2 removes the leaving glucose and inserts water near the former glycosidic oxygen. These separate systems contain 60 and 39 atoms. The exchanged oxygen position is a starting guess. There is no continuous molecular trajectory across the exchange.
+The [α-maltose structure](https://www.ebi.ac.uk/chebi/CHEBI:18167) is embedded with explicit hydrogens, seed 731 and MMFF relaxation. Version 0.25 ranks rigid orientations against capped groups and nearby dry protein atoms. A least-squares refinement varies translation, rotation and two glycosidic torsions. The objective penalizes close contacts, departure from the initial attack angle and deviations from donor and acceptor distance targets. Selected sugar carbons remain fixed during the cluster scans. The shell guides placement only. Step 1 models departure of glucose and a glucosyl–aspartate intermediate. Step 2 removes the leaving glucose and inserts water near the former glycosidic oxygen. These separate systems contain 60 and 39 atoms. The exchanged oxygen position is a starting guess. There is no continuous molecular trajectory across the exchange.
 
-Rebuild from the contact shells using `python -B tools/maltose.py` with the xTB setup above and SciPy. Each scan has 25 relaxed GFN2-xTB geometries with ALPB water. Four distance targets guide the heavy-atom exchange and proton transfer. The leaving oxygen, anomeric carbon and incoming oxygen have a 155° angle restraint. In an exploratory distance-only scan, the ntSI cluster changed connectivity without stereochemical inversion. This motivated the angular constraint. Signed volumes at C1 test inversion in each step and retention overall. These are internal consistency checks on a prescribed mechanism. The calculations omit the protein environment beyond two side chains, thermal sampling and experimental substrate coordinates. Neither activation barriers nor reaction rates are inferred from the scans.
+Rebuild from the contact shells using `python -B tools/maltose.py` with the xTB setup above and SciPy. Each scan has 25 relaxed GFN2-xTB geometries with ALPB water. Four distance targets guide the heavy-atom exchange and proton transfer. The leaving oxygen, anomeric carbon and incoming oxygen have a 155° angle restraint. In an exploratory distance-only scan, the ntSI cluster changed connectivity without stereochemical inversion. This motivated the angular constraint. Signed volumes at C1 test inversion in each step and retention overall. These are internal consistency checks on a prescribed mechanism. The quantum calculation omits the protein environment beyond two side chains, thermal sampling and experimental substrate coordinates. Neither activation barriers nor reaction rates are inferred from the scans.
+
+## Cardiac terminology and surface selection
+
+Nine cardiac surfaces have Latin terms from [FIPAT, Terminologia Anatomica, second edition, part 4](https://static1.squarespace.com/static/669598fd52f64700fa511b29/t/682391ece2763f3c1aeb4ab7/1747161581610/FIPAT-TA2-Part-4.pdf). The inventory and global search include them alongside source identifiers. Linked selection and navigation use reciprocal singleton candidates from the register. Explicit mesh keys must also agree if present. Unmatched or ambiguous surfaces have no mesh-level counterpart. Landmark navigation is approximate.
+
+When a structure moves, a parent transform holds its world-axis offset. Local motion, original geometry and reference areas remain intact. Displacement bypasses the envelope mask only on moved meshes. Translations are for inspection and may intersect neighbors.
+
+### Interaction sample
+
+On 2026-12-18 the comparison drag test ran in headless Edge at 1440 × 900 on Windows with an AMD Ryzen 7 5700X and an installed NVIDIA GeForce RTX 3060. After four warm-up samples it retained 20 requestAnimationFrame intervals per mode. Median and p95 were 17.4 and 20.8 ms in the atlas and 12.3 and 14.6 ms in the exterior. The test permits SwiftShader and did not record the active graphics backend. This short run excludes initial loading and cannot establish general hardware performance or speedup.
+
+## Pocket geometry checks
+
+For each of 100 frames, align the fixed nucleophile CB to its deposited position and compare non-hydrogen atoms of the sugar, leaving group and attacking water with the dry [2QMJ](https://www.rcsb.org/structure/2QMJ) or [3LPP](https://www.rcsb.org/structure/3LPP) shell. Exclude both modeled Asp residues and the crystallographic inhibitor. The inspector marks the closest pair and warns below 2.5 Å. This uniform screening threshold is an implementation choice. It cannot establish steric compatibility.
+
+| Model and stage | Minimum separation (Å) | Frames below 2 Å out of 25 |
+| --- | ---: | ---: |
+| ntMGAM intermediate | 1.783 | 10 |
+| ntMGAM water attack | 2.545 | 0 |
+| ntSI intermediate | 2.262 | 0 |
+| ntSI water attack | 1.779 | 11 |
+
+Run `node tools/pocket-audit.mjs` to regenerate the [frame report](pocket-audit.csv). Across all four scans, 75 frames trigger the 2.5 Å warning. At a Wiberg threshold of 0.5, no bonds beyond the four prescribed exchanges per stage change connectivity in any saved frame.
+
+The earlier two-group pose had contacts below 2 Å in all 100 frames. Residual collisions invalidate interpretation as a bound trajectory. Explicit environmental forces, solvent and independent pose assessment remain open.
+
+## Food measurements in 0.25
+
+The [oral breakdown study, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC2996734/) reports percentages of starch converted to glucose or dextrins in bread, pasta, chickpeas, wheat and potato at chewing and after standing for 5, 10 and 15 minutes. The viewer linearly interpolates rounded observations and shows the signed change in percentage points per minute. Some series decline. These measurements cannot support irreversible rate fitting over the entire interval. The meal clock uses only the initial bread and pasta endpoints with an assumed 15 seconds of chewing.
+
+For rice, [Table 1 and Equations 4–6](https://pmc.ncbi.nlm.nih.gov/articles/PMC7054582/) define the rapidly digestible fraction as the starch hydrolyzed at two minutes. The cooked ground Carolino white rice mean was 3.82% with a standard deviation of 0.32 percentage points at 75 U/mL [human salivary α-amylase](https://b2b.sigmaaldrich.com/US/en/product/sigma/a1031). The proxy uses k = −ln(1 − 0.0382) / 2 per minute. A 15-second mouth phase gives about 0.486% conversion. This extrapolates a single in vitro endpoint to the rice recipe. It cannot identify enzyme saturation, individual chewing behavior or another cultivar's response.
+
+For the three sandwich portions, [the test meal](https://pmc.ncbi.nlm.nih.gov/articles/PMC11972169/) contains white bread and jam. The model reserves 18.5 g of the full portion's 45.9 g carbohydrate estimate for jam using 4 kcal/g. The remaining 27.4 g is a starch proxy scaled by portion. [Butterworth et al., Table 1](https://doi.org/10.1016/j.carbpol.2011.10.048) reanalyzed white bread hydrolysis. The log-of-slope fit pairs 0.038 per minute with an asymptote of 86.8%. Both parameters apply to starch arriving in the intestinal phase. This transfers one bread assay across portions. The experiment does not establish whole-sandwich conversion or human pancreatic enzyme-specific activity. The original fit of 0.04 per minute and 77.8% illustrates uncertainty from the fitting method.
+
+## Coupled circulation and ventilation
+
+The [six-compartment cardiovascular equations and parameter table](https://pmc.ncbi.nlm.nih.gov/articles/PMC12105793/) and [companion pressure-unit table](https://pmc.ncbi.nlm.nih.gov/articles/PMC12145504/) inform this implementation. Both views use the same 5,000 mL adult blood volume. Ordered compartments are left ventricle, systemic arteries, systemic veins, right ventricle, pulmonary arteries and pulmonary veins. Pressure is stressed volume divided by compliance plus external pressure. The systemic arteries receive one third of the pleural term and the systemic veins receive none. Four ideal valves permit only forward flow. The two peripheral resistances allow signed flow.
+
+At 72 beats/min, ventricular elastance rises over 33% of a beat and relaxes over another 16.5%. A prescribed [500 mL tidal excursion](https://www.ncbi.nlm.nih.gov/books/NBK482502/) over four seconds drives pleural pressure from −5 to −8 cm H₂O, converted at 0.73556 mmHg per cm H₂O. See [respiratory pressure changes](https://www.ncbi.nlm.nih.gov/books/NBK538183/). The waveform, common timing and heart surface scaling are illustrative. Airflow is the derivative of excursion. There is no feedback to breathing, gas exchange, atrial chamber, autonomic regulation or individual calibration.
+
+Run `node tools/cardiac.mjs` for numerical checks. The midpoint solver advances at 1 ms, discards 60 s and records 20 s at 200 Hz. The largest sampled pressure difference when halving the step is 0.020 mmHg. The maximum compartment closure error is below 1e−7 mL. All six integrated transfers agree at 1,812.154 mL over the cycle. Mean output is 5.436 L/min and mean stroke volume is 75.51 mL.
+
+| Pressure (mmHg) | Simulation | [MSD comparison](https://www.msdmanuals.com/professional/multimedia/table/normal-pressures-in-the-heart-and-great-vessels) |
+| --- | ---: | ---: |
+| Left ventricular peak | 116.989 | 90–140 |
+| Left ventricular activation onset | 6.155–8.753 | 5–12 end diastolic |
+| Right ventricular peak | 23.681 | 15–30 |
+| Right ventricular activation onset | −0.379–1.114 | 0–8 end diastolic |
+| Pulmonary artery peak | 23.178 | 15–30 |
+| Pulmonary artery mean | 16.039 | 9–16 |
+
+Activation onset approximates end diastole. Some right ventricular onset pressures fall below the listed range and mean pulmonary pressure slightly exceeds it. Range checks and numerical convergence do not establish clinical validity.

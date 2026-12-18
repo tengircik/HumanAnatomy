@@ -5,7 +5,7 @@ import { Vector3, Box3, MathUtils } from "three";
 function partnerAnchor(hit, peer) {
   const mesh = hit.object,
     d = mesh.userData;
-  const other = peer.counterparts.get(d.key || d.name);
+  const other = peer.counterparts.get(d);
   if (!other || d.name === "skin") return;
   if (
     d.key &&

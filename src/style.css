@@ -1365,3 +1365,106 @@ details[open] .enzymeSite {
 #regResults button:hover {
   background: #235065;
 }
+
+#pump {
+  padding: 10px;
+  margin: 12px -5px;
+  border: 1px solid #375868;
+  border-radius: 10px;
+  background: #10202b;
+  color: #e2f1f4;
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+#pump .row,
+#pumpLegend,
+.pumpMetrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#pump canvas,
+#pump input,
+#pump select,
+#pump table {
+  width: 100%;
+  display: block;
+}
+#pump table {
+  display: table;
+  margin: 9px 0;
+  font-size: 11px;
+  color: #c6d8e1;
+}
+#pump th,
+#pump td {
+  padding: 3px 1px;
+  text-align: right;
+}
+#pump th:first-child,
+#pump td:first-child {
+  text-align: left;
+}
+#pump select {
+  padding: 5px;
+  margin: 5px 0;
+  background: #172f3f;
+  color: #e1ecf6;
+  font-size: 12px;
+}
+#pumpLegend,
+.pumpMetrics,
+#pump small {
+  font-size: 10px;
+  color: #adc4d4;
+}
+.pumpMetrics {
+  margin: 8px 0;
+}
+.pumpMetrics b {
+  display: block;
+  color: #d5f9f3;
+  font-size: 12px;
+}
+#pump output,
+#valveFlow {
+  color: #61dfcd;
+}
+#flowList {
+  white-space: pre-line;
+}
+#pump details {
+  margin: 7px 0 0;
+}
+
+.salivaStudy {
+  padding: 10px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.salivaStudy :is(select, input, table, output) {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+}
+.salivaStudy output {
+  color: var(--accent);
+}
+
+#detach label {
+  display: block;
+  margin: 9px 0;
+  font-size: 12px;
+}
+#detach output {
+  float: right;
+  color: var(--accent);
+}
+#detach input {
+  width: 100%;
+}
+#detach button {
+  margin-bottom: 4px;
+}

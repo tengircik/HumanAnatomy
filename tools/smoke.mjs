@@ -28,6 +28,9 @@ try {
   await page.click("#cell");
   await page.getByText("1.0×", { exact: true }).waitFor({ timeout: 10000 });
   await page.click("dialog .close");
+  await page.selectOption("#jump", "cardiorespiratory");
+  await page.locator("#pump input").fill("1.6");
+  await page.locator("#airFlow").filter({ hasText: "500 mL" }).waitFor();
   await page.selectOption("#jump", "right_foot");
   await page
     .getByRole("heading", { name: "Right foot", exact: true })

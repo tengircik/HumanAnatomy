@@ -77,7 +77,9 @@ test("comparison, surface picking, controls and motion", async ({ page }) => {
   await page.click("#resetLayers");
   await page.click("#isolate");
   await page.locator("#f canvas").click();
-  await expect(page.locator("table")).toBeVisible();
+  await expect(
+    page.locator("table").filter({ hasText: "Female" }),
+  ).toBeVisible();
   await page.click("#removePart");
   await page.click("#restore");
   await page.click("aside:first-child summary");
@@ -103,10 +105,16 @@ test("search, high detail, thyroid illustration and notes", async ({
   const response = page.waitForResponse((r) =>
     r.url().endsWith("f-circulatory.bin"),
   );
+  await search.fill("Ventriculus sinister");
+  await expect(page.locator("#hits button").first()).toContainText(
+    /ventricle/i,
+  );
   await search.fill("UBERON:0002084");
   await search.press("Enter");
   expect((await response).ok()).toBeTruthy();
-  await expect(page.locator("table")).toContainText("Male");
+  await expect(
+    page.locator("table").filter({ hasText: "Female" }),
+  ).toContainText("Male");
   await search.fill("thyroid gland");
   await search.press("Enter");
   await expect(page.locator("h1")).toHaveText("Thyroid gland");

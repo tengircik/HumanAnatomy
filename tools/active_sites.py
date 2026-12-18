@@ -32,10 +32,15 @@ def acetate(shell, residue, target):
 
 
 def optimize(folder, xyz, elements, pairs, targets):
-    ctl = "$fix\n atoms: 1,2,8,9\n$end\n$constrain\n force constant=1.5\n"
+    # Retain the trial sugar pose outside the anomeric center.
+    ctl = "$fix\n atoms: 1,2,8,9,17,18,33,35\n$end\n$constrain\n force constant=1.5\n"
     ctl += "".join(
         f" distance: {i + 1},{j + 1},{d:.6f}\n" for (i, j), d in zip(pairs, targets)
     )
+    if len(elements) == 39:
+        ctl = ctl.replace("33,35", "21,23")
+    else:
+        ctl = ctl.replace("33,35", "33,35,25,30")
     # Favor opposite sides of C1 in the two displacement scans.
     ctl += f" angle: {pairs[0][1] + 1},20,{pairs[1][1] + 1},155.0\n"
     (folder / "control").write_text(ctl + "$end\n")

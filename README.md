@@ -1,12 +1,20 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.24.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.25.0 is an educational prototype with partial anatomical coverage.
+
+## Heart, lungs and circulation
+
+Select **Heart, lungs and circulation** from the region menu. Use the inspector to switch between left and right pressures, ventricular volumes and tidal excursion. Drag the 20-second timeline to pause at any phase. Open **Flow and assumptions** for individual flows. Both bodies share one reference model. See [model checks and limitations](docs/SCIENCE.md#coupled-circulation-and-ventilation).
 
 ## Surface review and sections
+
+Use **Separate structures** on a selected internal surface or group to move it along the three world axes. **Return selection** restores only those surfaces. **Return all**, resetting layers or choosing another region restores all offsets. Displaced structures retain their animated transforms. Measurements follow the displayed positions. **Illustration** adds depth contours.
 
 Open **Surface register** to filter by body, source, anatomy, identifier or correspondence status. Select a row to focus its reference body. Export the entire register or the filtered subset. In **Section plane**, choose an axis and enable **Fit to selection** to align the slider range to each selected bounding box. **Reverse cut** reveals the opposite side. Pause motion and select one visible surface per body to use **Fill single surface**. Open or branching contours do not receive an area.
 
 ## Food kinetics and bond changes
+
+Under **Enzymes**, expand **Salivary α-amylase** to compare collected samples across five foods. The rice bowl uses a separate in vitro endpoint. In **3D**, select **Binding site** and then **Model active-site reaction**. Gold marks the closest dry-shell atom outside the modeled catalytic pair. Short contacts remain in these constrained trial poses. See [the evidence inventory](docs/calibration.csv) for missing fits.
 
 The **Lipase** selector transfers one of four test-meal calibrations to the current recipe without changing its transit. The [coverage table](docs/calibration.csv) records the evidence and gaps for 16 enzymes or domains across 13 scenarios.
 

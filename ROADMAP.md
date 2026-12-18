@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.24.0
+## Status at 0.25.0
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -15,10 +15,10 @@ Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
 
-- M2 provides a searchable, paginated register with filtered exports and candidate differences. Independent correspondence review and anatomy corrections are outstanding.
-- M3 includes localized cuts, reverse clipping and paused single-surface caps. Dynamic capping, detachable structures, irregular mesh validation and broader material studies remain open.
-- M4 includes constrained active-site cluster calculations for two catalytic pairs. Full protein simulations of catalysis, substrate pose validation and independent cell subtype checks remain open.
-- M5 includes four lipase references and an [enzyme coverage inventory](docs/calibration.csv). Of 208 enzyme and scenario pairs, 107 have no food-specific fit. Other rows include transferred or pooled measurements, missing substrates and activation only. Whole-meal validation and additional organ systems remain open.
+- M2 uses reciprocal singleton candidates for linked selection and navigation. It provides a searchable, paginated register with filtered exports and candidate differences. Independent correspondence review and anatomy corrections are outstanding.
+- M3 includes localized cuts, reverse clipping and paused single-surface caps. Static dissection offsets and depth contours are available. Dynamic capping, irregular mesh validation and broader material studies remain open.
+- M4 flags short contacts against the dry pocket and includes constrained active-site cluster calculations for two catalytic pairs. Full protein simulations of catalysis, substrate pose validation and independent cell subtype checks remain open.
+- M5 couples a shared six-compartment circulation to breathing and includes a rice oral endpoint, a five-food saliva study, four lipase references and an [enzyme coverage inventory](docs/calibration.csv). Of 208 enzyme and scenario pairs, 103 have no food-specific fit. Three sandwich entries use one transferred bread fit. Other rows include transferred or pooled measurements, missing substrates and activation only. Whole-meal validation and additional organ systems remain open.
 
 ## M1 · Reference viewer (implemented)
 
@@ -39,7 +39,7 @@ Version 0.8 adds full-resolution interaction, more tissue-specific geometry and 
 
 ## M3 · Inspection and rendering (in progress)
 
-Version 0.12 adds session pins with PNG export and selected-surface opacity. Pins follow motion and reattach approximately after detail changes. Add capped sections, detachable structures, higher fidelity materials and a dedicated line illustration renderer. Move decoding off the main thread, bound resident geometry and record frame time on named hardware. Add visual regression views and test multiple browsers.
+Version 0.12 adds session pins with PNG export and selected-surface opacity. Pins follow motion and reattach approximately after detail changes. Validate detachment, contours and capped sections across organs. Improve material fidelity. Move decoding off the main thread, bound resident geometry and record frame time on named hardware. Add visual regression views and test multiple browsers.
 
 ## M4 · Tissue to molecule
 

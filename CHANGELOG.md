@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.25.0 · 2026-12-18
+
+- Use reciprocal surface candidates for linked selection and navigation.
+- Separate structures along three axes and return them to their anatomical positions. Illustration mode draws depth contours.
+- Recompute four maltose scans with contact-shell pose refinement and show the closest dry-shell contact during playback.
+- Explore twenty collected-saliva measurements. Apply a ground white rice assay to the oral starch model. Separate jam from the bread starch proxy and transfer a white bread fit to three portions.
+- Synchronize ventilation, ventricular emptying and six blood compartments with rewindable plots.
+
 ## 0.24.0 · 2026-12-17
 
 - Inspect reference surfaces by search and match status, export subsets and compare candidate measurements.

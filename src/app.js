@@ -1,5 +1,14 @@
+import { dissection, detachControls } from "./detach.js";
+import { circulation, period } from "./circulation.js";
+import { pumpPanel } from "./pumpPanel.js";
 import { sectionCap } from "./section.js";
-import { register, csv, registerBrowser } from "./register.js";
+import {
+  register,
+  csv,
+  registerBrowser,
+  linkCandidates,
+  surfaceLatin,
+} from "./register.js";
 import { placePin, updatePins, clearPins, exportPins } from "./pins.js";
 import {
   isAbdominal,
@@ -104,29 +113,14 @@ function hint(msg, delay = 3600) {
   clearTimeout(timeout);
   if (delay) timeout = setTimeout(() => ($("#hint").textContent = ""), delay);
 }
+let candidates, inventoryRows;
 function match(m) {
   const d = m.userData;
   if (group)
     return family(d) === family(selected) || accompanies(family(selected), d);
-  if (d.key || selected.key) return d.key === selected.key;
-  return d.sex === selected.sex
-    ? d === selected
-    : d.name === selected.name ||
-        !!(
-          selected.id?.includes(":") &&
-          d.id === selected.id &&
-          views
-            .find((v) => v.sex === d.sex)
-            .meshes.filter(
-              ({ userData: x }) =>
-                family(x) === family(selected) && x.id === selected.id,
-            ).length === 1 &&
-          !views
-            .find((v) => v.sex === d.sex)
-            .meshes.some(({ userData: x }) => x.name === selected.name) &&
-          family(d) === family(selected)
-        );
+  return d === selected || candidates.get(selected) === m;
 }
+const detached = dissection();
 function paint() {
   const opacity = +$("#opacity").value / 100;
   $("#fatPct").textContent = $("#fat").value + "%";
@@ -329,6 +323,16 @@ function comparison() {
     "<small>Reference meshes only. A dash indicates an ambiguous match, missing data or an unverified enclosure.</small>"
   );
 }
+const cardiovascular = circulation();
+let pumpTime = 0;
+const monitor = pumpPanel(cardiovascular, (t) => {
+  playing = false;
+  pumpTime = t % period;
+  breathTime = pumpTime % cycle;
+  $("#breath").value = breathTime;
+  updatePlay();
+  draw();
+});
 function panel() {
   const d = selected,
     k = family(d),
@@ -340,7 +344,7 @@ function panel() {
   $("#panel").innerHTML = `<div class="eyebrow">Structure inspector</div>
  <h1>${name}</h1>
  ${k === "skin" ? "<small>Eyes, nails and external openings are illustrative. Styled contour changes only the exterior. Hair density is relative to a preset, not a measured hair count.</small>" : ""}
- ${group && profile ? "<em>" + profile[0] + "</em>" : !group ? "<small>" + [d.label, d.id].filter((a) => a && a !== "-").join(" · ") + "</small>" : ""}
+ ${group && profile ? "<em>" + profile[0] + "</em>" : !group ? "<small>" + [surfaceLatin(d), d.label, d.id].filter((a) => a && a !== "-").join(" · ") + "</small>" : ""}
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
@@ -354,6 +358,7 @@ function panel() {
  ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
  ${profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
  <hr><details><summary>Notes & report</summary><textarea placeholder="Local notes..." rows="4"></textarea><button id="export">Export text report</button></details>`;
+  if (k === "heart") $("#surfaceControls").after(monitor.panel);
   icons();
   const targets = visible().flatMap((v) =>
     v.meshes.filter(
@@ -386,6 +391,10 @@ function panel() {
       paint();
     };
     refresh();
+    detachControls(holder, detached, targets, () => {
+      clearPoint();
+      paint();
+    });
   }
   $("#removePart").onclick = () => {
     for (const v of visible())
@@ -564,7 +573,7 @@ function search() {
           const name = title(g ? k : d.name);
           const text = g
             ? name + " " + (profiles[k]?.[0] || "")
-            : [name, d.label, d.id].join(" ");
+            : [name, surfaceLatin(d), d.label, d.id].join(" ");
           if (text.toLowerCase().includes(q) && !entries.has(name))
             entries.set(name, { d, g });
         }
@@ -705,7 +714,7 @@ function bind() {
   let rows;
   inventory.ontoggle = () => {
     if (!inventory.open || rows) return;
-    rows = register(views, family, title);
+    rows = inventoryRows;
     const summary = ["Female", "Male"].map((body) => {
       const list = rows.filter((r) => r.body === body);
       return (
@@ -741,6 +750,7 @@ function bind() {
     );
   };
   $("#jump").onchange = (e) => {
+    if (e.target.value !== "digestive_tour") detached.reset();
     if (e.target.value === "digestive_tour") {
       e.target.selectedIndex = 0;
       lumen(
@@ -752,18 +762,21 @@ function bind() {
     }
     const foregut = e.target.value === "foregut";
     const uncaged = e.target.value === "respiratory_motion";
+    const cardio = e.target.value === "cardiorespiratory";
     const study = e.target.value === "breathing";
     const abdomen = e.target.value === "abdominal_motion",
       passages = e.target.value === "passages";
-    const k = foregut
-      ? "stomach"
-      : abdomen || passages
-        ? "diaphragm"
-        : study
-          ? "thoracic_cage"
-          : uncaged
-            ? "lungs"
-            : e.target.value;
+    const k = cardio
+      ? "heart"
+      : foregut
+        ? "stomach"
+        : abdomen || passages
+          ? "diaphragm"
+          : study
+            ? "thoracic_cage"
+            : uncaged
+              ? "lungs"
+              : e.target.value;
     if (k.startsWith("surface_")) {
       e.target.selectedIndex = 0;
       $("#exterior").click();
@@ -800,10 +813,13 @@ function bind() {
       isolated = true;
       $("#plane").selectedIndex = 0;
       choose(entry.userData, true, true);
-      if (study || uncaged || abdomen || passages || foregut) {
+      if (cardio || study || uncaged || abdomen || passages || foregut) {
         for (const v of views)
           for (const m of v.meshes)
             if (
+              (cardio &&
+                (family(m.userData) === "lungs" ||
+                  family(m.userData) === "diaphragm")) ||
               (foregut &&
                 (m.userData.name === "esophagus" ||
                   m.userData.name.startsWith("duodenum_"))) ||
@@ -820,7 +836,7 @@ function bind() {
               overlays.add(m);
             }
         paint();
-        if (abdomen || passages || uncaged || foregut) {
+        if (cardio || abdomen || passages || uncaged || foregut) {
           moving = true;
           for (const v of visible()) {
             const list = v.meshes.filter((m) => match(m) || overlays.has(m));
@@ -867,6 +883,7 @@ function bind() {
     (b) => (b.onclick = () => setMode(b.dataset.mode)),
   );
   $("#resetLayers").onclick = () => {
+    detached.reset();
     fades.clear();
     overlays.clear();
     hidden.clear();
@@ -881,6 +898,7 @@ function bind() {
   };
   $("#hair").onchange = $("#contour").onchange = $("#density").oninput = paint;
   $("#exterior").onclick = () => {
+    detached.reset();
     overlays.clear();
     $("#opacity").value = 100;
     $("#plane").selectedIndex = 0;
@@ -976,7 +994,14 @@ function bind() {
     measuring = !measuring;
     clearPoint();
     $("#measure").classList.toggle("active", measuring);
-    hint(measuring ? "Pick two surface points" : "", 0);
+    hint(
+      measuring
+        ? detached.size
+          ? "Displaced surfaces · pick two points"
+          : "Pick two surface points"
+        : "",
+      0,
+    );
     if (measuring) playing = false;
     updatePlay();
   };
@@ -1035,12 +1060,14 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.24.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Use the map pin tool to label a point. Click a label to remove it. Pins last for this session and appear in PNG exports. Use Selection opacity to see deeper layers. Reset layers clears all surface overrides. Choose Esophagus to duodenum for a combined view. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Digestive tract · start at mouth to explore the entire route. Play moves forward automatically. Scroll, hold W or S, or use the slider to move in either direction. Drag to look around. The wall is illustrative.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Choose Breathing for the full chest, Lungs and diaphragm for the lung bases, or Breathing · abdominal organs for the view below the diaphragm. Diaphragm · passages shows the major openings from above. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax, esophagus, stomach and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · 0.25.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Use the map pin tool to label a point. Click a label to remove it. Pins last for this session and appear in PNG exports. Use Selection opacity to see deeper layers. Reset layers clears all surface overrides. Choose Esophagus to duodenum for a combined view. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Digestive tract · start at mouth to explore the entire route. Play moves forward automatically. Scroll, hold W or S, or use the slider to move in either direction. Drag to look around. The wall is illustrative.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Choose Breathing for the full chest, Lungs and diaphragm for the lung bases, or Breathing · abdominal organs for the view below the diaphragm. Diaphragm · passages shows the major openings from above. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax, esophagus, stomach and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#breath").oninput = (e) => {
     playing = false;
+    const prior = breathTime;
     breathTime = Number(e.target.value);
+    pumpTime = (pumpTime + breathTime - prior + period) % period;
     updatePlay();
     draw();
   };
@@ -1073,7 +1100,8 @@ function loop(now) {
   if (playing) {
     const dt = Math.min(0.1, (now - last) / 1000) * speed;
     time += dt;
-    breathTime = (breathTime + dt) % cycle;
+    pumpTime = (pumpTime + dt) % period;
+    breathTime = pumpTime % cycle;
     $("#time").textContent =
       String(Math.floor(time / 60)).padStart(2, "0") +
       ":" +
@@ -1082,6 +1110,8 @@ function loop(now) {
   last = now;
   if (dirty || playing) {
     dirty = false;
+    const state = cardiovascular.sample(pumpTime);
+    monitor.draw(pumpTime, state);
     const amount = expansion(breathTime);
     const phase =
       amount < 0.001
@@ -1098,7 +1128,7 @@ function loop(now) {
       phase + " · " + Math.round(amount * 100) + "% expansion",
     );
     for (const v of visible()) {
-      v.animate(time, enlarged, amount);
+      v.animate(state, enlarged, amount);
       const section = v.section;
       if (section) {
         const on = $("#cap").checked && section.axis >= 0;
@@ -1175,6 +1205,9 @@ async function start() {
     },
   };
   views = await Promise.all(["f", "m"].map((s) => body(s, events)));
+  inventoryRows = register(views, family, title);
+  candidates = linkCandidates(views, inventoryRows);
+  for (const v of views) v.counterparts = candidates;
   selected = views[0].meshes.find(
     (m) => family(m.userData) === "heart",
   ).userData;

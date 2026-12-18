@@ -73,6 +73,9 @@ test("Switch meal, assay and independent atom playback", async ({ page }) => {
   });
   await page.selectOption("#recipe", "half");
   await expect(page.locator("#physClock")).toHaveText("01:06:36");
+  await expect(page.locator("#foodSummary")).toContainText(
+    "Starch proxy 13.7 g",
+  );
   await page.getByText("Pancreatic proteases", { exact: true }).click();
   await page
     .locator("details[open] .assay select")

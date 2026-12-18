@@ -429,7 +429,9 @@ export async function body(sex, events) {
       )
       .filter(
         (h) =>
-          (!mask.active.value || h.object === skin || mask.contains(h.point)) &&
+          (!h.object.material.userData.mask.active.value ||
+            h.object === skin ||
+            mask.contains(h.point)) &&
           renderer.clippingPlanes.every((p) => p.distanceToPoint(h.point) >= 0),
       );
     return hits.find((h) => h.object.material.opacity > 0.65) || hits[0];
@@ -521,10 +523,16 @@ export async function body(sex, events) {
     list.forEach((m) => box.expandByObject(m));
     return { list, center: box.getCenter(new V()) };
   });
-  function animate(time, enlarged, expansion) {
+  function animate(state, enlarged, expansion) {
     breathe(expansion);
     const scales = [
-      1 - 0.068 * Math.pow((1 - Math.cos(time * 2 * Math.PI * 1.2)) / 2, 3),
+      1 -
+        0.068 *
+          T.MathUtils.clamp(
+            (270 - state.volume[0] - state.volume[3]) / 162,
+            0,
+            1,
+          ),
       enlarged ? 1.4 : 1,
     ];
     moving.forEach(({ list, center }, i) =>
@@ -565,7 +573,9 @@ export async function body(sex, events) {
       coat.userData.setDensity(density);
     }
   }
+  let ink = false;
   function paint(state) {
+    ink = state.art;
     exterior = state.show(skin) && state.opacity === 1 && !state.plane;
     mask.active.value =
       state.context &&
@@ -581,6 +591,7 @@ export async function body(sex, events) {
     for (const m of meshes) {
       const d = m.userData,
         mat = m.material;
+      mat.userData.mask.active.value = mask.active.value && m.parent === scene;
       m.visible =
         (!exterior || m === skin) &&
         state.show(m) &&
@@ -633,9 +644,6 @@ export async function body(sex, events) {
   const micro = microView(renderer, events.draw);
   const shade = contactLighting(renderer, scene, cam);
   const view = {
-    counterparts: new Map(
-      meshes.map((m) => [m.userData.key || m.userData.name, m]),
-    ),
     anchors: landmarks(meshes, floor),
     sex,
     el,
@@ -674,7 +682,7 @@ export async function body(sex, events) {
       if (scale.textContent !== text) scale.textContent = text;
       cam.near = Math.min(0.035, dist * 0.025);
       cam.updateProjectionMatrix();
-      shade();
+      shade(ink);
     },
   };
   view.nav = navigation(view, events, pick);

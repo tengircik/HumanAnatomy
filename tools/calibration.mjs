@@ -69,10 +69,14 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
       } else if (fit)
         status =
           id === 0
-            ? "Oral endpoint with assumed duration"
+            ? key === "rice"
+              ? "Ground rice oral assay · single 2 min endpoint"
+              : "Oral endpoint with assumed duration"
             : id === 1 && key === "pasta"
               ? "Porcine enzyme fit on pasta"
-              : "Combined phase fit only";
+              : id === 1 && food.study
+                ? "Transferred white bread phase fit"
+                : "Combined phase fit only";
       rows.push([
         name + (prep ? " · " + prep.name : ""),
         enzyme,

@@ -11,6 +11,7 @@ for (const file of [
   "docs/DATA.md",
   "docs/SCIENCE.md",
   "docs/calibration.csv",
+  "docs/pocket-audit.csv",
   "docs/CELLS.md",
 ])
   await cp(file, dir + "/" + file, { recursive: true });

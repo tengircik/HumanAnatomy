@@ -12,7 +12,7 @@ export function mealProfile(key = "mixed", grams = 200, preparation = 0) {
   if (Object.hasOwn(referenceMeals, key)) {
     const row = referenceMeals[key],
       fraction = row[1];
-    // Preserve the experimental portion fraction. Carbohydrate as starch is a proxy.
+    // Preserve the experimental portion fraction. The 74 kcal jam is a separate carbohydrate proxy outside starch hydrolysis.
     const food = mealProfile("mixed", 200 * fraction);
     return {
       ...food,
@@ -20,7 +20,9 @@ export function mealProfile(key = "mixed", grams = 200, preparation = 0) {
       study: row,
       timing: studyClock(row),
       kcal: 255 * fraction,
-      mass: [45.9, 15.3, 5.1 / 9].map((x) => x * fraction),
+      fiberKcal: 255 * 0.02 * fraction,
+      jamCarbohydrate: (74 / 4) * fraction,
+      mass: [45.9 - 74 / 4, 15.3, 5.1 / 9].map((x) => x * fraction),
       scale: row[2] / 86.4,
     };
   }

@@ -205,7 +205,11 @@ export function lumen(article, d, sex, initial) {
         food.study[2] +
         " ± " +
         food.study[3] +
-        ' min (mean ± SD, n = 24) · nutrient proxies <span id="retained"></span>';
+        " min (mean ± SD, n = 24) · Starch proxy " +
+        s +
+        " g · Jam proxy " +
+        food.jamCarbohydrate.toFixed(1) +
+        ' g outside amylase model <span id="retained"></span>';
       return;
     }
     el("portionLabel").textContent = food.grams + " g";

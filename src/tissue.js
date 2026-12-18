@@ -293,7 +293,7 @@ export function tissue(d, mask) {
   }
   mat.userData.hair = { value: 0 };
   mat.userData.faceOrigin = d.sex === "m" ? [1, 811, 93] : [-5, 765, 29];
-  mat.userData.mask = mask;
+  mat.userData.mask = { texture: mask.texture, active: { value: false } };
   const organ = d.path[0];
   if (organ === "heart" && /atrium|ventricle/.test(d.name))
     mat.defines.CARDIAC_WALL = 1;

@@ -108,6 +108,11 @@ test("Active-site scans, lipid profiles and protein playback coexist", async ({
   await page.locator("#focus").waitFor();
   await page.selectOption("#jump", "digestive_tour");
   await page.click("#meal");
+  await page.locator("#enzymeList details").first().locator("summary").click();
+  await page.selectOption(".salivaStudy select", "Pasta");
+  await page.locator(".salivaStudy input").fill("7.5");
+  await expect(page.locator(".salivaStudy output")).toContainText("26.5%");
+  await page.locator("#enzymeList details").first().locator("summary").click();
   await page.selectOption("#lipidRef", "3");
   await page
     .locator("#enzymeList summary")
@@ -120,6 +125,7 @@ test("Active-site scans, lipid profiles and protein playback coexist", async ({
   await page.getByText("Binding site", { exact: true }).click();
   await page.click("#siteChemistry");
   await expect(page.locator(".domainName")).toContainText("443");
+  await expect(page.locator("#pocketDistance")).toContainText("Å");
   await page.selectOption("#bondScan select", "6");
   await page.locator("#bondScan input").press("End");
   await expect(page.locator("#scanNote")).toContainText("Water replaces");

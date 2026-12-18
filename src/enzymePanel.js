@@ -1,3 +1,4 @@
+import { salivaPanel } from "./saliva.js";
 import { matrixFit, evidence, chickenFits } from "./matrix.js";
 import { referenceCard, bindAssays, milkPanel } from "./assays.js";
 import { brushView } from "./brushView.js";
@@ -127,6 +128,7 @@ export function enzymePanel(scope, initial, request) {
   const bars = [...cleavageBox.querySelectorAll("progress")];
   const branches = [...box.querySelectorAll("svg g")];
   const rows = [...list.querySelectorAll("details")];
+  salivaPanel(rows[routes.findIndex((r) => r[1] === 0)]);
   let lastFood;
   let real = initial?.real ?? false;
   function show(open) {

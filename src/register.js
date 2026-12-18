@@ -1,5 +1,20 @@
 import { profiles } from "./content.js";
 
+// FIPAT TA2, part 4. Retain source labels alongside Latin terms.
+const heartTerms = {
+  "UBERON:0002084": "Ventriculus sinister",
+  "UBERON:0002080": "Ventriculus dexter",
+  "UBERON:0002079": "Atrium sinistrum",
+  "UBERON:0002078": "Atrium dextrum",
+  "UBERON:0002094": "Septum interventriculare",
+  "UBERON:0002137": "Valva aortae",
+  "UBERON:0002146": "Valva trunci pulmonalis",
+  "UBERON:0002135": "Valva atrioventricularis sinistra",
+  "UBERON:0002134": "Valva atrioventricularis dextra",
+};
+export const surfaceLatin = (d) =>
+  d.path[0] === "heart" ? (heartTerms[d.id] ?? "") : "";
+
 function side(d) {
   for (const name of [d.name, ...d.path.slice().reverse(), d.label || ""]) {
     const left = /(^|[_ ])left([_ ]|$)|_L$/i.test(name);
@@ -30,6 +45,7 @@ export function register(views, family, title) {
         groupTerm: profiles[group]?.[0] || "",
         laterality: side(d),
         source: source(d),
+        latin: surfaceLatin(d),
         sourceLabel: d.label || "",
         ontologyId: /^[A-Za-z]+:\d+$/.test(d.id) ? d.id : "",
         mirrored: !!d.mirror,
@@ -147,4 +163,22 @@ export function registerBrowser(rows, open, exportRows) {
   };
   get("filteredExport").onclick = () => exportRows(filtered);
   render();
+}
+
+// Only reciprocal singletons can guide navigation. Index by identity because
+// multiple meshes in one assembly can share a display name or an ontology ID.
+export function linkCandidates(views, rows) {
+  const female = views.find((v) => v.sex === "f"),
+    male = views.find((v) => v.sex === "m");
+  const pairs = new Map();
+  for (const r of rows) {
+    if (r.body !== "Female" || !r.otherIndex) continue;
+    const a = female.meshes[r.index - 1],
+      b = male.meshes[r.otherIndex - 1];
+    if ((a.userData.key || b.userData.key) && a.userData.key !== b.userData.key)
+      continue;
+    pairs.set(a.userData, b);
+    pairs.set(b.userData, a);
+  }
+  return pairs;
 }

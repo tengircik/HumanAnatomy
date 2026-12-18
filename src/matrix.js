@@ -1,3 +1,4 @@
+import { salivaData } from "./saliva.js";
 // Matrix-level fits. The phase constants describe different assay endpoints.
 const source = (id) => "https://pmc.ncbi.nlm.nih.gov/articles/PMC" + id + "/";
 const oral = (fraction, name) => ({
@@ -26,16 +27,30 @@ export const pastaFits = [
     name +
     " pasta · 2 mm · porcine pancreatic α-amylase. Oil omitted in assay.",
 }));
-const bread = { 0: oral(0.13, "White bread proxy") };
+const bread = {
+  0: oral(salivaData.Bread[0] / 100, "White bread proxy"),
+  1: {
+    k: 0.038,
+    limit: 0.868,
+    url: "https://doi.org/10.1016/j.carbpol.2011.10.048",
+    note: "White bread · log-of-slope reanalysis. Transferred to incoming starch in each portion. No isolated human enzyme or whole sandwich fit.",
+  },
+};
 export const matrices = {
   full: bread,
   half: bread,
   quarter: bread,
   pasta: {
-    0: oral(0.15, "Pasta"),
+    0: oral(salivaData.Pasta[0] / 100, "Pasta"),
     1: pastaFits[0],
   },
   rice: {
+    0: {
+      k: -Math.log1p(-0.0382) / 2,
+      limit: 1,
+      url: source(7054582),
+      note: "Ground cooked Carolino white rice · human salivary α-amylase at 75 U/mL · 3.82 ± 0.32% starch converted at 2 min in vitro. The 15 s estimate assumes first-order kinetics.",
+    },
     1: {
       k: 0.082,
       limit: 0.875,

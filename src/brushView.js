@@ -1,3 +1,4 @@
+import { pocketCheck } from "./pocketCheck.js";
 import activeSites from "./activeSites.json" with { type: "json" };
 import { contactPanel } from "./contacts.js";
 import reactions from "./reactions.json" with { type: "json" };
@@ -67,7 +68,13 @@ function orbit(canvas) {
           z: a[2],
           protein: frame.elements[i],
           color:
-            i < frame.ligand ? "#ffbf54" : i >= frame.dry ? "#61d8ff" : null,
+            frame.neighbor === i
+              ? "#ffbf54"
+              : i < frame.ligand
+                ? "#ffbf54"
+                : i >= frame.dry
+                  ? "#61d8ff"
+                  : null,
         }),
       );
     } else {
@@ -219,7 +226,7 @@ export function brushView(box, initial, request) {
  <div class="switchDomain"><button id="playScan">Play scan</button><button id="resetScan">Reset scan</button></div>
  <input type="range" aria-label="Reaction coordinate" min="0" max="24" value="0">
  <svg id="orderPlot" role="img" aria-label="Breaking and forming heavy atom bond orders" viewBox="0 0 260 64"></svg><div id="bondReadout"></div>
- <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span> Steps do not represent elapsed time. Drag to rotate.</div></div>
+ <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span><div id="pocketDistance"></div> Steps do not represent elapsed time. Drag to rotate.</div></div>
  <div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div><button id="siteChemistry">Model active-site reaction</button></div><div id="proteinView"><div class="crystal"></div>
 <div class="switchDomain"><button id="mdPlay">Play MD</button><button id="mdStep">+10 fs</button><button id="mdReset">Reset</button></div>
 <input type="range" id="mdTime" aria-label="Molecular trajectory" min="0" max="100" value="0">
@@ -259,9 +266,27 @@ export function brushView(box, initial, request) {
     const model = [...reactions, ...activeSites][+select.value],
       frame = model.frames[+coord.value];
     const site = !!model.residues;
+    const near = site ? pocketCheck(model, frame) : null;
+    rx.querySelector("#pocketDistance").textContent = near
+      ? "Closest shell atom · " +
+        near.residue +
+        " " +
+        near.name +
+        " (gold) ↔ " +
+        model.elements[near.i] +
+        (near.i + 1) +
+        " · " +
+        near.distance.toFixed(2) +
+        " Å. " +
+        (near.distance < 2.5 ? "Possible overlap. " : "") +
+        "Static comparison only, excluded from forces."
+      : "";
     animate({
       ...frame,
-      elements: model.elements,
+      points: near ? [...frame.points, near.point] : frame.points,
+      elements: near ? [...model.elements, near.element] : model.elements,
+      neighbor: near ? model.elements.length : null,
+      selected: near ? { i: near.i, j: model.elements.length } : null,
       pairs: model.pairs,
       site: model.residues,
     });
