@@ -21,7 +21,7 @@ Kristen Browne and Heidi Schlehlein (2026). HuBMAP Human Reference Atlas, [3D Re
 * [3D Reference Organ Set for United, Female, v1.10](https://doi.org/10.48539/HBM637.DWBM.744)
 * [3D Reference Organ Set for United, Male, v1.10](https://doi.org/10.48539/HBM833.WZWN.425)
 
-The HRA data in public/ are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include baking transforms, omitting placental and umbilical groups, welding coincident positions on selected meshes, extracting node metadata, simplifying overview meshes, splitting and compressing geometry, recomputing normals and assigning new colors. No endorsement is implied. Keep attribution with copies. These are composite reference assemblies with partial coverage, including only selected bones, nerves and muscles. Node counts measure selectable surfaces, not independent organs. The application adds a separate illustrative thyroid.
+The HRA data in public/ are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include baking transforms, omitting placental and umbilical groups, welding coincident positions on selected meshes, extracting node metadata, simplifying overview meshes, splitting and compressing geometry, recomputing normals and assigning new colors. No endorsement is implied. Keep attribution with copies. These are composite reference assemblies with partial coverage, including only selected bones, nerves and muscles. Node counts measure selectable surfaces, not independent organs.
 
 To regenerate from pinned source GLBs, install NumPy and fast-simplification 0.2.0 in Python and run `python tools/prepare.py` followed by `python tools/metrics.py`. Expect over 600 MB of downloads. The converter checks both source hashes.
 
@@ -89,3 +89,11 @@ The [wwPDB archive](https://www.wwpdb.org/about/usage-policies) distributes coor
 The two protein-only trajectories derive from the same structures. Rebuild them with `python tools/pocket_md.py` in a separate environment with Python 3.13, OpenMM 8.6.1, PDBFixer 1.12.0 and NumPy 2.5.5. The script uses local PDB files under `release/` if available, otherwise downloads the archive entries. See [OpenMM](https://openmm.org/) and [PDBFixer](https://github.com/openmm/pdbfixer). Fixed seeds aid repeatability but minimization, hardware and parallel force accumulation can change the trajectory.
 
 The renderer breaks the backbone trace across distances greater than or equal to 4.4 angstroms. Its orthographic scale bar measures projected distance. Colors distinguish the domains and inhibitors. Backbone thickness and marker radii are display choices.
+
+## Neck surfaces and correspondence in 0.27
+
+The adapted f-neck.bin and m-neck.bin assets retain [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). Credit BodyParts3D, © The Database Center for Life Science. The [4.3 mirror](https://github.com/olivercase/body_parts_3d_api/tree/fd527e6f4daf732fd814314d9257df5877b844bc) supplies the male template for both bodies. Run `python tools/neck.py` after generating the HRA respiratory and envelope files. Dependencies include NumPy, SciPy, trimesh 5.2.5 and python-fcl 0.7.0.11. The ten OBJ checksums are in tools/neck.json. FJ3670–76 preserve separate FMA identifiers. The converter subdivides long edges, bends the template around each airway and rejects collisions with the reference trachea and the thyroid and cricoid cartilages.
+
+Run `python tools/neck_audit.py` to reproduce [the contact and boundary inventory](neck-audit.csv) directly from the distributed binaries.
+
+Run `node tools/template-check.mjs` to compare ordered face arrays in 569 arm, regional and neck pairs (1,605,531 triangles). This test excludes anatomy outside those supplements. FJ3178 and FJ3290 lack female copies in these layers. The proposed match from female HRA manubrium UBERON:2001553 to male FJ3290 uses the [UBERON:0002205](https://www.ebi.ac.uk/ols4/ontologies/uberon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FUBERON_0002205) cross-reference to FMA:7486. Both source terms remain visible. This local exception requires anatomical review.

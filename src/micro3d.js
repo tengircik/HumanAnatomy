@@ -428,6 +428,7 @@ function build([label, type, feature], draw) {
       0xd85565,
     ],
     zymogen: ["Secretory granule", 0xd85565],
+    pth: ["PTH secretory granule", 0xdfac65],
     insulin: ["Insulin granule", 0x64cbbc],
     glucagon: ["Glucagon granule", 0xf9a653],
     mucin: ["Mucin vesicle", 0x7bc7c7],

@@ -1,3 +1,9 @@
+import {
+  pastaProteinSource,
+  proteinDH,
+  gastricAxis,
+  intestinalAxis,
+} from "../src/pastaProtein.js";
 import { eggSource, eggFits, eggDegree } from "../src/egg.js";
 import { writeFileSync } from "node:fs";
 import { assays, lipases } from "../src/assays.js";
@@ -64,6 +70,10 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
       } else if (id === 2) {
         status = "Disaccharide assay applied to modeled pools";
         ref = url;
+      } else if (key === "pasta" && id === 3) {
+        status = "Shared durum pasta protein DH · porcine pepsin comparator";
+        ref = pastaProteinSource;
+        apply = false;
       } else if (food.study && id === 3) {
         status = "Egg white bond hydrolysis · porcine pepsin comparator";
         ref = eggSource;
@@ -132,4 +142,16 @@ for (const fit of eggFits) {
 writeFileSync(
   new URL("../docs/egg-assays.csv", import.meta.url),
   eggTable.map((r) => r.join(",")).join("\n") + "\n",
+);
+
+writeFileSync(
+  new URL("../docs/pasta-protein.csv", import.meta.url),
+  [
+    "Porcine pepsin min,Pancreatin min,Cumulative DH percent,Source",
+    ...proteinDH.flatMap((row, i) =>
+      row.map((n, j) =>
+        [gastricAxis[i], intestinalAxis[j], n, pastaProteinSource].join(","),
+      ),
+    ),
+  ].join("\n") + "\n",
 );

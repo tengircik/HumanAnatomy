@@ -1,3 +1,4 @@
+import { version } from "../package.json";
 import { dissection, detachControls } from "./detach.js";
 import { circulation, period } from "./circulation.js";
 import { pumpPanel } from "./pumpPanel.js";
@@ -8,6 +9,7 @@ import {
   registerBrowser,
   linkCandidates,
   surfaceLatin,
+  candidateTerm,
 } from "./register.js";
 import { placePin, updatePins, clearPins, exportPins } from "./pins.js";
 import {
@@ -135,9 +137,19 @@ function paint() {
       let lo = -[0.55, 1, 0.25][axis],
         hi = -lo;
       const local = $("#localCut").checked;
+      if (!local) v.cutFit = null;
       if (local) {
-        const box = new Box3();
-        for (const m of v.meshes) if (match(m)) box.expandByObject(m);
+        if (
+          !v.cutFit ||
+          v.cutFit.selected !== selected ||
+          v.cutFit.group !== group ||
+          v.cutFit.axis !== axis
+        ) {
+          const bounds = new Box3();
+          for (const m of v.meshes) if (match(m)) bounds.expandByObject(m);
+          v.cutFit = { selected, group, axis, bounds };
+        }
+        const box = v.cutFit.bounds;
         if (box.isEmpty()) {
           offset = null;
         } else {
@@ -155,6 +167,7 @@ function paint() {
         );
     }
     if (v.el.hidden) $("#cap" + v.sex).hidden = true;
+    if (axis < 0) v.cutFit = null;
     v.section = { axis, offset, reverse: $("#reverseCut").checked };
     v.paint({
       show: (m) =>
@@ -175,6 +188,7 @@ function paint() {
       reverse: $("#reverseCut").checked,
     });
   }
+  $("#faceCut").hidden = axis < 0;
   $("#cutPosition").textContent =
     axis < 0 ? "" : offsets.join(" · ") + " · atlas origin";
   draw();
@@ -209,8 +223,7 @@ function layers() {
   icons();
   paint();
 }
-let moving = false,
-  scrubbing = false;
+let moving = false;
 function home() {
   moving = true;
   for (const v of visible()) {
@@ -344,12 +357,12 @@ function panel() {
   $("#panel").innerHTML = `<div class="eyebrow">Structure inspector</div>
  <h1>${name}</h1>
  ${k === "skin" ? "<small>Eyes, nails and external openings are illustrative. Styled contour changes only the exterior. Hair density is relative to a preset, not a measured hair count.</small>" : ""}
- ${group && profile ? "<em>" + profile[0] + "</em>" : !group ? "<small>" + [surfaceLatin(d), d.label, d.id].filter((a) => a && a !== "-").join(" · ") + "</small>" : ""}
+ ${group && profile ? "<em>" + profile[0] + "</em>" : !group ? "<small>" + [surfaceLatin(d), d.label, d.id, candidateTerm(d) ? "Proposed match · " + candidateTerm(d) : ""].filter((a) => a && a !== "-").join(" · ") + "</small>" : ""}
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
  <div id="surfaceControls"></div>
- <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${k === "diaphragm" ? "Illustrative diaphragm · modeled openings and lumbar attachments" : d.illustrative ? "Illustrative subcutaneous layer derived from skin · no measured thickness or volume" : d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : thy ? "Illustrative · approximate geometry" : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
+ <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${k === "diaphragm" ? "Illustrative diaphragm · modeled openings and lumbar attachments" : d.illustrative ? "Illustrative subcutaneous layer derived from skin · no measured thickness or volume" : d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
  <section id="cellStudy"><h3>Cell study</h3></section>
  <button id="cellView" class="primary">Zoom to 3D cell</button>
  <small>Representative 3D model · unregistered${k === "Allen_brain" ? " · H01 cortical trace, shared by both views" : ""}</small>
@@ -392,6 +405,7 @@ function panel() {
     };
     refresh();
     detachControls(holder, detached, targets, () => {
+      for (const v of views) v.cutFit = null;
       clearPoint();
       paint();
     });
@@ -504,11 +518,9 @@ function panel() {
                   ? "Schematic nerve path"
                   : d.external
                     ? "BodyParts3D · approximate placement"
-                    : thy
-                      ? "Illustrative thyroid"
-                      : d.legacy
-                        ? "HRA v1.5"
-                        : "HRA v1.10",
+                    : d.legacy
+                      ? "HRA v1.5"
+                      : "HRA v1.10",
             group ? "" : d.id,
             ...(profile?.slice(0, 3) || []),
             notes.value,
@@ -573,7 +585,9 @@ function search() {
           const name = title(g ? k : d.name);
           const text = g
             ? name + " " + (profiles[k]?.[0] || "")
-            : [name, surfaceLatin(d), d.label, d.id].join(" ");
+            : [name, surfaceLatin(d), d.label, d.id, candidateTerm(d)].join(
+                " ",
+              );
           if (text.toLowerCase().includes(q) && !entries.has(name))
             entries.set(name, { d, g });
         }
@@ -766,17 +780,20 @@ function bind() {
     const study = e.target.value === "breathing";
     const abdomen = e.target.value === "abdominal_motion",
       passages = e.target.value === "passages";
-    const k = cardio
-      ? "heart"
-      : foregut
-        ? "stomach"
-        : abdomen || passages
-          ? "diaphragm"
-          : study
-            ? "thoracic_cage"
-            : uncaged
-              ? "lungs"
-              : e.target.value;
+    const neckStudy = e.target.value === "neck_study";
+    const k = neckStudy
+      ? "thyroid_gland"
+      : cardio
+        ? "heart"
+        : foregut
+          ? "stomach"
+          : abdomen || passages
+            ? "diaphragm"
+            : study
+              ? "thoracic_cage"
+              : uncaged
+                ? "lungs"
+                : e.target.value;
     if (k.startsWith("surface_")) {
       e.target.selectedIndex = 0;
       $("#exterior").click();
@@ -813,10 +830,26 @@ function bind() {
       isolated = true;
       $("#plane").selectedIndex = 0;
       choose(entry.userData, true, true);
-      if (cardio || study || uncaged || abdomen || passages || foregut) {
+      if (
+        neckStudy ||
+        cardio ||
+        study ||
+        uncaged ||
+        abdomen ||
+        passages ||
+        foregut
+      ) {
         for (const v of views)
           for (const m of v.meshes)
             if (
+              (neckStudy &&
+                ((m.userData.region === "neck" &&
+                  family(m.userData) === "parathyroid_glands") ||
+                  [
+                    "thyroid_cartilage",
+                    "cricoid_cartilage",
+                    "trachea",
+                  ].includes(m.userData.name))) ||
               (cardio &&
                 (family(m.userData) === "lungs" ||
                   family(m.userData) === "diaphragm")) ||
@@ -931,16 +964,52 @@ function bind() {
       $("#opacity").value = 18;
     reveal(e.target, adipose);
   };
-  let cutTimer;
-  $("#cut").oninput = () => {
-    scrubbing = true;
-    clearTimeout(cutTimer);
-    paint();
-    cutTimer = setTimeout(() => {
-      scrubbing = false;
-      draw();
-    }, 120);
+  $("#faceCut").onclick = () => {
+    const axis = $("#plane").selectedIndex - 1;
+    if (axis < 0) return;
+    const dir = new Vector3().setComponent(
+      axis,
+      $("#reverseCut").checked ? -1 : 1,
+    );
+    // Avoid OrbitControls' polar singularity when looking along Y.
+    if (axis === 1) dir.z = 0.00001;
+    dir.normalize();
+    const targets = [];
+    let distance = 0.01;
+    for (const v of visible()) {
+      if (v.section.offset === null) continue;
+      let box = v.cap?.bounds;
+      if (!box) {
+        box = new Box3();
+        for (const m of v.meshes)
+          if (m.visible && match(m)) box.expandByObject(m);
+      }
+      if (box.isEmpty()) continue;
+      const center = box
+        .getCenter(new Vector3())
+        .setComponent(axis, v.section.offset);
+      const size = box.getSize(new Vector3());
+      const width = axis === 0 ? size.z : size.x,
+        height = axis === 1 ? size.z : size.y;
+      const fit =
+        Math.max(width / v.cam.aspect, height) /
+        (1.6 * Math.tan((v.cam.fov * Math.PI) / 360));
+      distance = Math.max(distance, fit);
+      targets.push({ v, center });
+    }
+    if (!targets.length)
+      return hint("Select a visible structure at the section plane");
+    moving = true;
+    for (const { v, center } of targets) {
+      v.look(center, distance, dir);
+      v.focused = true;
+      v.focusCenter = center.clone();
+      v.focusDistance = distance;
+    }
+    moving = false;
+    draw();
   };
+  $("#cut").oninput = paint;
   $("#cap").onchange =
     $("#localCut").onchange =
     $("#reverseCut").onchange =
@@ -1052,7 +1121,7 @@ function bind() {
       c.width - 12,
     );
     ctx.fillText(
-      "doi:10.48539/HBM637.DWBM.744 + 10.48539/HBM833.WZWN.425 · Thyroid illustrative",
+      "doi:10.48539/HBM637.DWBM.744 + 10.48539/HBM833.WZWN.425 · BodyParts3D · DBCLS",
       6,
       c.height - 7,
       c.width - 12,
@@ -1060,7 +1129,7 @@ function bind() {
     download(c.toDataURL(), "atlas.png");
   };
   $("#info").onclick = () => {
-    article.innerHTML = `<h2>Human Anatomy · 0.25.0</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Use the map pin tool to label a point. Click a label to remove it. Pins last for this session and appear in PNG exports. Use Selection opacity to see deeper layers. Reset layers clears all surface overrides. Choose Esophagus to duodenum for a combined view. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Digestive tract · start at mouth to explore the entire route. Play moves forward automatically. Scroll, hold W or S, or use the slider to move in either direction. Drag to look around. The wall is illustrative.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Choose Breathing for the full chest, Lungs and diaphragm for the lung bases, or Breathing · abdominal organs for the view below the diaphragm. Diaphragm · passages shows the major openings from above. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Thyroid geometry is illustrative. Additional limb, skull, thorax, esophagus, stomach and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
+    article.innerHTML = `<h2>Human Anatomy · ${version}</h2><p>Use Adipose opacity to reveal regional atlas surfaces and a schematic subcutaneous layer. Explore a region to study them separately. Click a surface to inspect it. Use the map pin tool to label a point. Click a label to remove it. Pins last for this session and appear in PNG exports. Use Selection opacity to see deeper layers. Reset layers clears all surface overrides. Choose Esophagus to duodenum for a combined view. Click a system name to solo it or the eye to toggle visibility. Scroll over a surface to enter a 3D tissue model. Keep scrolling to approach the central cell. Click its internal structures for a short description. Reverse to return. Cell records show regional or table-level HuBMAP Human Reference Atlas ASCT+B annotations (CC BY 4.0). Use the separate model selector to switch 3D examples. Reference slides are separate specimens. 3D cell studies use teaching models. Cortical branching includes a simplified H01 trace from Shapson-Coe et al. (CC BY 4.0, <a target="_blank" href="https://doi.org/10.1126/science.adk4858">study</a>). Choose Digestive tract · start at mouth to explore the entire route. Play moves forward automatically. Scroll, hold W or S, or use the slider to move in either direction. Drag to look around. The wall is illustrative.</p><p>Partial reference atlas for education. Heart and breathing motion are schematic. Choose Breathing for the full chest, Lungs and diaphragm for the lung bases, or Breathing · abdominal organs for the view below the diaphragm. Diaphragm · passages shows the major openings from above. Drag the breathing slider to pause at any phase. Distance is a straight line in reference space. Missing surfaces do not imply anatomical absence. No clinical use.</p><p>Adapted from Kristen Browne & Heidi Schlehlein, HuBMAP HRA v1.10 · <a target="_blank" href="https://doi.org/10.48539/HBM637.DWBM.744">Female</a> · <a target="_blank" href="https://doi.org/10.48539/HBM833.WZWN.425">Male</a> · <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, recolored and regrouped. Additional thyroid, parathyroid, limb, skull, thorax, esophagus, stomach and male reproductive surfaces adapted from BodyParts3D, DBCLS · <a target="_blank" href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 JP</a>. Placement is approximate. Both overlays use one male template. The female pelvis includes HRA v1.5 surfaces. Double-click to focus. Some right structures are mirrored. Microscopy uses separate specimens.</p>`;
     dialog.showModal();
   };
   $("#breath").oninput = (e) => {
@@ -1132,24 +1201,16 @@ function loop(now) {
       const section = v.section;
       if (section) {
         const on = $("#cap").checked && section.axis >= 0;
-        const list =
-          on && !playing && !scrubbing
-            ? v.meshes.filter((m) => m.visible && match(m))
-            : [];
+        const list = on ? v.meshes.filter((m) => m.visible && match(m)) : [];
         if (on && !v.cap) v.cap = sectionCap(v.scene);
         const result = v.cap?.(
           list.length === 1 ? list[0] : null,
           section.axis,
           section.offset,
           section.reverse,
+          art,
         );
-        const text = on
-          ? playing
-            ? "Pause motion to inspect"
-            : scrubbing
-              ? "Updating section…"
-              : result || "Select one visible surface"
-          : "";
+        const text = on ? result || "Select one visible surface" : "";
         const label = $("#cap" + v.sex);
         label.hidden = !on;
         const caption = (v.sex === "f" ? "F · " : "M · ") + text;
@@ -1157,6 +1218,19 @@ function loop(now) {
       }
       v.render();
       updatePins(v);
+    }
+    const delta = $("#areaDelta");
+    const comparable =
+      mode === "both" &&
+      !group &&
+      views.every((v) => Number.isFinite(v.cap?.area));
+    delta.hidden = !comparable;
+    if (comparable) {
+      const caption =
+        "M − F · " +
+        (views[1].cap.area - views[0].cap.area).toFixed(2) +
+        " cm² · reference sections, alignment unverified";
+      if (delta.textContent !== caption) delta.textContent = caption;
     }
   }
   requestAnimationFrame(loop);

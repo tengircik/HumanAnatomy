@@ -1,0 +1,93 @@
+[
+  {
+    "key": "FJ3670",
+    "id": "FMA:49178",
+    "label": "Isthmus of thyroid gland",
+    "name": "isthmus_of_thyroid_gland",
+    "path": [
+      "thyroid_gland",
+      "isthmus_of_thyroid_gland"
+    ],
+    "external": true,
+    "region": "neck",
+    "system": "endocrine"
+  },
+  {
+    "key": "FJ3671",
+    "id": "FMA:13369",
+    "label": "Left lobe of thyroid gland",
+    "name": "left_lobe_of_thyroid_gland",
+    "path": [
+      "thyroid_gland",
+      "left_lobe_of_thyroid_gland"
+    ],
+    "external": true,
+    "region": "neck",
+    "system": "endocrine"
+  },
+  {
+    "key": "FJ3672",
+    "id": "FMA:13368",
+    "label": "Right lobe of thyroid gland",
+    "name": "right_lobe_of_thyroid_gland",
+    "path": [
+      "thyroid_gland",
+      "right_lobe_of_thyroid_gland"
+    ],
+    "external": true,
+    "region": "neck",
+    "system": "endocrine"
+  },
+  {
+    "key": "FJ3673",
+    "id": "FMA:55563",
+    "label": "Left inferior parathyroid gland",
+    "name": "left_inferior_parathyroid_gland",
+    "path": [
+      "parathyroid_glands",
+      "left_inferior_parathyroid_gland"
+    ],
+    "external": true,
+    "region": "neck",
+    "system": "endocrine"
+  },
+  {
+    "key": "FJ3674",
+    "id": "FMA:55561",
+    "label": "Left superior parathyroid gland",
+    "name": "left_superior_parathyroid_gland",
+    "path": [
+      "parathyroid_glands",
+      "left_superior_parathyroid_gland"
+    ],
+    "external": true,
+    "region": "neck",
+    "system": "endocrine"
+  },
+  {
+    "key": "FJ3675",
+    "id": "FMA:55562",
+    "label": "Right inferior parathyroid gland",
+    "name": "right_inferior_parathyroid_gland",
+    "path": [
+      "parathyroid_glands",
+      "right_inferior_parathyroid_gland"
+    ],
+    "external": true,
+    "region": "neck",
+    "system": "endocrine"
+  },
+  {
+    "key": "FJ3676",
+    "id": "FMA:55560",
+    "label": "Right superior parathyroid gland",
+    "name": "right_superior_parathyroid_gland",
+    "path": [
+      "parathyroid_glands",
+      "right_superior_parathyroid_gland"
+    ],
+    "external": true,
+    "region": "neck",
+    "system": "endocrine"
+  }
+]

@@ -19,7 +19,7 @@ import { landmarks, navigation } from "./navigation.js";
 import { adipose, mantle } from "./adipose.js";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import neck from "./neck.json";
 import { gunzipSync } from "fflate";
 
 export const colors = {
@@ -59,13 +59,15 @@ const proximal = new Set([
   "pulmonary_artery_R",
 ]);
 export const family = (d) =>
-  d.name === "rectum"
-    ? "rectum"
-    : d.path[1] === "kidney"
-      ? "kidney"
-      : coronary(d)
-        ? "heart"
-        : d.path[0];
+  d.name === "manubrium"
+    ? "thoracic_cage"
+    : d.name === "rectum"
+      ? "rectum"
+      : d.path[1] === "kidney"
+        ? "kidney"
+        : coronary(d)
+          ? "heart"
+          : d.path[0];
 export function accompanies(group, d) {
   return (
     (group === "colon" && d.name === "rectum") ||
@@ -77,6 +79,8 @@ export function accompanies(group, d) {
   );
 }
 function pigment(d) {
+  if (d.region === "neck")
+    return d.path[0] === "thyroid_gland" ? 0xab5149 : 0xe8ad55;
   const name = d.name;
   if (adipose(d)) return "#edbe67";
   if (name === "stomach") return "#ba695b";
@@ -117,22 +121,6 @@ function pigment(d) {
   if (/bronch|trachea/.test(name) && family(d) !== "lungs") return "#bed2d5";
   if (/renal|kidney/.test(name)) return "#b15549";
   return colors[d.system];
-}
-function thyroid(sex) {
-  const [x, y, z] =
-    sex === "f" ? [-0.01, 0.599, -0.021] : [-0.002, 0.624, 0.047];
-  const parts = [-1, 1].map((k) =>
-    new T.SphereGeometry(1, 40, 28)
-      .scale(0.009, 0.022, 0.009)
-      .rotateZ(-k * 0.16)
-      .translate(x + k * 0.014, y, z - 0.006),
-  );
-  parts.push(
-    new T.SphereGeometry(1, 40, 28)
-      .scale(0.015, 0.005, 0.003)
-      .translate(x, y - 0.005, z + 0.005),
-  );
-  return mergeGeometries(parts);
 }
 function acceleratePicking(mesh, partitions) {
   const original = mesh.raycast,
@@ -239,14 +227,16 @@ export async function body(sex, events) {
     external: true,
     region: "foregut",
   }));
-  const [geos, limbs, additional, hip, mask, upperGI] = await Promise.all([
-    geometry(sex, "overview", all),
-    geometry(sex, "arms", arms),
-    geometry(sex, "regions", regions),
-    sex === "f" ? geometry(sex, "pelvis", pelvis) : [],
-    envelope(sex),
-    geometry(sex, "foregut", foregut),
-  ]);
+  const [geos, limbs, additional, hip, mask, upperGI, neckGeos] =
+    await Promise.all([
+      geometry(sex, "overview", all),
+      geometry(sex, "arms", arms),
+      geometry(sex, "regions", regions),
+      sex === "f" ? geometry(sex, "pelvis", pelvis) : [],
+      envelope(sex),
+      geometry(sex, "foregut", foregut),
+      geometry(sex, "neck", neck),
+    ]);
   // Align the shared thorax template with each assembly's pulmonary envelope.
   additional.forEach((g, i) => {
     if (regions[i].region !== "chest") return;
@@ -302,14 +292,8 @@ export async function body(sex, events) {
     geos.push(...hip);
     all.push(...pelvis.map((d) => ({ ...d })));
   }
-  all.push({
-    name: "thyroid_gland",
-    system: "endocrine",
-    path: ["thyroid_gland"],
-    label: "Thyroid gland",
-    id: "",
-  });
-  geos.push(thyroid(sex));
+  all.push(...neck.map((d) => ({ ...d })));
+  geos.push(...neckGeos);
   if (sex === "m")
     for (const { label, id, vertices, indices } of gonads) {
       const name = label.toLowerCase().replace(" ", "_");

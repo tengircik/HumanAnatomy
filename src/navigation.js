@@ -2,7 +2,7 @@ import { Vector3, Box3, MathUtils } from "three";
 
 // Corresponding overlays share triangle order even when the two reference
 // assemblies have different mesh counts. Preserve the hit within that triangle.
-function partnerAnchor(hit, peer) {
+export function partnerAnchor(hit, peer) {
   const mesh = hit.object,
     d = mesh.userData;
   const other = peer.counterparts.get(d);
@@ -10,7 +10,20 @@ function partnerAnchor(hit, peer) {
   if (
     d.key &&
     hit.barycoord &&
-    other.geometry.index.count === mesh.geometry.index.count
+    other.userData.key === d.key &&
+    mesh.geometry.index &&
+    other.geometry.index &&
+    Number.isInteger(hit.faceIndex) &&
+    hit.faceIndex >= 0 &&
+    hit.faceIndex * 3 + 2 < mesh.geometry.index.count &&
+    other.geometry.attributes.position.count ===
+      mesh.geometry.attributes.position.count &&
+    other.geometry.index.count === mesh.geometry.index.count &&
+    [0, 1, 2].every(
+      (i) =>
+        other.geometry.index.getX(hit.faceIndex * 3 + i) ===
+        mesh.geometry.index.getX(hit.faceIndex * 3 + i),
+    )
   ) {
     const p = new Vector3(),
       v = new Vector3();

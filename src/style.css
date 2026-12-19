@@ -1469,7 +1469,7 @@ details[open] .enzymeSite {
   margin-bottom: 4px;
 }
 
-#eggStudy {
+:is(#eggStudy, #pastaProtein) {
   background: #102c39;
   border-radius: 8px;
   padding: 10px;
@@ -1477,11 +1477,30 @@ details[open] .enzymeSite {
   font-size: 12px;
   color: #daefff;
 }
-#eggStudy :is(label, select, small, output) {
+:is(#eggStudy, #pastaProtein) :is(label, select, small, output) {
   display: block;
   margin: 6px 0;
   width: 100%;
 }
-#eggStudy output {
+:is(#eggStudy, #pastaProtein) output {
   color: #78edce;
+}
+
+#faceCut:not([hidden]) {
+  width: 100%;
+  margin: 6px 0;
+}
+#areaDelta:not([hidden]) {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 5px 0;
+}
+
+#capf[hidden],
+#capm[hidden],
+#areaDelta[hidden],
+#faceCut[hidden] {
+  display: none;
 }

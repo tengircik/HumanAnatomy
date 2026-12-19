@@ -10,6 +10,15 @@ try {
     if (e.type() === "error") console.log(e.text());
   });
   await page.locator("#focus").waitFor({ timeout: 30000 });
+  await page.selectOption("#jump", "parathyroid_glands");
+  await page.click("#modelField");
+  if ((await page.inputValue("#fields")) !== "parathyroid")
+    throw Error("Incorrect parathyroid field");
+  await page
+    .locator("dialog output")
+    .filter({ hasText: "1.0×" })
+    .waitFor({ timeout: 8000 });
+  await page.click("dialog .close");
   await page.locator("#search input").fill("thyroid gland");
   await page.locator("#hits button").first().click();
   await page.click("#modelField");
@@ -122,6 +131,9 @@ try {
     .filter({ hasText: "6 water" })
     .waitFor({ timeout: 5000 });
   await page.click("#siteChemistry");
+  await page.click("#chargeMap");
+  await page.locator("#chargeView tbody tr").first().waitFor({ timeout: 5000 });
+  await page.click("#chargeMap");
   await page
     .locator("#scanNote")
     .filter({ hasText: "two capped Asp" })
@@ -143,6 +155,11 @@ try {
     .filter({ hasText: "0.01 ps" })
     .waitFor({ timeout: 5000 });
   await page.click("#enzymeToggle");
+  await page.selectOption("#recipe", "pasta");
+  await page
+    .locator("#pastaProtein output")
+    .filter({ hasText: "cumulative" })
+    .waitFor({ timeout: 5000 });
   await page.selectOption("#recipe", "full");
   await page
     .locator("#eggStudy output")

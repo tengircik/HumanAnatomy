@@ -15,6 +15,22 @@ const heartTerms = {
 export const surfaceLatin = (d) =>
   d.path[0] === "heart" ? (heartTerms[d.id] ?? "") : "";
 
+// The deposited HRA term is broad. This crosswalk is specific to these two
+// meshes and never asserts global equivalence between the source identifiers.
+export function candidateTerm(d) {
+  if (d.name !== "manubrium" || d.system !== "skeletal") return "";
+  if (d.sex === "f" && d.path[0] === "manubrium" && d.id === "UBERON:2001553")
+    return "UBERON:0002205";
+  if (
+    d.sex === "m" &&
+    d.path[0] === "thoracic_cage" &&
+    d.id === "FMA:7486" &&
+    d.key === "FJ3290"
+  )
+    return "UBERON:0002205";
+  return "";
+}
+
 function side(d) {
   for (const name of [d.name, ...d.path.slice().reverse(), d.label || ""]) {
     const left = /(^|[_ ])left([_ ]|$)|_L$/i.test(name);
@@ -25,8 +41,7 @@ function side(d) {
 }
 
 function source(d) {
-  if (d.name === "thyroid_gland" || d.illustrative || d.schematic)
-    return "Teaching model";
+  if (d.illustrative || d.schematic) return "Teaching model";
   if (d.external) return "BodyParts3D 4.3";
   return d.legacy ? "HRA 1.5" : "HRA 1.10";
 }
@@ -45,6 +60,8 @@ export function register(views, family, title) {
         groupTerm: profiles[group]?.[0] || "",
         laterality: side(d),
         source: source(d),
+        sourceKey: d.key || "",
+        proposedTerm: candidateTerm(d),
         latin: surfaceLatin(d),
         sourceLabel: d.label || "",
         ontologyId: /^[A-Za-z]+:\d+$/.test(d.id) ? d.id : "",
@@ -55,12 +72,15 @@ export function register(views, family, title) {
   );
   const buckets = new Map();
   const key = (r) =>
-    JSON.stringify([
-      r.system,
-      r.group,
-      r.ontologyId || r.surface,
-      r.laterality,
-    ]);
+    r.proposedTerm
+      ? "candidate:" + r.proposedTerm
+      : JSON.stringify([
+          r.system,
+          r.group,
+          r.ontologyId || r.surface,
+          r.laterality,
+          r.sourceKey ? [r.sourceKey, r.surface, r.source, r.mirrored] : null,
+        ]);
   for (const row of rows) {
     const id = key(row);
     if (!buckets.has(id)) buckets.set(id, { Female: [], Male: [] });
@@ -73,9 +93,13 @@ export function register(views, family, title) {
       ? "Unmatched"
       : other.length > 1 || pair[row.body].length > 1
         ? "Ambiguous"
-        : row.ontologyId
-          ? "ID candidate"
-          : "Name candidate";
+        : row.proposedTerm
+          ? "Crosswalk candidate"
+          : row.sourceKey
+            ? "Template candidate"
+            : row.ontologyId
+              ? "ID candidate"
+              : "Name candidate";
     row.otherIndex = row.match.endsWith("candidate") ? other[0] : "";
   }
   return rows;
@@ -136,6 +160,8 @@ export function registerBrowser(rows, open, exportRows) {
           r.match + (r.otherIndex ? " → #" + r.otherIndex : ""),
           r.laterality,
           r.ontologyId,
+          r.sourceKey,
+          r.proposedTerm,
           r.source,
         ]
           .filter(Boolean)
@@ -175,7 +201,11 @@ export function linkCandidates(views, rows) {
     if (r.body !== "Female" || !r.otherIndex) continue;
     const a = female.meshes[r.index - 1],
       b = male.meshes[r.otherIndex - 1];
-    if ((a.userData.key || b.userData.key) && a.userData.key !== b.userData.key)
+    if (
+      !r.proposedTerm &&
+      (a.userData.key || b.userData.key) &&
+      a.userData.key !== b.userData.key
+    )
       continue;
     pairs.set(a.userData, b);
     pairs.set(b.userData, a);

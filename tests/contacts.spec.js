@@ -48,6 +48,12 @@ test("Preparation updates the assay and crystal contacts switch back to MD", asy
   await page.click("#meal");
   await page.selectOption("#recipe", "pasta");
   await page.selectOption("#pastaPrep", "4");
+  await expect(page.locator("#pastaProtein output")).toContainText(
+    "cumulative",
+  );
+  await page.click("#pastaProtein summary");
+  await expect(page.locator("#pastaProtein tbody tr")).toHaveCount(3);
+  await page.click("#pastaProtein summary");
   await page
     .locator("#enzymeList summary")
     .filter({ hasText: "Pancreatic α-amylase" })

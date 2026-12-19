@@ -66,7 +66,7 @@ test("Rotate experimental structures while meal stays paused", async ({
   expect((await canvas.screenshot()).equals(before)).toBe(false);
   await page.getByText("ntSI", { exact: true }).click();
   await expect(page.locator(".crystal")).toContainText("3LPP");
-  await expect(page.locator("#molecules tbody")).toContainText("11.1");
+  await expect(page.locator("#substrateRates tbody")).toContainText("11.1");
   await page.click("#digestion");
   await page.click("#enzymeField");
   await page.click("#resume");

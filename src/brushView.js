@@ -106,11 +106,12 @@ function orbit(canvas) {
           color:
             frame.neighbor === i
               ? "#ffbf54"
-              : i < frame.ligand
-                ? "#ffbf54"
-                : i >= frame.dry
-                  ? "#61d8ff"
-                  : null,
+              : (frame.colors?.[i] ??
+                (i < frame.ligand
+                  ? "#ffbf54"
+                  : i >= frame.dry
+                    ? "#61d8ff"
+                    : null)),
         }),
       );
     } else {
@@ -262,13 +263,15 @@ export function brushView(box, initial, request) {
  <div class="switchDomain"><button id="playScan">Play scan</button><button id="resetScan">Reset scan</button></div>
  <input type="range" aria-label="Reaction coordinate" min="0" max="24" value="0">
  <svg id="orderPlot" role="img" aria-label="Breaking and forming heavy atom bond orders" viewBox="0 0 260 64"></svg><div id="bondReadout"></div>
+<div id="chargeView" hidden><button id="chargeMap" aria-pressed="false">Show partial charges</button>
+<div hidden><small>Red − · neutral white · blue + · ±0.8 e<br>GFN2-xTB cluster only · gold marks the shell contact</small><table><thead><tr><th>Atom</th><th>q (e)</th><th>Δ from start</th></tr></thead><tbody></tbody></table></div></div>
  <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span><button id="shellView" aria-pressed="true" hidden>Hide protein shell</button><div id="pocketDistance"></div> Steps do not represent elapsed time. Drag to rotate.</div></div>
  <div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div><button id="siteChemistry">Model active-site reaction</button></div><div id="proteinView"><div class="crystal"></div>
 <div class="switchDomain"><button id="mdPlay">Play MD</button><button id="mdStep">+10 fs</button><button id="mdReset">Reset</button></div>
 <input type="range" id="mdTime" aria-label="Molecular trajectory" min="0" max="100" value="0">
 <div id="mdInfo" class="enzymeHint">Pocket MD · 310 K · independent clock</div>
  <div class="enzymeHint">Drag to rotate · Scroll to zoom · Reset for Cα trace</div>
- <table><thead><tr><th>Substrate</th><th>Km</th><th>kcat</th><th>mg/min</th></tr></thead>
+ <table id="substrateRates"><thead><tr><th>Substrate</th><th>Km</th><th>kcat</th><th>mg/min</th></tr></thead>
  <tbody><tr><td>Maltose</td><td></td><td></td><td></td></tr><tr><td>Isomaltose</td><td></td><td></td><td></td></tr></tbody></table>
  <div class="enzymeHint">Km in mM · kcat in s⁻¹ · <a href="https://doi.org/10.1074/jbc.M109.078980" target="_blank" rel="noopener">Assay at pH 6.5, 37 °C ↗</a></div>
  <div class="brushRate"></div><div class="enzymeHint">Estimated starch equivalents · whole meal</div></div>`;
@@ -308,11 +311,53 @@ export function brushView(box, initial, request) {
       : "Show protein shell";
     renderScan();
   };
+  const chargeView = rx.querySelector("#chargeView"),
+    chargeToggle = rx.querySelector("#chargeMap");
+  let chargesShown = false;
+  chargeToggle.onclick = () => {
+    chargesShown = !chargesShown;
+    chargeToggle.setAttribute("aria-pressed", String(chargesShown));
+    chargeToggle.textContent = chargesShown
+      ? "Show element colors"
+      : "Show partial charges";
+    renderScan();
+  };
   function renderScan() {
     const model = [...reactions, ...activeSites][+select.value],
       frame = model.frames[+coord.value];
     const site = !!model.residues;
     shellToggle.hidden = !site;
+    chargeView.hidden = !frame.charges;
+    chargeView.lastElementChild.hidden = !chargesShown;
+    let colors;
+    if (frame.charges && chargesShown) {
+      colors = frame.charges.map(
+        (q) =>
+          "hsl(" +
+          (q < 0 ? 3 : 219) +
+          " 90% " +
+          (98 - 47 * Math.min(1, Math.abs(q) / 0.8)) +
+          "%)",
+      );
+      const signed = (n) => (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(3);
+      chargeView.querySelector("tbody").innerHTML = [
+        ...new Set(model.pairs.flat()),
+      ]
+        .map((i) => {
+          const q = frame.charges[i];
+          return (
+            '<tr><th scope="row">' +
+            model.elements[i] +
+            (i + 1) +
+            "</th><td>" +
+            signed(q) +
+            "</td><td>" +
+            signed(q - model.frames[0].charges[i]) +
+            "</td></tr>"
+          );
+        })
+        .join("");
+    }
     const shell = site ? frozenShell(model, frame) : null;
     const near = site ? pocketCheck(model, frame, shell) : null;
     rx.querySelector("#pocketDistance").textContent = near
@@ -335,6 +380,7 @@ export function brushView(box, initial, request) {
       ...frame,
       points: near ? [...frame.points, near.point] : frame.points,
       elements: near ? [...model.elements, near.element] : model.elements,
+      colors,
       shell: shellShown ? shell : null,
       neighbor: near ? model.elements.length : null,
       selected: near ? { i: near.i, j: model.elements.length } : null,
@@ -496,7 +542,7 @@ export function brushView(box, initial, request) {
   };
   canvas.remove();
   const buttons = viewer.querySelectorAll(".switchDomain:first-child button"),
-    rows = viewer.querySelectorAll("tbody tr");
+    rows = viewer.querySelectorAll("#substrateRates tbody tr");
   let index = initial?.domain ?? 0,
     close = false;
   function choose(i) {

@@ -12,6 +12,9 @@ for (const file of [
   "docs/SCIENCE.md",
   "docs/calibration.csv",
   "docs/egg-assays.csv",
+  "docs/pasta-protein.csv",
+  "docs/neck-audit.csv",
+  "docs/microscopy-coverage.csv",
   "docs/pocket-audit.csv",
   "docs/CELLS.md",
 ])

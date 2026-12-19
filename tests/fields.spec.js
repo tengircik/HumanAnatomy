@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const fields = JSON.parse(readFileSync("src/fields.json"));
 const catalog = JSON.parse(readFileSync("src/catalog.json"));
 test("All model and catalogue references resolve", () => {
-  expect(Object.keys(profiles)).toHaveLength(62);
+  expect(Object.keys(profiles)).toHaveLength(63);
   for (const key of Object.keys(profiles))
     expect(fields[reference(key)]).toBeTruthy();
   for (const [table, { cells }] of Object.entries(catalog)) {
@@ -53,4 +53,28 @@ test("Offline microscopy gallery decodes and magnifies real images", async ({
   await page.click("#fit");
   await expect(page.locator("dialog output")).toHaveText("1.0×");
   expect(errors).toEqual([]);
+});
+
+test("Neck surfaces link to the chief cell field and individual FMA records", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  await page.selectOption("#jump", "neck_study");
+  await expect(page.locator("h1")).toHaveText("Thyroid gland");
+  await expect(page.locator("#panel")).toContainText(/Female 3.*Male 3/);
+  await page.selectOption("#jump", "parathyroid_glands");
+  await expect(page.locator("#panel")).toContainText(/Female 4.*Male 4/);
+  await expect(page.locator("#panel")).toContainText("parathyroid hormone");
+  await page.click("#modelField");
+  await expect(page.locator("#fields")).toHaveValue("parathyroid");
+  await expect(page.locator("dialog output")).toHaveText("1.0×");
+  await page.click("dialog .close");
+  const box = page.getByRole("searchbox", { name: "Search structures" });
+  await box.fill("FMA:55561");
+  await box.press("Enter");
+  await expect(page.locator("h1")).toHaveText(
+    "Left superior parathyroid gland",
+  );
+  await expect(page.locator("#panel")).toContainText(/Female 1.*Male 1/);
 });

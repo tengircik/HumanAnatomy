@@ -132,3 +132,33 @@ test("Pepsin assay follows fragment exposure, caps each tracer and supports rewi
     expect(flow.sample(27).egg).toBeNull();
   }
 });
+
+import { pastaDegree } from "../src/pastaProtein.js";
+test("Pepsin exposure and pancreatin time select independent pasta endpoints", () => {
+  for (const [g, ...values] of [
+    [0, 0, 14, 28, 61],
+    [30, 3.2, 22, 30, 62],
+    [180, 8.1, 26, 37, 66],
+  ]) {
+    [0, 10, 30, 180].forEach((b, j) =>
+      expect(pastaDegree(g, b)).toBeCloseTo(values[j], 10),
+    );
+  }
+  expect(pastaDegree(15, 20)).toBeCloseTo(23.5, 10);
+  expect(pastaDegree(200, 200)).toBe(66);
+  expect(() => pastaDegree(-1, 0)).toThrow();
+  for (const sex of ["f", "m"]) {
+    const flow = mealFlow(tract(sex));
+    flow.setFood(mealProfile("pasta"));
+    expect(flow.sample(8.6).pastaProtein).toEqual([0, 0]);
+    const mid = flow.sample(25).pastaProtein;
+    const [gastric, total] = flow.sample(40).pastaProtein;
+    expect(gastric).toBeGreaterThan(0);
+    expect(gastric).toBeLessThanOrEqual(8.10001);
+    expect(total).toBeGreaterThan(gastric);
+    expect(total).toBeLessThanOrEqual(66.00001);
+    expect(flow.sample(25).pastaProtein).toEqual(mid);
+    flow.setFood(mealProfile("rice"));
+    expect(flow.sample(40).pastaProtein).toBeNull();
+  }
+});

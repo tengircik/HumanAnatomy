@@ -532,7 +532,7 @@
   },
   "alpha": {
     "file": "alpha.jpg",
-    "label": "Glucagon immunostain \u00b7 alpha cells",
+    "label": "Glucagon immunostain · alpha cells",
     "author": "Afferent",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -541,7 +541,7 @@
   },
   "beta": {
     "file": "beta.jpg",
-    "label": "Insulin immunostain \u00b7 beta cells",
+    "label": "Insulin immunostain · beta cells",
     "author": "Afferent",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -550,7 +550,7 @@
   },
   "motor": {
     "file": "motor.jpg",
-    "label": "Spinal cord motor neuron \u00b7 smear",
+    "label": "Spinal cord motor neuron · smear",
     "author": "Berkshire Community College Bioscience Image Library",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -559,7 +559,7 @@
   },
   "tooth": {
     "file": "tooth.jpg",
-    "label": "Developing tooth \u00b7 odontoblasts",
+    "label": "Developing tooth · odontoblasts",
     "author": "Dozenist",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -568,7 +568,7 @@
   },
   "schwann": {
     "file": "schwann.jpg",
-    "label": "Cultured Schwann cell \u00b7 actin stain",
+    "label": "Cultured Schwann cell · actin stain",
     "author": "Ucbtbej",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -577,7 +577,7 @@
   },
   "lens": {
     "file": "lens.jpg",
-    "label": "Human lens epithelium \u00b7 confocal microscopy \u00b7 Fig. 2",
+    "label": "Human lens epithelium · confocal microscopy · Fig. 2",
     "author": "Saranya et al.",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -586,7 +586,7 @@
   },
   "tenocyte": {
     "file": "tenocyte.jpg",
-    "label": "Tendon \u00b7 H&E \u00b7 surgical specimen",
+    "label": "Tendon · H&E · surgical specimen",
     "author": "Nephron",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -595,7 +595,7 @@
   },
   "mast": {
     "file": "mast.jpg",
-    "label": "Mast cells \u00b7 Wright stain",
+    "label": "Mast cells · Wright stain",
     "author": "Vortioxetine",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -604,7 +604,7 @@
   },
   "knee": {
     "file": "knee.jpg",
-    "label": "Articular head \u00b7 section",
+    "label": "Articular head · section",
     "author": "Doc. RNDr. Josef Reischig, CSc.",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -631,7 +631,7 @@
   },
   "conjunctiva": {
     "file": "conjunctiva.jpg",
-    "label": "Human conjunctival goblet cells \u00b7 Fig. 2",
+    "label": "Human conjunctival goblet cells · Fig. 2",
     "author": "Meng et al.",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -667,7 +667,7 @@
   },
   "thymus": {
     "file": "thymus.jpg",
-    "label": "Thymus \u00b7 Hassall's corpuscle \u00b7 H&E",
+    "label": "Thymus · Hassall's corpuscle · H&E",
     "author": "Nephron",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -685,7 +685,7 @@
   },
   "retina": {
     "file": "retina.jpg",
-    "label": "Rods and cones \u00b7 SEM \u00b7 yellow and orange rods",
+    "label": "Rods and cones · SEM · yellow and orange rods",
     "author": "Ralph C. Eagle",
     "license": "FAL",
     "licenseUrl": "https://artlibre.org/licence/lal/en",
@@ -694,7 +694,7 @@
   },
   "retinaLayer": {
     "file": "retinaLayer.jpg",
-    "label": "Retinal layers \u00b7 green photoreceptor layer",
+    "label": "Retinal layers · green photoreceptor layer",
     "author": "National Institutes of Health (NIH)",
     "license": "Public domain",
     "licenseUrl": "",
@@ -703,7 +703,7 @@
   },
   "iris": {
     "file": "iris.jpg",
-    "label": "Iris pigment and ciliary epithelia \u00b7 control and PEX eyes \u00b7 Fig. 2",
+    "label": "Iris pigment and ciliary epithelia · control and PEX eyes · Fig. 2",
     "author": "Zenkel et al. (2022)",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -721,7 +721,7 @@
   },
   "eosinophil": {
     "file": "eosinophil.jpg",
-    "label": "Eosinophil \u00b7 blood smear",
+    "label": "Eosinophil · blood smear",
     "author": "Bobjgalindo",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -730,7 +730,7 @@
   },
   "tcell": {
     "file": "tcell.jpg",
-    "label": "Human T lymphocyte \u00b7 SEM",
+    "label": "Human T lymphocyte · SEM",
     "author": "NIAID/NIH",
     "license": "Public domain",
     "licenseUrl": "",
@@ -748,7 +748,7 @@
   },
   "nk": {
     "file": "nk.jpg",
-    "label": "Human natural killer cell \u00b7 SEM",
+    "label": "Human natural killer cell · SEM",
     "author": "NIAID",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -766,7 +766,7 @@
   },
   "pericyte": {
     "file": "pericyte.jpg",
-    "label": "Pericytes \u00b7 microvessel \u00b7 TEM",
+    "label": "Pericytes · microvessel · TEM",
     "author": "Robert M. Hunt",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -775,7 +775,7 @@
   },
   "monocyte": {
     "file": "monocyte.jpg",
-    "label": "Monocytes \u00b7 Giemsa",
+    "label": "Monocytes · Giemsa",
     "author": "Dr Graham Beards",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -802,7 +802,7 @@
   },
   "osteoclast": {
     "file": "osteoclast.jpg",
-    "label": "Osteoclast \u00b7 multinucleated",
+    "label": "Osteoclast · multinucleated",
     "author": "Robert M. Hunt at English Wikipedia",
     "license": "Public domain",
     "licenseUrl": "",
@@ -811,7 +811,7 @@
   },
   "platelet": {
     "file": "platelet.jpg",
-    "label": "Platelets \u00b7 Giemsa",
+    "label": "Platelets · Giemsa",
     "author": "Dr Graham Beards",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -820,7 +820,7 @@
   },
   "basophil": {
     "file": "basophil.jpg",
-    "label": "Basophils \u00b7 blood smear",
+    "label": "Basophils · blood smear",
     "author": "Makysm",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -829,7 +829,7 @@
   },
   "bcell": {
     "file": "bcell.jpg",
-    "label": "Human B lymphocyte \u00b7 TEM",
+    "label": "Human B lymphocyte · TEM",
     "author": "NIAID",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -838,7 +838,7 @@
   },
   "ciliary": {
     "file": "ciliary.jpg",
-    "label": "Human ciliary epithelium \u00b7 immunofluorescence \u00b7 panel B \u00b7 Fig. 2",
+    "label": "Human ciliary epithelium · immunofluorescence · panel B · Fig. 2",
     "author": "Lou et al.",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -847,7 +847,7 @@
   },
   "cone": {
     "file": "cone.jpg",
-    "label": "Retinal explant \u00b7 cone arrestin in red \u00b7 panel a \u00b7 Fig. 4",
+    "label": "Retinal explant · cone arrestin in red · panel a · Fig. 4",
     "author": "Westhaus et al.",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -856,7 +856,7 @@
   },
   "osteocytes": {
     "file": "osteocytes.jpg",
-    "label": "Human osteocytes \u00b7 cultured construct \u00b7 panel A \u00b7 Fig. 3",
+    "label": "Human osteocytes · cultured construct · panel A · Fig. 3",
     "author": "Knowles et al.",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -865,7 +865,7 @@
   },
   "tenocytes": {
     "file": "tenocytes.jpg",
-    "label": "Cultured human tenocytes \u00b7 Hoechst stain \u00b7 panel a \u00b7 Fig. 1",
+    "label": "Cultured human tenocytes · Hoechst stain · panel a · Fig. 1",
     "author": "Randelli et al.",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -874,11 +874,20 @@
   },
   "thymic": {
     "file": "thymic.jpg",
-    "label": "Human thymus \u00b7 IBEX confocal microscopy \u00b7 Extended Data \u00b7 Fig. 5",
+    "label": "Human thymus · IBEX confocal microscopy · Extended Data · Fig. 5",
     "author": "Yayon et al.",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11578893/#Fig11",
     "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e8d6/11578893/d6c1a8272c1b/41586_2024_7944_Fig11_ESM.jpg"
+  },
+  "parathyroid": {
+    "file": "parathyroid.jpg",
+    "label": "Parathyroid chief and oxyphil cells · H&E",
+    "author": "Mikael Häggström",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Parathyroid_oxyphil_and_chief_cells.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Parathyroid_oxyphil_and_chief_cells.jpg"
   }
 }

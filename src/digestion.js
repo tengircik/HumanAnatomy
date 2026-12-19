@@ -1,3 +1,4 @@
+import { pastaDegree } from "./pastaProtein.js";
 import { eggFits, eggDegree } from "./egg.js";
 import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
 import { elapsed, environment } from "./physiology.js";
@@ -46,7 +47,8 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const branches = new Float64Array(count);
   const gastricMinutes = new Float64Array(count),
     bowelMinutes = new Float64Array(count);
-  const stride = food.study ? 66 + eggFits.length : 66,
+  const pasta = food.key === "pasta";
+  const stride = food.study ? 66 + eggFits.length : pasta ? 68 : 66,
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
     const t = frame / hz,
@@ -54,7 +56,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     const positions = history[Math.max(0, frame - 10 * hz)].d;
     const env = environment(t, food.scale, food.timing),
       offset = frame * stride;
-    if ((food.study || food.key === "chicken") && t > 8.6) {
+    if ((pasta || food.study || food.key === "chicken") && t > 8.6) {
       for (let i = 0; i < count; i++) {
         if (positions[i] < bulb) gastricMinutes[i] += dt;
         if (food.study) {
@@ -64,6 +66,12 @@ export function digestiveHistory(path, history, hz, food = baseline) {
           continue;
         }
         if (positions[i] >= outlet) bowelMinutes[i] += dt;
+        if (pasta) {
+          output[offset + 66] += pastaDegree(gastricMinutes[i], 0) / count;
+          output[offset + 67] +=
+            pastaDegree(gastricMinutes[i], bowelMinutes[i]) / count;
+          continue;
+        }
         for (let j = 0; j < 3; j++)
           output[offset + 63 + j] +=
             degree(chickenFits[j], gastricMinutes[i], bowelMinutes[i]) / count;
@@ -205,6 +213,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         rates: [read(59), read(60), read(61), read(62)],
       },
       substrate: vector(48),
+      pastaProtein: pasta ? [read(66), read(67)] : null,
       egg: food.study ? eggFits.map((_, j) => read(66 + j)) : null,
       cleavage: [read(63), read(64), read(65)],
       environment: environment(time, food.scale, food.timing),

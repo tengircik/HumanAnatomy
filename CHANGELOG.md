@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.0 · 2026-12-19
+
+- Register both thyroid lobes, the isthmus and four parathyroids per body. Include a chief cell model and offline histology.
+- Check shared triangle order for linked picks, retain candidate provenance and add a proposed manubrium match.
+- Recompute filled sections during motion, reject crossing contours and compare face-on areas.
+- Recalculate partial charges across 100 restrained active-site frames and display atom-level changes.
+- Add a time-resolved pasta protein assay for pepsin and mixed pancreatin. Package its measurements and the microscopy inventory for offline use.
+
 ## 0.26.0 · 2026-12-18
 
 - Refine all 100 catalytic-pair frames with a frozen protein environment and show the shell during playback.

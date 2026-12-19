@@ -87,6 +87,12 @@ export const profiles = {
     "In the upper abdomen behind the stomach.",
     "17-9-the-endocrine-pancreas",
   ],
+  parathyroid_glands: [
+    "Glandulae parathyroideae",
+    "Chief cells release parathyroid hormone (PTH), which helps regulate blood calcium.",
+    "Typically four small glands on the posterior aspect of the thyroid. Number and position vary.",
+    "17-5-the-parathyroid-glands",
+  ],
   thyroid_gland: [
     "Glandula thyroidea",
     "Follicular cells produce T₃ and T₄, hormones involved in energy metabolism and growth. Parafollicular cells secrete calcitonin.",

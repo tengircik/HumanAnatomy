@@ -1,0 +1,127 @@
+Assembly,Template,Triangles,Boundary edges,Other mesh,Minimum triangle distance mm,Review status
+f,FJ3670,5111,669,FJ3671,0.00000,Review contact
+f,FJ3670,5111,669,FJ3672,0.00000,Review contact
+f,FJ3670,5111,669,FJ3673,13.95785,Separated
+f,FJ3670,5111,669,FJ3674,27.89315,Separated
+f,FJ3670,5111,669,FJ3675,16.02042,Separated
+f,FJ3670,5111,669,FJ3676,28.68002,Separated
+f,FJ3670,5111,669,cricoid_cartilage,2.30430,Separated
+f,FJ3670,5111,669,thyroid_cartilage,15.62580,Separated
+f,FJ3670,5111,669,trachea,1.55867,Separated
+f,FJ3671,6815,411,FJ3670,0.00000,Review contact
+f,FJ3671,6815,411,FJ3672,11.98502,Separated
+f,FJ3671,6815,411,FJ3673,0.00000,Review contact
+f,FJ3671,6815,411,FJ3674,0.00000,Review contact
+f,FJ3671,6815,411,FJ3675,22.31021,Separated
+f,FJ3671,6815,411,FJ3676,37.91251,Separated
+f,FJ3671,6815,411,cricoid_cartilage,1.01905,Separated
+f,FJ3671,6815,411,thyroid_cartilage,2.02610,Separated
+f,FJ3671,6815,411,trachea,1.69415,Separated
+f,FJ3672,7485,483,FJ3670,0.00000,Review contact
+f,FJ3672,7485,483,FJ3671,11.98502,Separated
+f,FJ3672,7485,483,FJ3673,21.99870,Separated
+f,FJ3672,7485,483,FJ3674,39.21417,Separated
+f,FJ3672,7485,483,FJ3675,0.00000,Review contact
+f,FJ3672,7485,483,FJ3676,0.00000,Review contact
+f,FJ3672,7485,483,cricoid_cartilage,1.85842,Separated
+f,FJ3672,7485,483,thyroid_cartilage,2.09923,Separated
+f,FJ3672,7485,483,trachea,1.51099,Separated
+f,FJ3673,180,0,FJ3670,13.95785,Separated
+f,FJ3673,180,0,FJ3671,0.00000,Review contact
+f,FJ3673,180,0,FJ3672,21.99870,Separated
+f,FJ3673,180,0,FJ3674,13.38656,Separated
+f,FJ3673,180,0,FJ3675,23.08498,Separated
+f,FJ3673,180,0,FJ3676,38.38914,Separated
+f,FJ3673,180,0,cricoid_cartilage,3.17556,Separated
+f,FJ3673,180,0,thyroid_cartilage,7.29438,Separated
+f,FJ3673,180,0,trachea,5.21315,Separated
+f,FJ3674,160,0,FJ3670,27.89315,Separated
+f,FJ3674,160,0,FJ3671,0.00000,Review contact
+f,FJ3674,160,0,FJ3672,39.21417,Separated
+f,FJ3674,160,0,FJ3673,13.38656,Separated
+f,FJ3674,160,0,FJ3675,41.00902,Separated
+f,FJ3674,160,0,FJ3676,48.15311,Separated
+f,FJ3674,160,0,cricoid_cartilage,11.97994,Separated
+f,FJ3674,160,0,thyroid_cartilage,7.09970,Separated
+f,FJ3674,160,0,trachea,21.21823,Separated
+f,FJ3675,166,0,FJ3670,16.02042,Separated
+f,FJ3675,166,0,FJ3671,22.31021,Separated
+f,FJ3675,166,0,FJ3672,0.00000,Review contact
+f,FJ3675,166,0,FJ3673,23.08498,Separated
+f,FJ3675,166,0,FJ3674,41.00902,Separated
+f,FJ3675,166,0,FJ3676,16.36109,Separated
+f,FJ3675,166,0,cricoid_cartilage,3.94305,Separated
+f,FJ3675,166,0,thyroid_cartilage,10.91491,Separated
+f,FJ3675,166,0,trachea,3.98190,Separated
+f,FJ3676,154,0,FJ3670,28.68002,Separated
+f,FJ3676,154,0,FJ3671,37.91251,Separated
+f,FJ3676,154,0,FJ3672,0.00000,Review contact
+f,FJ3676,154,0,FJ3673,38.38914,Separated
+f,FJ3676,154,0,FJ3674,48.15311,Separated
+f,FJ3676,154,0,FJ3675,16.36109,Separated
+f,FJ3676,154,0,cricoid_cartilage,9.23699,Separated
+f,FJ3676,154,0,thyroid_cartilage,5.83592,Separated
+f,FJ3676,154,0,trachea,18.65647,Separated
+m,FJ3670,5111,669,FJ3671,0.00000,Review contact
+m,FJ3670,5111,669,FJ3672,0.00000,Review contact
+m,FJ3670,5111,669,FJ3673,17.41582,Separated
+m,FJ3670,5111,669,FJ3674,26.99743,Separated
+m,FJ3670,5111,669,FJ3675,16.26863,Separated
+m,FJ3670,5111,669,FJ3676,27.86990,Separated
+m,FJ3670,5111,669,cricoid_cartilage,2.58411,Separated
+m,FJ3670,5111,669,thyroid_cartilage,17.23797,Separated
+m,FJ3670,5111,669,trachea,1.61808,Separated
+m,FJ3671,6815,411,FJ3670,0.00000,Review contact
+m,FJ3671,6815,411,FJ3672,13.91889,Separated
+m,FJ3671,6815,411,FJ3673,0.00000,Review contact
+m,FJ3671,6815,411,FJ3674,0.00000,Review contact
+m,FJ3671,6815,411,FJ3675,26.68681,Separated
+m,FJ3671,6815,411,FJ3676,40.21288,Separated
+m,FJ3671,6815,411,cricoid_cartilage,2.56635,Separated
+m,FJ3671,6815,411,thyroid_cartilage,4.19284,Separated
+m,FJ3671,6815,411,trachea,1.62843,Separated
+m,FJ3672,7485,483,FJ3670,0.00000,Review contact
+m,FJ3672,7485,483,FJ3671,13.91889,Separated
+m,FJ3672,7485,483,FJ3673,26.63383,Separated
+m,FJ3672,7485,483,FJ3674,37.50213,Separated
+m,FJ3672,7485,483,FJ3675,0.00000,Review contact
+m,FJ3672,7485,483,FJ3676,0.00000,Review contact
+m,FJ3672,7485,483,cricoid_cartilage,1.74273,Separated
+m,FJ3672,7485,483,thyroid_cartilage,2.90021,Separated
+m,FJ3672,7485,483,trachea,1.65197,Separated
+m,FJ3673,180,0,FJ3670,17.41582,Separated
+m,FJ3673,180,0,FJ3671,0.00000,Review contact
+m,FJ3673,180,0,FJ3672,26.63383,Separated
+m,FJ3673,180,0,FJ3674,12.77038,Separated
+m,FJ3673,180,0,FJ3675,27.76227,Separated
+m,FJ3673,180,0,FJ3676,43.33685,Separated
+m,FJ3673,180,0,cricoid_cartilage,4.96724,Separated
+m,FJ3673,180,0,thyroid_cartilage,6.21149,Separated
+m,FJ3673,180,0,trachea,5.64347,Separated
+m,FJ3674,160,0,FJ3670,26.99743,Separated
+m,FJ3674,160,0,FJ3671,0.00000,Review contact
+m,FJ3674,160,0,FJ3672,37.50213,Separated
+m,FJ3674,160,0,FJ3673,12.77038,Separated
+m,FJ3674,160,0,FJ3675,42.15717,Separated
+m,FJ3674,160,0,FJ3676,49.23565,Separated
+m,FJ3674,160,0,cricoid_cartilage,10.64393,Separated
+m,FJ3674,160,0,thyroid_cartilage,6.80600,Separated
+m,FJ3674,160,0,trachea,15.58762,Separated
+m,FJ3675,166,0,FJ3670,16.26863,Separated
+m,FJ3675,166,0,FJ3671,26.68681,Separated
+m,FJ3675,166,0,FJ3672,0.00000,Review contact
+m,FJ3675,166,0,FJ3673,27.76227,Separated
+m,FJ3675,166,0,FJ3674,42.15717,Separated
+m,FJ3675,166,0,FJ3676,15.51261,Separated
+m,FJ3675,166,0,cricoid_cartilage,4.99701,Separated
+m,FJ3675,166,0,thyroid_cartilage,6.66979,Separated
+m,FJ3675,166,0,trachea,5.81727,Separated
+m,FJ3676,154,0,FJ3670,27.86990,Separated
+m,FJ3676,154,0,FJ3671,40.21288,Separated
+m,FJ3676,154,0,FJ3672,0.00000,Review contact
+m,FJ3676,154,0,FJ3673,43.33685,Separated
+m,FJ3676,154,0,FJ3674,49.23565,Separated
+m,FJ3676,154,0,FJ3675,15.51261,Separated
+m,FJ3676,154,0,cricoid_cartilage,10.76485,Separated
+m,FJ3676,154,0,thyroid_cartilage,5.45890,Separated
+m,FJ3676,154,0,trachea,17.37221,Separated

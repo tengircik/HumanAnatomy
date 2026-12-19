@@ -16,6 +16,11 @@ test("Two-step anchored scans conserve atoms within each stage", () => {
       new Set(f.bonds.filter((b) => b[2] > 0.5).map(([i, j]) => key(i, j)));
     const expected = links(s.frames[0]);
     expect(s.frames).toHaveLength(25);
+    for (const f of s.frames) {
+      expect(f.charges).toHaveLength(s.elements.length);
+      expect(f.charges.reduce((a, b) => a + b, 0)).toBeCloseTo(-1, 4);
+    }
+    expect(s.frames.at(-1).charges).not.toEqual(s.frames[0].charges);
     expect(s.elements.length).toBe(s.step === 1 ? 60 : 39);
     const fixed = s.step === 1 ? [18, 32, 42] : [18, 20, 30];
     const signs = [s.frames[0], s.frames.at(-1)].map((f) => {
@@ -108,11 +113,19 @@ test("Active-site scans, lipid profiles and protein playback coexist", async ({
   await page.locator("#focus").waitFor();
   await page.selectOption("#jump", "digestive_tour");
   await page.click("#meal");
-  await page.locator("#enzymeList details").first().locator("summary").click();
+  await page
+    .locator("#enzymeList > details")
+    .first()
+    .locator("summary")
+    .click();
   await page.selectOption(".salivaStudy select", "Pasta");
   await page.locator(".salivaStudy input").fill("7.5");
   await expect(page.locator(".salivaStudy output")).toContainText("26.5%");
-  await page.locator("#enzymeList details").first().locator("summary").click();
+  await page
+    .locator("#enzymeList > details")
+    .first()
+    .locator("summary")
+    .click();
   await page.selectOption("#lipidRef", "3");
   await page
     .locator("#enzymeList summary")
@@ -133,7 +146,14 @@ test("Active-site scans, lipid profiles and protein playback coexist", async ({
   );
   await page.click("#shellView");
   await page.selectOption("#bondScan select", "6");
+  await page.click("#chargeMap");
+  await page.locator("#bondScan input").press("Home");
+  const q = page.locator("#chargeView tbody");
+  await expect(q).toContainText("+0.000");
+  const initial = await q.textContent();
   await page.locator("#bondScan input").press("End");
+  await expect(q).not.toHaveText(initial);
+  await page.click("#chargeMap");
   await expect(page.locator("#scanNote")).toContainText("Water replaces");
   await expect(page.locator(".domainName")).toContainText("571");
   await page.screenshot({ path: "release/active24.png" });

@@ -1,3 +1,4 @@
+import { pastaProteinPanel } from "./pastaProtein.js";
 import { eggPanel } from "./egg.js";
 import { salivaPanel } from "./saliva.js";
 import { matrixFit, evidence, chickenFits } from "./matrix.js";
@@ -126,10 +127,12 @@ export function enzymePanel(scope, initial, request) {
       )
       .join("") +
     "<small>Each phase capped at 60 min of exposure</small>";
+
   const showEgg = eggPanel(cleavageBox);
   const bars = [...cleavageBox.querySelectorAll("progress")];
   const branches = [...box.querySelectorAll("svg g")];
-  const rows = [...list.querySelectorAll("details")];
+  const rows = [...list.querySelectorAll(":scope > details")];
+  const showPastaProtein = pastaProteinPanel(cleavageBox);
   salivaPanel(rows[routes.findIndex((r) => r[1] === 0)]);
   let lastFood;
   let real = initial?.real ?? false;
@@ -183,6 +186,7 @@ export function enzymePanel(scope, initial, request) {
       food,
       cleavage,
       egg,
+      pastaProtein,
       secretion,
       secreted,
       sites,
@@ -193,6 +197,7 @@ export function enzymePanel(scope, initial, request) {
       write(clock, formatElapsed(time, food.timing));
       if (list.hidden) return;
       showEgg(egg);
+      showPastaProtein(pastaProtein);
       cleavageBox.hidden = food.key !== "chicken";
       if (!cleavageBox.hidden)
         bars.forEach((b, i) => {

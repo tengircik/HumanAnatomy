@@ -103,6 +103,8 @@
             <option value="cardiorespiratory">
               Heart, lungs and circulation
             </option>
+            <option value="neck_study">Neck · thyroid and parathyroids</option>
+            <option value="parathyroid_glands">Parathyroid glands</option>
             <option value="heart">Heart</option>
             <option value="lungs">Lungs</option>
             <option value="left_upper_limb">Left upper limb</option>
@@ -169,7 +171,9 @@
           <label><input type="checkbox" id="reverseCut" /> Reverse cut</label>
           <small id="cutPosition"></small>
           <label><input id="cap" type="checkbox" /> Fill single surface</label>
+          <button id="faceCut" hidden>View cut face</button>
           <small id="capf" hidden></small><small id="capm" hidden></small>
+          <small id="areaDelta" hidden></small>
         </details>
         <details id="register">
           <summary>Surface register</summary>
@@ -186,6 +190,8 @@
             <option>Ambiguous</option>
             <option>ID candidate</option>
             <option>Name candidate</option>
+            <option>Template candidate</option>
+            <option>Crosswalk candidate</option>
           </select>
           <div id="regCount"></div>
           <div id="regResults"></div>

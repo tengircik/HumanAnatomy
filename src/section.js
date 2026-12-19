@@ -1,13 +1,103 @@
 import {
+  Color,
+  Box3,
   Vector2,
   Vector3,
   ShapeUtils,
   BufferGeometry,
   Float32BufferAttribute,
   MeshBasicMaterial,
+  DynamicDrawUsage,
   DoubleSide,
   Mesh,
 } from "three";
+
+// Classify each vertex once in the current pose. Only crossing triangles
+// need full three-component positions and contour topology.
+const sides = new WeakMap();
+function classify(mesh, axis, offset) {
+  const g = mesh.geometry,
+    pos = g.attributes.position;
+  if (
+    mesh.isSkinnedMesh ||
+    mesh.getVertexPosition !== Mesh.prototype.getVertexPosition
+  )
+    return null;
+  const matrix = mesh.matrixWorld.elements;
+  if (
+    matrix[axis + 4 * ((axis + 1) % 3)] ||
+    matrix[axis + 4 * ((axis + 2) % 3)]
+  )
+    return null;
+  const scale = matrix[axis * 5],
+    shift = matrix[axis + 12];
+  let tags = sides.get(g);
+  if (!tags || tags.length !== pos.count) {
+    tags = new Uint8Array(pos.count);
+    sides.set(g, tags);
+  }
+  const morph = g.morphAttributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const base = pos.getComponent(i, axis);
+    let delta = 0;
+    if (morph)
+      for (let k = 0; k < morph.length; k++) {
+        const w = mesh.morphTargetInfluences[k];
+        if (w)
+          delta +=
+            w *
+            (morph[k].getComponent(i, axis) -
+              (g.morphTargetsRelative ? 0 : base));
+      }
+    tags[i] = (base + delta) * scale + shift < offset;
+  }
+  return tags;
+}
+
+// Sweep in the section plane. Reject touching or crossing non-neighbor
+// edges, including intersections between otherwise well-formed rings.
+function intersects(loops) {
+  const segments = [];
+  const orient = (p, q, r) =>
+    (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  for (const { ring } of loops)
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i],
+        b = ring[(i + 1) % ring.length];
+      segments.push({
+        a,
+        b,
+        x: Math.min(a.x, b.x),
+        right: Math.max(a.x, b.x),
+        lo: Math.min(a.y, b.y),
+        hi: Math.max(a.y, b.y),
+      });
+    }
+  segments.sort((a, b) => a.x - b.x);
+  for (let i = 0; i < segments.length; i++) {
+    const s = segments[i],
+      { a, b } = s;
+    for (let j = i + 1; j < segments.length && segments[j].x <= s.right; j++) {
+      const t = segments[j],
+        { a: c, b: d } = t;
+      if (
+        t.hi < s.lo ||
+        t.lo > s.hi ||
+        a === c ||
+        a === d ||
+        b === c ||
+        b === d
+      )
+        continue;
+      if (
+        orient(a, b, c) * orient(a, b, d) <= 0 &&
+        orient(c, d, a) * orient(c, d, b) <= 0
+      )
+        return true;
+    }
+  }
+  return false;
+}
 
 // Reject open or branching contours. Nested loops alternate solid and void.
 export function slice(mesh, axis, offset, reverse = false) {
@@ -33,7 +123,16 @@ export function slice(mesh, axis, offset, reverse = false) {
     points.set(key, p);
     return key;
   };
+  const tags = classify(mesh, axis, offset);
   for (let i = 0; i < n; i += 3) {
+    if (tags) {
+      const side = tags[index ? index.getX(i) : i];
+      if (
+        side === tags[index ? index.getX(i + 1) : i + 1] &&
+        side === tags[index ? index.getX(i + 2) : i + 2]
+      )
+        continue;
+    }
     for (let j = 0; j < 3; j++)
       mesh
         .getVertexPosition(index ? index.getX(i + j) : i + j, tri[j])
@@ -56,6 +155,7 @@ export function slice(mesh, axis, offset, reverse = false) {
         [key, first],
       ]) {
         if (!edges.has(x)) edges.set(x, new Set());
+        if (edges.get(x).has(y)) return null;
         edges.get(x).add(y);
       }
     }
@@ -83,6 +183,7 @@ export function slice(mesh, axis, offset, reverse = false) {
       holes: [],
     });
   }
+  if (intersects(loops)) return null;
   function contains(ring, p) {
     let inside = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -129,22 +230,91 @@ export function slice(mesh, axis, offset, reverse = false) {
   return { vertices, cm2: area * 1e4 };
 }
 
+// Illustrative cut material. The screen derivative fades fine markings
+// before they become narrower than a pixel. Coordinates are in millimeters.
+function cutMaterial() {
+  const material = new MeshBasicMaterial({ color: 0xe9a263, side: DoubleSide });
+  const settings = { value: new Vector3() };
+  material.userData.cut = settings;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.cutSettings = settings;
+    shader.vertexShader =
+      "varying vec3 cutPosition;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\ncutPosition=position*1000.;",
+      );
+    shader.fragmentShader =
+      `varying vec3 cutPosition;
+  uniform vec3 cutSettings;
+  float cutHash(vec2 p){
+   vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));
+   q+=dot(q,q.yzx+33.33);
+   return fract((q.x+q.y)*q.z);
+  }
+  float cutNoise(vec2 p){
+   vec2 a=floor(p),f=fract(p);
+   f=f*f*(3.-2.*f);
+   return mix(mix(cutHash(a),cutHash(a+vec2(1,0)),f.x),mix(cutHash(a+vec2(0,1)),cutHash(a+vec2(1)),f.x),f.y);
+  }
+  ` +
+      shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+   vec2 uvCut=cutSettings.x<.5?cutPosition.yz:cutSettings.x<1.5?cutPosition.zx:cutPosition.xy;
+   float widthCut=length(fwidth(uvCut));
+   float coarse=cutNoise(uvCut*.16)-.5;
+   float grain=(cutNoise(uvCut*3.)-.5)*(1.-smoothstep(.25,.9,widthCut));
+   float pattern=sin(dot(uvCut,vec2(1.5,1.5)))*(1.-smoothstep(.5,1.8,widthCut));
+   if(cutSettings.z>.5){
+    diffuseColor.rgb*=1.-.19*smoothstep(.45,.95,pattern);
+   }else{
+    float fiber=0.;
+    if(cutSettings.y==1.||cutSettings.y==2.){
+     fiber=.105*sin(uvCut.y*7.+uvCut.x*2.+9.*coarse)*(1.-smoothstep(.12,.55,widthCut));
+    }
+    diffuseColor.rgb*=1.+.30*coarse+.34*grain+fiber;
+   }
+  `,
+      );
+  };
+  return material;
+}
 export function sectionCap(scene) {
-  const cap = new Mesh(
-    new BufferGeometry(),
-    new MeshBasicMaterial({ color: 0xe9a263, side: DoubleSide }),
-  );
+  const cap = new Mesh(new BufferGeometry(), cutMaterial());
   cap.visible = false;
+  cap.frustumCulled = false;
   scene.add(cap);
   let last = "",
     message = "";
-  return (mesh, axis, offset, reverse) => {
+  const cutTint = new Color(0xf5b493);
+  const bounds = new Box3();
+  function update(mesh, axis, offset, reverse, illustration = false) {
     cap.visible = false;
+    update.bounds = null;
+    update.area = null;
     if (!mesh || axis < 0 || offset === null) return "";
+    cap.material.userData.cut.value.set(
+      axis,
+      mesh.material.userData.kind ?? 0,
+      Number(illustration),
+    );
+    if (illustration) cap.material.color.setHex(0xe9a263);
+    else cap.material.color.copy(mesh.material.color).lerp(cutTint, 0.21);
+    cap.material.opacity = mesh.material.opacity;
+    const transparent = mesh.material.opacity < 1;
+    if (transparent !== cap.material.transparent) {
+      cap.material.transparent = transparent;
+      cap.material.depthWrite = !transparent;
+      cap.material.needsUpdate = true;
+    }
     mesh.updateWorldMatrix(true, false);
     const signature = [
       mesh.uuid,
       mesh.geometry.uuid,
+      mesh.geometry.index?.version,
+      mesh.geometry.attributes.position.version,
+      mesh.geometry.morphAttributes.position?.map((a) => a.version),
       mesh.matrixWorld.elements,
       mesh.morphTargetInfluences,
       axis,
@@ -154,18 +324,36 @@ export function sectionCap(scene) {
     if (signature !== last) {
       last = signature;
       const result = slice(mesh, axis, offset, reverse);
-      cap.geometry.dispose();
-      cap.geometry = new BufferGeometry();
-      if (result)
-        cap.geometry.setAttribute(
-          "position",
-          new Float32BufferAttribute(result.vertices, 3),
-        );
+      const length = result?.vertices.length ?? 0;
+      let attr = cap.geometry.attributes.position;
+      if (length && (!attr || attr.array.length < length)) {
+        cap.geometry.dispose();
+        cap.geometry = new BufferGeometry();
+        attr = new Float32BufferAttribute(
+          new Float32Array(3 * 2 ** Math.ceil(Math.log2(length / 3))),
+          3,
+        ).setUsage(DynamicDrawUsage);
+        cap.geometry.setAttribute("position", attr);
+      }
+      if (length) {
+        bounds.setFromArray(result.vertices);
+        cap.userData.area = result.cm2;
+        attr.array.set(result.vertices);
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0, length);
+        attr.needsUpdate = true;
+      }
+      cap.geometry.setDrawRange(0, length / 3);
       message = result
         ? result.cm2.toPrecision(4) + " cm²"
-        : "No closed contour";
+        : "No simple closed contour";
     }
-    cap.visible = !!cap.geometry.attributes.position;
+    cap.visible = cap.geometry.drawRange.count > 0;
+    if (cap.visible) {
+      update.bounds = bounds;
+      update.area = cap.userData.area;
+    }
     return message;
-  };
+  }
+  return update;
 }

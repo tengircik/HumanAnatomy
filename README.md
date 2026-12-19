@@ -1,6 +1,11 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.26.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.27.0 is an educational prototype with partial anatomical coverage.
+
+## New studies in 0.27
+
+- In the digestive tour, follow a meal and choose **Pasta with oil**. Expand **Measured hydrolysis (%)** to see the [wheat protein assay](docs/pasta-protein.csv). The live values average each fragment’s gastric and intestinal exposures. All six preparations share this comparator.
+- Open **Binding site**, choose **Model active-site reaction**, then **Show partial charges**. Drag the reaction slider to inspect the changes at the breaking and forming bonds. The two reaction stages use separate starting structures. These are restrained cluster calculations.
 
 ## Heart, lungs and circulation
 
@@ -10,7 +15,7 @@ Select **Heart, lungs and circulation** from the region menu. Use the inspector 
 
 Use **Separate structures** on a selected internal surface or group to move it along the three world axes. **Return selection** restores only those surfaces. **Return all**, resetting layers or choosing another region restores all offsets. Displaced structures retain their animated transforms. Measurements follow the displayed positions. **Illustration** adds depth contours.
 
-Open **Surface register** to filter by body, source, anatomy, identifier or correspondence status. Select a row to focus its reference body. Export the entire register or the filtered subset. In **Section plane**, choose an axis and enable **Fit to selection** to align the slider range to each selected bounding box. **Reverse cut** reveals the opposite side. Pause motion and select one visible surface per body to use **Fill single surface**. Open or branching contours do not receive an area.
+Open **Surface register** to filter by body, source, anatomy, identifier or correspondence status. Select a row to focus its reference body. Export the entire register or the filtered subset. In **Section plane**, choose an axis and enable **Fit to selection** to align the slider range to each selected bounding box. **Reverse cut** reveals the opposite side. Select one visible surface per body for **Fill single surface**. It tracks motion and dragging. Choose **View cut face** for a perpendicular view. In Compare, M − F is the difference in reference section area. Plane correspondence remains unverified. Open, branching and crossing contours suppress the area.
 
 ## Food kinetics and bond changes
 
@@ -76,7 +81,7 @@ Keep the packaged executable with its supporting files. WebGL 2 is required. The
 1. Choose **Compare**. Drag to rotate, right-drag to pan and scroll over a structure to zoom. The chain button toggles linked navigation. Overlay aligns the feet and uses the female viewport for picking.
 2. Choose a system name to view it alone. Use the eye to toggle individual layers. Use **Adipose opacity** to reveal fat surfaces. **Restore** clears individually hidden surfaces.
 3. Search for **Heart**, select **Isolate** and click a chamber. Search also accepts ontology identifiers such as UBERON:0002084. **Focus** loads higher detail. Use the ruler to select two surface points on the same body.
-4. Search for **Thyroid gland** and isolate it. Scroll into a 3D model of a follicle. The thyroid model and enlargement are schematic. Open **Reference** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
+4. Search for **Thyroid gland** and isolate it. Scroll into a 3D model of a follicle. The two lobes and isthmus share a BodyParts3D template. Enlargement is illustrative. For a wider study, choose **Neck · thyroid and parathyroids**. Choose **Parathyroid glands** to isolate four glands and open the chief cell field. Open **Reference** to examine a separate tissue specimen and switch to **Single cell · SEM** for a cultured thyroid cell. The diagram remains available for orientation.
 5. Use the play button to animate the heart and lungs. Pause at any time or choose a speed between 0.25× and 4×. Notes stay in this browser profile. Export a text report or a PNG of the view.
 
 To package alongside a running desktop build, use `npm run package -- --versioned`. The executable and supporting files go under `release/<version>/HumanAnatomy-win32-x64/`.
@@ -85,9 +90,9 @@ To package alongside a running desktop build, use `npm run package -- --versione
 
 - Rotate, pan and zoom at the same drawing resolution used for a stationary view. Loaded high-detail geometry stays active during interaction. Larger zoom steps take longer so you can follow the transition into the tissue.
 - Search **Pancreas**. Under **Cell study**, choose **Pancreatic beta cell** and rotate the [3D example](docs/beta.png). Switch to an alpha cell without leaving the current scale. Other examples include retinal rods and cones, cartilage, cerebellar Purkinje cells and ciliated cells of the uterine tube.
-- Choose **View micrograph** under **Cell study** to inspect an offline specimen for any of the 62 model profiles. Each profile opens a distinct reference. The [coverage report](docs/microscopy-coverage.csv) distinguishes cell name matches from tissue context in the catalogue. Scroll to zoom, drag to pan and switch fields using **Browse microscopy**. **Related microscopy** under **Cell records** shows a reference for the selected cell family or tissue. A reference does not establish the precise subtype. See the [microscopy register](docs/CELLS.md#microscopy-register) for sources and reuse terms.
+- Choose **View micrograph** under **Cell study** to inspect an offline specimen for any of the 63 model profiles. Each profile opens a distinct reference. The [coverage report](docs/microscopy-coverage.csv) distinguishes cell name matches from tissue context in the catalogue. Scroll to zoom, drag to pan and switch fields using **Browse microscopy**. **Related microscopy** under **Cell records** shows a reference for the selected cell family or tissue. A reference does not establish the precise subtype. See the [microscopy register](docs/CELLS.md#microscopy-register) for sources and reuse terms.
 - Expand **Cell records** to inspect [HuBMAP ASCT+B annotations](docs/CELLS.md). The record selector shows cell names, available Cell Ontology IDs and example markers. Select a different reference table for independent browsing. A regional match uses a name or identifier. A table overview covers a broader structure.
-- The 62 teaching profiles share geometry families. The 1,719 table entries include overlapping cell types and subtypes across sources. There are 606 distinct Cell Ontology IDs. The app does not contain 1,719 reconstructed cell meshes.
+- The 63 teaching profiles share geometry families. The 1,719 table entries include overlapping cell types and subtypes across sources. There are 606 distinct Cell Ontology IDs. The app does not contain 1,719 reconstructed cell meshes.
 
 ## Added in 0.7
 
