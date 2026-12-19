@@ -1213,7 +1213,18 @@ function loop(now) {
         const text = on ? result || "Select one visible surface" : "";
         const label = $("#cap" + v.sex);
         label.hidden = !on;
-        const caption = (v.sex === "f" ? "F · " : "M · ") + text;
+        const source = list.length === 1 ? list[0].userData : null;
+        const level = source?.full
+          ? "Full detail"
+          : source?.file === "model" || source?.schematic
+            ? "Teaching model"
+            : source?.file === "bp3d"
+              ? "Supplement"
+              : "Overview";
+        const caption =
+          (v.sex === "f" ? "F · " : "M · ") +
+          text +
+          (Number.isFinite(v.cap?.area) ? " · " + level : "");
         if (label.textContent !== caption) label.textContent = caption;
       }
       v.render();

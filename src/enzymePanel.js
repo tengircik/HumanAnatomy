@@ -1,3 +1,4 @@
+import { ricePanel } from "./riceProtein.js";
 import { pastaProteinPanel } from "./pastaProtein.js";
 import { eggPanel } from "./egg.js";
 import { salivaPanel } from "./saliva.js";
@@ -132,6 +133,7 @@ export function enzymePanel(scope, initial, request) {
   const bars = [...cleavageBox.querySelectorAll("progress")];
   const branches = [...box.querySelectorAll("svg g")];
   const rows = [...list.querySelectorAll(":scope > details")];
+  const showRice = ricePanel(cleavageBox);
   const showPastaProtein = pastaProteinPanel(cleavageBox);
   salivaPanel(rows[routes.findIndex((r) => r[1] === 0)]);
   let lastFood;
@@ -142,6 +144,13 @@ export function enzymePanel(scope, initial, request) {
   }
   show(initial?.enzymes ?? true);
   const molecular = brushView(box, initial, request);
+  const adduct = document.createElement("button");
+  adduct.id = "inspectAmylase";
+  adduct.textContent = "View covalent intermediate · 3IJ7";
+  adduct.onclick = molecular.openAmylase;
+  rows[routes.findIndex(([, id]) => id === 1)]
+    .querySelector(".enzymeNote")
+    .append(adduct);
   toggle.onclick = () => {
     molecular.hide();
     show(list.hidden);
@@ -186,6 +195,7 @@ export function enzymePanel(scope, initial, request) {
       food,
       cleavage,
       egg,
+      riceProtein,
       pastaProtein,
       secretion,
       secreted,
@@ -197,6 +207,7 @@ export function enzymePanel(scope, initial, request) {
       write(clock, formatElapsed(time, food.timing));
       if (list.hidden) return;
       showEgg(egg);
+      showRice(riceProtein);
       showPastaProtein(pastaProtein);
       cleavageBox.hidden = food.key !== "chicken";
       if (!cleavageBox.hidden)

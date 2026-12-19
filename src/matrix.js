@@ -97,6 +97,10 @@ export function evidence(food, id) {
           "% of incoming starch"
         : "")
     );
+  if (food.key === "rice" && id === 3)
+    return "See Rice · gastric protein digestibility for three cooking conditions. The study does not isolate human pepsin kinetics.";
+  if (food.key === "pasta" && id === 3)
+    return "See Wheat pasta · protein hydrolysis for the two-stage assay. All preparations share one reference.";
   if (food.study && id === 3)
     return "See Egg white · pepsin assay for a separate porcine enzyme comparison. Protein mass conversion remains estimated.";
   if (food.key === "chicken" && [3, 4].includes(id))

@@ -100,7 +100,12 @@ function intersects(loops) {
 }
 
 // Reject open or branching contours. Nested loops alternate solid and void.
-export function slice(mesh, axis, offset, reverse = false) {
+export function slice(mesh, axis, offset, reverse = false, diagnostic) {
+  function reject(reason) {
+    if (diagnostic) diagnostic.reason = reason;
+    return null;
+  }
+  if (diagnostic) diagnostic.reason = "";
   const g = mesh.geometry,
     index = g.index,
     positions = g.attributes.position;
@@ -112,6 +117,8 @@ export function slice(mesh, axis, offset, reverse = false) {
     tri = [new Vector3(), new Vector3(), new Vector3()];
   mesh.updateWorldMatrix(true, false);
   const project = (a, b) => {
+    // Evaluate a shared edge in a consistent direction on both faces.
+    if (a.getComponent(axis) > b.getComponent(axis)) [a, b] = [b, a];
     const t =
       (offset - a.getComponent(axis)) /
       (b.getComponent(axis) - a.getComponent(axis));
@@ -119,7 +126,7 @@ export function slice(mesh, axis, offset, reverse = false) {
       new Vector2(b.getComponent(u), b.getComponent(v)),
       t,
     );
-    const key = Math.round(p.x * 1e7) + "," + Math.round(p.y * 1e7);
+    const key = Math.round(p.x * 1e9) + "," + Math.round(p.y * 1e9);
     points.set(key, p);
     return key;
   };
@@ -155,12 +162,15 @@ export function slice(mesh, axis, offset, reverse = false) {
         [key, first],
       ]) {
         if (!edges.has(x)) edges.set(x, new Set());
-        if (edges.get(x).has(y)) return null;
+        if (edges.get(x).has(y)) return reject("Duplicate edge");
         edges.get(x).add(y);
       }
     }
   }
-  if (!edges.size || [...edges.values()].some((e) => e.size !== 2)) return null;
+  if (!edges.size) return reject("No intersection");
+  for (const edge of edges.values())
+    if (edge.size !== 2)
+      return reject(edge.size > 2 ? "Branch point" : "Open contour");
   const loops = [];
   while (edges.size) {
     const start = edges.keys().next().value,
@@ -169,13 +179,13 @@ export function slice(mesh, axis, offset, reverse = false) {
       key = start;
     do {
       const edge = edges.get(key);
-      if (!edge) return null;
+      if (!edge) return reject("Broken loop");
       ring.push(points.get(key));
       edges.delete(key);
       const [a, b] = edge;
       [prev, key] = [key, prev === a ? b : a];
     } while (key !== start);
-    if (ring.length < 3) return null;
+    if (ring.length < 3) return reject("Degenerate loop");
     loops.push({
       ring,
       area: Math.abs(ShapeUtils.area(ring)),
@@ -183,7 +193,7 @@ export function slice(mesh, axis, offset, reverse = false) {
       holes: [],
     });
   }
-  if (intersects(loops)) return null;
+  if (intersects(loops)) return reject("Crossing contours");
   function contains(ring, p) {
     let inside = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -226,7 +236,8 @@ export function slice(mesh, axis, offset, reverse = false) {
       }
     }
   }
-  if (!(area > 0) || Math.abs(filled - area) > area * 1e-4) return null;
+  if (!(area > 0) || Math.abs(filled - area) > area * 1e-4)
+    return reject("Triangulation mismatch");
   return { vertices, cm2: area * 1e4 };
 }
 
@@ -323,7 +334,8 @@ export function sectionCap(scene) {
     ].join("/");
     if (signature !== last) {
       last = signature;
-      const result = slice(mesh, axis, offset, reverse);
+      const diagnostic = {};
+      const result = slice(mesh, axis, offset, reverse, diagnostic);
       const length = result?.vertices.length ?? 0;
       let attr = cap.geometry.attributes.position;
       if (length && (!attr || attr.array.length < length)) {
@@ -346,7 +358,7 @@ export function sectionCap(scene) {
       cap.geometry.setDrawRange(0, length / 3);
       message = result
         ? result.cm2.toPrecision(4) + " cm²"
-        : "No simple closed contour";
+        : "No simple closed contour · " + diagnostic.reason;
     }
     cap.visible = cap.geometry.drawRange.count > 0;
     if (cap.visible) {

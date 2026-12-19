@@ -1,4 +1,10 @@
 import {
+  riceStudy,
+  riceFits,
+  riceMinutes,
+  riceDigestibility,
+} from "../src/riceProtein.js";
+import {
   pastaProteinSource,
   proteinDH,
   gastricAxis,
@@ -70,6 +76,10 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
       } else if (id === 2) {
         status = "Disaccharide assay applied to modeled pools";
         ref = url;
+      } else if (key === "rice" && id === 3) {
+        status = "Apparent gastric digestibility · three cooking comparators";
+        ref = riceStudy;
+        apply = false;
       } else if (key === "pasta" && id === 3) {
         status = "Shared durum pasta protein DH · porcine pepsin comparator";
         ref = pastaProteinSource;
@@ -151,6 +161,26 @@ writeFileSync(
     ...proteinDH.flatMap((row, i) =>
       row.map((n, j) =>
         [gastricAxis[i], intestinalAxis[j], n, pastaProteinSource].join(","),
+      ),
+    ),
+  ].join("\n") + "\n",
+);
+
+writeFileSync(
+  new URL("../docs/rice-protein.csv", import.meta.url),
+  [
+    "Regime,Exposure min,Measured digestibility percent,Apparent k per minute,First-order estimate percent,Linear estimate percent,Source",
+    ...riceFits.flatMap((f) =>
+      [0, 15, 30, 60, 90, 120].map((t) =>
+        [
+          f.name,
+          t,
+          t === riceMinutes ? f.percent : "",
+          f.k,
+          riceDigestibility(f, t).toFixed(4),
+          ((f.percent * t) / riceMinutes).toFixed(4),
+          riceStudy,
+        ].join(","),
       ),
     ),
   ].join("\n") + "\n",

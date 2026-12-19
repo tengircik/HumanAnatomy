@@ -55,3 +55,5 @@ Run `python tools/routes.py` with NumPy and SciPy to rebuild `src/routes.json` f
 The neck bundle follows the regional geometry format. A template key participates in the reciprocal register before triangle coordinates can be reused. A crosswalk between different source meshes does not grant shared topology. Section caps reuse buffers and preclassify vertex distances at each plane. The UI retains section bounds during movement and exposes the difference only when both individual cap areas exist.
 
 The active-site viewer reads one vector of partial charges per stored cluster frame. The digestive history allocates two extra columns for pasta. They accumulate the pepsin-only and cumulative protein hydrolysis comparators across trajectories. These columns do not change the normalized nutrient pools.
+
+Version 0.27.1 reserves three additional history columns only for the rice recipe. Each stores a different cooking comparison evaluated at the same fragment exposures. The independent assay slider does not mutate those histories.

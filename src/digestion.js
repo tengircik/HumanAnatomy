@@ -1,3 +1,4 @@
+import { riceFits, riceDigestibility } from "./riceProtein.js";
 import { pastaDegree } from "./pastaProtein.js";
 import { eggFits, eggDegree } from "./egg.js";
 import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
@@ -47,8 +48,11 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const branches = new Float64Array(count);
   const gastricMinutes = new Float64Array(count),
     bowelMinutes = new Float64Array(count);
-  const pasta = food.key === "pasta";
-  const stride = food.study ? 66 + eggFits.length : pasta ? 68 : 66,
+  const pasta = food.key === "pasta",
+    rice = food.key === "rice";
+  const stride =
+      66 +
+      (food.study ? eggFits.length : pasta ? 2 : rice ? riceFits.length : 0),
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
     const t = frame / hz,
@@ -56,9 +60,15 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     const positions = history[Math.max(0, frame - 10 * hz)].d;
     const env = environment(t, food.scale, food.timing),
       offset = frame * stride;
-    if ((pasta || food.study || food.key === "chicken") && t > 8.6) {
+    if ((rice || pasta || food.study || food.key === "chicken") && t > 8.6) {
       for (let i = 0; i < count; i++) {
         if (positions[i] < bulb) gastricMinutes[i] += dt;
+        if (rice) {
+          for (let j = 0; j < riceFits.length; j++)
+            output[offset + 66 + j] +=
+              riceDigestibility(riceFits[j], gastricMinutes[i]) / count;
+          continue;
+        }
         if (food.study) {
           for (let j = 0; j < eggFits.length; j++)
             output[offset + 66 + j] +=
@@ -213,6 +223,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         rates: [read(59), read(60), read(61), read(62)],
       },
       substrate: vector(48),
+      riceProtein: rice ? riceFits.map((_, j) => read(66 + j)) : null,
       pastaProtein: pasta ? [read(66), read(67)] : null,
       egg: food.study ? eggFits.map((_, j) => read(66 + j)) : null,
       cleavage: [read(63), read(64), read(65)],

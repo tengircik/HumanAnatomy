@@ -7,6 +7,7 @@ import {
   Float32BufferAttribute,
 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { projectedArea } from "../tools/section-audit.mjs";
 import { checkTemplates } from "../tools/template-check.mjs";
 import { slice, sectionCap } from "../src/section.js";
 import { partnerAnchor } from "../src/navigation.js";
@@ -71,7 +72,13 @@ test("Reject crossing rings and coincident surfaces", () => {
   const base = new BoxGeometry(0.04, 0.04, 0.04);
   for (const dx of [0, 0.01]) {
     const moved = base.clone().translate(dx, dx, 0);
-    expect(slice(new Mesh(mergeGeometries([base, moved])), 2, 0)).toBeNull();
+    const diagnostic = {};
+    expect(
+      slice(new Mesh(mergeGeometries([base, moved])), 2, 0, false, diagnostic),
+    ).toBeNull();
+    expect(diagnostic.reason).toBe(
+      dx === 0 ? "Duplicate edge" : "Crossing contours",
+    );
   }
 });
 test("Ventricular sections refresh while playing, dragging and reversing", async ({
@@ -91,6 +98,7 @@ test("Ventricular sections refresh while playing, dragging and reversing", async
   await page.check("#cap");
   const label = page.locator("#capf");
   await expect(label).toContainText("cm²");
+  await expect(label).toContainText("Full detail");
   const original = await label.textContent();
   await page.click("#play");
   await expect
@@ -132,4 +140,23 @@ test("Sternal manubrium crosswalk retains two source IDs and excludes the body",
   await expect(page.locator("h1")).toHaveText("Manubrium");
   await expect(page.locator("#panel")).toContainText(/Female 1.*Male 1/);
   await expect(page.locator("#panel")).toContainText("Proposed match");
+});
+
+test("Projected flux agrees with oblique cuts and preserves cavities", () => {
+  const shell = new BoxGeometry(0.04, 0.08, 0.12);
+  const inner = new BoxGeometry(0.02, 0.04, 0.06);
+  const ids = inner.index.array;
+  for (let i = 0; i < ids.length; i += 3)
+    [ids[i], ids[i + 1]] = [ids[i + 1], ids[i]];
+  const geo = mergeGeometries([shell, inner]);
+  expect(projectedArea(geo, 2, 0)).toBeCloseTo(24, 5);
+  geo.rotateX(0.34).rotateZ(0.21);
+  const mesh = new Mesh(geo);
+  for (let a = 0; a < 3; a++)
+    for (const x of [-0.009, 0, 0.009]) {
+      const ref = projectedArea(geo, a, x);
+      expect(ref).toBeGreaterThan(0);
+      expect(slice(mesh, a, x).cm2).toBeCloseTo(ref, 5);
+      expect(slice(mesh, a, x, true).cm2).toBeCloseTo(ref, 5);
+    }
 });

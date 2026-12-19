@@ -1,3 +1,4 @@
+import { amylasePanel } from "./amylase.js";
 import { pocketCheck, frozenShell } from "./pocketCheck.js";
 import activeSites from "./activeSites.json" with { type: "json" };
 import { contactPanel } from "./contacts.js";
@@ -31,7 +32,9 @@ function orbit(canvas) {
       ? (frame.site ? 27 : frame.pairs ? 49 : (frame.scale ?? 18)) * zoom
       : (195 * zoom) / radius;
     const origin = frame
-      ? [0, 0, 0]
+      ? (frame.overviewCenter?.map((v) => v * Math.max(0, 2 - zoom)) ?? [
+          0, 0, 0,
+        ])
       : center.map(
           (v, i) => v + (focus[i] - v) * Math.min(1, (zoom - 1) / 1.6),
         );
@@ -180,17 +183,24 @@ function orbit(canvas) {
         ctx.fill();
       }
     }
-    if (frame?.site) {
+    if (frame?.site || frame?.labels) {
       ctx.save();
       ctx.font = "bold 20px system-ui";
-      for (const [atom, name] of [
+      for (const [atom, name] of frame.labels ?? [
         [3, "Asp " + frame.site[0].split(" ").at(-1)],
         [10, "Asp " + frame.site[1].split(" ").at(-1)],
       ]) {
         const [x, y] = project(frame.points[atom]);
         ctx.lineWidth = 5;
         ctx.strokeStyle = "#071421";
-        const left = x > 438 ? x - ctx.measureText(name).width - 14 : x + 14;
+        const left = (
+          frame.labels
+            ? x < project([0, 0, 0])[0] ||
+              (x === project([0, 0, 0])[0] && atom === frame.selected.i)
+            : x > 438
+        )
+          ? x - ctx.measureText(name).width - 20
+          : x + 20;
         ctx.strokeText(name, left, y - 10);
         ctx.fillStyle = "#ffe290";
         ctx.fillText(name, left, y - 10);
@@ -236,6 +246,10 @@ function orbit(canvas) {
   };
   return {
     animate(next) {
+      if (next.labels && !frame?.labels) {
+        yaw = 1.33;
+        pitch = -0.3;
+      }
       frame = next;
       draw();
     },
@@ -255,7 +269,7 @@ export function brushView(box, initial, request) {
   const viewer = document.createElement("section");
   viewer.id = "molecules";
   viewer.innerHTML = `<div class="switchDomain"><button>ntMGAM</button><button>ntSI</button><button>Binding site</button></div>
- <button id="reactionToggle" aria-pressed="false">Hydrolysis · bond changes</button>
+ <button id="amylaseToggle">α-Amylase · trapped intermediate</button><button id="reactionToggle" aria-pressed="false">Hydrolysis · bond changes</button>
  <div class="domainName"></div>
  <canvas width="560" height="424" aria-label="Rotatable enzyme backbone"></canvas>
 <div id="bondScan" hidden>
@@ -266,7 +280,7 @@ export function brushView(box, initial, request) {
 <div id="chargeView" hidden><button id="chargeMap" aria-pressed="false">Show partial charges</button>
 <div hidden><small>Red − · neutral white · blue + · ±0.8 e<br>GFN2-xTB cluster only · gold marks the shell contact</small><table><thead><tr><th>Atom</th><th>q (e)</th><th>Δ from start</th></tr></thead><tbody></tbody></table></div></div>
  <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span><button id="shellView" aria-pressed="true" hidden>Hide protein shell</button><div id="pocketDistance"></div> Steps do not represent elapsed time. Drag to rotate.</div></div>
- <div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div><button id="siteChemistry">Model active-site reaction</button></div><div id="proteinView"><div class="crystal"></div>
+ <div id="amylaseStudy" hidden></div><div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div><button id="siteChemistry">Model active-site reaction</button></div><div id="proteinView"><div class="crystal"></div>
 <div class="switchDomain"><button id="mdPlay">Play MD</button><button id="mdStep">+10 fs</button><button id="mdReset">Reset</button></div>
 <input type="range" id="mdTime" aria-label="Molecular trajectory" min="0" max="100" value="0">
 <div id="mdInfo" class="enzymeHint">Pocket MD · 310 K · independent clock</div>
@@ -285,6 +299,9 @@ export function brushView(box, initial, request) {
   const canvas = viewer.querySelector("canvas");
   const { reset, animate } = orbit(canvas);
   const displayContacts = contactPanel(viewer, animate);
+  const amylase = viewer.querySelector("#amylaseStudy"),
+    amylaseToggle = viewer.querySelector("#amylaseToggle"),
+    displayAmylase = amylasePanel(amylase, animate);
   const play = viewer.querySelector("#mdPlay"),
     info = viewer.querySelector("#mdInfo");
   const slider = viewer.querySelector("#mdTime"),
@@ -442,6 +459,7 @@ export function brushView(box, initial, request) {
       .join("");
   }
   function startScan() {
+    amylaseToggle.hidden = true;
     displayContacts(index, false);
     pause();
     reset(index, false);
@@ -546,6 +564,10 @@ export function brushView(box, initial, request) {
   let index = initial?.domain ?? 0,
     close = false;
   function choose(i) {
+    amylase.hidden = true;
+    amylaseToggle.hidden = false;
+    switcher.hidden = false;
+    amylaseToggle.textContent = "α-Amylase · trapped intermediate";
     rx.hidden = true;
     protein.hidden = false;
     switcher.setAttribute("aria-pressed", "false");
@@ -594,14 +616,38 @@ export function brushView(box, initial, request) {
     close = !close;
     choose(index);
   };
+  function openAmylase() {
+    if (viewer.hidden) show(true);
+    pause();
+    close = false;
+    displayContacts(index, false);
+    rx.hidden = protein.hidden = switcher.hidden = true;
+    amylase.hidden = false;
+    amylaseToggle.hidden = false;
+    amylaseToggle.textContent = "Return to brush border";
+    viewer.querySelector(".domainName").textContent =
+      "Pancreatic α-amylase · 3IJ7";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    reset(index, false);
+    displayAmylase();
+    viewer.scrollTop = 0;
+  }
+  amylaseToggle.onclick = () =>
+    amylase.hidden ? openAmylase() : choose(index);
   toggle.onclick = () => show(viewer.hidden);
   viewer.hidden = true;
   if (initial?.molecules) show(true);
+  if (initial?.amylase) openAmylase();
   const rate = viewer.querySelector(".brushRate");
   return {
     pause,
     hide: () => show(false),
-    save: () => ({ domain: index, molecules: !viewer.hidden }),
+    openAmylase,
+    save: () => ({
+      domain: index,
+      molecules: !viewer.hidden,
+      amylase: !viewer.hidden && !amylase.hidden,
+    }),
     draw(state) {
       if (viewer.hidden) return;
       rows.forEach(

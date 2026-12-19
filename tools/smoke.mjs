@@ -119,6 +119,12 @@ try {
   await page.locator("#scope canvas").waitFor();
   await page.click("#meal");
   await page.click("#brushToggle");
+  await page.click("#amylaseToggle");
+  await page
+    .locator("#amylaseStudy output")
+    .filter({ hasText: "1.43 Å" })
+    .waitFor({ timeout: 5000 });
+  await page.click("#amylaseToggle");
   await page.locator("#molecules canvas").waitFor({ timeout: 5000 });
   await page.getByText("ntSI", { exact: true }).click();
   await page
@@ -170,6 +176,10 @@ try {
     .filter({ hasText: "94.1" })
     .waitFor({ timeout: 5000 });
   await page.selectOption("#recipe", "rice");
+  await page
+    .locator("#riceProtein tbody")
+    .filter({ hasText: "49.49" })
+    .waitFor({ timeout: 5000 });
   await page.locator("#portion").press("End");
   await page
     .locator("#portionLabel")

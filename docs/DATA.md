@@ -97,3 +97,7 @@ The adapted f-neck.bin and m-neck.bin assets retain [CC BY-SA 2.1 Japan](https:/
 Run `python tools/neck_audit.py` to reproduce [the contact and boundary inventory](neck-audit.csv) directly from the distributed binaries.
 
 Run `node tools/template-check.mjs` to compare ordered face arrays in 569 arm, regional and neck pairs (1,605,531 triangles). This test excludes anatomy outside those supplements. FJ3178 and FJ3290 lack female copies in these layers. The proposed match from female HRA manubrium UBERON:2001553 to male FJ3290 uses the [UBERON:0002205](https://www.ebi.ac.uk/ols4/ontologies/uberon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FUBERON_0002205) cross-reference to FMA:7486. Both source terms remain visible. This local exception requires anatomical review.
+
+## Pancreatic amylase intermediate
+
+[Zhang et al., 3IJ7](https://www.rcsb.org/structure/3IJ7) supplies the experimental coordinates ([publication](https://pubmed.ncbi.nlm.nih.gov/19803533/), [wwPDB terms](https://www.wwpdb.org/about/usage-policies)). Rebuild src/amylase.json with `python tools/amylase.py`. The SHA-256 check pins the legacy PDB file. The selection includes chain A residues 197, 233 and 300 and all three chain B sugars. The viewer omits the rest of the protein, other ligands and solvent. Connectivity uses CONECT records for the analogue and standard covalent connectivity within each amino acid. Retain the deposited atom names when comparing coordinates, particularly B9D C5.

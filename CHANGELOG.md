@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.1 · 2026-12-19
+
+- Inspect the trapped pancreatic amylase intermediate and its three crystallographic links in the molecular viewer.
+- Compare apparent gastric protein digestion in three cooked rice conditions. Show how assumptions change the trajectory between measurements.
+- Report rejected section contours and the detail level of measured surfaces. Resolve two optic nerve cuts affected by endpoint rounding.
+- Audit 7,137 full-detail planes by projected surface flux and compare the same planes at overview resolution.
+
 ## 0.27.0 · 2026-12-19
 
 - Register both thyroid lobes, the isthmus and four parathyroids per body. Include a chief cell model and offline histology.

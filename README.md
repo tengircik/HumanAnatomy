@@ -1,8 +1,12 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.27.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.27.1 is an educational prototype with partial anatomical coverage.
 
 ## New studies in 0.27
+
+- Expand **Pancreatic α-amylase** and choose **View covalent intermediate · 3IJ7**. Select any of the three deposited links to highlight its atoms, then drag to rotate or scroll to magnify.
+
+- Choose **Rice bowl** while following a meal. Compare conventional and excess-water cooking and open **How the estimates change**. Move the independent slider to compare two assumptions that reproduce the same [120-minute endpoints](docs/rice-protein.csv).
 
 - In the digestive tour, follow a meal and choose **Pasta with oil**. Expand **Measured hydrolysis (%)** to see the [wheat protein assay](docs/pasta-protein.csv). The live values average each fragment’s gastric and intestinal exposures. All six preparations share this comparator.
 - Open **Binding site**, choose **Model active-site reaction**, then **Show partial charges**. Drag the reaction slider to inspect the changes at the breaking and forming bonds. The two reaction stages use separate starting structures. These are restrained cluster calculations.
@@ -15,7 +19,7 @@ Select **Heart, lungs and circulation** from the region menu. Use the inspector 
 
 Use **Separate structures** on a selected internal surface or group to move it along the three world axes. **Return selection** restores only those surfaces. **Return all**, resetting layers or choosing another region restores all offsets. Displaced structures retain their animated transforms. Measurements follow the displayed positions. **Illustration** adds depth contours.
 
-Open **Surface register** to filter by body, source, anatomy, identifier or correspondence status. Select a row to focus its reference body. Export the entire register or the filtered subset. In **Section plane**, choose an axis and enable **Fit to selection** to align the slider range to each selected bounding box. **Reverse cut** reveals the opposite side. Select one visible surface per body for **Fill single surface**. It tracks motion and dragging. Choose **View cut face** for a perpendicular view. In Compare, M − F is the difference in reference section area. Plane correspondence remains unverified. Open, branching and crossing contours suppress the area.
+Open **Surface register** to filter by body, source, anatomy, identifier or correspondence status. Select a row to focus its reference body. Export the entire register or the filtered subset. In **Section plane**, choose an axis and enable **Fit to selection** to align the slider range to each selected bounding box. **Reverse cut** reveals the opposite side. Select one visible surface per body for **Fill single surface**. It tracks motion and dragging. Choose **View cut face** for a perpendicular view. In Compare, M − F is the difference in reference section area. Plane correspondence remains unverified. The area label identifies the loaded geometry. Invalid contours show a reason in place of the area. The [section audit](docs/section-audit.csv) compares 7,137 sampled planes against an independent calculation.
 
 ## Food kinetics and bond changes
 
