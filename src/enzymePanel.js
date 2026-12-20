@@ -165,6 +165,11 @@ export function enzymePanel(scope, initial, request) {
   elastase.textContent = "Porcine elastase · 1QIX water attack";
   elastase.onclick = molecular.openElastase;
   trypsin.after(elastase);
+  const acylation = document.createElement("button");
+  acylation.id = "inspectAcylation";
+  acylation.textContent = "Bovine trypsin · 2PTC forced acylation";
+  acylation.onclick = molecular.openAcylation;
+  trypsin.before(acylation);
   const adduct = document.createElement("button");
   adduct.id = "inspectAmylase";
   adduct.textContent = "View covalent intermediate · 3IJ7";

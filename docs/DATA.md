@@ -123,3 +123,7 @@ The HRA paths in the bundled metadata remain unchanged. The knee lookup accepts 
 Eight candidate pairs use exact paths and assembly-specific accession checks. Four vein records carry artery labels and two male bronchial records disagree with the proposed segment. The inspector exposes both labels. The register CSV preserves sourcePart, series, pathCandidate and warning. The superior rectal artery has no accepted counterpart.
 
 Renal series require matching class, side, accession and parent path. The median uses positive finite reference areas in cm² and includes hidden surfaces. Counts are mesh counts. The same letter on two renal surfaces provides insufficient evidence for pairing. Independent anatomical review remains open.
+
+## Trypsin inhibitor interface
+
+[Protein Data Bank entry 2PTC](https://doi.org/10.2210/pdb2PTC/pdb) supplies bovine trypsin chain E and inhibitor chain I. See the [structure record](https://www.rcsb.org/structure/2PTC) and [RCSB usage policies](https://www.rcsb.org/pages/policies). The generator in `tools/acylation_scan.py` pins the input SHA-256 digest and enumerates the retained atoms. Cyan reference positions are translations of deposited coordinates. Added hydrogens, reaction frames, bond orders and charges are computational results.

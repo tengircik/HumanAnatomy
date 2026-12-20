@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.33.0 · 2026-12-21
+
+- Add 25 restrained geometries for a truncated bovine trypsin–inhibitor complex, a crystal overlay and a numerical audit. Track the Lys15–Ala16 peptide bond and the modeled Ser195–His57 proton relay.
+- Place protease residue names along the canvas margins to keep the selected pair visible.
+
 ## 0.32.2 · 2026-12-20
 
 - Add solid and liquid pancreatic juice activity windows, four measured two-phase endpoints and optional mean activities for both pancreatic cleavage steps. Export the assay audit with explicit inferred bins.

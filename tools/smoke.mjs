@@ -190,6 +190,12 @@ try {
   await page.locator("#bondReadout").filter({ hasText: "2.89 Å" }).waitFor();
   await page.locator("#trackedBond").filter({ hasText: "1.361 Å" }).waitFor();
   console.log("Elastase ester cleavage ready");
+  await page.selectOption("#bondScan select", "10");
+  await page.locator("#bondScan input").press("End");
+  await page
+    .locator("#trypsinDetails")
+    .filter({ hasText: "moves toward Ala16" })
+    .waitFor();
   await page.selectOption("#bondScan select", "7");
   await page.locator("#bondScan input").press("End");
   await page

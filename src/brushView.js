@@ -1,3 +1,4 @@
+import acylationScan from "./acylationScan.json" with { type: "json" };
 import elastaseScan from "./elastaseScan.json" with { type: "json" };
 import trypsinScan from "./trypsinScan.json" with { type: "json" };
 import amylaseScan from "./amylaseScan.json" with { type: "json" };
@@ -214,7 +215,11 @@ function orbit(canvas) {
       frame.deposited.forEach((point, i) => {
         const [x, y] = project(point);
         const [u, v] = project(
-          frame.points[i === frame.deposited.length - 1 ? frame.water : i],
+          frame.points[
+            !frame.acylation && i === frame.deposited.length - 1
+              ? frame.water
+              : i
+          ],
         );
         ctx.beginPath();
         ctx.moveTo(u, v);
@@ -229,31 +234,70 @@ function orbit(canvas) {
     if (frame?.site || frame?.labels) {
       ctx.save();
       ctx.font = "bold 20px system-ui";
-      for (const [atom, name] of frame.labels ?? [
-        [3, "Asp " + frame.site[0].split(" ").at(-1)],
-        [10, "Asp " + frame.site[1].split(" ").at(-1)],
-      ]) {
-        const [x, y] = project(frame.points[atom]);
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = "#071421";
-        const preferred = (
-          frame.labels
-            ? x < project([0, 0, 0])[0] ||
-              (x === project([0, 0, 0])[0] && atom === frame.selected.i)
-            : x > 438
-        )
-          ? x - ctx.measureText(name).width - 20
-          : x + 20;
-        if (x < 0 || x > canvas.width || y < 0 || y > canvas.height) continue;
-        const left = Math.max(
-          9,
-          Math.min(preferred, canvas.width - ctx.measureText(name).width - 9),
-        );
-        const top = Math.max(24, y - 10);
-        ctx.strokeText(name, left, top);
-        ctx.fillStyle = "#ffe290";
-        ctx.fillText(name, left, top);
-      }
+      if (frame.protease) {
+        // Keep residue names clear of the catalytic pair during rotation.
+        const anchors = frame.labels
+          .map(([atom, name]) => {
+            const [x, y] = project(frame.points[atom]);
+            return { x, y, name };
+          })
+          .filter(
+            ({ x, y }) =>
+              x >= 0 && x <= canvas.width && y >= 0 && y <= canvas.height,
+          );
+        for (const left of [true, false]) {
+          const column = anchors
+            .filter((a) => a.x < canvas.width / 2 === left)
+            .sort((a, b) => a.y - b.y);
+          let previous = 0;
+          for (const [i, { x, y, name }] of column.entries()) {
+            const top = Math.min(
+              Math.max(previous + 30, y + 6),
+              canvas.height - 62 - 30 * (column.length - i - 1),
+            );
+            const width = ctx.measureText(name).width;
+            const edge = left ? width + 16 : canvas.width - width - 16;
+            ctx.strokeStyle = "#ffdf8688";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(edge, top - 7);
+            ctx.stroke();
+            ctx.strokeStyle = "#071421";
+            ctx.lineWidth = 6;
+            ctx.fillStyle = "#ffe290";
+            const start = left ? 9 : canvas.width - width - 9;
+            ctx.strokeText(name, start, top);
+            ctx.fillText(name, start, top);
+            previous = top;
+          }
+        }
+      } else
+        for (const [atom, name] of frame.labels ?? [
+          [3, "Asp " + frame.site[0].split(" ").at(-1)],
+          [10, "Asp " + frame.site[1].split(" ").at(-1)],
+        ]) {
+          const [x, y] = project(frame.points[atom]);
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "#071421";
+          const preferred = (
+            frame.labels
+              ? x < project([0, 0, 0])[0] ||
+                (x === project([0, 0, 0])[0] && atom === frame.selected.i)
+              : x > 438
+          )
+            ? x - ctx.measureText(name).width - 20
+            : x + 20;
+          if (x < 0 || x > canvas.width || y < 0 || y > canvas.height) continue;
+          const left = Math.max(
+            9,
+            Math.min(preferred, canvas.width - ctx.measureText(name).width - 9),
+          );
+          const top = Math.max(24, y - 10);
+          ctx.strokeText(name, left, top);
+          ctx.fillStyle = "#ffe290";
+          ctx.fillText(name, left, top);
+        }
       ctx.restore();
     }
     if (frame?.selected) {
@@ -339,7 +383,7 @@ export function brushView(box, initial, request) {
  <div class="domainName"></div>
  <canvas width="560" height="424" aria-label="Rotatable enzyme backbone"></canvas>
 <div id="bondScan" hidden>
- <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup><optgroup label="Bovine trypsin"><option value="8">3VPK · acyl ester hydrolysis</option></optgroup><optgroup label="Porcine elastase"><option value="9">1QIX · peptide ester hydrolysis</option></optgroup></select>
+ <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup><optgroup label="Bovine trypsin"><option value="10">2PTC · forced peptide acylation</option><option value="8">3VPK · acyl ester hydrolysis</option></optgroup><optgroup label="Porcine elastase"><option value="9">1QIX · peptide ester hydrolysis</option></optgroup></select>
  <output id="trackedBond" hidden></output>
  <div id="trypsinDetails" hidden><strong></strong>
  <small id="attackGeometry"></small>
@@ -431,11 +475,13 @@ export function brushView(box, initial, request) {
         amylaseScan,
         trypsinScan,
         elastaseScan,
+        acylationScan,
       ][+select.value],
       frame = model.frames[+coord.value];
     const pancreatic = model === amylaseScan;
     const elastase = model === elastaseScan;
-    const protease = model === trypsinScan || elastase;
+    const acylation = model === acylationScan;
+    const protease = model === trypsinScan || elastase || acylation;
     const atom = (i) => model.elements[i] + (i + 1);
     const pairLabel = ([a, b]) => atom(a) + "–" + atom(b);
     const separation = ([a, b]) =>
@@ -503,20 +549,24 @@ export function brushView(box, initial, request) {
         ).toFixed(1);
       };
       details.querySelector("#attackGeometry").textContent =
-        "Water O–C21–O22 · " +
+        (acylation ? "Ser195 O–C21–O22 · " : "Water O–C21–O22 · ") +
         angle(frame.points, water) +
         "° modeled · " +
-        angle(model.deposited, model.deposited.length - 1) +
+        angle(model.deposited, acylation ? 19 : model.deposited.length - 1) +
         "° crystal";
       const source = details.querySelector("a");
       source.href = "https://doi.org/10.2210/pdb" + model.code + "/pdb";
       source.textContent = model.code + " ↗";
       details.querySelector("strong").textContent =
         +coord.value < 12
-          ? "Water attack · H" + (proton + 1) + " moves toward His57"
+          ? (acylation ? "Ser195 attack · H" : "Water attack · H") +
+            (proton + 1) +
+            " moves toward His57"
           : +coord.value === 12
             ? "Tetrahedral model · His57 holds H" + (proton + 1)
-            : "Ester cleavage · H" + (proton + 1) + " moves toward Ser195";
+            : acylation
+              ? "Peptide cleavage · H" + (proton + 1) + " moves toward Ala16"
+              : "Ester cleavage · H" + (proton + 1) + " moves toward Ser195";
     }
     rx.querySelector("#bondReadout").classList.toggle("trypsin", protease);
     switcher.textContent = pancreatic
@@ -591,7 +641,8 @@ export function brushView(box, initial, request) {
           ? { i: near.i, j: model.elements.length }
           : null,
       pairs: model.pairs,
-      scale: protease ? 23 : pancreatic ? 26 : undefined,
+      acylation,
+      scale: acylation ? 20 : protease ? 23 : pancreatic ? 26 : undefined,
       protease,
       elastase,
       water,
@@ -603,6 +654,13 @@ export function brushView(box, initial, request) {
             [6, "Asp102"],
             [17, "Ser195"],
             [13, "Gly193"],
+            ...(acylation
+              ? [
+                  [22, "Lys15"],
+                  [27, "Ala16"],
+                  [34, "Asp189"],
+                ]
+              : []),
           ]
         : pancreatic
           ? [
@@ -613,30 +671,34 @@ export function brushView(box, initial, request) {
           : undefined,
       site: model.residues,
     });
-    rx.querySelector("#scanNote").textContent = elastase
-      ? "Porcine pancreatic elastase · truncated β-casomorphin-7. Water O66 attacks Ile7 C21. His57 N6 relays H67 to Ser195 O20. Restrained model in implicit water. Crystal neighbors are visual references. No human isoform, meal rate or reaction time inferred."
-      : protease
-        ? "Bovine trypsin · restrained deacylation. Ser195 O20 releases C21 as water O50 adds. His57 N6 transfers H51. N13 and N17 mark the Gly193 and Ser195 backbone donors. Truncated acyl analogue, capped residues and implicit solvent. No meal rate or physical time. "
-        : pancreatic
-          ? "Restrained model · C15 releases Asp197 O3 as water O47 adds. H48 moves to Glu233 O9. Three capped residues, truncated fluorinated sugar and modeled water. Neighbors exert no forces. "
-          : site
-            ? "α-Maltose model · two capped Asp groups · restrained attack. " +
-              (model.step === 1
-                ? "Intermediate forms as glucose leaves."
-                : "Water replaces glucose between scans. The catalyst is regenerated.")
-            : "Constrained models without enzyme.";
+    rx.querySelector("#scanNote").textContent = acylation
+      ? "2PTC · bovine trypsin bound to a protein inhibitor. Forced acylation of the Lys15–Ala16 bond. Ser195 O20 adds to C21. His57 N6 relays H59 to N27. Implicit solvent and capped fragments. This is a hypothetical path, not observed inhibitor turnover. The 3VPK ester model uses a different ligand."
+      : elastase
+        ? "Porcine pancreatic elastase · truncated β-casomorphin-7. Water O66 attacks Ile7 C21. His57 N6 relays H67 to Ser195 O20. Restrained model in implicit water. Crystal neighbors are visual references. No human isoform, meal rate or reaction time inferred."
+        : protease
+          ? "Bovine trypsin · restrained deacylation. Ser195 O20 releases C21 as water O50 adds. His57 N6 transfers H51. N13 and N17 mark the Gly193 and Ser195 backbone donors. Truncated acyl analogue, capped residues and implicit solvent. No meal rate or physical time. "
+          : pancreatic
+            ? "Restrained model · C15 releases Asp197 O3 as water O47 adds. H48 moves to Glu233 O9. Three capped residues, truncated fluorinated sugar and modeled water. Neighbors exert no forces. "
+            : site
+              ? "α-Maltose model · two capped Asp groups · restrained attack. " +
+                (model.step === 1
+                  ? "Intermediate forms as glucose leaves."
+                  : "Water replaces glucose between scans. The catalyst is regenerated.")
+              : "Constrained models without enzyme.";
 
-    viewer.querySelector(".domainName").textContent = elastase
-      ? "Elastase · 1QIX model"
-      : protease
-        ? "Trypsin · 3VPK model"
-        : pancreatic
-          ? "α-Amylase · modeled water attack"
-          : site
-            ? model.code + " · " + model.residues.join(" / ")
-            : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
-                +select.value
-              ] + " + H₂O";
+    viewer.querySelector(".domainName").textContent = acylation
+      ? "Trypsin · 2PTC acylation"
+      : elastase
+        ? "Elastase · 1QIX model"
+        : protease
+          ? "Trypsin · 3VPK model"
+          : pancreatic
+            ? "α-Amylase · modeled water attack"
+            : site
+              ? model.code + " · " + model.residues.join(" / ")
+              : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
+                  +select.value
+                ] + " + H₂O";
     const x = 5 + (250 * coord.value) / 24;
     rx.querySelector("#orderPlot").innerHTML =
       '<path stroke="#455f72" d="M5 16H255M5 59H255"/>' +
@@ -859,6 +921,11 @@ export function brushView(box, initial, request) {
     pause,
     hide: () => show(false),
     openAmylase,
+    openAcylation() {
+      if (viewer.hidden) show(true);
+      select.value = "10";
+      startScan();
+    },
     openElastase() {
       if (viewer.hidden) show(true);
       select.value = "9";

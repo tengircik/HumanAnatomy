@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.32.2 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.33.0 is an educational prototype with partial anatomical coverage.
 
 ## Comparing knees and kidneys
 
@@ -190,6 +190,8 @@ In **Follow meal**, choose pasta or an egg sandwich and expand **Salivary α-amy
 For a sandwich, select a share of the jam carbohydrate to treat as sucrose. Expand **Maltase-glucoamylase · sucrase-isomaltase** to follow intestinal sucrose and cumulative glucose and fructose release. The initial unknown setting leaves this model off. These are transferred experimental references with illustrative meal assumptions.
 
 ### Following a catalytic atom pair
+
+Open **Follow meal → Pancreatic proteases → Bovine trypsin · 2PTC forced acylation**. Select **Break C21–N27** to follow the inhibitor peptide bond. At frame 12, inspect the tetrahedral model and the hydrogen on His57. Move to frame 24 to inspect the newly formed acyl ester and protonated leaving group. Use **Show crystal positions** to compare the model with the [2PTC inhibitor complex](https://www.rcsb.org/structure/2PTC). This imposed path and the separate 3VPK scan use different ligands. See the [numerical checks](docs/acylation-scan.csv) and [backbone donor measurements](docs/donor-geometry.csv). Run `node tools/donor-audit.mjs` to recompute both N–H···O geometries from each of the 75 protease frames. The hydrogen positions are modeled. Distances and angles alone do not determine stabilization energies.
 
 Open **Follow meal → Pancreatic proteases → Porcine elastase · 1QIX water attack**. Select **Form C21–O66** below the bond plot. Move the slider to step 12 to inspect the tetrahedral model, then to 24 to see the separated ester. White rings track the selected pair. The readout gives distance in ångströms and Wiberg bond order (WBO). Select the same pair again to clear it. The pair selector works across the hydrolysis scans.
 

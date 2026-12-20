@@ -10,6 +10,7 @@ test("Pair readouts match exported coordinates and Wiberg orders across all scan
     "amylaseScan",
     "trypsinScan",
     "elastaseScan",
+    "acylationScan",
   ].flatMap((key) => JSON.parse(readFileSync("src/" + key + ".json", "utf8")));
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));

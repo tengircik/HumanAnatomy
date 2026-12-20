@@ -28,6 +28,27 @@ if sys.argv[1:] in (["--trypsin"], ["--elastase"]):
 
     def calculate(folder, xyz):
         return xtb_cluster.calculate(folder, xyz, els, charge)
+elif sys.argv[1:] == ["--acylation"]:
+    from acylation_scan import (
+        data as pdb_bytes,
+        root,
+        els,
+        observed as pairs,
+        name,
+        code,
+        heavy,
+        seed,
+        free,
+        stiff,
+        targets as restraints,
+    )
+
+    # Only the inhibitor heavy atoms are checked against the remaining enzyme.
+    charge, excluded, targets = -1, set(), list(range(20, 34))
+    water = None
+
+    def calculate(folder, xyz):
+        return xtb_cluster.calculate(folder, xyz, els, charge)
 elif not sys.argv[1:]:
     from amylase import data as pdb_bytes
     from amylase_scan import calculate, root, els, pairs, seed, free
@@ -39,7 +60,9 @@ elif not sys.argv[1:]:
         [*range(13, 25), 46],
     )
 else:
-    raise SystemExit("Usage: python tools/amylase_audit.py [--trypsin | --elastase]")
+    raise SystemExit(
+        "Usage: python tools/amylase_audit.py [--trypsin | --elastase | --acylation]"
+    )
 
 model = json.loads((root / f"src/{name}Scan.json").read_text())
 assert (
@@ -56,8 +79,10 @@ if name != "amylase":
         for line in pdb_bytes.decode("ascii").splitlines()
         if line.startswith(("ATOM  ", "HETATM")) and line[16] in " A"
     }
-    labels = [*model["labels"][:heavy], model["labels"][water]]
-    if len(set(labels)) != heavy + 1 or model["code"] != code:
+    labels = model["labels"][:heavy]
+    if water is not None:
+        labels.append(model["labels"][water])
+    if len(set(labels)) != heavy + int(water is not None) or model["code"] != code:
         raise ValueError("Unexpected reference mapping")
     np.testing.assert_allclose(
         np.asarray(model["deposited"]) + model["origin"],
@@ -72,7 +97,7 @@ for line in pdb_bytes.decode("ascii").splitlines():
     if (
         not line.startswith("ATOM  ")
         or line[16] not in " A"
-        or line[21] != ("B" if name == "elastase" else "A")
+        or line[21] != {"elastase": "B", "acylation": "E"}.get(name, "A")
         or (name == "amylase" and int(line[22:26]) in excluded)
         or (
             name != "amylase"
