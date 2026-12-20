@@ -1591,3 +1591,21 @@ details[open] .enzymeSite {
   text-align: right;
   padding: 5px 3px;
 }
+
+#bondReadout.trypsin div:nth-child(4) {
+  color: #cb9fff;
+}
+#bondReadout.trypsin div:nth-child(5) {
+  color: #64f8bd;
+}
+#bondReadout.trypsin div:nth-child(n + 6) {
+  color: #b8cdda;
+}
+#trypsinDetails strong,
+#trypsinDetails small {
+  display: block;
+  margin: 6px 0;
+}
+#trypsinDetails small {
+  color: #a5f7ff;
+}

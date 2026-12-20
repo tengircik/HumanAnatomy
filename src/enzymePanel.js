@@ -148,6 +148,13 @@ export function enzymePanel(scope, initial, request) {
   }
   show(initial?.enzymes ?? true);
   const molecular = brushView(box, initial, request);
+  const trypsin = document.createElement("button");
+  trypsin.id = "inspectTrypsin";
+  trypsin.textContent = "Bovine trypsin · 3VPK water attack";
+  trypsin.onclick = molecular.openTrypsin;
+  rows[routes.findIndex(([, id]) => id === 4)]
+    .querySelector(".enzymeNote")
+    .append(trypsin);
   const adduct = document.createElement("button");
   adduct.id = "inspectAmylase";
   adduct.textContent = "View covalent intermediate · 3IJ7";

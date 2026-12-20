@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.30.0 · 2026-12-20
+
+- Add a restrained bovine trypsin deacylation scan with visible proton transfer, charge changes and the experimental heavy-atom overlay. Include a numerical audit for all 25 frames.
+
 ## 0.29.0 · 2026-12-20
 
 - Show separate pancreatic enzyme measurements for egg-white precipitate and the number of tracers within the assay interval.

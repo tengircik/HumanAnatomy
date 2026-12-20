@@ -75,3 +75,7 @@ The browser Performance API retains the latest measure for each specimen and lay
 Each view reuses one fill per intersecting selection member. After 140 ms without contour changes, an inline worker merges accepted polygons in a balanced tree. Each node carries its union and the union of both children's overlap sets with their mutual intersection. A change in the contour references cancels pending work and discards the prior overlay. Group totals are never computed by adding individual areas.
 
 Run `python tools/section_groups.py` from the repository root with Shapely 2.1.2 and Node 22 or later. The exporter streams unposed HRA groups to the checker. GEOS uses a spatial index and a union of pairwise intersections to validate multiply covered area. The report is bundled in the desktop package. Third-party notices for the polygon worker are in `public/section-licenses.txt`.
+
+## Acyl enzyme calculations
+
+With the amylase calculation dependencies available and xTB on PATH, run `python tools/trypsin_scan.py` followed by `python tools/amylase_audit.py --trypsin`. The generator checks the 3VPK download against its pinned digest. The audit exports the display shell and frame table. Running the audit without arguments checks 3IJ7. Both models share the minimizer in `tools/xtb_cluster.py`. The UI numbers atoms from one while JSON pair indices start at zero.

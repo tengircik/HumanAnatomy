@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.29.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.30.0 is an educational prototype with partial anatomical coverage.
 
 ## Molecular and tissue studies
 
@@ -164,3 +164,5 @@ The atlas has no clinical validation. Motion uses periodic scaling and surface d
 In the digestive tour, follow a meal and select **Salmon fillet**. The live protein panel compares four extract and enzyme combinations. Expand **Measured endpoints** for experimental means, standard deviations and the source.
 
 Select an **Egg sandwich** portion for the separate pancreatic assays. The live comparison includes only fragments with 60–420 minutes of intestinal exposure. Open **Measured values and interpolation** to explore the interval without moving the meal clock.
+
+In the digestive tour, follow a meal, expand **Pancreatic proteases** and choose **Bovine trypsin · 3VPK water attack**. Drag the reaction slider through the central tetrahedral model. Violet follows the transferred proton. **Show crystal positions** overlays the original heavy atoms in cyan. The scan is independent of meal time. See the [calculation audit](docs/trypsin-scan.csv).

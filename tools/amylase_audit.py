@@ -1,15 +1,67 @@
 """Re-evaluate exported GFN2-xTB structures independently of the distance scan."""
 
-from amylase import data as pdb_bytes
-from amylase_scan import calculate, root, els, pairs, seed, free
+import sys
+import xtb_cluster
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import numpy as np
 import json
 import csv
 
-model = json.loads((root / "src/amylaseScan.json").read_text())
-# Compare all frames to every other protein residue. Keep the union of
+if sys.argv[1:] == ["--trypsin"]:
+    from trypsin_scan import (
+        data as pdb_bytes,
+        root,
+        els,
+        observed as pairs,
+        seed,
+        free,
+        stiff,
+        targets as restraints,
+    )
+
+    name, charge, excluded, targets = "trypsin", -1, set(), [20, 21, 22, 23, 49]
+
+    def calculate(folder, xyz):
+        return xtb_cluster.calculate(folder, xyz, els, charge)
+elif not sys.argv[1:]:
+    from amylase import data as pdb_bytes
+    from amylase_scan import calculate, root, els, pairs, seed, free
+
+    name, charge, excluded, targets = (
+        "amylase",
+        -2,
+        {197, 233, 300},
+        [*range(13, 25), 46],
+    )
+else:
+    raise SystemExit("Usage: python tools/amylase_audit.py [--trypsin]")
+
+model = json.loads((root / f"src/{name}Scan.json").read_text())
+assert (
+    len(model["frames"]) == 25
+    and model["charge"] == charge
+    and model["pairs"] == pairs.tolist()
+)
+if name == "trypsin":
+    # Resolve each displayed reference atom directly from the pinned record.
+    observed = {
+        f"{line[17:20]} {line[21]} {int(line[22:26])} {line[12:16].strip()}": [
+            float(line[i : i + 8]) for i in (30, 38, 46)
+        ]
+        for line in pdb_bytes.decode("ascii").splitlines()
+        if line.startswith(("ATOM  ", "HETATM")) and line[16] in " A"
+    }
+    labels = [*model["labels"][:24], model["labels"][49]]
+    if len(set(labels)) != 25 or model["code"] != "3VPK":
+        raise ValueError("Unexpected reference mapping")
+    np.testing.assert_allclose(
+        np.asarray(model["deposited"]) + model["origin"],
+        [observed[label] for label in labels],
+        rtol=0,
+        atol=1e-6,
+    )
+# Compare all frames to the remaining protein atoms. Keep the union of
 # neighbors for a stable display. This is a post hoc measurement only.
 protein = []
 for line in pdb_bytes.decode("ascii").splitlines():
@@ -17,7 +69,12 @@ for line in pdb_bytes.decode("ascii").splitlines():
         not line.startswith("ATOM  ")
         or line[16] not in " A"
         or line[21] != "A"
-        or int(line[22:26]) in {197, 233, 300}
+        or (name == "amylase" and int(line[22:26]) in excluded)
+        or (
+            name == "trypsin"
+            and line[17:20] + " A " + line[22:26].strip() + " " + line[12:16].strip()
+            in model["labels"]
+        )
     ):
         continue
     element = line[76:78].strip()
@@ -36,7 +93,6 @@ for line in pdb_bytes.decode("ascii").splitlines():
         )
     )
 positions = np.array([a["point"] for a in protein])
-targets = [*range(13, 25), 46]
 neighbors = set()
 rows = []
 rng = np.random.default_rng(735)
@@ -56,8 +112,28 @@ for index, frame in enumerate(model["frames"]):
             abs(wbo.get((a, b), 0) - order) for a, b, order in frame["bonds"]
         )
         charge_error = np.max(np.abs(charges - frame["charges"]))
-        if abs(charges.sum() + 2) > 1e-5 or max_error > 0.005 or charge_error > 0.001:
+        if (
+            abs(charges.sum() - charge) > 1e-5
+            or max_error > 0.005
+            or charge_error > 0.001
+        ):
             raise ValueError((index, max_error, charge_error))
+        if name == "trypsin":
+            residual = gradient + (xyz - seed) * stiff[:, None]
+            for (a, b), target in zip(pairs[:5], restraints(index), strict=True):
+                v = xyz[a] - xyz[b]
+                force = 2.8 * (1 - target / np.linalg.norm(v)) * v
+                residual[a] += force
+                residual[b] -= force
+            if (
+                np.max(np.abs(residual[free])) > 0.002
+                or not np.isfinite(residual).all()
+            ):
+                raise ValueError("Restrained gradient failed")
+            for (a, b), value in zip(pairs, frame["order"], strict=True):
+                measured = wbo.get(tuple(sorted((a, b))), 0)
+                if abs(measured - (value or 0)) > 0.005:
+                    raise ValueError("Readout mismatch")
         check = ""
         if index in [0, 12, 24]:
             direction = rng.standard_normal(xyz.shape)
@@ -83,7 +159,10 @@ for index, frame in enumerate(model["frames"]):
         )
         i, j = np.unravel_index(distances.argmin(), distances.shape)
         neighbors.update(
-            protein[k]["residue"] for k in np.where(distances.min(axis=0) <= 4.0)[0]
+            protein[k]["residue"]
+            for k in np.where(
+                distances.min(axis=0) <= (6.0 if name == "trypsin" else 4.0)
+            )[0]
         )
         data.extend(
             [
@@ -113,11 +192,11 @@ header.extend(
     ]
 )
 shell = [a for a in protein if a["residue"] in neighbors]
-(root / "src/amylaseShell.json").write_text(
+(root / f"src/{name}Shell.json").write_text(
     json.dumps(shell, separators=(",", ":")) + "\n", newline="\n"
 )
 print(len(shell), "atoms in", len(neighbors), "residues")
-with (root / "docs/amylase-scan.csv").open("w", newline="") as out:
+with (root / f"docs/{name}-scan.csv").open("w", newline="") as out:
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(header)
     writer.writerows(rows)

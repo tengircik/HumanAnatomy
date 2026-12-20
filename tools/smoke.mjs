@@ -141,6 +141,14 @@ try {
     .filter({ hasText: "1.43 Å" })
     .waitFor({ timeout: 5000 });
   await page.click("#waterAttack");
+  await page.selectOption("#bondScan select", "8");
+  await page.locator("#bondScan input").fill("12");
+  await page
+    .locator("#trypsinDetails strong")
+    .filter({ hasText: "Tetrahedral" })
+    .waitFor({ timeout: 5000 });
+  await page.click("#trypsinReference");
+  await page.selectOption("#bondScan select", "7");
   await page.locator("#bondScan input").press("End");
   await page
     .locator("#bondReadout")

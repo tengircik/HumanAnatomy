@@ -1,3 +1,4 @@
+import trypsinScan from "./trypsinScan.json" with { type: "json" };
 import amylaseScan from "./amylaseScan.json" with { type: "json" };
 import { amylasePanel } from "./amylase.js";
 import { pocketCheck, frozenShell } from "./pocketCheck.js";
@@ -147,7 +148,17 @@ function orbit(canvas) {
           "hsl(" + (index ? 213 : 172) + " 58% " + (20 + depth * 54) + "%)";
         if (bond)
           ctx.strokeStyle =
-            role >= 0 ? (role % 2 ? "#64f8bd" : "#ffbc52") : "#8ba9bd";
+            frame.trypsin && role >= 3
+              ? role === 4
+                ? "#64f8bd"
+                : role === 3
+                  ? "#cb9fff"
+                  : "#8ba9bd"
+              : role >= 0
+                ? role % 2
+                  ? "#64f8bd"
+                  : "#ffbc52"
+                : "#8ba9bd";
         if (order !== undefined) ctx.lineWidth = scale * 0.19 * order;
         ctx.beginPath();
         ctx.moveTo(a[0], a[1]);
@@ -184,6 +195,33 @@ function orbit(canvas) {
         ctx.arc(a[0], a[1], r, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
+    if (frame?.trypsin) {
+      const [x, y] = project(frame.points[50]);
+      ctx.save();
+      ctx.strokeStyle = "#cb9fff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, 0.37 * scale, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (frame?.deposited) {
+      ctx.save();
+      ctx.strokeStyle = "#a5f7ff";
+      ctx.lineWidth = 1.6;
+      frame.deposited.forEach((point, i) => {
+        const [x, y] = project(point);
+        const [u, v] = project(frame.points[i === 24 ? 49 : i]);
+        ctx.beginPath();
+        ctx.moveTo(u, v);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, 0.28 * scale, 0, 2 * Math.PI);
+        ctx.stroke();
+      });
+      ctx.restore();
     }
     if (frame?.site || frame?.labels) {
       ctx.save();
@@ -249,8 +287,8 @@ function orbit(canvas) {
   return {
     animate(next) {
       if (next.labels && !frame?.labels) {
-        yaw = 1.33;
-        pitch = -0.3;
+        yaw = next.trypsin ? 0.14 : 1.33;
+        pitch = next.trypsin ? -0.95 : -0.3;
       }
       frame = next;
       draw();
@@ -275,7 +313,10 @@ export function brushView(box, initial, request) {
  <div class="domainName"></div>
  <canvas width="560" height="424" aria-label="Rotatable enzyme backbone"></canvas>
 <div id="bondScan" hidden>
- <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup></select>
+ <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup><optgroup label="Bovine trypsin"><option value="8">3VPK · acyl ester hydrolysis</option></optgroup></select>
+ <div id="trypsinDetails" hidden><strong></strong>
+ <button id="trypsinReference" aria-pressed="false">Show crystal positions</button>
+ <small>Violet marks the transferred H51. Cyan rings mark deposited heavy atoms. Lines connect modeled positions. <a href="https://doi.org/10.2210/pdb3VPK/pdb" target="_blank" rel="noopener">3VPK ↗</a></small></div>
  <div class="switchDomain"><button id="playScan">Play scan</button><button id="resetScan">Reset scan</button></div>
  <input type="range" aria-label="Reaction coordinate" min="0" max="24" value="0">
  <svg id="orderPlot" role="img" aria-label="Breaking and forming heavy atom bond orders" viewBox="0 0 260 64"></svg><div id="bondReadout"></div>
@@ -320,6 +361,16 @@ export function brushView(box, initial, request) {
     scanTimer = null;
     runScan.textContent = "Play scan";
   }
+  const crystalToggle = rx.querySelector("#trypsinReference");
+  let showCrystal = false;
+  crystalToggle.onclick = () => {
+    showCrystal = !showCrystal;
+    crystalToggle.setAttribute("aria-pressed", String(showCrystal));
+    crystalToggle.textContent = showCrystal
+      ? "Hide crystal positions"
+      : "Show crystal positions";
+    renderScan();
+  };
   const shellToggle = rx.querySelector("#shellView");
   let shellShown = true;
   shellToggle.onclick = () => {
@@ -342,14 +393,29 @@ export function brushView(box, initial, request) {
     renderScan();
   };
   function renderScan() {
-    const model = [...reactions, ...activeSites, amylaseScan][+select.value],
+    const model = [...reactions, ...activeSites, amylaseScan, trypsinScan][
+        +select.value
+      ],
       frame = model.frames[+coord.value];
     const pancreatic = model === amylaseScan;
+    const trypsin = model === trypsinScan;
     const site = !!model.residues;
+    const details = rx.querySelector("#trypsinDetails");
+    details.hidden = !trypsin;
+    if (trypsin)
+      details.querySelector("strong").textContent =
+        +coord.value < 12
+          ? "Water attack · H51 moves toward His57"
+          : +coord.value === 12
+            ? "Tetrahedral model · His57 holds H51"
+            : "Ester cleavage · H51 moves toward Ser195";
+    rx.querySelector("#bondReadout").classList.toggle("trypsin", trypsin);
     switcher.textContent = pancreatic
       ? "Return to 3IJ7 structure"
-      : "Return to protein";
-    shellToggle.hidden = !site && !pancreatic;
+      : trypsin
+        ? "Return to brush border"
+        : "Return to protein";
+    shellToggle.hidden = !site && !pancreatic && !trypsin;
     chargeView.hidden = !frame.charges;
     chargeView.lastElementChild.hidden = !chargesShown;
     let colors;
@@ -381,7 +447,8 @@ export function brushView(box, initial, request) {
         })
         .join("");
     }
-    const shell = site || pancreatic ? frozenShell(model, frame) : null;
+    const shell =
+      site || pancreatic || trypsin ? frozenShell(model, frame) : null;
     const near = shell ? pocketCheck(model, frame, shell) : null;
     rx.querySelector("#pocketDistance").textContent = near
       ? "Closest shell atom · " +
@@ -395,7 +462,7 @@ export function brushView(box, initial, request) {
         near.distance.toFixed(2) +
         " Å. " +
         (near.distance < 2.5 ? "Possible overlap. " : "") +
-        (pancreatic
+        (pancreatic || trypsin
           ? "Crystal neighbors · display only. Max gradient "
           : "Frozen shell · short-range repulsion. Max gradient ") +
         frame.maxGradient.toExponential(2) +
@@ -410,32 +477,45 @@ export function brushView(box, initial, request) {
       neighbor: near ? model.elements.length : null,
       selected: near ? { i: near.i, j: model.elements.length } : null,
       pairs: model.pairs,
-      scale: pancreatic ? 26 : undefined,
-      labels: pancreatic
+      scale: trypsin ? 23 : pancreatic ? 26 : undefined,
+      trypsin,
+      deposited: trypsin && showCrystal ? model.deposited : null,
+      labels: trypsin
         ? [
-            [2, "Asp197"],
-            [8, "Glu233"],
-            [12, "Asp300"],
+            [0, "His57"],
+            [6, "Asp102"],
+            [17, "Ser195"],
+            [13, "Gly193"],
           ]
-        : undefined,
+        : pancreatic
+          ? [
+              [2, "Asp197"],
+              [8, "Glu233"],
+              [12, "Asp300"],
+            ]
+          : undefined,
       site: model.residues,
     });
-    rx.querySelector("#scanNote").textContent = pancreatic
-      ? "Restrained model · C15 releases Asp197 O3 as water O47 adds. H48 moves to Glu233 O9. Three capped residues, truncated fluorinated sugar and modeled water. Neighbors exert no forces. "
-      : site
-        ? "α-Maltose model · two capped Asp groups · restrained attack. " +
-          (model.step === 1
-            ? "Intermediate forms as glucose leaves."
-            : "Water replaces glucose between scans. The catalyst is regenerated.")
-        : "Constrained models without enzyme.";
+    rx.querySelector("#scanNote").textContent = trypsin
+      ? "Bovine trypsin · restrained deacylation. Ser195 O20 releases C21 as water O50 adds. His57 N6 transfers H51. N13 and N17 mark the Gly193 and Ser195 backbone donors. Truncated acyl analogue, capped residues and implicit solvent. No meal rate or physical time. "
+      : pancreatic
+        ? "Restrained model · C15 releases Asp197 O3 as water O47 adds. H48 moves to Glu233 O9. Three capped residues, truncated fluorinated sugar and modeled water. Neighbors exert no forces. "
+        : site
+          ? "α-Maltose model · two capped Asp groups · restrained attack. " +
+            (model.step === 1
+              ? "Intermediate forms as glucose leaves."
+              : "Water replaces glucose between scans. The catalyst is regenerated.")
+          : "Constrained models without enzyme.";
 
-    viewer.querySelector(".domainName").textContent = pancreatic
-      ? "α-Amylase · modeled water attack"
-      : site
-        ? model.code + " · " + model.residues.join(" / ")
-        : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
-            +select.value
-          ] + " + H₂O";
+    viewer.querySelector(".domainName").textContent = trypsin
+      ? "Trypsin · 3VPK model"
+      : pancreatic
+        ? "α-Amylase · modeled water attack"
+        : site
+          ? model.code + " · " + model.residues.join(" / ")
+          : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
+              +select.value
+            ] + " + H₂O";
     const x = 5 + (250 * coord.value) / 24;
     rx.querySelector("#orderPlot").innerHTML =
       '<path stroke="#455f72" d="M5 16H255M5 59H255"/>' +
@@ -466,7 +546,20 @@ export function brushView(box, initial, request) {
         );
         return (
           "<div><span>" +
-          (i % 2 ? "Form " : "Break ") +
+          (trypsin
+            ? [
+                "Break ",
+                "Form ",
+                "Break ",
+                "Relay ",
+                "Form ",
+                "Acyl ",
+                "Gly ",
+                "Ser ",
+              ][i]
+            : i % 2
+              ? "Form "
+              : "Break ") +
           model.elements[a] +
           (a + 1) +
           "–" +
@@ -679,6 +772,11 @@ export function brushView(box, initial, request) {
     pause,
     hide: () => show(false),
     openAmylase,
+    openTrypsin() {
+      if (viewer.hidden) show(true);
+      select.value = "8";
+      startScan();
+    },
     save: () => ({
       domain: index,
       molecules: !viewer.hidden,
