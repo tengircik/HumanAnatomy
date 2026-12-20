@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.30.0
+## Status at 0.30.1
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Web and Windows clients, independent and linked cameras, reference comparison, l
 
 Version 0.13 connects 20 digestive segments in a single navigable surface for each reference. Direct registration to the outer organ surfaces and expert review of the connecting paths remain open.
 
-Version 0.12 adds a runtime surface inventory with CSV export, candidate correspondence flags and upper digestive tract overlays. In 0.28.2 the register reports 1,555 female and 1,530 male surfaces. Under the current candidate rule, 134 female and 117 male entries are unmatched, with a further 113 and 105 ambiguous entries respectively. These counts include teaching geometry. Comprehensive terminology and reviewed correspondence remain open. Versions 0.9–0.11 introduced coordinated thoracic, diaphragmatic and abdominal motion.
+Version 0.12 adds a runtime surface inventory with CSV export, candidate correspondence flags and upper digestive tract overlays. In 0.30.1 the register reports 1,555 female and 1,530 male surfaces. Under the current candidate rule, 134 female and 117 male entries are unmatched, with a further 94 and 86 ambiguous entries respectively. Matching subdivisions of the lung hila and pelvis resolved 19 ambiguous pairs. A geometry audit flagged 301 pairs as shared across assemblies. These counts include teaching geometry. Comprehensive terminology and reviewed correspondence remain open. Versions 0.9–0.11 introduced coordinated thoracic, diaphragmatic and abdominal motion.
 
 Version 0.8 adds full-resolution interaction, more tissue-specific geometry and a versioned ASCT+B catalogue. Comprehensive microscopy, expert review of the mappings and registration across scales remain open. Version 0.7 adds same-canvas 3D tissue navigation, one human cortical neuron trace and illustrative cell interiors. Region-specific volumetric microscopy and validated microscopic registration remain open. Version 0.6 adds independent adipose opacity, atlas-derived bowel routes and more tissue-to-cell examples. Organ-specific slide coverage, spatial registration, calibrated cellular scales and validated adipose volumes remain open. Version 0.5 improves exterior presentation, regional studies and interaction performance. The styled contour is an illustration. Validated body-composition models and continuous pelvic channels remain open. Version 0.4 adds skin masks, hair, nerve pathways and cell illustrations. Full peripheral nerve segmentation, registered histology and validated surface textures remain open. Version 0.3 expands lower limb, pelvic, skull and thoracic coverage and introduces regional studies. Version 0.2 adds approximate bilateral arm overlays, male gonadal anatomy, linked landmark navigation, procedural shading and a reference microscopy viewer. Expert validation, individual variation and complete coverage remain open.
 

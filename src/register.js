@@ -1,3 +1,4 @@
+import sharedPairs from "./sharedSurfaces.json" with { type: "json" };
 import { profiles } from "./content.js";
 
 // FIPAT TA2, part 4. Retain source labels alongside Latin terms.
@@ -50,6 +51,53 @@ export function orbitalTemplate(d) {
   return d.name;
 }
 
+// Limit finer distinctions to the two deposited path conventions.
+function subdivision(d) {
+  const path = d.path,
+    side = d.name.slice(-1);
+  if (!["L", "R"].includes(side) || path.at(-1) !== d.name) return "";
+  if (path[0] === "pelvis" && d.system === "skeletal") {
+    const bone = path[1],
+      tissue = { "UBERON:0001439": "compact", "UBERON:0002483": "spongy" }[
+        d.id
+      ];
+    if (
+      tissue &&
+      ["ilium", "pubis", "ischium"].includes(bone) &&
+      ((path.length === 4 && path[2] === bone + "_" + tissue + "_bone") ||
+        (d.legacy && path.length === 3 && bone !== "ilium")) &&
+      d.name === bone + "_" + tissue + "_bone_" + side
+    )
+      return bone;
+  }
+  if (
+    path[0] === "lungs" &&
+    d.system === "respiratory" &&
+    d.id === (side === "L" ? "UBERON:0004887" : "UBERON:0004888")
+  ) {
+    if (
+      !["lungs_" + side, ...(side === "L" ? ["left_lungs_L"] : [])].includes(
+        path[1],
+      )
+    )
+      return "";
+    if (path.length === 3 && d.name === "hilum_" + side) return "whole lung";
+    for (const lobe of side === "L"
+      ? ["upper", "lower"]
+      : ["upper", "middle", "lower"]) {
+      if (
+        path.length === 4 &&
+        d.name === "hilum_" + lobe + "_" + side &&
+        [
+          side + "_lung_" + lobe + "_lobe",
+          "lungs_" + side + "_" + lobe + "_lobe",
+        ].includes(path[2])
+      )
+        return lobe + " lobe";
+    }
+  }
+  return "";
+}
 function side(d) {
   for (const name of [d.name, ...d.path.slice().reverse(), d.label || ""]) {
     const left = /(^|[_ ])left([_ ]|$)|_L$/i.test(name);
@@ -78,6 +126,8 @@ export function register(views, family, title) {
         group: title(group),
         groupTerm: profiles[group]?.[0] || "",
         laterality: side(d),
+        subdivision: subdivision(d),
+        sharedSpreadNm: "",
         source: source(d),
         sourceKey: d.key || "",
         sharedTemplate: orbitalTemplate(d),
@@ -99,6 +149,7 @@ export function register(views, family, title) {
           r.group,
           r.ontologyId || r.surface,
           r.laterality,
+          r.subdivision,
           r.sharedTemplate,
           r.sourceKey ? [r.sourceKey, r.surface, r.source, r.mirrored] : null,
         ]);
@@ -123,6 +174,29 @@ export function register(views, family, title) {
               : "Name candidate";
     row.otherIndex = row.match.endsWith("candidate") ? other[0] : "";
   }
+  // A validated copy can annotate an existing reciprocal pair only.
+  const female = rows.filter((r) => r.body === "Female"),
+    male = rows.filter((r) => r.body === "Male");
+  for (const [i, j, root, a, b, id, nm] of sharedPairs) {
+    const f = female[i - 1],
+      m = male[j - 1];
+    if (
+      f?.otherIndex !== j ||
+      m?.otherIndex !== i ||
+      f.ontologyId !== (id === "-" ? "" : id) ||
+      m.ontologyId !== f.ontologyId ||
+      f.surface !== title(a) ||
+      m.surface !== title(b) ||
+      !f.path.startsWith(root + " / ") ||
+      !m.path.startsWith(root + " / ")
+    )
+      continue;
+    for (const r of [f, m]) {
+      r.sharedSpreadNm = nm;
+      r.sharedTemplate = a;
+      r.match = "Template candidate";
+    }
+  }
   return rows;
 }
 
@@ -144,7 +218,11 @@ export function csv(rows) {
 
 export function registerBrowser(rows, open, exportRows) {
   const get = (id) => document.getElementById(id);
-  const index = rows.map((r) => [r, Object.values(r).join(" ").toLowerCase()]);
+  const index = rows.map((r) => [
+    r,
+    Object.values(r).join(" ").toLowerCase() +
+      (r.sharedSpreadNm !== "" ? " shared geometry" : ""),
+  ]);
   const query = get("regQuery"),
     match = get("regMatch"),
     list = get("regResults");
@@ -180,6 +258,8 @@ export function registerBrowser(rows, open, exportRows) {
         info.textContent = [
           r.match + (r.otherIndex ? " → #" + r.otherIndex : ""),
           r.laterality,
+          r.subdivision,
+          r.sharedSpreadNm !== "" ? "Shared geometry" : "",
           r.ontologyId,
           r.sourceKey,
           r.sharedTemplate,

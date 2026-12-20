@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.30.1 · 2026-12-20
+
+- Distinguish lung and pelvic subdivisions, including supplemental female pelvic surfaces.
+- Search for “shared geometry” in the register to find 301 pairs. Omit sex differences for these copies in the inspector and cross sections.
+- Load the selected surface at full detail on both sides when switching to comparison.
+
 ## 0.30.0 · 2026-12-20
 
 - Add a restrained bovine trypsin deacylation scan with visible proton transfer, charge changes and the experimental heavy-atom overlay. Include a numerical audit for all 25 frames.

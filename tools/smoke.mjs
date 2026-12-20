@@ -10,6 +10,13 @@ try {
     if (e.type() === "error") console.log(e.text());
   });
   await page.locator("#focus").waitFor({ timeout: 30000 });
+  await page.click("#register summary");
+  await page.fill("#regQuery", "shared geometry");
+  await page.locator("#regCount").filter({ hasText: "602 results" }).waitFor();
+  await page.fill("#regQuery", "FMA:58302");
+  await page.locator("#regResults button").first().click();
+  await page.click("[data-mode=both]");
+  await page.locator("#panel").filter({ hasText: "Shared geometry" }).waitFor();
   await page.selectOption("#jump", "heart");
   await page.getByText("Section plane", { exact: true }).click();
   await page.selectOption("#plane", { label: "Transverse" });

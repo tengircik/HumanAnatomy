@@ -105,3 +105,9 @@ Run `node tools/template-check.mjs` to compare ordered face arrays in 569 arm, r
 ## Allen orbital gyrus correspondence
 
 The female and male assemblies both contain four surfaces labeled UBERON:0002644. The export retains this parent term and the original source name. The sharedTemplate column identifies the anterior and posterior subdivisions within the matching left or right hemisphere paths. No new ontology terms are inferred. At both overview and full resolution the corresponding index arrays are identical. The range of coordinate differences along each axis is below 0.000001 m after accounting for a constant translation. The tests in tests/orbital.spec.js check these constraints and reject duplicate assignments. The surface inspector omits a sex difference for these shared reconstructions. Independent anatomical review is pending.
+
+## Shared surfaces and subdivisions (0.30.1)
+
+Run `node tools/shared-surfaces.mjs` from the repository root to regenerate the shared surface inventory. The audit uses full-detail reference meshes before animation. It requires unique matches on source group, system, identifier field and triangle index data. For each axis the range of displacements between corresponding vertices must be below 1 μm. The exported spread is the largest of these ranges rounded to nanometres. An empty spread means the test did not establish shared geometry. It does not establish independence.
+
+There are 282 Allen brain pairs, 14 eye pairs and five extraocular muscle pairs. A translated copy supplies no independent evidence of sex differences. The seven lung hilum pairs and twelve pelvic bone pairs use additional source path distinctions for correspondence, including eight female pelvic surfaces from the earlier supplement. These remain candidate matches pending anatomical review.

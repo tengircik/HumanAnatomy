@@ -10,7 +10,6 @@ import {
   linkCandidates,
   surfaceLatin,
   candidateTerm,
-  orbitalTemplate,
 } from "./register.js";
 import { placePin, updatePins, clearPins, exportPins } from "./pins.js";
 import {
@@ -117,6 +116,7 @@ function hint(msg, delay = 3600) {
   if (delay) timeout = setTimeout(() => ($("#hint").textContent = ""), delay);
 }
 let candidates, inventoryRows;
+const sharedGeometry = new WeakSet();
 function detailLevel(source) {
   return source.full
     ? "Full detail"
@@ -360,8 +360,12 @@ function comparison() {
     "<h3>Surface comparison</h3><table><thead><tr><th>Set</th><th>cm²</th><th>mL</th></tr></thead><tbody>" +
     rows.join("") +
     "</tbody></table>" +
-    (orbitalTemplate(selected)
-      ? "<small>Shared Allen template. Both references use the same reconstructed surface. These measurements cannot establish a sex difference.</small>"
+    (sharedGeometry.has(selected)
+      ? "<small>" +
+        (selected.path[0] === "Allen_brain"
+          ? "Shared Allen template"
+          : "Shared geometry") +
+        ". The full-detail surfaces match after translation within 1 μm per axis. These measurements cannot establish a sex difference.</small>"
       : measured.length === 2 && measured.every(Boolean)
         ? "<small>Male − female · " +
           (measured[1].area - measured[0].area).toPrecision(3) +
@@ -593,6 +597,12 @@ function setMode(value) {
       isolated = false;
     }
   }
+  // The newly visible partner may still have only the simplified geometry.
+  if (!group)
+    for (const v of visible()) {
+      const surface = v.meshes.find(match);
+      if (surface) v.detail(surface);
+    }
   panel();
   paint();
   home();
@@ -1270,7 +1280,7 @@ function loop(now) {
     const comparable =
       mode === "both" &&
       !group &&
-      !orbitalTemplate(selected) &&
+      !sharedGeometry.has(selected) &&
       views.every((v) => Number.isFinite(v.cap?.area));
     delta.hidden = !comparable;
     if (comparable) {
@@ -1328,6 +1338,11 @@ async function start() {
   };
   views = await Promise.all(["f", "m"].map((s) => body(s, events)));
   inventoryRows = register(views, family, title);
+  for (const row of inventoryRows)
+    if (row.sharedSpreadNm !== "")
+      sharedGeometry.add(
+        views[row.body === "Female" ? 0 : 1].meshes[row.index - 1].userData,
+      );
   candidates = linkCandidates(views, inventoryRows);
   for (const v of views) v.counterparts = candidates;
   selected = views[0].meshes.find(
