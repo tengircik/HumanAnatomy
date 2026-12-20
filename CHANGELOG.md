@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.32.2 · 2026-12-20
+
+- Add solid and liquid pancreatic juice activity windows, four measured two-phase endpoints and optional mean activities for both pancreatic cleavage steps. Export the assay audit with explicit inferred bins.
+
 ## 0.32.1 · 2026-12-20
 
 - Check 180 knee and renal sections against independent edge and polygon calculations.

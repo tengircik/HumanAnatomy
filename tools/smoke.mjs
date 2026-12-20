@@ -154,6 +154,17 @@ try {
   await page.selectOption("#jump", "digestive_tour");
   await page.locator("#scope canvas").waitFor();
   await page.click("#meal");
+  const pancreatic = page
+    .locator("#enzymeList summary")
+    .filter({ hasText: "Pancreatic lipase + colipase" });
+  await pancreatic.click();
+  await page.selectOption("#lipidRef", "5");
+  await page
+    .locator("#lipolysisStudy")
+    .filter({ hasText: "259.5 µmol/mg" })
+    .waitFor();
+  await page.selectOption("#lipidRef", "0");
+  await pancreatic.click();
   await page.click("#brushToggle");
   await page.click("#amylaseToggle");
   await page

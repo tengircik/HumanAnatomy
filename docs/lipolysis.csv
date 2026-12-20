@@ -1,0 +1,13 @@
+Test meal,Preparation,Assay start min,Assay end min,Activity umol FFA per min per mg HPL,Cumulative umol FFA per mg HPL since min 30,Acyl hydrolysis percent,Reported spread percentage points,Evidence,Source
+Solid,Juice,30,35,12.0,60.0,,,Stable 10 min rate split into bins and integrated,https://doi.org/10.1053/gast.2000.18140
+Solid,Juice,35,40,12.0,120.0,,,Stable 10 min rate split into bins and integrated,https://doi.org/10.1053/gast.2000.18140
+Solid,Juice,40,45,5.1,145.5,,,Derived final bin and integral,https://doi.org/10.1053/gast.2000.18140
+Solid,Juice,30,45,9.7,,,,Reported 15 min mean,https://doi.org/10.1053/gast.2000.18140
+Solid,Purified,0,90,,,45.5,0.7,Reported two-phase endpoint,https://doi.org/10.1053/gast.2000.18140
+Solid,Juice,0,90,,,52.9,2,Reported two-phase endpoint,https://doi.org/10.1053/gast.2000.18140
+Liquid,Juice,30,35,47.0,235.0,,,Reported rate and derived integral,https://doi.org/10.1053/gast.2000.18140
+Liquid,Juice,35,40,1.0,240.0,,,Reported rate and derived integral,https://doi.org/10.1053/gast.2000.18140
+Liquid,Juice,40,45,3.9,259.5,,,Derived final bin and integral,https://doi.org/10.1053/gast.2000.18140
+Liquid,Juice,30,45,17.3,,,,Reported 15 min mean,https://doi.org/10.1053/gast.2000.18140
+Liquid,Purified,0,90,,,56.5,0.8,Reported two-phase endpoint,https://doi.org/10.1053/gast.2000.18140
+Liquid,Juice,0,90,,,78.2,4.4,Reported two-phase endpoint,https://doi.org/10.1053/gast.2000.18140

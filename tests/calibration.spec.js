@@ -46,3 +46,51 @@ test("Phase rates remain separate from enzyme-specific assays", () => {
   expect(parameters.get("salmon-duodenal")[3]).toBe("Digestive juice");
   expect(counts.get("pasta-oral")).toBe(6);
 });
+
+test("Pancreatic windows integrate to published means and keep two-phase endpoints separate", () => {
+  const rows = readFileSync("docs/lipolysis.csv", "utf8")
+    .trimEnd()
+    .split(/\r?\n/)
+    .slice(1)
+    .map((line) => line.split(","));
+  expect(rows).toHaveLength(12);
+  for (const [meal, mean, ends] of [
+    [
+      "Solid",
+      9.7,
+      [
+        [45.5, 0.7],
+        [52.9, 2],
+      ],
+    ],
+    [
+      "Liquid",
+      17.3,
+      [
+        [56.5, 0.8],
+        [78.2, 4.4],
+      ],
+    ],
+  ]) {
+    const series = rows.filter((r) => r[0] === meal);
+    const bins = series.slice(0, 3);
+    let integral = 0;
+    for (const [i, r] of bins.entries()) {
+      expect(r.length).toBe(10);
+      expect(+r[2]).toBe(30 + 5 * i);
+      expect(+r[3]).toBe(35 + 5 * i);
+      integral += 5 * Number(r[4]);
+      expect(+r[5]).toBeCloseTo(integral, 9);
+      expect(r[6]).toBe("");
+    }
+    expect(bins[2][8]).toContain("Derived");
+    expect(integral / 15).toBeCloseTo(mean, 9);
+    expect(+series[3][4]).toBe(mean);
+    expect(
+      series.slice(4).map((r) => [r[1], r[3], r[4], r[5], +r[6], +r[7]]),
+    ).toEqual([
+      ["Purified", "90", "", "", ...ends[0]],
+      ["Juice", "90", "", "", ...ends[1]],
+    ]);
+  }
+});

@@ -1,3 +1,8 @@
+import {
+  pancreaticWindows,
+  pancreasAssay,
+  lipidSource,
+} from "../src/lipolysis.js";
 import { sucrase } from "../src/sucrase.js";
 import {
   riceStudy,
@@ -138,7 +143,10 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
         endpoint = "No modeled substrate";
       } else if (id >= 6) {
         scope = "Transferred activity";
-        endpoint = "Test meal fatty acid release per enzyme mass";
+        endpoint =
+          id === 6
+            ? "Test meal gastric activity per enzyme mass"
+            : "Test meal initial activity or 15 min juice mean. See lipolysis.csv";
       } else if (id === 2) {
         scope = "Isolated substrate";
         endpoint = "Disaccharide turnover on estimated pools";
@@ -282,4 +290,67 @@ writeFileSync(
       ),
     ),
   ].join("\n") + "\n",
+);
+
+const lipidTable = [
+  "Test meal,Preparation,Assay start min,Assay end min,Activity umol FFA per min per mg HPL,Cumulative umol FFA per mg HPL since min 30,Acyl hydrolysis percent,Reported spread percentage points,Evidence,Source",
+];
+for (const [i, { pure, juice, mean }] of pancreaticWindows.entries()) {
+  const meal = i ? "Liquid" : "Solid";
+  for (let j = 0; j < 3; j++) {
+    const { rates, released } = pancreasAssay(i, 5 * (j + 1));
+    lipidTable.push(
+      [
+        meal,
+        "Juice",
+        30 + 5 * j,
+        35 + 5 * j,
+        rates[j].toFixed(1),
+        released.toFixed(1),
+        "",
+        "",
+        j === 2
+          ? "Derived final bin and integral"
+          : i
+            ? "Reported rate and derived integral"
+            : "Stable 10 min rate split into bins and integrated",
+        lipidSource,
+      ].join(","),
+    );
+  }
+  lipidTable.push(
+    [
+      meal,
+      "Juice",
+      30,
+      45,
+      mean,
+      "",
+      "",
+      "",
+      "Reported 15 min mean",
+      lipidSource,
+    ].join(","),
+  );
+  for (const [name, pair] of [
+    ["Purified", pure],
+    ["Juice", juice],
+  ])
+    lipidTable.push(
+      [
+        meal,
+        name,
+        0,
+        90,
+        "",
+        "",
+        ...pair,
+        "Reported two-phase endpoint",
+        lipidSource,
+      ].join(","),
+    );
+}
+writeFileSync(
+  new URL("../docs/lipolysis.csv", import.meta.url),
+  lipidTable.join("\n") + "\n",
 );

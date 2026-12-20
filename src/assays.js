@@ -1,3 +1,4 @@
+import { pancreaticWindows, lipidSource } from "./lipolysis.js";
 // Isolated-substrate references. The food model uses separate effective
 // parameters whenever the substrate or assay units differ from meal pools.
 const pmc = (id) => "https://pmc.ncbi.nlm.nih.gov/articles/PMC" + id + "/";
@@ -95,12 +96,21 @@ export const lipidRefs = [
     })),
   })),
 ];
+// These profiles share secretion and gastric measurements with the
+// initial-rate scenarios. Only the pancreatic exposure window differs.
+for (const [i, window] of pancreaticWindows.entries()) {
+  const ref = lipidRefs[1 + 2 * i];
+  lipidRefs.push({
+    name: ref.name + " · HPL 15 min mean",
+    data: [ref.data[0], { ...ref.data[1], activity: window.mean }],
+  });
+}
 export function referenceCard(id, refIndex = 0) {
   if (id === null || id === 2) return "";
   if (id >= 6) {
     const profile = lipidRefs[refIndex],
       ref = profile.data[Number(id !== 6)];
-    return `<div class="assay"><a target="_blank" rel="noopener" href="https://doi.org/10.1053/gast.2000.18140">${profile.name} ↗</a><br>Activity · ${ref.activity} µmol FFA/min/mg<br>Reported output · ${ref.mg} ± ${ref.sd} mg</div>`;
+    return `<div class="assay"><a target="_blank" rel="noopener" href="${lipidSource}">${profile.name} ↗</a><br>Activity · ${ref.activity} µmol FFA/min/mg<br>${id === 6 ? "Gastric phase" : refIndex >= 4 ? "First 15 min mean" : "Initial activity"} · transferred to meal<br>Reported output · ${ref.mg} ± ${ref.sd} mg</div>`;
   }
   const options = assays
     .map(([group, name], i) =>

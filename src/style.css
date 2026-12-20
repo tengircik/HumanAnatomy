@@ -1687,3 +1687,19 @@ details[open] .enzymeSite {
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
+
+#lipolysisStudy .lipidBin {
+  display: grid;
+  grid-template-columns: 5.5em 1fr 4em;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#lipolysisStudy .lipidBin progress {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+#lipolysisStudy .lipidBin:last-of-type progress {
+  opacity: 0.6;
+}

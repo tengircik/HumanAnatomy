@@ -1,12 +1,16 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.32.1 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.32.2 is an educational prototype with partial anatomical coverage.
 
 ## Comparing knees and kidneys
 
 Choose **Left knee** or **Right knee** in the region menu, then browse the 26 surfaces for that side in the inspector. In Compare mode the linked selection uses reciprocal candidates. The renal entries compare counts and median surface areas by side and class. Selecting a pyramid, papilla or calyx does not imply an individual match across bodies. In the register, filter by **Path candidate** and search for **source conflict** to review inconsistent labels.
 
 Run `python tools/section_groups.py --parts` with Shapely 2 and the project dependencies to reproduce the [knee and renal section audit](docs/section-parts.csv). Each of the 20 reference sets is sampled at three fractions along each axis. “Not multiple” indicates fewer than two filled contours from separate surfaces. “Agreement” applies only to the included polygons. Check the Invalid column before interpreting a union.
+
+## Pancreatic lipase
+
+Open the digestive tour, start a meal and expand **Pancreatic lipase + colipase**. Move the independent study clock to compare early free fatty acid release in solid and liquid test meals. Choose **HPL 15 min mean** in the lipase menu to use the corresponding mean activity in both modeled cleavage steps. [Measurements and derived values](docs/lipolysis.csv) distinguish the early rates from the separate 90 min endpoints.
 
 ## Molecular and tissue studies
 

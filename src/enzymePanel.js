@@ -1,3 +1,4 @@
+import { lipolysisPanel } from "./lipolysis.js";
 import { sucrasePanel } from "./sucrase.js";
 import { oralPanel } from "./mastication.js";
 import { eggPancreasPanel } from "./eggPancreas.js";
@@ -196,6 +197,9 @@ export function enzymePanel(scope, initial, request) {
     row.querySelector(".kineticInfo"),
     row.querySelector("progress"),
   ]);
+  lipolysisPanel(
+    rows[routes.findIndex(([, id]) => id === 7)].querySelector(".enzymeNote"),
+  );
   milkPanel(
     rows[routes.findIndex(([, id]) => id === 4)].querySelector(".enzymeNote"),
   );
