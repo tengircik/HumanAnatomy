@@ -79,3 +79,7 @@ Run `python tools/section_groups.py` from the repository root with Shapely 2.1.2
 ## Acyl enzyme calculations
 
 With the amylase calculation dependencies available and xTB on PATH, run `python tools/trypsin_scan.py` followed by `python tools/amylase_audit.py --trypsin`. The generator checks the 3VPK download against its pinned digest. The audit exports the display shell and frame table. Running the audit without arguments checks 3IJ7. Both models share the minimizer in `tools/xtb_cluster.py`. The UI numbers atoms from one while JSON pair indices start at zero.
+
+### Porcine elastase calculation
+
+Run `python tools/trypsin_scan.py --elastase` followed by `python tools/amylase_audit.py --elastase` with the same RDKit, SciPy and GFN2-xTB environment as the trypsin model. The two proteases share a cluster generator. It checks the PDB digest before selecting chain-specific atoms. For 1QIX the export includes 31 non-water heavy atoms, 34 added hydrogens and a water molecule. The audit resolves the source labels independently and searches chain B for external protein atoms. The crystal water is the last entry in the deposited overlay. The scan pair indices identify its oxygen and the proton in the relay. The larger elastase cluster has different indices from trypsin.

@@ -159,6 +159,11 @@ export function enzymePanel(scope, initial, request) {
   rows[routes.findIndex(([, id]) => id === 4)]
     .querySelector(".enzymeNote")
     .append(trypsin);
+  const elastase = document.createElement("button");
+  elastase.id = "inspectElastase";
+  elastase.textContent = "Porcine elastase · 1QIX water attack";
+  elastase.onclick = molecular.openElastase;
+  trypsin.after(elastase);
   const adduct = document.createElement("button");
   adduct.id = "inspectAmylase";
   adduct.textContent = "View covalent intermediate · 3IJ7";

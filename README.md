@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.31.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.32.0 is an educational prototype with partial anatomical coverage.
 
 ## Molecular and tissue studies
 
@@ -178,3 +178,9 @@ For Firefox verification, run `npx playwright install firefox`, set `ATLAS_BROWS
 In **Follow meal**, choose pasta or an egg sandwich and expand **Salivary α-amylase**. Scrub the motion clock through swallowing to see the four product estimates. **Chewing · assumed 15 s** restores the previous oral model.
 
 For a sandwich, select a share of the jam carbohydrate to treat as sucrose. Expand **Maltase-glucoamylase · sucrase-isomaltase** to follow intestinal sucrose and cumulative glucose and fructose release. The initial unknown setting leaves this model off. These are transferred experimental references with illustrative meal assumptions.
+
+### Following a catalytic atom pair
+
+Open **Follow meal → Pancreatic proteases → Porcine elastase · 1QIX water attack**. Select **Form C21–O66** below the bond plot. Move the slider to step 12 to inspect the tetrahedral model, then to 24 to see the separated ester. White rings track the selected pair. The readout gives distance in ångströms and Wiberg bond order (WBO). Select the same pair again to clear it. The pair selector works across the hydrolysis scans.
+
+The crystal overlay compares retained atoms with [PDB 1QIX](https://www.rcsb.org/structure/1QIX). This porcine model is independent of the human meal simulation. See the [elastase calculation audit](docs/elastase-scan.csv).

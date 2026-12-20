@@ -8,19 +8,23 @@ import numpy as np
 import json
 import csv
 
-if sys.argv[1:] == ["--trypsin"]:
+if sys.argv[1:] in (["--trypsin"], ["--elastase"]):
     from trypsin_scan import (
         data as pdb_bytes,
         root,
         els,
         observed as pairs,
+        name,
+        code,
+        heavy,
+        water,
         seed,
         free,
         stiff,
         targets as restraints,
     )
 
-    name, charge, excluded, targets = "trypsin", -1, set(), [20, 21, 22, 23, 49]
+    charge, excluded, targets = -1, set(), [*range(20, heavy), water]
 
     def calculate(folder, xyz):
         return xtb_cluster.calculate(folder, xyz, els, charge)
@@ -35,7 +39,7 @@ elif not sys.argv[1:]:
         [*range(13, 25), 46],
     )
 else:
-    raise SystemExit("Usage: python tools/amylase_audit.py [--trypsin]")
+    raise SystemExit("Usage: python tools/amylase_audit.py [--trypsin | --elastase]")
 
 model = json.loads((root / f"src/{name}Scan.json").read_text())
 assert (
@@ -43,7 +47,7 @@ assert (
     and model["charge"] == charge
     and model["pairs"] == pairs.tolist()
 )
-if name == "trypsin":
+if name != "amylase":
     # Resolve each displayed reference atom directly from the pinned record.
     observed = {
         f"{line[17:20]} {line[21]} {int(line[22:26])} {line[12:16].strip()}": [
@@ -52,8 +56,8 @@ if name == "trypsin":
         for line in pdb_bytes.decode("ascii").splitlines()
         if line.startswith(("ATOM  ", "HETATM")) and line[16] in " A"
     }
-    labels = [*model["labels"][:24], model["labels"][49]]
-    if len(set(labels)) != 25 or model["code"] != "3VPK":
+    labels = [*model["labels"][:heavy], model["labels"][water]]
+    if len(set(labels)) != heavy + 1 or model["code"] != code:
         raise ValueError("Unexpected reference mapping")
     np.testing.assert_allclose(
         np.asarray(model["deposited"]) + model["origin"],
@@ -68,11 +72,17 @@ for line in pdb_bytes.decode("ascii").splitlines():
     if (
         not line.startswith("ATOM  ")
         or line[16] not in " A"
-        or line[21] != "A"
+        or line[21] != ("B" if name == "elastase" else "A")
         or (name == "amylase" and int(line[22:26]) in excluded)
         or (
-            name == "trypsin"
-            and line[17:20] + " A " + line[22:26].strip() + " " + line[12:16].strip()
+            name != "amylase"
+            and line[17:20]
+            + " "
+            + line[21]
+            + " "
+            + line[22:26].strip()
+            + " "
+            + line[12:16].strip()
             in model["labels"]
         )
     ):
@@ -118,7 +128,7 @@ for index, frame in enumerate(model["frames"]):
             or charge_error > 0.001
         ):
             raise ValueError((index, max_error, charge_error))
-        if name == "trypsin":
+        if name != "amylase":
             residual = gradient + (xyz - seed) * stiff[:, None]
             for (a, b), target in zip(pairs[:5], restraints(index), strict=True):
                 v = xyz[a] - xyz[b]
@@ -161,7 +171,7 @@ for index, frame in enumerate(model["frames"]):
         neighbors.update(
             protein[k]["residue"]
             for k in np.where(
-                distances.min(axis=0) <= (6.0 if name == "trypsin" else 4.0)
+                distances.min(axis=0) <= (6.0 if name != "amylase" else 4.0)
             )[0]
         )
         data.extend(

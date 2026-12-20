@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.0 · 2026-12-20
+
+- Add a restrained 68-atom deacylation model derived from porcine pancreatic elastase bound to a peptide in 1QIX. Compare the model with deposited heavy atoms and inspect the water approach angle.
+- Track any listed atom pair during a hydrolysis scan. Changing the model clears the selection.
+- Recompute gradients, bond orders and partial charges for 25 frames of each of the elastase, trypsin and amylase models.
+
 ## 0.31.0 · 2026-12-20
 
 - Apply human bread and spaghetti chewing durations and split net starch products into four classes. Keep the earlier oral model selectable.

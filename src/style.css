@@ -1655,3 +1655,26 @@ details[open] .enzymeSite {
   font-size: 12px;
   line-height: 1.5;
 }
+
+#bondReadout button {
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 0;
+  background: transparent;
+  border: none;
+}
+#bondReadout button:hover { text-decoration: underline; }
+#bondReadout div:has([aria-pressed="true"]) {
+  background: #233f53;
+  outline: 1px solid #90ded9;
+  border-radius: 4px;
+}
+#trackedBond:not([hidden]) {
+  display: block;
+  margin-top: 5px;
+  color: #93f4ec;
+  font-variant-numeric: tabular-nums;
+}

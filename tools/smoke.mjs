@@ -163,6 +163,17 @@ try {
     .filter({ hasText: "Tetrahedral" })
     .waitFor({ timeout: 5000 });
   await page.click("#trypsinReference");
+  await page.selectOption("#bondScan select", "9");
+  await page.getByRole("button", { name: "Form C21–O66" }).click();
+  await page.locator("#bondScan input").fill("12");
+  await page
+    .locator("#trypsinDetails strong")
+    .filter({ hasText: "His57 holds H67" })
+    .waitFor();
+  await page.locator("#bondScan input").press("End");
+  await page.locator("#bondReadout").filter({ hasText: "2.89 Å" }).waitFor();
+  await page.locator("#trackedBond").filter({ hasText: "1.361 Å" }).waitFor();
+  console.log("Elastase ester cleavage ready");
   await page.selectOption("#bondScan select", "7");
   await page.locator("#bondScan input").press("End");
   await page

@@ -76,6 +76,7 @@ test("A paused meal opens the water scan and returns to the experimental adduct"
     el.value = 30;
     el.dispatchEvent(new Event("input"));
   });
+  await expect(page.locator("#physClock")).toHaveText("02:00:00");
   const time = await page.locator("#physClock").textContent();
   await page.click("#brushToggle");
   await page.click("#amylaseToggle");

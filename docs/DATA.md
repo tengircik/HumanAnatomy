@@ -111,3 +111,7 @@ The female and male assemblies both contain four surfaces labeled UBERON:0002644
 Run `node tools/shared-surfaces.mjs` from the repository root to regenerate the shared surface inventory. The audit uses full-detail reference meshes before animation. It requires unique matches on source group, system, identifier field and triangle index data. For each axis the range of displacements between corresponding vertices must be below 1 μm. The exported spread is the largest of these ranges rounded to nanometres. An empty spread means the test did not establish shared geometry. It does not establish independence.
 
 There are 282 Allen brain pairs, 14 eye pairs and five extraocular muscle pairs. A translated copy supplies no independent evidence of sex differences. The seven lung hilum pairs and twelve pelvic bone pairs use additional source path distinctions for correspondence, including eight female pelvic surfaces from the earlier supplement. These remain candidate matches pending anatomical review.
+
+## Elastase coordinate source
+
+[Protein Data Bank entry 1QIX](https://doi.org/10.2210/pdb1QIX/pdb) supplies the porcine enzyme in chain B, the peptide in chain A and the water coordinate used in the deacylation model. The source digest and exact atom names are in `tools/trypsin_scan.py`. See [RCSB data usage policies](https://www.rcsb.org/pages/policies) and the [original study](https://doi.org/10.1038/nsb0697-456). Computed trajectories, fitted hydrogens and partial charges are derived model outputs.
