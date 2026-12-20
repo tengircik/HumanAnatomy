@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.30.2 · 2026-12-20
+
+- Draw unfilled sections as optional cyan traces and include visible traces in cut-face framing. Report open ends and segment lengths without bridging gaps.
+- Check 1,399 trace graphs against triangle intersections. The 375 group unions and 7,092 individual area agreements remain unchanged.
+- Identify shared phase parameters and assay scope in the enzyme inventory.
+
 ## 0.30.1 · 2026-12-20
 
 - Distinguish lung and pelvic subdivisions, including supplemental female pelvic surfaces.

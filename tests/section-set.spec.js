@@ -75,6 +75,12 @@ test("Group section tracks both heart assemblies through playback, reversal and 
   await page
     .locator("#cutReport")
     .screenshot({ path: "release/cut-report.png" });
+  await expect(page.locator("#cutRows")).toContainText("Cyan trace");
+  await page.uncheck("#cutTraces");
+  await expect(page.locator("#cutRows")).not.toContainText("Cyan trace");
+  await expect(page.locator("#capf")).toContainText("Union ");
+  await page.check("#cutTraces");
+  await expect(page.locator("#cutRows")).toContainText("Cyan trace");
   await page.click("#cutReport summary");
   await page.click("#faceCut");
   await page.waitForTimeout(500);
@@ -92,6 +98,7 @@ test("Group section tracks both heart assemblies through playback, reversal and 
   });
   await page.uncheck("#cap");
   await expect(page.locator("#capf")).toBeHidden();
+  await expect(page.locator("#cutTraces")).toBeHidden();
   await expect(page.locator("#cutReport")).toBeHidden();
   expect(errors).toEqual([]);
 });

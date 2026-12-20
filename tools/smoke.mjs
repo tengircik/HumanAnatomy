@@ -29,6 +29,14 @@ try {
       .waitFor({ timeout: 20000 });
   await page.click("#cutReport summary");
   await page.locator("#cutRows").filter({ hasText: "cm²" }).waitFor();
+  const traces = page.locator("#cutRows").filter({ hasText: "Cyan trace" });
+  await traces.waitFor();
+  await page.uncheck("#cutTraces");
+  await traces.waitFor({ state: "hidden" });
+  await page.check("#cutTraces");
+  await traces.waitFor();
+  console.log("Desktop heart section traces verified");
+  await page.click("#cutReport summary");
   await page.uncheck("#cap");
   await page.uncheck("#localCut");
   await page.selectOption("#plane", { label: "Off" });

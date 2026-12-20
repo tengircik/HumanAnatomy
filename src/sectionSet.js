@@ -81,7 +81,14 @@ export function sectionSet(scene, draw) {
     }, 140);
   }
 
-  function update(list, axis, offset, reverse, illustration) {
+  function update(
+    list,
+    axis,
+    offset,
+    reverse,
+    illustration,
+    showTraces = true,
+  ) {
     const active = new Set(),
       sets = [];
     let message = "",
@@ -112,12 +119,13 @@ export function sectionSet(scene, draw) {
       active.add(m);
       if (!fills.has(m)) fills.set(m, sectionCap(scene));
       const fill = fills.get(m);
-      message = fill(m, axis, offset, reverse, illustration);
+      message = fill(m, axis, offset, reverse, illustration, showTraces);
+      if (fill.traceBounds) bounds.union(fill.traceBounds);
       if (fill.bounds || fill.reason !== "No intersection")
         update.rows.push({
           source: m.userData,
           area: fill.area,
-          reason: fill.reason,
+          reason: fill.reason + (fill.traceInfo ? " · " + fill.traceInfo : ""),
         });
       if (fill.bounds) {
         bounds.union(fill.bounds);
@@ -138,7 +146,7 @@ export function sectionSet(scene, draw) {
       cancel();
       previous = sets;
     }
-    if (sets.length) update.bounds = bounds;
+    if (!bounds.isEmpty()) update.bounds = bounds;
     if (list.length <= 1) {
       if (sets.length) update.area = area;
       return message;
@@ -146,7 +154,11 @@ export function sectionSet(scene, draw) {
     const prefix =
       sets.length +
       " filled" +
-      (invalid ? " · " + invalid + " invalid · partial" : "");
+      (invalid
+        ? " · " +
+          invalid +
+          (showTraces ? " traced · partial" : " invalid · partial")
+        : "");
     if (!sets.length) return invalid ? prefix : "No intersection";
     if (sets.length === 1) update.area = area;
     else if (

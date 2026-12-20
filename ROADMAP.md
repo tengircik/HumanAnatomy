@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.30.1
+## Status at 0.30.2
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Milestones overlap. Counts of meshes and experiments measure coverage only.
 ### Current evidence
 
 - M2 adds seven thyroid and parathyroid surfaces per assembly, audits 569 supplementary template pairs and four shared Allen brain subdivisions and proposes a separate manubrium crosswalk. It uses reciprocal singleton candidates for linked selection and navigation. It provides a searchable, paginated register with filtered exports and candidate differences. Independent correspondence review and anatomy corrections are outstanding.
-- M3 includes localized cuts, reverse clipping and animated single and group caps with face-on viewing and area differences. Static dissection offsets and depth contours are available. Of 7,137 sampled planes on closed HRA meshes, 7,092 area results agree with projected flux, 37 have invalid contours and eight miss the mesh. Version 0.29 validates 375 group unions and overlap areas against GEOS. Of these, 181 are partial due to invalid contours. Additional irregular mesh validation and broader material studies remain open.
+- M3 includes localized cuts, reverse clipping and animated single and group caps with face-on viewing and area differences. Static dissection offsets and depth contours are available. Of 7,137 sampled planes on closed HRA meshes, 7,092 area results agree with projected flux, 37 have invalid contours and eight miss the mesh. Version 0.29 validates 375 group unions and overlap areas against GEOS. Of these, 181 are partial due to invalid contours. Version 0.30.2 displays unfilled intersections and checks 1,399 traces against an independent triangle edge calculation. Additional irregular mesh validation and broader material studies remain open.
 - M4 includes a restrained water attack model derived from the pancreatic amylase intermediate (3IJ7) plus two maltose models with frozen pocket repulsion. The amylase calculation covers the second displacement only. Full protein simulations of catalysis, substrate pose validation and independent cell subtype checks remain open.
 - M5 compares eight measured salmon extract endpoints and couples a shared six-compartment circulation to breathing and includes a rice oral endpoint, a five-food saliva study, four lipase references and an [enzyme coverage inventory](docs/calibration.csv). The 28 rows with numeric phase rates use 13 parameter sets. Of 208 enzyme and scenario pairs, 93 are marked as having no food-specific fit. One rice entry compares three cooking regimes at a single gastric endpoint. Six pasta preparations share one porcine pepsin comparator with mixed pancreatin follow-up. It does not establish preparation-specific kinetics. Three sandwich pepsin entries share an egg white comparator. Three sandwich entries use one transferred bread fit. Other rows include transferred or pooled measurements, missing substrates and activation only. Whole-meal validation and additional organ systems remain open.
 
@@ -39,7 +39,7 @@ Version 0.8 adds full-resolution interaction, more tissue-specific geometry and 
 
 ## M3 · Inspection and rendering (in progress)
 
-Version 0.12 adds session pins with PNG export and selected-surface opacity. Pins follow motion and reattach approximately after detail changes. Validate detachment, contours and capped sections across organs. Improve material fidelity. A [named machine benchmark](ARCHITECTURE.md#interaction-measurement) covers synthetic drag intervals. Version 0.28.1 shares two decoding workers and records detail transitions and hair preparation. Bound resident geometry and measure time to presentation. Add visual regression views and test multiple browsers.
+Version 0.12 adds session pins with PNG export and selected-surface opacity. Pins follow motion and reattach approximately after detail changes. Validate detachment, contours and capped sections across organs. Improve material fidelity. A [named machine benchmark](ARCHITECTURE.md#interaction-measurement) covers synthetic drag intervals. Version 0.28.1 shares two decoding workers and records detail transitions and hair preparation. Bound resident geometry and measure time to presentation. Version 0.30.2 passes the 14 section and shared geometry tests in Edge and Firefox. Add visual regression baselines and extend browser coverage beyond these tests.
 
 ## M4 · Tissue to molecule
 

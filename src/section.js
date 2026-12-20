@@ -1,5 +1,7 @@
 import {
   Color,
+  LineBasicMaterial,
+  LineSegments,
   Box3,
   Vector2,
   Vector3,
@@ -103,9 +105,36 @@ function intersects(loops) {
 export function slice(mesh, axis, offset, reverse = false, diagnostic) {
   function reject(reason) {
     if (diagnostic) diagnostic.reason = reason;
+    // Preserve the actual plane intersections. Never bridge a gap or infer
+    // a solid from a non-simple graph. Each undirected segment appears once.
+    if (diagnostic?.trace && edges.size) {
+      const vertices = [];
+      let length = 0,
+        ends = 0;
+      for (const [key, neighbors] of edges) {
+        if (neighbors.size === 1) ends++;
+        for (const other of neighbors) {
+          if (key >= other) continue;
+          const a = points.get(key),
+            b = points.get(other);
+          length += a.distanceTo(b);
+          for (const point of [a, b]) {
+            const xyz = [];
+            xyz[axis] = offset + (reverse ? 1 : -1) * 0.000005;
+            xyz[u] = point.x;
+            xyz[v] = point.y;
+            vertices.push(...xyz);
+          }
+        }
+      }
+      diagnostic.outline = { vertices, ends, mm: length * 1000 };
+    }
     return null;
   }
-  if (diagnostic) diagnostic.reason = "";
+  if (diagnostic) {
+    diagnostic.reason = "";
+    delete diagnostic.outline;
+  }
   const g = mesh.geometry,
     index = g.index,
     positions = g.attributes.position;
@@ -130,6 +159,7 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
     points.set(key, p);
     return key;
   };
+  let duplicate = false;
   const tags = classify(mesh, axis, offset);
   for (let i = 0; i < n; i += 3) {
     if (tags) {
@@ -162,26 +192,28 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
         [key, first],
       ]) {
         if (!edges.has(x)) edges.set(x, new Set());
-        if (edges.get(x).has(y)) return reject("Duplicate edge");
+        if (edges.get(x).has(y)) duplicate = true;
         edges.get(x).add(y);
       }
     }
   }
+  if (duplicate) return reject("Duplicate edge");
   if (!edges.size) return reject("No intersection");
   for (const edge of edges.values())
     if (edge.size !== 2)
       return reject(edge.size > 2 ? "Branch point" : "Open contour");
-  const loops = [];
-  while (edges.size) {
-    const start = edges.keys().next().value,
-      ring = [];
+  const loops = [],
+    visited = new Set();
+  for (const start of edges.keys()) {
+    if (visited.has(start)) continue;
+    const ring = [];
     let prev = null,
       key = start;
     do {
       const edge = edges.get(key);
-      if (!edge) return reject("Broken loop");
+      if (!edge || visited.has(key)) return reject("Broken loop");
       ring.push(points.get(key));
-      edges.delete(key);
+      visited.add(key);
       const [a, b] = edge;
       [prev, key] = [key, prev === a ? b : a];
     } while (key !== start);
@@ -298,11 +330,22 @@ export function sectionCap(scene) {
   cap.visible = false;
   cap.frustumCulled = false;
   scene.add(cap);
+  let outline, info;
   let last = "",
     message = "";
   const cutTint = new Color(0xf5b493);
   const bounds = new Box3();
-  function update(mesh, axis, offset, reverse, illustration = false) {
+  function update(
+    mesh,
+    axis,
+    offset,
+    reverse,
+    illustration = false,
+    showTraces = true,
+  ) {
+    if (outline) outline.visible = false;
+    update.traceBounds = null;
+    update.traceInfo = "";
     cap.visible = false;
     update.bounds = null;
     update.area = null;
@@ -336,35 +379,75 @@ export function sectionCap(scene) {
     ].join("/");
     if (signature !== last) {
       last = signature;
-      const diagnostic = {};
+      const diagnostic = { trace: true };
       const result = slice(mesh, axis, offset, reverse, diagnostic);
       update.polygons = result?.polygons;
       update.reason = diagnostic.reason;
-      const length = result?.vertices.length ?? 0;
-      let attr = cap.geometry.attributes.position;
+      const trace = diagnostic.outline;
+      info = "";
+      if (trace) {
+        if (!outline) {
+          outline = new LineSegments(
+            new BufferGeometry(),
+            new LineBasicMaterial({
+              color: 0x29e4ff,
+              transparent: true,
+              depthWrite: false,
+            }),
+          );
+          outline.frustumCulled = false;
+          outline.renderOrder = 3;
+          scene.add(outline);
+        }
+        bounds.setFromArray(trace.vertices);
+        info =
+          "Cyan trace · " +
+          trace.vertices.length / 6 +
+          " segments" +
+          (diagnostic.reason === "Open contour"
+            ? " · " +
+              trace.ends +
+              " open ends · " +
+              trace.mm.toPrecision(4) +
+              " mm total"
+            : "");
+      }
+      const target = trace ? outline : cap;
+      const vertices = trace?.vertices ?? result?.vertices;
+      const length = vertices?.length ?? 0;
+      let attr = target.geometry.attributes.position;
       if (length && (!attr || attr.array.length < length)) {
-        cap.geometry.dispose();
-        cap.geometry = new BufferGeometry();
+        target.geometry.dispose();
+        target.geometry = new BufferGeometry();
         attr = new Float32BufferAttribute(
           new Float32Array(3 * 2 ** Math.ceil(Math.log2(length / 3))),
           3,
         ).setUsage(DynamicDrawUsage);
-        cap.geometry.setAttribute("position", attr);
+        target.geometry.setAttribute("position", attr);
       }
       if (length) {
-        bounds.setFromArray(result.vertices);
-        cap.userData.area = result.cm2;
-        attr.array.set(result.vertices);
+        if (result) {
+          bounds.setFromArray(vertices);
+          cap.userData.area = result.cm2;
+        }
+        attr.array.set(vertices);
         attr.clearUpdateRanges();
         attr.addUpdateRange(0, length);
         attr.needsUpdate = true;
       }
-      cap.geometry.setDrawRange(0, length / 3);
+      target.geometry.setDrawRange(0, length / 3);
       message = result
         ? result.cm2.toPrecision(4) + " cm²"
         : "No simple closed contour · " + diagnostic.reason;
     }
-    cap.visible = cap.geometry.drawRange.count > 0;
+    if (info && showTraces) {
+      outline.visible = true;
+      outline.material.opacity = mesh.material.opacity;
+      update.traceBounds = bounds;
+      update.traceInfo = info;
+      return message + " · " + info;
+    }
+    cap.visible = !!update.polygons && cap.geometry.drawRange.count > 0;
     if (cap.visible) {
       update.bounds = bounds;
       update.area = cap.userData.area;
@@ -372,6 +455,11 @@ export function sectionCap(scene) {
     return message;
   }
   update.dispose = () => {
+    if (outline) {
+      scene.remove(outline);
+      outline.geometry.dispose();
+      outline.material.dispose();
+    }
     scene.remove(cap);
     cap.geometry.dispose();
     cap.material.dispose();

@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.30.1 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.30.2 is an educational prototype with partial anatomical coverage.
 
 ## Molecular and tissue studies
 
@@ -166,3 +166,9 @@ In the digestive tour, follow a meal and select **Salmon fillet**. The live prot
 Select an **Egg sandwich** portion for the separate pancreatic assays. The live comparison includes only fragments with 60–420 minutes of intestinal exposure. Open **Measured values and interpolation** to explore the interval without moving the meal clock.
 
 In the digestive tour, follow a meal, expand **Pancreatic proteases** and choose **Bovine trypsin · 3VPK water attack**. Drag the reaction slider through the central tetrahedral model. Violet follows the transferred proton. **Show crystal positions** overlays the original heavy atoms in cyan. The scan is independent of meal time. See the [calculation audit](docs/trypsin-scan.csv).
+
+### Inspecting unfilled sections
+
+Select a structure or region, choose a section plane and enable **Fill selected surfaces**. Cyan lines show intersections that cannot safely be filled. Toggle **Trace unfilled cuts in cyan** to compare with the filled area alone. For a region, expand **Surface measurements** to identify the affected surfaces. Open traces report the total length of unique segments in millimetres and the number of open ends. Length is measured along the cut and cannot be used as a perimeter for an incomplete boundary.
+
+For Firefox verification, run `npx playwright install firefox`, set `ATLAS_BROWSER=firefox` in the environment and run `npm test`. The default local browser is Microsoft Edge.

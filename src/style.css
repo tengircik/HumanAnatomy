@@ -1503,6 +1503,7 @@ details[open] .enzymeSite {
 #capf[hidden],
 #capm[hidden],
 #areaDelta[hidden],
+#traceOption[hidden],
 #faceCut[hidden] {
   display: none;
 }
@@ -1608,4 +1609,11 @@ details[open] .enzymeSite {
 }
 #trypsinDetails small {
   color: #a5f7ff;
+}
+
+#sectionControls > label:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0;
 }

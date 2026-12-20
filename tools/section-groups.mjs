@@ -1,8 +1,10 @@
+import { checkTrace } from "./trace-check.mjs";
 import { surfaces } from "./section-audit.mjs";
 import { slice } from "../src/section.js";
 import { sectionUnion } from "../src/sectionUnion.js";
 import { Box3 } from "three";
 
+const reasons = {};
 // Stream unposed full-resolution HRA sections to the independent GEOS check.
 for (const sex of ["f", "m"]) {
   const groups = Map.groupBy(surfaces(sex, false, false), (s) => s.group);
@@ -24,10 +26,14 @@ for (const sex of ["f", "m"]) {
             offset > b.max.getComponent(axis)
           )
             continue;
-          const diagnostic = {};
+          const diagnostic = { trace: true };
           const r = slice(mesh, axis, offset, false, diagnostic);
           if (r) sets.push(r.polygons);
-          else if (diagnostic.reason !== "No intersection") invalid++;
+          else if (diagnostic.reason !== "No intersection") {
+            checkTrace(mesh, axis, offset, diagnostic.outline);
+            reasons[diagnostic.reason] = (reasons[diagnostic.reason] ?? 0) + 1;
+            invalid++;
+          }
         }
         let cm2 = null,
           shared = null;
@@ -59,3 +65,5 @@ for (const sex of ["f", "m"]) {
       }
   }
 }
+
+console.error("Verified traces", reasons);

@@ -160,3 +160,40 @@ test("Projected flux agrees with oblique cuts and preserves cavities", () => {
       expect(slice(mesh, a, x, true).cm2).toBeCloseTo(ref, 5);
     }
 });
+
+test("Unfilled intersections retain true segments without inventing area", () => {
+  const scene = new Scene(),
+    cap = sectionCap(scene);
+  const mesh = new Mesh(new BoxGeometry(0.04, 0.04, 0.04).toNonIndexed());
+  const original = mesh.geometry;
+  // Remove both triangles on one face of the box.
+  mesh.geometry = original.clone();
+  mesh.geometry.setAttribute(
+    "position",
+    new Float32BufferAttribute(original.attributes.position.array.slice(18), 3),
+  );
+  const diagnostic = { trace: true };
+  expect(slice(mesh, 1, 0, false, diagnostic)).toBeNull();
+  expect(diagnostic.reason).toBe("Open contour");
+  expect(diagnostic.outline.ends).toBe(2);
+  expect(diagnostic.outline.mm).toBeCloseTo(120, 4);
+  expect(cap(mesh, 1, 0, false)).toContain("6 segments");
+  const line = scene.children.find((o) => o.isLineSegments);
+  expect(line.visible).toBe(true);
+  expect(line.geometry.drawRange.count).toBe(12);
+  expect(cap.traceBounds.min.y).toBeCloseTo(-5e-6, 10);
+  expect(cap.area).toBeNull();
+  expect(cap(mesh, 1, 0, false, false, false)).not.toContain("Cyan");
+  expect(line.visible).toBe(false);
+  expect(cap.traceBounds).toBeNull();
+  mesh.scale.z = 2;
+  expect(cap(mesh, 1, 0, true)).toContain("160.0 mm");
+  expect(cap.traceBounds.min.y).toBeCloseTo(5e-6, 10);
+  mesh.geometry = original;
+  expect(cap(mesh, 1, 0, true)).toContain("32.00");
+  expect(line.visible).toBe(false);
+  expect(slice(mesh, 1, 0, false, diagnostic)).toBeTruthy();
+  expect(diagnostic.outline).toBeUndefined();
+  cap.dispose();
+  expect(scene.children).toHaveLength(0);
+});

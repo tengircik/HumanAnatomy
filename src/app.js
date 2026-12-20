@@ -226,6 +226,7 @@ function paint() {
       reverse: $("#reverseCut").checked,
     });
   }
+  $("#traceOption").hidden = axis < 0 || !$("#cap").checked;
   $("#faceCut").hidden = axis < 0;
   $("#cutPosition").textContent =
     axis < 0 ? "" : offsets.join(" · ") + " · atlas origin";
@@ -1061,7 +1062,8 @@ function bind() {
   };
   $("#cutReport").ontoggle = draw;
   $("#cut").oninput = paint;
-  $("#cap").onchange =
+  $("#cutTraces").onchange =
+    $("#cap").onchange =
     $("#localCut").onchange =
     $("#reverseCut").onchange =
     $("#plane").onchange =
@@ -1260,6 +1262,7 @@ function loop(now) {
           section.offset,
           section.reverse,
           art,
+          $("#cutTraces").checked,
         );
         const text = on ? result || "Select a visible surface" : "";
         const label = $("#cap" + v.sex);
@@ -1269,7 +1272,7 @@ function loop(now) {
         const caption =
           (v.sex === "f" ? "F · " : "M · ") +
           text +
-          (source && Number.isFinite(v.cap?.area) ? " · " + level : "");
+          (source && v.cap?.bounds ? " · " + level : "");
         if (label.textContent !== caption) label.textContent = caption;
       }
       v.render();
