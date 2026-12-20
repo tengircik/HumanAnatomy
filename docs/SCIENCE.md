@@ -352,3 +352,11 @@ Rebuild with `python tools/amylase.py`, `python tools/amylase_scan.py` and `pyth
 For each frame, compare the 12 B9D heavy atoms and modeled water oxygen to non-hydrogen ATOM records in chain A outside residues 197, 233 and 300. Only blank and A alternate locations are retained. Display the union of residues approaching within 4 Å in any frame. This gives 78 atoms across eight residues. The nearest external distance ranges from 3.069903 to 3.132847 Å. The nearest pair remains marked when the surrounding layer is hidden. The layer is a geometric reference and contributes no forces. This differs from the maltose scans with frozen-shell repulsion.
 
 Across 25 structures the maximum absolute difference from recomputation was 0.00005725 for retained bond orders and 0.00000806 e for atomic partial charges. These figures compare numerical calculations under the same Hamiltonian. They do not estimate uncertainty relative to experimental chemistry.
+
+## Salmon extract survival
+
+[Table 2 of the salmon hydrolysate study](https://doi.org/10.3390/ijms150814077) supplies eight endpoints with reported standard deviations across two protein fractions and two sequential digestion protocols. The comparator tracks the percentage of intact protein. It does not measure peptide bond cleavage, absorbed mass or enzyme-specific turnover. Each row starts at 100. Let G and D be percentages remaining after 120 gastric minutes and a further 60 intestinal minutes. For residence times g and d in minutes, the model uses
+
+    100 × (G / 100) ^ min(g / 120, 1) × (D / G) ^ min(d / 60, 1)
+
+Each tracer contributes equally. Applying D/G to shorter gastric exposures is an assumption. The fixed endpoints cannot identify intermediate kinetics or support extrapolation. The human myofibrillar condition continues to supply the existing phase proxy. The other three curves are independent readouts and leave mass transport unchanged. No individual enzyme and whole-food calibration is inferred. A displayed SD of 0.00 reflects published precision.

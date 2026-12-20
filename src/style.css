@@ -1469,7 +1469,7 @@ details[open] .enzymeSite {
   margin-bottom: 4px;
 }
 
-:is(#eggStudy, #pastaProtein, #riceProtein) {
+:is(#eggStudy, #pastaProtein, #riceProtein, #salmonProtein) {
   background: #102c39;
   border-radius: 8px;
   padding: 10px;
@@ -1477,12 +1477,13 @@ details[open] .enzymeSite {
   font-size: 12px;
   color: #daefff;
 }
-:is(#eggStudy, #pastaProtein, #riceProtein) :is(label, select, small, output) {
+:is(#eggStudy, #pastaProtein, #riceProtein, #salmonProtein)
+  :is(label, select, small, output) {
   display: block;
   margin: 6px 0;
   width: 100%;
 }
-:is(#eggStudy, #pastaProtein, #riceProtein) output {
+:is(#eggStudy, #pastaProtein, #riceProtein, #salmonProtein) output {
   color: #78edce;
 }
 
@@ -1539,4 +1540,17 @@ details[open] .enzymeSite {
   padding: 5px;
   background: #122b38;
   color: #eef9ff;
+}
+
+#salmonProtein table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+#salmonProtein th {
+  text-align: left;
+}
+#salmonProtein td {
+  padding: 3px;
 }

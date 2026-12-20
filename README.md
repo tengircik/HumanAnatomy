@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.28.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.28.1 is an educational prototype with partial anatomical coverage.
 
 ## Molecular and tissue studies
 
@@ -160,3 +160,5 @@ The 948 female and 918 male HRA v1.10 surfaces include subregions and overlappin
 The atlas has no clinical validation. Motion uses periodic scaling and surface deformation. The meal simulation adds a simplified liquid grid and illustrative nutrient transfers. Neither predicts individual physiology. Surface dimensions describe the models. Do not use them for diagnosis, treatment decisions or patient measurements.
 
 [Roadmap](ROADMAP.md) · [Architecture](ARCHITECTURE.md) · [Data and licenses](docs/DATA.md) · [Scientific sources](docs/SCIENCE.md) · [Changelog](CHANGELOG.md)
+
+In the digestive tour, follow a meal and select **Salmon fillet**. The live protein panel compares four extract and enzyme combinations. Expand **Measured endpoints** for experimental means, standard deviations and the source.

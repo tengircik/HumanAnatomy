@@ -1,3 +1,4 @@
+import { salmonFits } from "./salmon.js";
 import { salivaData } from "./saliva.js";
 // Matrix-level fits. The phase constants describe different assay endpoints.
 const source = (id) => "https://pmc.ncbi.nlm.nih.gov/articles/PMC" + id + "/";
@@ -60,13 +61,13 @@ export const matrices = {
   },
   salmon: {
     3: {
-      k: -Math.log(0.4103) / 120,
+      k: salmonFits[0].kG,
       limit: 1,
       url: source(4159840),
       note: "Salmon myofibrillar extract · human gastric juice · 41.03% intact at 120 min.",
     },
     4: {
-      k: -Math.log(0.0982 / 0.4103) / 60,
+      k: salmonFits[0].kD,
       limit: 1,
       url: source(4159840),
       note: "Human duodenal juice · 9.82% intact after another 60 min. Combined proteases.",

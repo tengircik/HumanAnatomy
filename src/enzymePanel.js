@@ -1,3 +1,4 @@
+import { salmonPanel } from "./salmon.js";
 import { ricePanel } from "./riceProtein.js";
 import { pastaProteinPanel } from "./pastaProtein.js";
 import { eggPanel } from "./egg.js";
@@ -134,6 +135,7 @@ export function enzymePanel(scope, initial, request) {
   const branches = [...box.querySelectorAll("svg g")];
   const rows = [...list.querySelectorAll(":scope > details")];
   const showRice = ricePanel(cleavageBox);
+  const showSalmon = salmonPanel(cleavageBox);
   const showPastaProtein = pastaProteinPanel(cleavageBox);
   salivaPanel(rows[routes.findIndex((r) => r[1] === 0)]);
   let lastFood;
@@ -196,6 +198,7 @@ export function enzymePanel(scope, initial, request) {
       cleavage,
       egg,
       riceProtein,
+      salmonProtein,
       pastaProtein,
       secretion,
       secreted,
@@ -208,6 +211,7 @@ export function enzymePanel(scope, initial, request) {
       if (list.hidden) return;
       showEgg(egg);
       showRice(riceProtein);
+      showSalmon(salmonProtein);
       showPastaProtein(pastaProtein);
       cleavageBox.hidden = food.key !== "chicken";
       if (!cleavageBox.hidden)

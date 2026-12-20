@@ -6,8 +6,8 @@ The browser and Electron share a Vite entry point. Electron serves bundled asset
 
 1. tools/prepare.py checks the source GLB hashes, applies hierarchical transforms in metres and preserves node order. The custom reader targets these two pinned assets only. Each overview surface uses a simplified mesh when its area is within 8% of the original. This heuristic does not guarantee shape preservation.
 2. tools/metrics.py computes measurements from full detail geometry. Metadata in public/f.json and public/m.json follows geometry order. Filtering by source system recovers each detail file's order.
-3. Each gzip stream contains consecutive little-endian records. Two uint32 counts give vertex and triangle totals, followed by float32 XYZ positions and uint32 index triples. Normals are recomputed in Three.js.
-4. src/body.js owns a camera, controls, scene, raycaster and renderer per reference. Focus or close wheel zoom requests a full system file. Geometry stays resident until reload. Synchronous decoding can stall interaction on slow hardware.
+3. Each gzip stream contains consecutive little-endian records. Two uint32 counts give vertex and triangle totals, followed by float32 XYZ positions and uint32 index triples. The decoder checks record sizes, triangle indices and surface counts and accumulates area-weighted normals. Position and index attributes retain disjoint views of the same decoded buffer.
+4. src/body.js owns a camera, controls, scene, raycaster and renderer per reference. Focus or close wheel zoom requests a full system file. Geometry stays resident until reload. A two-worker queue shared by both views limits concurrent fetches and decodes. Worker construction failure falls back to local decoding.
 5. src/app.js manages visibility, picking, camera linking, motion time and local notes. src/content.js holds teaching summaries and an idealized follicle diagram. src/navigation.js manages zoom anchors. src/tissue.js modifies the standard lighting shader. src/microscopy.js links selected tissues to local micrographs with independent pan and magnification.
 
 ## Comparison constraints
@@ -26,7 +26,7 @@ A spatial hash of coronary surface samples provides a distance attribute for atr
 
 ## Interaction path in 0.8
 
-Large detail files inflate in a dedicated worker. The worker computes vertex normals and groups large triangle sets by 50 mm spatial cells. Ray casting rejects cells outside the ray before testing the remaining triangles. Styled skin uses conservative expanded bounds. Supplementary layers retain source face order for linked triangle selection.
+Workers inflate overview, mask, supplement and detail files and sample hair on a private copy of the active skin. The decoder computes vertex normals and groups large detail triangle sets by 50 mm spatial cells. Ray casting rejects cells outside the ray before testing the remaining triangles. Styled skin uses conservative expanded bounds. Supplementary layers retain source face order for linked triangle selection.
 
 Rotation, pan and zoom use a single full-resolution render path. Detail loading replaces the original geometry and releases its GPU resources. The same multisampling and contact pass run during motion and at rest. The blend target uses the drawing-buffer dimensions. A pixel regression test compares a held drag with the same camera pose after settling. The benchmark in tests/benchmark.spec.js simulates a short linked camera drag in two modes and reports requestAnimationFrame intervals after warmup. Browser scheduling, GPU, viewport and device load affect the results. It cannot establish a universal speedup.
 
@@ -65,3 +65,7 @@ The pancreatic amylase structure and the water attack scan share the rotatable c
 ## Interaction measurement
 
 Version 0.27.1 was tested in headless Edge at 1440 × 900 on Windows with an AMD Ryzen 7 5700X and an NVIDIA GeForce RTX 3060 installed. The Playwright launch allowed SwiftShader, so the actual rendering backend was not established. In one run of tests/benchmark.spec.js, the median and 95th percentile requestAnimationFrame intervals were 14.4 and 15.5 ms in atlas comparison and 10.6 and 13.5 ms in exterior comparison. The test dispatches synthetic drag input, discards four warmup intervals and measures twenty intervals per view. It does not measure GPU completion, input latency or the cost of loading a new level of detail.
+
+## Detail transitions
+
+The browser Performance API retains the latest measure for each specimen and layer. `atlas:decode:*` measures inflation, normal generation and optional spatial partitioning after fetch. Its detail records compressed fetch time, decoded bytes and whether a worker ran. `atlas:detail:*` spans the full request through geometry installation, including queue time. The install interval excludes deferred hair sampling, measured separately under `atlas:hair:*`. None measures GPU presentation. The loader regression test checks both specimens, source triangle order and agreement with Three.js normals. The queue limits concurrent work without evicting previously installed detail.

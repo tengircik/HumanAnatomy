@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.1 · 2026-12-20
+
+- Share two workers for atlas decoding and hair generation. Retain linked triangle order, avoid duplicate index storage and expose detail timing.
+- Compare salmon protein survival with eight measured endpoints and their reported uncertainties. Keep mixed-enzyme results separate from individual enzyme rates.
+
 ## 0.28.0 · 2026-12-20
 
 - Connect the deposited amylase intermediate to a 49-atom restrained water attack model. Track charge, proton transfer and bond exchange over 25 geometries.

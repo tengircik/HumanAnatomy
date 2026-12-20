@@ -1,11 +1,9 @@
 import { Data3DTexture, RedIntegerFormat, NearestFilter } from "three";
-import { gunzipSync } from "fflate";
+import { loadAtlas } from "./atlasLoader.js";
 
 // Match tools/envelope.py. Keep eight adjacent X samples per byte on the GPU.
 export async function envelope(sex) {
-  const response = await fetch("./" + sex + "-envelope.bin");
-  if (!response.ok) throw Error("Skin mask unavailable");
-  const bits = gunzipSync(new Uint8Array(await response.arrayBuffer()));
+  const { raw: bits } = await loadAtlas(sex, "envelope");
   if (bits.length !== 48 * 640 * 144) throw Error("Invalid skin mask");
   const texture = new Data3DTexture(bits, 48, 640, 144);
   texture.format = RedIntegerFormat;

@@ -1,7 +1,7 @@
 import { diaphragm } from "./diaphragm.js";
 import { breathing } from "./breathing.js";
 import { microView } from "./micro3d.js";
-import DecodeWorker from "./decode.worker.js?worker&inline";
+import { loadAtlas, loadHair } from "./atlasLoader.js";
 import { nailPlates, contour } from "./exterior.js";
 import penile from "./penis.json";
 import { coronaryField } from "./coronary.js";
@@ -20,7 +20,6 @@ import { adipose, mantle } from "./adipose.js";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import neck from "./neck.json";
-import { gunzipSync } from "fflate";
 
 export const colors = {
   integumentary: "#dbb69c",
@@ -149,25 +148,7 @@ function acceleratePicking(mesh, partitions) {
   };
 }
 async function geometry(sex, key, items) {
-  const response = await fetch("./" + sex + "-" + key + ".bin");
-  if (!response.ok) throw Error(key);
-  const bytes = await response.arrayBuffer();
-  let raw, normals, partitions;
-  if (
-    bytes.byteLength > 500000 &&
-    !["overview", "arms", "regions"].includes(key)
-  ) {
-    const worker = new DecodeWorker();
-    try {
-      ({ raw, normals, partitions } = await new Promise((resolve, reject) => {
-        worker.onmessage = (e) => resolve(e.data);
-        worker.onerror = reject;
-        worker.postMessage(bytes, [bytes]);
-      }));
-    } finally {
-      worker.terminate();
-    }
-  } else raw = gunzipSync(new Uint8Array(bytes));
+  const { raw, normals, partitions } = await loadAtlas(sex, key, items.length);
   const words = new Uint32Array(raw.buffer, raw.byteOffset, raw.length / 4);
   let i = 0;
   return items.map((_, index) => {
@@ -182,12 +163,10 @@ async function geometry(sex, key, items) {
       ),
     );
     i += n;
-    g.setIndex(new T.BufferAttribute(words.slice(i, i + t), 1));
+    g.setIndex(new T.BufferAttribute(words.subarray(i, i + t), 1));
     i += t;
     if (partitions?.[index]) g.partitions = partitions[index];
-    if (normals)
-      g.setAttribute("normal", new T.BufferAttribute(normals[index], 3));
-    else g.computeVertexNormals();
+    g.setAttribute("normal", new T.BufferAttribute(normals[index], 3));
     return g;
   });
 }
@@ -362,7 +341,8 @@ export async function body(sex, events) {
     custom = false,
     density = 100,
     showHair = false;
-  const coats = new Map();
+  const coats = new Map(),
+    pendingHair = new Set();
   const loaded = new Set();
   async function detail(m) {
     const file = m.userData.file;
@@ -376,7 +356,9 @@ export async function body(sex, events) {
     loaded.add(file);
     const list = meshes.filter((m) => m.userData.file === file);
     try {
+      const start = performance.now();
       const data = await geometry(sex, file, list);
+      const ready = performance.now();
       list.forEach((o, i) => {
         o.geometry.dispose();
         o.geometry = data[i];
@@ -385,6 +367,15 @@ export async function body(sex, events) {
       });
       if (list.some((m) => family(m.userData) === "heart")) cardiacShading();
       if (list.includes(skin)) updateHair();
+      const metric = "atlas:detail:" + sex + "-" + file;
+      performance.clearMeasures(metric);
+      performance.measure(metric, {
+        start,
+        detail: {
+          meshes: list.length,
+          installMs: performance.now() - ready,
+        },
+      });
       events.draw();
     } catch (e) {
       loaded.delete(file);
@@ -547,10 +538,20 @@ export async function body(sex, events) {
       acceleratePicking(skin, skin.geometry.partitions);
     }
     nails.visible = exterior;
-    if (showHair && !coats.has(custom)) {
-      const coat = hair(skin.geometry, view.anchors[5], sex === "m");
-      coats.set(custom, coat);
-      scene.add(coat);
+    if (showHair && !coats.has(custom) && !pendingHair.has(custom)) {
+      const key = custom;
+      pendingHair.add(key);
+      loadHair(skin.geometry, view.anchors[5], sex, key)
+        .then((data) => {
+          const coat = hair(data);
+          coat.visible = showHair && key === custom;
+          coat.userData.setDensity(density);
+          coats.set(key, coat);
+          scene.add(coat);
+          events.draw();
+        })
+        .catch(() => events.error("Hair detail unavailable"))
+        .finally(() => pendingHair.delete(key));
     }
     for (const [key, coat] of coats) {
       coat.visible = showHair && key === custom;

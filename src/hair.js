@@ -1,14 +1,13 @@
 import * as T from "three";
 // Stratified surface samples in millimetres. The same roots persist as density changes.
-export function hair(geometry, eyes, male) {
+export function sampleHair({ vertices, idx, eyes, male }) {
   let seed = 37;
   const rand = () =>
     (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const coords = [],
     colors = [],
     buckets = Array.from({ length: 150 }, () => []);
-  const { position } = geometry.attributes,
-    idx = geometry.index.array;
+  const position = new T.BufferAttribute(vertices, 3);
   const a = new T.Vector3(),
     b = a.clone(),
     c = a.clone(),
@@ -172,10 +171,18 @@ export function hair(geometry, eyes, male) {
       }
     }
   }
+  return {
+    coords: new Float32Array(coords),
+    colors: new Float32Array(colors),
+    indices: new Uint32Array(buckets.flat()),
+  };
+}
+
+export function hair({ coords, colors, indices }) {
   const geo = new T.BufferGeometry();
-  geo.setAttribute("position", new T.Float32BufferAttribute(coords, 3));
-  geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  geo.setIndex(buckets.flat());
+  geo.setAttribute("position", new T.BufferAttribute(coords, 3));
+  geo.setAttribute("color", new T.BufferAttribute(colors, 3));
+  geo.setIndex(new T.BufferAttribute(indices, 1));
   const mesh = new T.LineSegments(
     geo,
     new T.LineBasicMaterial({

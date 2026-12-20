@@ -168,6 +168,12 @@ try {
     .filter({ hasText: "0.01 ps" })
     .waitFor({ timeout: 5000 });
   await page.click("#enzymeToggle");
+  await page.selectOption("#recipe", "salmon");
+  await page
+    .locator("#salmonProtein output")
+    .nth(3)
+    .filter({ hasText: "%" })
+    .waitFor();
   await page.selectOption("#recipe", "pasta");
   await page
     .locator("#pastaProtein output")
