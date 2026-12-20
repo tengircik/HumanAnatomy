@@ -1,5 +1,6 @@
+import { mouthfuls } from "./mastication.js";
 import { pastaFits } from "./matrix.js";
-import { referenceMeals, studyClock } from "./physiology.js";
+import { referenceMeals, studyClock, chewingClock } from "./physiology.js";
 // Teaching recipes, in grams of modeled substrates per 100 g of prepared food.
 export const recipes = {
   mixed: ["Mixed plate", 20, 8, 2],
@@ -8,17 +9,26 @@ export const recipes = {
   salmon: ["Salmon fillet", 0, 22, 13],
   pasta: ["Pasta with oil", 24, 5, 8],
 };
-export function mealProfile(key = "mixed", grams = 200, preparation = 0) {
+export function mealProfile(
+  key = "mixed",
+  grams = 200,
+  preparation = 0,
+  timed = true,
+) {
   if (Object.hasOwn(referenceMeals, key)) {
     const row = referenceMeals[key],
       fraction = row[1];
     // Preserve the experimental portion fraction. The 74 kcal jam is a separate carbohydrate proxy outside starch hydrolysis.
     const food = mealProfile("mixed", 200 * fraction);
+    const mouthful = timed ? mouthfuls.bread : null;
     return {
       ...food,
+      mouthful,
       key,
       study: row,
-      timing: studyClock(row),
+      timing: timed
+        ? chewingClock(studyClock(row), mouthful.seconds)
+        : studyClock(row),
       kcal: 255 * fraction,
       fiberKcal: 255 * 0.02 * fraction,
       jamCarbohydrate: (74 / 4) * fraction,
@@ -43,6 +53,7 @@ export function mealProfile(key = "mixed", grams = 200, preparation = 0) {
   const response = (x) => 1 - Math.exp(-x / 175);
   const drive =
     (response(kcal) / response(260)) * (1 + 0.22 * (fatty - 36 / 260));
+  const mouthful = timed && key === "pasta" ? mouthfuls.pasta : null;
   const volume = 0.2 + grams * 0.001;
   return {
     key,
@@ -51,7 +62,8 @@ export function mealProfile(key = "mixed", grams = 200, preparation = 0) {
     mass,
     kcal,
     scale,
-    timing: scale,
+    mouthful,
+    timing: mouthful ? chewingClock(scale, mouthful.seconds) : scale,
     volume,
     drive,
   };

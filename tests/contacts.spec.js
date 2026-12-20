@@ -32,7 +32,7 @@ test("Six preparations preserve meal mass and vary intestinal hydrolysis", () =>
     flow.setFood(meal);
     const end = flow.sample(40).nutrients[0];
     expect(end.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
-    expect(flow.sample(1.6).nutrients[0][1]).toBeCloseTo(0.15, 6);
+    expect(flow.sample(1.6).nutrients[0][1]).toBeCloseTo(0.092, 6);
     residual.push(end[0]);
   }
   expect(new Set(residual).size).toBe(6);

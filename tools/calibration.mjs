@@ -1,3 +1,4 @@
+import { sucrase } from "../src/sucrase.js";
 import {
   riceStudy,
   riceFits,
@@ -62,6 +63,26 @@ const rows = [
 for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
   for (const [i, prep] of (key === "pasta" ? pastaFits : [null]).entries()) {
     const food = mealProfile(key, 200, i);
+    const scenario = name + (prep ? " · " + prep.name : "");
+    rows.push([
+      scenario,
+      "Sucrase-isomaltase · sucrose",
+      food.study ? "Optional jam proxy" : "No modeled substrate",
+      "",
+      "",
+      "",
+      "Sucrose · 0–100 mM · pH 6 · 37 °C",
+      sucrase.source,
+      food.study ? "Isolated substrate" : "Absent pool",
+      food.study
+        ? "Unknown jam composition. User-selected sucrose share. Km " +
+          sucrase.km +
+          " mM and kcat " +
+          sucrase.turnover +
+          " per second. Assumed enzyme amount"
+        : "No modeled sucrose",
+      "",
+    ]);
     for (const [id, enzyme, substrate, , , url] of enzymes) {
       const fit = matrixFit(food, id);
       let status = "No food-specific fit",
@@ -98,7 +119,7 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
           id === 0
             ? key === "rice"
               ? "Ground rice oral assay · single 2 min endpoint"
-              : "Oral endpoint with assumed duration"
+              : "Timed chewing endpoint · transferred starch component"
             : id === 1 && key === "pasta"
               ? "Porcine enzyme fit on pasta"
               : id === 1 && food.study
@@ -123,11 +144,16 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
         endpoint = "Disaccharide turnover on estimated pools";
       } else if (fit) {
         if (id === 0) {
-          scope = key === "rice" ? "Single endpoint" : "Chewing study";
+          scope = key === "rice" ? "Single endpoint" : "Timed chewing study";
           endpoint =
             key === "rice"
               ? "Ground rice starch conversion at 2 min extrapolated to 15 s"
-              : "Starch affected after chewing with assumed 15 s duration";
+              : fit.name +
+                " · " +
+                fit.seconds +
+                " s. Total products including long glucans. Short share " +
+                (100 * fit.shortShare).toFixed(3) +
+                "%";
           parameter = food.study ? "bread-oral" : key + "-oral";
         } else if (id === 1 && key === "pasta") {
           scope = "Animal enzyme";
@@ -171,7 +197,7 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
       if (apply !== Boolean(parameter))
         throw Error("Phase ID mismatch: " + key);
       rows.push([
-        name + (prep ? " · " + prep.name : ""),
+        scenario,
         enzyme,
         status,
         apply ? fit.k : "",

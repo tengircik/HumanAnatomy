@@ -12,7 +12,7 @@ test("Measured endpoints and compartment gates", () => {
     ["quarter", 0.13],
     ["half", 0.13],
   ]) {
-    flow.setFood(mealProfile(key));
+    flow.setFood(mealProfile(key,200,0,false));
     expect(flow.sample(1.6).nutrients[0][1]).toBeCloseTo(target, 6);
   }
   for (const key of ["full", "half", "quarter"]) {

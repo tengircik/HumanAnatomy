@@ -1,3 +1,5 @@
+import { sucrasePanel } from "./sucrase.js";
+import { oralPanel } from "./mastication.js";
 import { eggPancreasPanel } from "./eggPancreas.js";
 import { salmonPanel } from "./salmon.js";
 import { ricePanel } from "./riceProtein.js";
@@ -139,6 +141,8 @@ export function enzymePanel(scope, initial, request) {
   const showRice = ricePanel(cleavageBox);
   const showSalmon = salmonPanel(cleavageBox);
   const showPastaProtein = pastaProteinPanel(cleavageBox);
+  const showSucrose = sucrasePanel(rows[routes.findIndex((r) => r[1] === 2)]);
+  const showOral = oralPanel(rows[routes.findIndex((r) => r[1] === 0)]);
   salivaPanel(rows[routes.findIndex((r) => r[1] === 0)]);
   let lastFood;
   let real = initial?.real ?? false;
@@ -208,6 +212,8 @@ export function enzymePanel(scope, initial, request) {
       egg,
       pancreaticEgg,
       riceProtein,
+      sucrose,
+      oral,
       salmonProtein,
       pastaProtein,
       secretion,
@@ -219,6 +225,8 @@ export function enzymePanel(scope, initial, request) {
       molecular.draw({ food, brush });
       write(clock, formatElapsed(time, food.timing));
       if (list.hidden) return;
+      showSucrose(food, sucrose);
+      showOral(food, oral);
       showEgg(egg);
       showEggPancreas(pancreaticEgg);
       showRice(riceProtein);

@@ -73,6 +73,15 @@ export function studyClock(row) {
     [40, 16200],
   ];
 }
+// Hold oesophageal transit and all anchors from t=10 onward fixed.
+export function chewingClock(timing, seconds) {
+  const base = Array.isArray(timing)
+    ? timing
+    : clock.map(([t]) => [t, elapsed(t, timing)]);
+  if (!(seconds > 0 && seconds + 7 < base[3][1]))
+    throw RangeError("Invalid chewing duration");
+  return [[0, 0], [1.6, seconds], [8.6, seconds + 7], ...base.slice(3)];
+}
 export function environment(t, scale = 1, timing = scale) {
   const min = elapsed(t, timing) / 60;
   const gastricPH = interpolate(

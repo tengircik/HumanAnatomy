@@ -123,6 +123,8 @@ export function lumen(article, d, sex, initial) {
     .map(([key, [name]]) => '<option value="' + key + '">' + name + "</option>")
     .join("")}</select>
 <select id="pastaPrep" aria-label="Pasta preparation" hidden>${pastaFits.map((fit, i) => '<option value="' + i + '">' + fit.name + "</option>").join("")}</select>
+<select id="chewingStudy" aria-label="Chewing protocol" hidden><option value="timed">Chewing · timed study</option><option value="legacy">Chewing · assumed 15 s</option></select>
+<select id="sucroseShare" aria-label="Jam sucrose share" hidden><option value="">Jam · unknown</option>${[0, 25, 50, 75, 100].map((n) => '<option value="' + n + '">Jam · ' + n + "% sucrose</option>").join("")}</select>
 <select id="lipidRef" aria-label="Lipase calibration" title="Transfer test-meal lipase activity and output to this scenario. Transit stays fixed.">${lipidRefs.map((r, i) => '<option value="' + i + '">Lipase · ' + r.name + "</option>").join("")}</select>
 <label>Portion <input id="portion" type="range" min="50" max="500" step="25"><span id="portionLabel"></span></label>
 <span id="foodSummary"></span>
@@ -176,16 +178,27 @@ export function lumen(article, d, sex, initial) {
   el("recipe").value = food.key;
   el("pastaPrep").value = food.preparation ?? 0;
   el("pastaPrep").onchange = updateFood;
+  el("chewingStudy").value = initial?.chewingStudy ?? "timed";
+  el("chewingStudy").onchange = updateFood;
+  el("sucroseShare").value = initial?.sucroseShare ?? "";
+  el("sucroseShare").onchange = updateFood;
   el("portion").value = food.grams;
   function updateFood() {
     const next = mealProfile(
       el("recipe").value,
       Number(el("portion").value),
       +el("pastaPrep").value,
+      el("chewingStudy").value === "timed",
     );
+    el("chewingStudy").hidden = !next.study && next.key !== "pasta";
+    el("sucroseShare").hidden = !next.study;
+    if (next.study && el("sucroseShare").value !== "")
+      next.sucroseShare = +el("sucroseShare").value / 100;
     next.lipidRef = +el("lipidRef").value;
     el("pastaPrep").hidden = next.key !== "pasta";
     if (
+      food.sucroseShare !== next.sucroseShare ||
+      food.mouthful !== next.mouthful ||
       food.lipidRef !== next.lipidRef ||
       food.preparation !== next.preparation ||
       food.key !== next.key ||
@@ -633,6 +646,8 @@ export function lumen(article, d, sex, initial) {
       ...panel.save(),
       ...enzymes.save(),
       food,
+      chewingStudy: el("chewingStudy").value,
+      sucroseShare: el("sucroseShare").value,
       rate: rate.value,
       pace: el("pace").value,
     };

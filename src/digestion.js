@@ -1,3 +1,5 @@
+import { sucrosePool } from "./sucrase.js";
+import { oralProducts } from "./mastication.js";
 import { pancreaticEggFits, solubleProtein } from "./eggPancreas.js";
 import { salmonFits, intactSalmon } from "./salmon.js";
 import { riceFits, riceDigestibility } from "./riceProtein.js";
@@ -53,6 +55,8 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const salmon = food.key === "salmon",
     pasta = food.key === "pasta",
     rice = food.key === "rice";
+  const jam = sucrosePool(food, count, outlet);
+  const sucrose = jam ? new Array(end + 1) : null;
   const eggOffset = 66 + eggFits.length;
   const stride =
       66 +
@@ -70,6 +74,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     const t = frame / hz,
       dt = (elapsed(t, food.timing) - elapsed(t - 1 / hz, food.timing)) / 60;
     const positions = history[Math.max(0, frame - 10 * hz)].d;
+    if (jam) sucrose[frame] = jam(positions, dt);
     const env = environment(t, food.scale, food.timing),
       offset = frame * stride;
     if (
@@ -119,6 +124,14 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       }
     }
     const sites = supply(t, dt, env, output, offset + 21);
+    // Only the oligosaccharide fraction leaves the long-polymer pool.
+    const oralStep =
+      food.mouthful && t <= 1.6
+        ? (oralProducts(food.mouthful, elapsed(t, food.timing)).short -
+            oralProducts(food.mouthful, elapsed(t - 1 / hz, food.timing))
+              .short) /
+          count
+        : null;
     const activity = [
       t <= 8.6 ? 1 : 0.09 * env.saliva,
       env.pepsin,
@@ -211,14 +224,19 @@ export function digestiveHistory(path, history, hz, food = baseline) {
           const converted = intestinal
             ? Math.max(0, p[j] - (k ? 0 : inaccessible[i])) * pancreas
             : positions[i] < bulb
-              ? p[j] * stomach
+              ? !k && oralStep !== null
+                ? oralStep
+                : p[j] * stomach
               : 0;
           const branch = k === 0 ? branches[i] : 0;
           const split = intestinal ? branch * branchFinish : 0;
           const breakdown = intestinal
             ? Math.max(0, p[j + 1] - branch) * finish + split
             : 0;
-          if (!k) branches[i] += converted * branchShare - split;
+          // Net G2–G4 from the timed chewing study are linear products.
+          if (!k)
+            branches[i] +=
+              (oralStep === null ? converted * branchShare : 0) - split;
           const absorbed = intestinal ? p[j + 2] * uptake : 0;
           p[j] -= converted;
           p[j + 1] += converted - breakdown;
@@ -244,6 +262,10 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       Array.from({ length: 9 }, (_, b) => read(start + b));
     return {
       food,
+      sucrose: sucrose?.[i],
+      oral: food.mouthful
+        ? oralProducts(food.mouthful, elapsed(time, food.timing))
+        : null,
       nutrients: nutrients.map((_, k) =>
         [0, 1, 2, 3].map((n) => read(k * 4 + n)),
       ),

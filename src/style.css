@@ -1617,3 +1617,41 @@ details[open] .enzymeSite {
   gap: 4px;
   margin: 4px 0;
 }
+
+#oralProducts:not([hidden]) {
+  padding: 8px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  border-top: 1px solid var(--line);
+}
+#oralProducts output {
+  display: block;
+  color: var(--accent);
+}
+#oralProducts table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0;
+}
+#oralProducts :is(th, td) {
+  text-align: right;
+  padding: 2px;
+}
+#oralProducts th:first-child {
+  text-align: left;
+}
+#foodControls select[hidden], #oralProducts[hidden] {
+  display: none;
+}
+
+#sucraseStudy output {
+  display: block;
+  white-space: pre-line;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0;
+}
+#sucraseStudy {
+  font-size: 12px;
+  line-height: 1.5;
+}

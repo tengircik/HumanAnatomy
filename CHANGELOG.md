@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.0 · 2026-12-20
+
+- Apply human bread and spaghetti chewing durations and split net starch products into four classes. Keep the earlier oral model selectable.
+- Track an optional sucrose fraction of jam carbohydrate using human sucrase-isomaltase kinetics and actual model tracer arrivals. Withhold predictions outside the assay range.
+- Expand the calibration inventory to 221 rows with 13 new sucrose entries. Three support a user-selected proxy and ten lack modeled sucrose.
+
 ## 0.30.2 · 2026-12-20
 
 - Draw unfilled sections as optional cyan traces and include visible traces in cut-face framing. Report open ends and segment lengths without bridging gaps.

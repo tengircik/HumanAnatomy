@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.30.2 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.31.0 is an educational prototype with partial anatomical coverage.
 
 ## Molecular and tissue studies
 
@@ -172,3 +172,9 @@ In the digestive tour, follow a meal, expand **Pancreatic proteases** and choose
 Select a structure or region, choose a section plane and enable **Fill selected surfaces**. Cyan lines show intersections that cannot safely be filled. Toggle **Trace unfilled cuts in cyan** to compare with the filled area alone. For a region, expand **Surface measurements** to identify the affected surfaces. Open traces report the total length of unique segments in millimetres and the number of open ends. Length is measured along the cut and cannot be used as a perimeter for an incomplete boundary.
 
 For Firefox verification, run `npx playwright install firefox`, set `ATLAS_BROWSER=firefox` in the environment and run `npm test`. The default local browser is Microsoft Edge.
+
+### Timed starch and sugar studies
+
+In **Follow meal**, choose pasta or an egg sandwich and expand **Salivary α-amylase**. Scrub the motion clock through swallowing to see the four product estimates. **Chewing · assumed 15 s** restores the previous oral model.
+
+For a sandwich, select a share of the jam carbohydrate to treat as sucrose. Expand **Maltase-glucoamylase · sucrase-isomaltase** to follow intestinal sucrose and cumulative glucose and fructose release. The initial unknown setting leaves this model off. These are transferred experimental references with illustrative meal assumptions.

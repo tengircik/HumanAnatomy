@@ -75,6 +75,7 @@ export const matrices = {
   },
 };
 export function matrixFit(food, id) {
+  if (id === 0 && food.mouthful) return food.mouthful;
   if (food.key === "pasta" && id === 1) return pastaFits[food.preparation ?? 0];
   return matrices[food.key]?.[id];
 }

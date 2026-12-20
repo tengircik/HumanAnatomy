@@ -218,7 +218,19 @@ try {
     .locator("#pastaProtein output")
     .filter({ hasText: "cumulative" })
     .waitFor({ timeout: 5000 });
+  await page.waitForFunction(() =>
+    document
+      .querySelector("#oralProducts output")
+      ?.textContent.includes("Cooked spaghetti"),
+  );
   await page.selectOption("#recipe", "full");
+  await page.selectOption("#sucroseShare", "25");
+  await page.waitForFunction(() =>
+    document
+      .querySelector("#sucraseStudy output")
+      ?.textContent.includes("13.51 mmol"),
+  );
+  console.log("Timed chewing and sucrose comparator ready");
   await page
     .locator("#eggPancreas output")
     .filter({ hasText: "tracers in range" })
