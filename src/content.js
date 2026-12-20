@@ -1,3 +1,9 @@
+const knee = [
+  "Articulatio genus",
+  "The knee connects the femur, tibia and patella. The menisci distribute load. The cruciate and collateral ligaments help stabilize the joint.",
+  "Between the thigh and leg. This selection includes adjacent bone and attachment surfaces.",
+  "9-6-anatomy-of-selected-synovial-joints",
+];
 const limb = [
   "Membrum superius",
   "The shoulder positions the upper limb. The elbow supports flexion and extension, the radius rotates around the ulna during pronation and supination, and the hand supports grasp and fine movement.",
@@ -29,6 +35,8 @@ export const profiles = {
     "Anterior perineum. These supplemental tissues and vessels are approximately registered.",
     "27-1-anatomy-and-physiology-of-the-male-reproductive-system",
   ],
+  knee_L: knee,
+  knee_R: knee,
   left_lower_limb_nerves: legNerves,
   right_lower_limb_nerves: legNerves,
   left_upper_limb: limb,

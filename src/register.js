@@ -1,3 +1,5 @@
+import { renalSeries, renalNames } from "./atlasParts.js";
+import { atlasPart, pathCandidate, sourceConflict } from "./atlasParts.js";
 import sharedPairs from "./sharedSurfaces.json" with { type: "json" };
 import { profiles } from "./content.js";
 
@@ -127,6 +129,10 @@ export function register(views, family, title) {
         groupTerm: profiles[group]?.[0] || "",
         laterality: side(d),
         subdivision: subdivision(d),
+        sourcePart: atlasPart(d),
+        series: renalNames[renalSeries(d)] || "",
+        pathCandidate: pathCandidate(d),
+        warning: sourceConflict(d),
         sharedSpreadNm: "",
         source: source(d),
         sourceKey: d.key || "",
@@ -142,17 +148,20 @@ export function register(views, family, title) {
   );
   const buckets = new Map();
   const key = (r) =>
-    r.proposedTerm
-      ? "candidate:" + r.proposedTerm
-      : JSON.stringify([
-          r.system,
-          r.group,
-          r.ontologyId || r.surface,
-          r.laterality,
-          r.subdivision,
-          r.sharedTemplate,
-          r.sourceKey ? [r.sourceKey, r.surface, r.source, r.mirrored] : null,
-        ]);
+    r.pathCandidate
+      ? "path:" + r.pathCandidate
+      : r.proposedTerm
+        ? "candidate:" + r.proposedTerm
+        : JSON.stringify([
+            r.system,
+            r.group,
+            r.ontologyId || r.surface,
+            r.laterality,
+            r.subdivision,
+            r.sourcePart,
+            r.sharedTemplate,
+            r.sourceKey ? [r.sourceKey, r.surface, r.source, r.mirrored] : null,
+          ]);
   for (const row of rows) {
     const id = key(row);
     if (!buckets.has(id)) buckets.set(id, { Female: [], Male: [] });
@@ -165,13 +174,15 @@ export function register(views, family, title) {
       ? "Unmatched"
       : other.length > 1 || pair[row.body].length > 1
         ? "Ambiguous"
-        : row.proposedTerm
-          ? "Crosswalk candidate"
-          : row.sourceKey || row.sharedTemplate
-            ? "Template candidate"
-            : row.ontologyId
-              ? "ID candidate"
-              : "Name candidate";
+        : row.pathCandidate
+          ? "Path candidate"
+          : row.proposedTerm
+            ? "Crosswalk candidate"
+            : row.sourceKey || row.sharedTemplate
+              ? "Template candidate"
+              : row.ontologyId
+                ? "ID candidate"
+                : "Name candidate";
     row.otherIndex = row.match.endsWith("candidate") ? other[0] : "";
   }
   // A validated copy can annotate an existing reciprocal pair only.
@@ -259,6 +270,9 @@ export function registerBrowser(rows, open, exportRows) {
           r.match + (r.otherIndex ? " → #" + r.otherIndex : ""),
           r.laterality,
           r.subdivision,
+          r.sourcePart,
+          r.warning,
+          r.series,
           r.sharedSpreadNm !== "" ? "Shared geometry" : "",
           r.ontologyId,
           r.sourceKey,

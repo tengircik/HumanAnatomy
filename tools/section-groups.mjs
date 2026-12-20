@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { kneeGroup, renalSeries } from "../src/atlasParts.js";
 import { checkTrace } from "./trace-check.mjs";
 import { surfaces } from "./section-audit.mjs";
 import { slice } from "../src/section.js";
@@ -7,7 +9,18 @@ import { Box3 } from "three";
 const reasons = {};
 // Stream unposed full-resolution HRA sections to the independent GEOS check.
 for (const sex of ["f", "m"]) {
-  const groups = Map.groupBy(surfaces(sex, false, false), (s) => s.group);
+  const parts = process.argv.includes("--parts")
+    ? JSON.parse(readFileSync("public/" + sex + ".json"))
+    : null;
+  const groups = Map.groupBy(surfaces(sex, false, false), (s) => {
+    if (!parts) return s.group;
+    const entry = parts[s.index - 1];
+    return kneeGroup(entry) || renalSeries(entry);
+  });
+  if (parts) {
+    groups.delete("");
+    if (groups.size !== 10) throw Error("Missing knee or renal group");
+  }
   for (const [name, rows] of groups) {
     if (rows.length < 2) continue;
     const box = new Box3();

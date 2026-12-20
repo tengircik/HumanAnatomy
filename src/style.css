@@ -1678,3 +1678,12 @@ details[open] .enzymeSite {
   color: #93f4ec;
   font-variant-numeric: tabular-nums;
 }
+
+.sourceWarning {
+  border-left: 3px solid #d89035;
+  padding: 5px 9px;
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}

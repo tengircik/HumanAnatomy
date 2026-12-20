@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.1 · 2026-12-20
+
+- Check 180 knee and renal sections against independent edge and polygon calculations.
+- Browse left and right knee structures and compare eight renal sets by count and median area.
+- Distinguish vessel segments and bladder subdivisions. Expose eight path-based candidate pairs and flag six conflicting source records. Suppress pairwise differences for flagged pairs.
+
 ## 0.32.0 · 2026-12-20
 
 - Add a restrained 68-atom deacylation model derived from porcine pancreatic elastase bound to a peptide in 1QIX. Compare the model with deposited heavy atoms and inspect the water approach angle.

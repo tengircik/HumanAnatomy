@@ -1,3 +1,4 @@
+import { kneeGroup } from "./atlasParts.js";
 import { diaphragm } from "./diaphragm.js";
 import { breathing } from "./breathing.js";
 import { microView } from "./micro3d.js";
@@ -66,7 +67,7 @@ export const family = (d) =>
         ? "kidney"
         : coronary(d)
           ? "heart"
-          : d.path[0];
+          : kneeGroup(d) || d.path[0];
 export function accompanies(group, d) {
   return (
     (group === "colon" && d.name === "rectum") ||

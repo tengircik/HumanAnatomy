@@ -17,6 +17,11 @@ try {
   await page.locator("#regResults button").first().click();
   await page.click("[data-mode=both]");
   await page.locator("#panel").filter({ hasText: "Shared geometry" }).waitFor();
+  await page.selectOption("#jump", "knee_L");
+  if ((await page.locator("#partSelect option").count()) !== 27)
+    throw Error("Incomplete knee list");
+  await page.selectOption("#jump", "renal_pyramid_L");
+  await page.locator("#renalStats").filter({ hasText: "11 / 11" }).waitFor();
   await page.selectOption("#jump", "heart");
   await page.getByText("Section plane", { exact: true }).click();
   await page.selectOption("#plane", { label: "Transverse" });

@@ -1,3 +1,10 @@
+import {
+  renalSeries,
+  renalNames,
+  areaSummary,
+  kneeGroup,
+} from "./atlasParts.js";
+import { sourceConflict, pathCandidate, atlasPart } from "./atlasParts.js";
 import { version } from "../package.json";
 import { dissection, detachControls } from "./detach.js";
 import { circulation, period } from "./circulation.js";
@@ -96,6 +103,7 @@ let views = [],
   isolated = false,
   selected,
   group = true,
+  series = "",
   enlarged = false,
   measuring = false,
   point,
@@ -156,6 +164,7 @@ function updateCutReport() {
 
 function match(m) {
   const d = m.userData;
+  if (series) return renalSeries(d) === series;
   if (group)
     return family(d) === family(selected) || accompanies(family(selected), d);
   return d === selected || candidates.get(selected) === m;
@@ -181,11 +190,12 @@ function paint() {
           !v.cutFit ||
           v.cutFit.selected !== selected ||
           v.cutFit.group !== group ||
+          v.cutFit.series !== series ||
           v.cutFit.axis !== axis
         ) {
           const bounds = new Box3();
           for (const m of v.meshes) if (match(m)) bounds.expandByObject(m);
-          v.cutFit = { selected, group, axis, bounds };
+          v.cutFit = { selected, group, series, axis, bounds };
         }
         const box = v.cutFit.bounds;
         if (box.isEmpty()) {
@@ -312,7 +322,8 @@ function focus() {
   moving = false;
   draw();
 }
-function choose(d, asGroup = false, zoom = false) {
+function choose(d, asGroup = false, zoom = false, renalKey = "") {
+  series = renalKey;
   if (isolated) overlays.clear();
   if (adipose(d) && +$("#fat").value === 0)
     $("#fat").value = isolated ? 100 : 45;
@@ -340,7 +351,63 @@ function microscope(d = selected, asGroup = group) {
   inspect(article, specimen(d, asGroup));
   dialog.showModal();
 }
+function pairWarning(d) {
+  const partner = candidates?.get(d)?.userData;
+  return sourceConflict(d) || (partner && sourceConflict(partner)) || "";
+}
+function sourceNote(d) {
+  if (group) return "";
+  const other = candidates?.get(d)?.userData;
+  const warning = pairWarning(d);
+  if (warning) {
+    const records = [d, other]
+      .filter(Boolean)
+      .map(
+        (item) =>
+          (item.sex === "f" ? "Female" : "Male") +
+          " · " +
+          item.label +
+          " · " +
+          item.id,
+      );
+    return (
+      '<div class="sourceWarning"><b>' +
+      warning +
+      "</b><br>" +
+      records.join("<br>") +
+      "<br>Source labels shown verbatim. Path-based alignment only. Anatomical review pending.</div>"
+    );
+  }
+  if (other && pathCandidate(d))
+    return "<small>Path candidate · matching source paths, unreviewed</small>";
+  const part = atlasPart(d);
+  return part ? "<small>Source subdivision · " + part + "</small>" : "";
+}
+function seriesTable() {
+  const rows = views.map((v) => {
+    const { measured, total, median } = areaSummary(
+      v.meshes.filter(match).map((m) => m.userData),
+    );
+    return (
+      "<tr><td>" +
+      (v.sex === "f" ? "Female" : "Male") +
+      "</td><td>" +
+      measured +
+      " / " +
+      total +
+      "</td><td>" +
+      (median === null ? "—" : Number(median.toPrecision(4))) +
+      "</td></tr>"
+    );
+  });
+  return (
+    '<h3>Surface series</h3><table id="renalStats"><thead><tr><th>Set</th><th>Measured</th><th>Median cm²</th></tr></thead><tbody>' +
+    rows.join("") +
+    "</tbody></table><small>Reference surface areas across the whole series, including hidden members. Letter suffixes do not establish individual matches.</small>"
+  );
+}
 function comparison() {
+  if (series) return seriesTable();
   if (group || !selected.metrics) return "";
   const measured = [];
   const rows = views.map((v) => {
@@ -361,23 +428,25 @@ function comparison() {
     "<h3>Surface comparison</h3><table><thead><tr><th>Set</th><th>cm²</th><th>mL</th></tr></thead><tbody>" +
     rows.join("") +
     "</tbody></table>" +
-    (sharedGeometry.has(selected)
-      ? "<small>" +
-        (selected.path[0] === "Allen_brain"
-          ? "Shared Allen template"
-          : "Shared geometry") +
-        ". The full-detail surfaces match after translation within 1 μm per axis. These measurements cannot establish a sex difference.</small>"
-      : measured.length === 2 && measured.every(Boolean)
-        ? "<small>Male − female · " +
-          (measured[1].area - measured[0].area).toPrecision(3) +
-          " cm²" +
-          (measured.every((m) => m.volume)
-            ? " · " +
-              (measured[1].volume - measured[0].volume).toPrecision(3) +
-              " mL"
-            : "") +
-          " · candidate pair, uncertainty unknown</small>"
-        : "") +
+    (pairWarning(selected)
+      ? "<small>Difference withheld due to conflicting source labels.</small>"
+      : sharedGeometry.has(selected)
+        ? "<small>" +
+          (selected.path[0] === "Allen_brain"
+            ? "Shared Allen template"
+            : "Shared geometry") +
+          ". The full-detail surfaces match after translation within 1 μm per axis. These measurements cannot establish a sex difference.</small>"
+        : measured.length === 2 && measured.every(Boolean)
+          ? "<small>Male − female · " +
+            (measured[1].area - measured[0].area).toPrecision(3) +
+            " cm²" +
+            (measured.every((m) => m.volume)
+              ? " · " +
+                (measured[1].volume - measured[0].volume).toPrecision(3) +
+                " mL"
+              : "") +
+            " · candidate pair, uncertainty unknown</small>"
+          : "") +
     "<small>Reference meshes only. A dash indicates an ambiguous match, missing data or an unverified enclosure.</small>"
   );
 }
@@ -396,27 +465,61 @@ function panel() {
     k = family(d),
     profile = profiles[k],
     thy = k === "thyroid_gland";
-  const name = title(group ? k : d.name);
-  const noteKey = "atlas:" + d.sex + ":" + (group ? k : d.name);
+  const name = renalNames[series] || title(group ? k : d.name);
+  const noteKey = "atlas:" + d.sex + ":" + (series || (group ? k : d.name));
   const counts = views.map((v) => v.meshes.filter(match).length);
   $("#panel").innerHTML = `<div class="eyebrow">Structure inspector</div>
  <h1>${name}</h1>
  ${k === "skin" ? "<small>Eyes, nails and external openings are illustrative. Styled contour changes only the exterior. Hair density is relative to a preset, not a measured hair count.</small>" : ""}
- ${group && profile ? "<em>" + profile[0] + "</em>" : !group ? "<small>" + [surfaceLatin(d), d.label, d.id, candidateTerm(d) ? "Proposed match · " + candidateTerm(d) : ""].filter((a) => a && a !== "-").join(" · ") + "</small>" : ""}
+ ${group && profile && !series ? "<em>" + profile[0] + "</em>" : !group && !pairWarning(d) ? "<small>" + [surfaceLatin(d), d.label, d.id, candidateTerm(d) ? "Proposed match · " + candidateTerm(d) : ""].filter((a) => a && a !== "-").join(" · ") + "</small>" : ""}
+ ${sourceNote(d)}
  <div class="tag">${dot(d.system)}${title(d.system)} system</div>
  <div class="actions"><button class="primary" id="focus">${icon("focus")}Focus</button><button id="isolate">${icon("box")}${isolated ? "Show all" : "Isolate"}</button></div>
  ${!group && d.path.length > 1 ? '<button id="parent">Explore ' + title(k) + "</button>" : ""}
  <div id="surfaceControls"></div>
  <div class="actions dissection"><button id="removePart">Hide</button><button id="restore">Restore (${hidden.size})</button></div> <hr><small>${k === "diaphragm" ? "Illustrative diaphragm · modeled openings and lumbar attachments" : d.illustrative ? "Illustrative subcutaneous layer derived from skin · no measured thickness or volume" : d.schematic ? "Schematic nerve path · approximate course" : d.external ? "BodyParts3D · approximate placement" + (d.arm || d.region ? " · shared male template" : "") + (d.mirror && !group ? " · mirrored" : "") : d.legacy ? "HRA v1.5 · female pelvis" : k === "pelvis" ? "HRA v1.10 + v1.5 · pelvic surfaces" : "HRA v1.10 · matching surfaces"}<br>Female ${counts[0]} &nbsp; / &nbsp; Male ${counts[1]}</small>${comparison()}
+ <div id="partPicker"></div>
  <section id="cellStudy"><h3>Cell study</h3></section>
  <button id="cellView" class="primary">Zoom to 3D cell</button>
  <small>Representative 3D model · unregistered${k === "Allen_brain" ? " · H01 cortical trace, shared by both views" : ""}</small>
- ${specimen(d, group) && !(group && d.arm) ? '<button id="micro">Reference · ' + specimen(d, group)[1] + "</button>" : ""}
+ ${!series && specimen(d, group) && !(group && d.arm) ? '<button id="micro">Reference · ' + specimen(d, group)[1] + "</button>" : ""}
  ${["mouth", "esophagus", "stomach", "small_intestine", "colon", "rectum"].includes(k) ? '<button id="enterLumen">Explore lumen</button>' : ""}
  ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
- ${profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
+ ${series ? "<h3>Comparison scope</h3><p>Same kidney side and structure class. Each row describes the entire source set. Select a surface in the viewer to inspect its individual record.</p>" : profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
  <hr><details><summary>Notes & report</summary><textarea placeholder="Local notes..." rows="4"></textarea><button id="export">Export text report</button></details>`;
   if (k === "heart") $("#surfaceControls").after(monitor.panel);
+  const kidney = renalSeries(d);
+  if (kidney || kneeGroup(d)) {
+    const picker = document.createElement("select");
+    picker.id = "partSelect";
+    picker.setAttribute("aria-label", "Browse related surfaces");
+    picker.add(
+      new Option(kidney ? "Browse renal series…" : "Browse knee surfaces…", ""),
+    );
+    if (kidney) {
+      for (const [key, label] of Object.entries(renalNames))
+        picker.add(new Option(label, key));
+    } else {
+      const source = views.find((v) => v.sex === d.sex);
+      const members = source.meshes.filter((m) => family(m.userData) === k);
+      for (const m of members)
+        picker.add(new Option(title(m.userData.name), m.userData.name));
+    }
+    picker.onchange = () => {
+      if (!picker.value) return;
+      const source = views.find((v) => v.sex === d.sex);
+      const mesh = source.meshes.find((m) =>
+        kidney
+          ? renalSeries(m.userData) === picker.value
+          : family(m.userData) === k && m.userData.name === picker.value,
+      );
+      if (mesh) {
+        isolated = true;
+        choose(mesh.userData, !!kidney, true, kidney ? picker.value : "");
+      }
+    };
+    $("#partPicker").append(picker);
+  }
   icons();
   const targets = visible().flatMap((v) =>
     v.meshes.filter(
@@ -595,6 +698,7 @@ function setMode(value) {
         (m) => family(m.userData) === "heart",
       ).userData;
       group = true;
+      series = "";
       isolated = false;
     }
   }
@@ -875,12 +979,15 @@ function bind() {
     }
     if (k === "penis" && mode !== "m") setMode("m");
     if (k === "vagina" && mode !== "f") setMode("f");
-    const entry = visible()[0].meshes.find((m) => family(m.userData) === k);
+    const renal = Object.hasOwn(renalNames, k);
+    const entry = visible()[0].meshes.find((m) =>
+      renal ? renalSeries(m.userData) === k : family(m.userData) === k,
+    );
     e.target.selectedIndex = 0;
     if (entry) {
       isolated = true;
       $("#plane").selectedIndex = 0;
-      choose(entry.userData, true, true);
+      choose(entry.userData, true, true, renal ? k : "");
       if (
         neckStudy ||
         cardio ||
@@ -1284,6 +1391,7 @@ function loop(now) {
       mode === "both" &&
       !group &&
       !sharedGeometry.has(selected) &&
+      !pairWarning(selected) &&
       views.every((v) => Number.isFinite(v.cap?.area));
     delta.hidden = !comparable;
     if (comparable) {
@@ -1315,8 +1423,9 @@ async function start() {
         const other = views.find((v) => v !== view);
         const d = surface.userData;
         const partner =
-          other.meshes.find((m) => m.userData.name === d.name) ||
-          other.meshes.find((m) => family(m.userData) === family(d));
+          candidates.get(d) ||
+          (!renalSeries(d) &&
+            other.meshes.find((m) => family(m.userData) === family(d)));
         if (partner) other.detail(partner);
       }
     },
@@ -1325,6 +1434,7 @@ async function start() {
       if (!isolated && selected !== d) {
         selected = d;
         group = false;
+        series = "";
         panel();
       }
     },

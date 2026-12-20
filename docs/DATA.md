@@ -115,3 +115,11 @@ There are 282 Allen brain pairs, 14 eye pairs and five extraocular muscle pairs.
 ## Elastase coordinate source
 
 [Protein Data Bank entry 1QIX](https://doi.org/10.2210/pdb1QIX/pdb) supplies the porcine enzyme in chain B, the peptide in chain A and the water coordinate used in the deacylation model. The source digest and exact atom names are in `tools/trypsin_scan.py`. See [RCSB data usage policies](https://www.rcsb.org/pages/policies) and the [original study](https://doi.org/10.1038/nsb0697-456). Computed trajectories, fitted hydrogens and partial charges are derived model outputs.
+
+## Reference correspondence in 0.32.1
+
+The HRA paths in the bundled metadata remain unchanged. The knee lookup accepts the additional lower limb folder in the male assembly and checks laterality before grouping. Condyle subdivisions use the facet labels. The vessel A/B distinction is limited to five named vessels with matching identifiers and source paths. The full-detail bounding box centers have the same vertical order in each assembly. This test also checks the bladder dome and base. It cannot establish equal segment boundaries.
+
+Eight candidate pairs use exact paths and assembly-specific accession checks. Four vein records carry artery labels and two male bronchial records disagree with the proposed segment. The inspector exposes both labels. The register CSV preserves sourcePart, series, pathCandidate and warning. The superior rectal artery has no accepted counterpart.
+
+Renal series require matching class, side, accession and parent path. The median uses positive finite reference areas in cm² and includes hidden surfaces. Counts are mesh counts. The same letter on two renal surfaces provides insufficient evidence for pairing. Independent anatomical review remains open.

@@ -1,4 +1,5 @@
 """Check section unions and multiply covered areas with GEOS via Shapely 2."""
+import argparse
 import csv
 import json
 import math
@@ -29,9 +30,16 @@ def check(row):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--parts", action="store_true", help="Audit knee and renal groups")
+    parts = parser.parse_args().parts
+    command = ["node", "tools/section-groups.mjs"]
+    if parts:
+        command.append("--parts")
+    output = "docs/section-parts.csv" if parts else "docs/section-groups.csv"
     counts = Counter()
     rows = []
-    with subprocess.Popen(["node", "tools/section-groups.mjs"],
+    with subprocess.Popen(command,
                           stdout=subprocess.PIPE, encoding="utf-8") as process:
         for line in process.stdout:
             r = json.loads(line)
@@ -42,7 +50,7 @@ def main():
                          r["cm2"], r["shared"], union, overlap, status])
         if process.wait():
             raise RuntimeError("Section export failed")
-    with open("docs/section-groups.csv", "w", newline="", encoding="utf-8") as file:
+    with open(output, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["Assembly", "Source group", "Axis", "Fraction", "Offset mm",
                          "Filled", "Invalid", "Union cm2", "Overlap cm2",
