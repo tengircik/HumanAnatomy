@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0 · 2026-12-20
+
+- Show separate pancreatic enzyme measurements for egg-white precipitate and the number of tracers within the assay interval.
+- Fill multiple selected surfaces in the current pose. Report union area, highlight overlaps in yellow and list invalid contours separately.
+- Check group areas against GEOS across 603 sampled planes. Withhold group differences between specimens.
+
 ## 0.28.2 · 2026-12-20
 
 - Distinguish four Allen orbital gyrus subdivisions using source paths and matched face arrays. Mark the shared reconstruction in comparisons and the surface export.

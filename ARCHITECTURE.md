@@ -69,3 +69,9 @@ Version 0.27.1 was tested in headless Edge at 1440 × 900 on Windows with an AMD
 ## Detail transitions
 
 The browser Performance API retains the latest measure for each specimen and layer. `atlas:decode:*` measures inflation, normal generation and optional spatial partitioning after fetch. Its detail records compressed fetch time, decoded bytes and whether a worker ran. `atlas:detail:*` spans the full request through geometry installation, including queue time. The install interval excludes deferred hair sampling, measured separately under `atlas:hair:*`. None measures GPU presentation. The loader regression test checks both specimens, source triangle order and agreement with Three.js normals. The queue limits concurrent work without evicting previously installed detail.
+
+## Multi-surface sections
+
+Each view reuses one fill per intersecting selection member. After 140 ms without contour changes, an inline worker merges accepted polygons in a balanced tree. Each node carries its union and the union of both children's overlap sets with their mutual intersection. A change in the contour references cancels pending work and discards the prior overlay. Group totals are never computed by adding individual areas.
+
+Run `python tools/section_groups.py` from the repository root with Shapely 2.1.2 and Node 22 or later. The exporter streams unposed HRA groups to the checker. GEOS uses a spatial index and a union of pairwise intersections to validate multiply covered area. The report is bundled in the desktop package. Third-party notices for the polygon worker are in `public/section-licenses.txt`.

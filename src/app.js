@@ -2,7 +2,7 @@ import { version } from "../package.json";
 import { dissection, detachControls } from "./detach.js";
 import { circulation, period } from "./circulation.js";
 import { pumpPanel } from "./pumpPanel.js";
-import { sectionCap } from "./section.js";
+import { sectionSet } from "./sectionSet.js";
 import {
   register,
   csv,
@@ -117,6 +117,43 @@ function hint(msg, delay = 3600) {
   if (delay) timeout = setTimeout(() => ($("#hint").textContent = ""), delay);
 }
 let candidates, inventoryRows;
+function detailLevel(source) {
+  return source.full
+    ? "Full detail"
+    : source.file === "model" || source.schematic
+      ? "Teaching model"
+      : source.file === "bp3d"
+        ? "Supplement"
+        : "Overview";
+}
+function updateCutReport() {
+  const report = $("#cutReport"),
+    rows = $("#cutRows");
+  const active = visible().filter((v) => v.cap?.rows?.length);
+  report.hidden =
+    !group ||
+    !active.length ||
+    !$("#cap").checked ||
+    !$("#plane").selectedIndex;
+  if (report.hidden || !report.open) return;
+  const text = active
+    .map((v) =>
+      [
+        v.sex === "f" ? "Female" : "Male",
+        ...v.cap.rows.map(
+          ({ source, area, reason }) =>
+            title(source.name) +
+            " · " +
+            detailLevel(source) +
+            " · " +
+            (reason || area.toPrecision(4) + " cm²"),
+        ),
+      ].join("\n"),
+    )
+    .join("\n\n");
+  if (rows.textContent !== text) rows.textContent = text;
+}
+
 function match(m) {
   const d = m.userData;
   if (group)
@@ -1012,6 +1049,7 @@ function bind() {
     moving = false;
     draw();
   };
+  $("#cutReport").ontoggle = draw;
   $("#cut").oninput = paint;
   $("#cap").onchange =
     $("#localCut").onchange =
@@ -1205,38 +1243,34 @@ function loop(now) {
       if (section) {
         const on = $("#cap").checked && section.axis >= 0;
         const list = on ? v.meshes.filter((m) => m.visible && match(m)) : [];
-        if (on && !v.cap) v.cap = sectionCap(v.scene);
+        if (on && !v.cap) v.cap = sectionSet(v.scene, draw);
         const result = v.cap?.(
-          list.length === 1 ? list[0] : null,
+          list,
           section.axis,
           section.offset,
           section.reverse,
           art,
         );
-        const text = on ? result || "Select one visible surface" : "";
+        const text = on ? result || "Select a visible surface" : "";
         const label = $("#cap" + v.sex);
         label.hidden = !on;
         const source = list.length === 1 ? list[0].userData : null;
-        const level = source?.full
-          ? "Full detail"
-          : source?.file === "model" || source?.schematic
-            ? "Teaching model"
-            : source?.file === "bp3d"
-              ? "Supplement"
-              : "Overview";
+        const level = source && detailLevel(source);
         const caption =
           (v.sex === "f" ? "F · " : "M · ") +
           text +
-          (Number.isFinite(v.cap?.area) ? " · " + level : "");
+          (source && Number.isFinite(v.cap?.area) ? " · " + level : "");
         if (label.textContent !== caption) label.textContent = caption;
       }
       v.render();
       updatePins(v);
     }
+    updateCutReport();
     const delta = $("#areaDelta");
     const comparable =
       mode === "both" &&
       !group &&
+      !orbitalTemplate(selected) &&
       views.every((v) => Number.isFinite(v.cap?.area));
     delta.hidden = !comparable;
     if (comparable) {

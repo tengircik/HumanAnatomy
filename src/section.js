@@ -221,9 +221,11 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
     }
     area += loop.area * (loop.depth % 2 ? -1 : 1);
   }
+  const polygons = [];
   let filled = 0;
   for (const { ring, depth, holes } of loops) {
     if (depth % 2) continue;
+    polygons.push([ring, ...holes].map((r) => r.map((p) => [p.x, p.y])));
     const coords = ring.concat(...holes);
     for (const face of ShapeUtils.triangulateShape(ring, holes)) {
       filled += Math.abs(ShapeUtils.area(face.map((i) => coords[i])));
@@ -238,7 +240,7 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
   }
   if (!(area > 0) || Math.abs(filled - area) > area * 1e-4)
     return reject("Triangulation mismatch");
-  return { vertices, cm2: area * 1e4 };
+  return { vertices, cm2: area * 1e4, polygons };
 }
 
 // Illustrative cut material. The screen derivative fades fine markings
@@ -336,6 +338,8 @@ export function sectionCap(scene) {
       last = signature;
       const diagnostic = {};
       const result = slice(mesh, axis, offset, reverse, diagnostic);
+      update.polygons = result?.polygons;
+      update.reason = diagnostic.reason;
       const length = result?.vertices.length ?? 0;
       let attr = cap.geometry.attributes.position;
       if (length && (!attr || attr.array.length < length)) {
@@ -367,5 +371,10 @@ export function sectionCap(scene) {
     }
     return message;
   }
+  update.dispose = () => {
+    scene.remove(cap);
+    cap.geometry.dispose();
+    cap.material.dispose();
+  };
   return update;
 }

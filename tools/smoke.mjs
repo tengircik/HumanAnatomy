@@ -10,6 +10,22 @@ try {
     if (e.type() === "error") console.log(e.text());
   });
   await page.locator("#focus").waitFor({ timeout: 30000 });
+  await page.selectOption("#jump", "heart");
+  await page.getByText("Section plane", { exact: true }).click();
+  await page.selectOption("#plane", { label: "Transverse" });
+  await page.check("#localCut");
+  await page.check("#cap");
+  for (const id of ["#capf", "#capm"])
+    await page
+      .locator(id)
+      .filter({ hasText: /Union [0-9]/ })
+      .waitFor({ timeout: 20000 });
+  await page.click("#cutReport summary");
+  await page.locator("#cutRows").filter({ hasText: "cm²" }).waitFor();
+  await page.uncheck("#cap");
+  await page.uncheck("#localCut");
+  await page.selectOption("#plane", { label: "Off" });
+  await page.getByText("Section plane", { exact: true }).click();
   await page.selectOption("#jump", "parathyroid_glands");
   await page.click("#modelField");
   if ((await page.inputValue("#fields")) !== "parathyroid")
@@ -180,6 +196,10 @@ try {
     .filter({ hasText: "cumulative" })
     .waitFor({ timeout: 5000 });
   await page.selectOption("#recipe", "full");
+  await page
+    .locator("#eggPancreas output")
+    .filter({ hasText: "tracers in range" })
+    .waitFor({ timeout: 5000 });
   await page
     .locator("#eggStudy output")
     .filter({ hasText: "peptide bonds cleaved" })

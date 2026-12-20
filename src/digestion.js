@@ -1,3 +1,4 @@
+import { pancreaticEggFits, solubleProtein } from "./eggPancreas.js";
 import { salmonFits, intactSalmon } from "./salmon.js";
 import { riceFits, riceDigestibility } from "./riceProtein.js";
 import { pastaDegree } from "./pastaProtein.js";
@@ -52,12 +53,13 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const salmon = food.key === "salmon",
     pasta = food.key === "pasta",
     rice = food.key === "rice";
+  const eggOffset = 66 + eggFits.length;
   const stride =
       66 +
       (salmon
         ? salmonFits.length
         : food.study
-          ? eggFits.length
+          ? eggFits.length + 1 + pancreaticEggFits.length
           : pasta
             ? 2
             : rice
@@ -82,13 +84,22 @@ export function digestiveHistory(path, history, hz, food = baseline) {
               riceDigestibility(riceFits[j], gastricMinutes[i]) / count;
           continue;
         }
+        if (positions[i] >= outlet) bowelMinutes[i] += dt;
         if (food.study) {
+          const minutes = bowelMinutes[i];
+          if (minutes >= 60 && minutes <= 420) {
+            output[offset + eggOffset]++;
+            for (const [j, fit] of pancreaticEggFits.entries())
+              output[offset + eggOffset + 1 + j] += solubleProtein(
+                fit,
+                minutes,
+              );
+          }
           for (let j = 0; j < eggFits.length; j++)
             output[offset + 66 + j] +=
               eggDegree(eggFits[j], gastricMinutes[i]) / count;
           continue;
         }
-        if (positions[i] >= outlet) bowelMinutes[i] += dt;
         if (salmon) {
           for (const [j, fit] of salmonFits.entries())
             output[offset + 66 + j] +=
@@ -227,6 +238,8 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     const read = (b) =>
       output[i * stride + b] +
       (output[j * stride + b] - output[i * stride + b]) * (f - i);
+    // Use the last completed frame so eligibility stays a discrete count.
+    const eligible = food.study ? output[i * stride + eggOffset] : 0;
     const vector = (start) =>
       Array.from({ length: 9 }, (_, b) => read(start + b));
     return {
@@ -248,6 +261,17 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         ? salmonFits.map((_, i) => 100 - read(66 + i))
         : null,
       pastaProtein: pasta ? [read(66), read(67)] : null,
+      pancreaticEgg: food.study
+        ? {
+            eligible,
+            total: count,
+            values: pancreaticEggFits.map((_, j) =>
+              eligible
+                ? output[i * stride + eggOffset + 1 + j] / eligible
+                : null,
+            ),
+          }
+        : null,
       egg: food.study ? eggFits.map((_, j) => read(66 + j)) : null,
       cleavage: [read(63), read(64), read(65)],
       environment: environment(time, food.scale, food.timing),

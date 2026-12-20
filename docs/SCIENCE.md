@@ -219,7 +219,7 @@ The scenarios use group point estimates. The paper found no significant treatmen
 
 Register searches combine terms with AND. The words male and female match the exact body column. Correspondences remain unreviewed. Surface differences subtract female from male reference values when each side has a single candidate. Both sets may contain the same template. No population inference or uncertainty estimate is supported.
 
-Fit to selection maps a slider fraction to the selected bounding box on each side. The offset in mm is relative to each atlas origin. Equal fractions need not identify homologous planes. The fill tool follows a single visible surface during playback and manual scrubbing. Bounds stay fixed until the selection, displacement or axis changes. For every intersected triangle it interpolates a pair of points on the cut plane after mesh morphs and world transforms. It joins endpoints on a 1 nm numerical grid for matching endpoints only (this does not imply nanometer image resolution), rejects branching, crossing, coincident or open contours and alternates fill by nesting depth. It checks triangulated area against the signed sum of loop areas. A 5 µm rendering offset keeps the cap inside the clipping plane. This construction cannot validate self-intersections, registration, mesh accuracy or shader-only displacement. The printed area describes the loaded mesh, which can change after a detail upgrade. The fill has no anatomical thickness. Face shading and hatching indicate a cut. They do not represent histology. The M − F display subtracts the two areas without statistical inference.
+Fit to selection maps a slider fraction to the selected bounding box on each side. The offset in mm is relative to each atlas origin. Equal fractions need not identify homologous planes. The fill tool follows visible surfaces in the selected structure or group during playback and manual scrubbing. Bounds stay fixed until the selection, displacement or axis changes. For every intersected triangle it interpolates a pair of points on the cut plane after mesh morphs and world transforms. It joins endpoints on a 1 nm numerical grid for matching endpoints only (this does not imply nanometer image resolution), rejects branching, crossing, coincident or open contours and alternates fill by nesting depth. It checks triangulated area against the signed sum of loop areas. A 5 µm rendering offset keeps the cap inside the clipping plane. This construction cannot validate self-intersections, registration, mesh accuracy or shader-only displacement. The printed area describes the loaded mesh, which can change after a detail upgrade. The fill has no anatomical thickness. Face shading and hatching indicate a cut. They do not represent histology. The M − F display subtracts the two areas without statistical inference.
 
 ### Human lipase experiment
 
@@ -360,3 +360,23 @@ Across 25 structures the maximum absolute difference from recomputation was 0.00
     100 × (G / 100) ^ min(g / 120, 1) × (D / G) ^ min(d / 60, 1)
 
 Each tracer contributes equally. Applying D/G to shorter gastric exposures is an assumption. The fixed endpoints cannot identify intermediate kinetics or support extrapolation. The human myofibrillar condition continues to supply the existing phase proxy. The other three curves are independent readouts and leave mass transport unchanged. No individual enzyme and whole-food calibration is inferred. A displayed SD of 0.00 reflects published precision.
+
+## Group section area
+
+A group reports the planar union of the accepted fills. The overlap is the area covered by two or more accepted surfaces, counted once regardless of multiplicity. A yellow patch can reflect nested annotations, deformation or a registration error. It is not a diagnosis. The display lists invalid contours and marks the result partial if any were excluded. The reported group area cannot measure omitted tissue. Single-surface differences are suppressed for groups and the shared orbital templates.
+
+The [group audit](section-groups.csv) samples each principal axis at 25%, 50% and 75% of the static bounding box for each full-detail HRA source group with at least two surfaces. Source groups can differ from interactive selections. The audit covers 603 planes. Of those, 228 have fewer than two accepted fills. The other 375 agree with GEOS on both union and overlap area within 0.000001 cm² absolute or 0.00001% relative tolerance. Of the 375, 181 exclude at least one invalid contour and 213 show overlap above 0.000001 cm². Both implementations start from the same accepted contours. This checks the polygon operations only. It does not independently establish the underlying anatomy, pose or completeness.
+
+## Egg-white precipitate and pancreatic proteases
+
+[Graszkiewicz, Żelazko and Trziszka](https://journal.pan.olsztyn.pl/pdf-98242-30957?filename=30957.pdf#page=3) report separate assays on precipitated egg-white protein. The results text gives the soluble percentage after 60 and 420 minutes, respectively.
+
+| Enzyme | 60 min | 420 min |
+| --- | ---: | ---: |
+| Bovine trypsin | 55.8 | 95.8 |
+| Bovine α-chymotrypsin | 77.6 | 95.3 |
+| Porcine elastase | 43.3 | 79.9 |
+
+The measured quantity is the fraction of total protein soluble in trichloroacetic acid. The independent interpolation for each enzyme assumes exponential loss of insoluble protein between the two measurements. For endpoints A and B in percent, k = ln((100 − A) / (100 − B)) / 360 per minute. The modeled instantaneous change at soluble percentage S is k(100 − S) percentage points per minute. Two endpoints cannot validate this time course.
+
+The three reference sandwich portions apply intestinal exposure time to this separate comparison. Exposure begins downstream of the modeled pancreatic outlet. Only tracers with 60 to 420 minutes of exposure contribute. An empty cohort shows dashes. The panel reports the mean of individual rates for the eligible cohort. Cohort membership can change, so this value can differ from the slope of the displayed mean. No rates are assigned to human PRSS1, PRSS2, CTRC, CELA3A or CELA3B. These data do not describe a whole sandwich or the products of the separate gastric pepsin assay. The coverage inventory remains unchanged.

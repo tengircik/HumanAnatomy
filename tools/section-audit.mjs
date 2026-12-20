@@ -39,7 +39,7 @@ export function projectedArea(geometry, axis, level) {
   return Math.abs(total) * 5000;
 }
 
-function* surfaces(sex, overview = false) {
+export function* surfaces(sex, overview = false, closedOnly = true) {
   const meta = JSON.parse(readFileSync("public/" + sex + ".json"));
   for (const system of overview
     ? ["overview"]
@@ -55,7 +55,7 @@ function* surfaces(sex, overview = false) {
       offset += 8;
       const base = buf.byteOffset + offset;
       offset += 12 * (n + t);
-      if (!Object.hasOwn(d.metrics, "volume")) continue;
+      if (closedOnly && !Object.hasOwn(d.metrics, "volume")) continue;
       const g = new BufferGeometry();
       g.setAttribute(
         "position",
@@ -68,7 +68,13 @@ function* surfaces(sex, overview = false) {
         ),
       );
       g.computeBoundingBox();
-      yield { mesh: new Mesh(g), name: d.name, system, index: i + 1 };
+      yield {
+        mesh: new Mesh(g),
+        name: d.name,
+        group: d.path[0],
+        system,
+        index: i + 1,
+      };
     }
     assert.equal(offset, buf.length);
   }

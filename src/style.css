@@ -1469,7 +1469,7 @@ details[open] .enzymeSite {
   margin-bottom: 4px;
 }
 
-:is(#eggStudy, #pastaProtein, #riceProtein, #salmonProtein) {
+:is(#eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein) {
   background: #102c39;
   border-radius: 8px;
   padding: 10px;
@@ -1477,13 +1477,14 @@ details[open] .enzymeSite {
   font-size: 12px;
   color: #daefff;
 }
-:is(#eggStudy, #pastaProtein, #riceProtein, #salmonProtein)
+:is(#eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein)
   :is(label, select, small, output) {
   display: block;
   margin: 6px 0;
   width: 100%;
 }
-:is(#eggStudy, #pastaProtein, #riceProtein, #salmonProtein) output {
+:is(#eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein)
+  output {
   color: #78edce;
 }
 
@@ -1553,4 +1554,40 @@ details[open] .enzymeSite {
 }
 #salmonProtein td {
   padding: 3px;
+}
+
+#cutReport:not([hidden]) {
+  margin-top: 10px;
+}
+#cutRows {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-height: 230px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+#eggPancreas table {
+  width: 100%;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#eggPancreas th {
+  text-align: left;
+}
+#eggPancreas td {
+  text-align: right;
+}
+#eggPancreas input {
+  width: 100%;
+}
+
+#eggPancreas :is(th, td):not(:first-child) {
+  white-space: nowrap;
+  text-align: right;
+  padding: 5px 3px;
 }

@@ -1,0 +1,57 @@
+"""Check section unions and multiply covered areas with GEOS via Shapely 2."""
+import csv
+import json
+import math
+import subprocess
+from collections import Counter
+
+from shapely import MultiPolygon, Polygon, STRtree, union_all
+
+
+def check(row):
+    shapes = [MultiPolygon([Polygon(r[0], r[1:]) for r in polygons])
+              for polygons in row["sets"]]
+    if len(shapes) < 2:
+        return "", "", "Not multiple"
+    if not all(s.is_valid for s in shapes):
+        return "", "", "Invalid input"
+    tree = STRtree(shapes)
+    pairs = [s.intersection(shapes[j]) for i, s in enumerate(shapes)
+             for j in tree.query(s) if j > i]
+    union = union_all(shapes).area * 1e4
+    overlap = union_all(pairs).area * 1e4
+    status = "Withheld"
+    if row["cm2"] is not None:
+        matches = all(math.isclose(a, b, abs_tol=1e-6, rel_tol=1e-7) for a, b in
+                      [(row["cm2"], union), (row["shared"], overlap)])
+        status = "Agreement" if matches else "Review"
+    return round(union, 9), round(overlap, 9), status
+
+
+def main():
+    counts = Counter()
+    rows = []
+    with subprocess.Popen(["node", "tools/section-groups.mjs"],
+                          stdout=subprocess.PIPE, encoding="utf-8") as process:
+        for line in process.stdout:
+            r = json.loads(line)
+            union, overlap, status = check(r)
+            counts[status] += 1
+            rows.append([r["sex"], r["name"], r["axis"], r["fraction"],
+                         round(r["offset"] * 1000, 6), len(r["sets"]), r["invalid"],
+                         r["cm2"], r["shared"], union, overlap, status])
+        if process.wait():
+            raise RuntimeError("Section export failed")
+    with open("docs/section-groups.csv", "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(["Assembly", "Source group", "Axis", "Fraction", "Offset mm",
+                         "Filled", "Invalid", "Union cm2", "Overlap cm2",
+                         "GEOS union cm2", "GEOS overlap cm2", "Result"])
+        writer.writerows(rows)
+    print(counts, len(rows))
+    if counts["Review"] or counts["Invalid input"] or not counts["Agreement"]:
+        raise ValueError("Review section group audit")
+
+
+if __name__ == "__main__":
+    main()

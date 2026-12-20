@@ -1,3 +1,4 @@
+import { eggPancreasPanel } from "./eggPancreas.js";
 import { salmonPanel } from "./salmon.js";
 import { ricePanel } from "./riceProtein.js";
 import { pastaProteinPanel } from "./pastaProtein.js";
@@ -130,6 +131,7 @@ export function enzymePanel(scope, initial, request) {
       .join("") +
     "<small>Each phase capped at 60 min of exposure</small>";
 
+  const showEggPancreas = eggPancreasPanel(cleavageBox);
   const showEgg = eggPanel(cleavageBox);
   const bars = [...cleavageBox.querySelectorAll("progress")];
   const branches = [...box.querySelectorAll("svg g")];
@@ -197,6 +199,7 @@ export function enzymePanel(scope, initial, request) {
       food,
       cleavage,
       egg,
+      pancreaticEgg,
       riceProtein,
       salmonProtein,
       pastaProtein,
@@ -210,6 +213,7 @@ export function enzymePanel(scope, initial, request) {
       write(clock, formatElapsed(time, food.timing));
       if (list.hidden) return;
       showEgg(egg);
+      showEggPancreas(pancreaticEgg);
       showRice(riceProtein);
       showSalmon(salmonProtein);
       showPastaProtein(pastaProtein);

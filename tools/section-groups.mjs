@@ -1,0 +1,61 @@
+import { surfaces } from "./section-audit.mjs";
+import { slice } from "../src/section.js";
+import { sectionUnion } from "../src/sectionUnion.js";
+import { Box3 } from "three";
+
+// Stream unposed full-resolution HRA sections to the independent GEOS check.
+for (const sex of ["f", "m"]) {
+  const groups = Map.groupBy(surfaces(sex, false, false), (s) => s.group);
+  for (const [name, rows] of groups) {
+    if (rows.length < 2) continue;
+    const box = new Box3();
+    for (const { mesh } of rows) box.union(mesh.geometry.boundingBox);
+    for (const axis of [0, 1, 2])
+      for (const fraction of [0.25, 0.5, 0.75]) {
+        const min = box.min.getComponent(axis),
+          max = box.max.getComponent(axis);
+        const offset = min + (max - min) * fraction;
+        const sets = [];
+        let invalid = 0;
+        for (const { mesh } of rows) {
+          const b = mesh.geometry.boundingBox;
+          if (
+            offset < b.min.getComponent(axis) ||
+            offset > b.max.getComponent(axis)
+          )
+            continue;
+          const diagnostic = {};
+          const r = slice(mesh, axis, offset, false, diagnostic);
+          if (r) sets.push(r.polygons);
+          else if (diagnostic.reason !== "No intersection") invalid++;
+        }
+        let cm2 = null,
+          shared = null;
+        if (sets.length > 1) {
+          try {
+            ({ cm2, shared } = sectionUnion({
+              sets,
+              axis,
+              offset,
+              reverse: false,
+            }));
+          } catch {
+            /* Record withheld unions for review. */
+          }
+        }
+        const row = {
+          sex,
+          name,
+          axis: "xyz"[axis],
+          fraction,
+          offset,
+          invalid,
+          cm2,
+          shared,
+          sets,
+        };
+        if (!process.stdout.write(JSON.stringify(row) + "\n"))
+          await new Promise((resolve) => process.stdout.once("drain", resolve));
+      }
+  }
+}

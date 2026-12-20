@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.28.2 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.29.0 is an educational prototype with partial anatomical coverage.
 
 ## Molecular and tissue studies
 
@@ -19,7 +19,7 @@ Select **Heart, lungs and circulation** from the region menu. Use the inspector 
 
 Use **Separate structures** on a selected internal surface or group to move it along the three world axes. **Return selection** restores only those surfaces. **Return all**, resetting layers or choosing another region restores all offsets. Displaced structures retain their animated transforms. Measurements follow the displayed positions. **Illustration** adds depth contours.
 
-Open **Surface register** to filter by body, source, anatomy, identifier or correspondence status. Select a row to focus its reference body. Export the entire register or the filtered subset. In **Section plane**, choose an axis and enable **Fit to selection** to align the slider range to each selected bounding box. **Reverse cut** reveals the opposite side. Select one visible surface per body for **Fill single surface**. It tracks motion and dragging. Choose **View cut face** for a perpendicular view. In Compare, M − F is the difference in reference section area. Plane correspondence remains unverified. The area label identifies the loaded geometry. Invalid contours show a reason in place of the area. The [section audit](docs/section-audit.csv) compares 7,137 sampled planes against an independent calculation.
+Open **Surface register** to filter by body, source, anatomy, identifier or correspondence status. Select a row to focus its reference body. Export the entire register or the filtered subset. In **Section plane**, choose an axis and enable **Fit to selection** to align the slider range to each selected bounding box. **Reverse cut** reveals the opposite side. Choose **Fill selected surfaces** to follow individual structures or a group such as the heart. Pause motion and stop dragging to measure the union. Yellow marks regions covered by at least two surfaces. Expand **Surface measurements** to inspect loaded detail, areas and exclusions. Choose **View cut face** for a perpendicular view. In Compare, M − F is the reference section area difference for a single matched pair. Plane correspondence remains unverified. The area label identifies the loaded geometry. Invalid contours show a reason in place of the area. The [group audit](docs/section-groups.csv) checks the union and overlap of the accepted contours. The [section audit](docs/section-audit.csv) compares 7,137 sampled planes against an independent calculation.
 
 ## Food kinetics and bond changes
 
@@ -162,3 +162,5 @@ The atlas has no clinical validation. Motion uses periodic scaling and surface d
 [Roadmap](ROADMAP.md) · [Architecture](ARCHITECTURE.md) · [Data and licenses](docs/DATA.md) · [Scientific sources](docs/SCIENCE.md) · [Changelog](CHANGELOG.md)
 
 In the digestive tour, follow a meal and select **Salmon fillet**. The live protein panel compares four extract and enzyme combinations. Expand **Measured endpoints** for experimental means, standard deviations and the source.
+
+Select an **Egg sandwich** portion for the separate pancreatic assays. The live comparison includes only fragments with 60–420 minutes of intestinal exposure. Open **Measured values and interpolation** to explore the interval without moving the meal clock.

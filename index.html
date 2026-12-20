@@ -170,10 +170,15 @@
           >
           <label><input type="checkbox" id="reverseCut" /> Reverse cut</label>
           <small id="cutPosition"></small>
-          <label><input id="cap" type="checkbox" /> Fill single surface</label>
+          <label><input id="cap" type="checkbox" /> Fill selected surfaces</label>
           <button id="faceCut" hidden>View cut face</button>
           <small id="capf" hidden></small><small id="capm" hidden></small>
           <small id="areaDelta" hidden></small>
+          <details id="cutReport" hidden>
+            <summary>Surface measurements</summary>
+            <small>Union counts each location once. Yellow marks regions covered by two or more fills. Partial results omit invalid contours.</small>
+            <div id="cutRows"></div>
+          </details>
         </details>
         <details id="register">
           <summary>Surface register</summary>
