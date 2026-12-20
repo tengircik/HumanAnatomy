@@ -124,6 +124,13 @@ try {
     .locator("#amylaseStudy output")
     .filter({ hasText: "1.43 Å" })
     .waitFor({ timeout: 5000 });
+  await page.click("#waterAttack");
+  await page.locator("#bondScan input").press("End");
+  await page
+    .locator("#bondReadout")
+    .filter({ hasText: "0.96" })
+    .waitFor({ timeout: 5000 });
+  await page.click("#reactionToggle");
   await page.click("#amylaseToggle");
   await page.locator("#molecules canvas").waitFor({ timeout: 5000 });
   await page.getByText("ntSI", { exact: true }).click();

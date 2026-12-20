@@ -32,6 +32,7 @@ export function amylasePanel(panel, animate) {
   panel.innerHTML = `<label>Deposited bond<select aria-label="Amylase covalent link">
  <option>Enzyme–sugar intermediate</option><option>First sugar linkage</option><option>Second sugar linkage</option>
  </select></label><output></output>
+ <button id="waterAttack">Model water attack</button>
  <p>Human pancreatic α-amylase · Asp197 forms the covalent intermediate. Glu233 is the acid/base catalyst. Gold carbon marks the sugar chain and green marks fluorine. Drag to rotate and scroll to zoom.</p>
  <p>Trapped fluorinated analogue · X-ray model at 2.00 Å. The dashed line marks a deposited covalent link. Atom names follow the PDB entry. This static structure does not measure a rate.</p>
  <a target="_blank" rel="noopener" href="https://www.rcsb.org/structure/3IJ7">PDB 3IJ7 ↗</a>`;

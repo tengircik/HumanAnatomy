@@ -68,11 +68,12 @@ for a, b, dist in [
     if (i, j) not in edges or abs(math.dist(atoms[i][0], atoms[j][0]) - dist) > 0.006:
         raise ValueError("Covalent link mismatch")
     links.append([i, j])
-print(len(atoms), len(edges), links)
-(root / "src/amylase.json").write_text(
-    json.dumps(
-        dict(atoms=atoms, bonds=sorted(edges), links=links), separators=(",", ":")
+if __name__ == "__main__":
+    print(len(atoms), len(edges), links)
+    (root / "src/amylase.json").write_text(
+        json.dumps(
+            dict(atoms=atoms, bonds=sorted(edges), links=links), separators=(",", ":")
+        )
+        + "\n",
+        newline="\n",
     )
-    + "\n",
-    newline="\n",
-)

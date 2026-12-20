@@ -1,8 +1,10 @@
+import amylaseShell from "./amylaseShell.json" with { type: "json" };
 import shells from "./contacts.json" with { type: "json" };
 
 // Return the closest non-hydrogen pair across the modeled reactants and
 // the retained protein shell. CB of the first Asp is fixed in both scans.
 export function frozenShell(model, frame) {
+  if (model.code === "3IJ7") return amylaseShell;
   const shell = shells.find((s) => s.code === model.code);
   const anchor = shell.atoms.find(
     (a) => a[2] === model.residues[0] && a[3] === "CB",
@@ -22,8 +24,9 @@ export function frozenShell(model, frame) {
 
 export function pocketCheck(model, frame, shell = frozenShell(model, frame)) {
   let nearest = { distance: Infinity };
+  const first = model.code === "3IJ7" ? 13 : 15;
   for (const { point, element, residue, name } of shell) {
-    for (let i = 15; i < frame.points.length; i++) {
+    for (let i = first; i < frame.points.length; i++) {
       if (model.elements[i] === "H") continue;
       const distance = Math.hypot(
         ...point.map((x, k) => x - frame.points[i][k]),

@@ -1517,7 +1517,7 @@ details[open] .enzymeSite {
   font-size: 12px;
   line-height: 1.45;
 }
-#amylaseStudy select,
+#waterAttack,
 #amylaseStudy output,
 #amylaseToggle,
 #inspectAmylase {
@@ -1526,7 +1526,7 @@ details[open] .enzymeSite {
 }
 #amylaseStudy output {
   display: block;
-  color: #71e2ce;
+  color: #78edce;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1539,8 +1539,4 @@ details[open] .enzymeSite {
   padding: 5px;
   background: #122b38;
   color: #eef9ff;
-}
-#amylaseStudy output {
-  display: block;
-  color: #78edce;
 }

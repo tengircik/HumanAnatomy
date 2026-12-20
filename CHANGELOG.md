@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.0 · 2026-12-20
+
+- Connect the deposited amylase intermediate to a 49-atom restrained water attack model. Track charge, proton transfer and bond exchange over 25 geometries.
+- Omit unreported bond orders from plots and numeric readouts. Include the frame audit and identify neighboring residues using deposited coordinates.
+
 ## 0.27.1 · 2026-12-19
 
 - Inspect the trapped pancreatic amylase intermediate and its three crystallographic links in the molecular viewer.

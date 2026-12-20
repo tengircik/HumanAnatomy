@@ -15,6 +15,7 @@ for (const file of [
   "docs/pasta-protein.csv",
   "docs/rice-protein.csv",
   "docs/section-audit.csv",
+  "docs/amylase-scan.csv",
   "docs/neck-audit.csv",
   "docs/microscopy-coverage.csv",
   "docs/pocket-audit.csv",

@@ -1,10 +1,10 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.27.1 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.28.0 is an educational prototype with partial anatomical coverage.
 
-## New studies in 0.27
+## Molecular and tissue studies
 
-- Expand **Pancreatic α-amylase** and choose **View covalent intermediate · 3IJ7**. Select any of the three deposited links to highlight its atoms, then drag to rotate or scroll to magnify.
+- Expand **Pancreatic α-amylase** and choose **View covalent intermediate · 3IJ7**. Select any of the three deposited links to highlight its atoms, then drag to rotate or scroll to magnify. Choose **Model water attack** to open the separate 49-atom calculation. Move the coordinate slider to follow the sugar–enzyme bond and the water proton. **Return to 3IJ7 structure** restores the deposited coordinates. See the [calculation audit](docs/amylase-scan.csv).
 
 - Choose **Rice bowl** while following a meal. Compare conventional and excess-water cooking and open **How the estimates change**. Move the independent slider to compare two assumptions that reproduce the same [120-minute endpoints](docs/rice-protein.csv).
 

@@ -1,3 +1,4 @@
+import amylaseScan from "./amylaseScan.json" with { type: "json" };
 import { amylasePanel } from "./amylase.js";
 import { pocketCheck, frozenShell } from "./pocketCheck.js";
 import activeSites from "./activeSites.json" with { type: "json" };
@@ -29,7 +30,7 @@ function orbit(canvas) {
   function draw() {
     const { trace, ligand, center, focus, radius } = entries[index];
     const scale = frame
-      ? (frame.site ? 27 : frame.pairs ? 49 : (frame.scale ?? 18)) * zoom
+      ? (frame.scale ?? (frame.site ? 27 : frame.pairs ? 49 : 18)) * zoom
       : (195 * zoom) / radius;
     const origin = frame
       ? (frame.overviewCenter?.map((v) => v * Math.max(0, 2 - zoom)) ?? [
@@ -162,6 +163,7 @@ function orbit(canvas) {
             N: "#72a7ff",
             H: "#f1f5ff",
             S: "#faca57",
+            F: "#99f250",
           }[protein];
         if (color) ctx.fillStyle = color;
         const r = (frame ? (protein === "H" ? 0.23 : 0.43) : 1.3) * scale;
@@ -273,13 +275,13 @@ export function brushView(box, initial, request) {
  <div class="domainName"></div>
  <canvas width="560" height="424" aria-label="Rotatable enzyme backbone"></canvas>
 <div id="bondScan" hidden>
- <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup></select>
+ <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup></select>
  <div class="switchDomain"><button id="playScan">Play scan</button><button id="resetScan">Reset scan</button></div>
  <input type="range" aria-label="Reaction coordinate" min="0" max="24" value="0">
  <svg id="orderPlot" role="img" aria-label="Breaking and forming heavy atom bond orders" viewBox="0 0 260 64"></svg><div id="bondReadout"></div>
 <div id="chargeView" hidden><button id="chargeMap" aria-pressed="false">Show partial charges</button>
-<div hidden><small>Red − · neutral white · blue + · ±0.8 e<br>GFN2-xTB cluster only · gold marks the shell contact</small><table><thead><tr><th>Atom</th><th>q (e)</th><th>Δ from start</th></tr></thead><tbody></tbody></table></div></div>
- <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span><button id="shellView" aria-pressed="true" hidden>Hide protein shell</button><div id="pocketDistance"></div> Steps do not represent elapsed time. Drag to rotate.</div></div>
+<div hidden><small>Red − · neutral white · blue + · ±0.8 e<br>GFN2-xTB cluster only</small><table><thead><tr><th>Atom</th><th>q (e)</th><th>Δ from start</th></tr></thead><tbody></tbody></table></div></div>
+ <div class="enzymeHint">Wiberg bond orders · GFN2-xTB · implicit water<br><span id="scanNote"></span><button id="shellView" aria-pressed="true" hidden>Hide protein shell</button><div id="pocketDistance"></div> A dash indicates an unreported bond order. Steps do not represent elapsed time. Drag to rotate.</div></div>
  <div id="amylaseStudy" hidden></div><div id="contactPanel" hidden><label>Nearest inhibitor contact<select aria-label="Crystal contact"></select></label><label><input type="checkbox" checked> Water oxygens</label> · <span></span><div class="enzymeHint">Gold inhibitor · cyan water · white distance guide. Geometric contacts within 3.5 Å.</div><button id="siteChemistry">Model active-site reaction</button></div><div id="proteinView"><div class="crystal"></div>
 <div class="switchDomain"><button id="mdPlay">Play MD</button><button id="mdStep">+10 fs</button><button id="mdReset">Reset</button></div>
 <input type="range" id="mdTime" aria-label="Molecular trajectory" min="0" max="100" value="0">
@@ -340,10 +342,14 @@ export function brushView(box, initial, request) {
     renderScan();
   };
   function renderScan() {
-    const model = [...reactions, ...activeSites][+select.value],
+    const model = [...reactions, ...activeSites, amylaseScan][+select.value],
       frame = model.frames[+coord.value];
+    const pancreatic = model === amylaseScan;
     const site = !!model.residues;
-    shellToggle.hidden = !site;
+    switcher.textContent = pancreatic
+      ? "Return to 3IJ7 structure"
+      : "Return to protein";
+    shellToggle.hidden = !site && !pancreatic;
     chargeView.hidden = !frame.charges;
     chargeView.lastElementChild.hidden = !chargesShown;
     let colors;
@@ -375,8 +381,8 @@ export function brushView(box, initial, request) {
         })
         .join("");
     }
-    const shell = site ? frozenShell(model, frame) : null;
-    const near = site ? pocketCheck(model, frame, shell) : null;
+    const shell = site || pancreatic ? frozenShell(model, frame) : null;
+    const near = shell ? pocketCheck(model, frame, shell) : null;
     rx.querySelector("#pocketDistance").textContent = near
       ? "Closest shell atom · " +
         near.residue +
@@ -389,7 +395,9 @@ export function brushView(box, initial, request) {
         near.distance.toFixed(2) +
         " Å. " +
         (near.distance < 2.5 ? "Possible overlap. " : "") +
-        "Frozen shell · short-range repulsion. Max gradient " +
+        (pancreatic
+          ? "Crystal neighbors · display only. Max gradient "
+          : "Frozen shell · short-range repulsion. Max gradient ") +
         frame.maxGradient.toExponential(2) +
         " Eₕ/Å."
       : "";
@@ -402,32 +410,47 @@ export function brushView(box, initial, request) {
       neighbor: near ? model.elements.length : null,
       selected: near ? { i: near.i, j: model.elements.length } : null,
       pairs: model.pairs,
+      scale: pancreatic ? 26 : undefined,
+      labels: pancreatic
+        ? [
+            [2, "Asp197"],
+            [8, "Glu233"],
+            [12, "Asp300"],
+          ]
+        : undefined,
       site: model.residues,
     });
-    rx.querySelector("#scanNote").textContent = site
-      ? "α-Maltose model · two capped Asp groups · restrained attack. " +
-        (model.step === 1
-          ? "Intermediate forms as glucose leaves."
-          : "Water replaces glucose between scans. The catalyst is regenerated.")
-      : "Constrained models without enzyme.";
+    rx.querySelector("#scanNote").textContent = pancreatic
+      ? "Restrained model · C15 releases Asp197 O3 as water O47 adds. H48 moves to Glu233 O9. Three capped residues, truncated fluorinated sugar and modeled water. Neighbors exert no forces. "
+      : site
+        ? "α-Maltose model · two capped Asp groups · restrained attack. " +
+          (model.step === 1
+            ? "Intermediate forms as glucose leaves."
+            : "Water replaces glucose between scans. The catalyst is regenerated.")
+        : "Constrained models without enzyme.";
 
-    viewer.querySelector(".domainName").textContent = site
-      ? model.code + " · " + model.residues.join(" / ")
-      : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
-          +select.value
-        ] + " + H₂O";
+    viewer.querySelector(".domainName").textContent = pancreatic
+      ? "α-Amylase · modeled water attack"
+      : site
+        ? model.code + " · " + model.residues.join(" / ")
+        : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
+            +select.value
+          ] + " + H₂O";
     const x = 5 + (250 * coord.value) / 24;
     rx.querySelector("#orderPlot").innerHTML =
       '<path stroke="#455f72" d="M5 16H255M5 59H255"/>' +
       [0, 1]
         .map(
           (i) =>
-            '<polyline fill="none" stroke="' +
+            '<path fill="none" stroke="' +
             (i ? "#64f8bd" : "#ffbc52") +
-            '" stroke-width="2" points="' +
+            '" stroke-width="2" d="' +
             model.frames
               .map((f, j) =>
-                [5 + (250 * j) / 24, 59 - 42 * f.order[i]].join(","),
+                f.order[i]
+                  ? (model.frames[j - 1]?.order[i] ? "L" : "M") +
+                    [5 + (250 * j) / 24, 59 - 42 * f.order[i]].join(",")
+                  : "",
               )
               .join(" ") +
             '"/>',
@@ -452,13 +475,15 @@ export function brushView(box, initial, request) {
           "</span><span>" +
           dist.toFixed(2) +
           " Å</span><span>" +
-          (frame.order[i] ? frame.order[i].toFixed(2) : "≤0.04") +
+          (frame.order[i] ? frame.order[i].toFixed(2) : "—") +
           "</span></div>"
         );
       })
       .join("");
   }
   function startScan() {
+    amylase.hidden = true;
+    switcher.hidden = false;
     amylaseToggle.hidden = true;
     displayContacts(index, false);
     pause();
@@ -472,7 +497,16 @@ export function brushView(box, initial, request) {
     buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
     renderScan();
   }
-  switcher.onclick = () => (rx.hidden ? startScan() : choose(index));
+  switcher.onclick = () =>
+    rx.hidden
+      ? startScan()
+      : +select.value === 7
+        ? openAmylase()
+        : choose(index);
+  amylase.querySelector("#waterAttack").onclick = () => {
+    select.value = "7";
+    startScan();
+  };
   viewer.querySelector("#siteChemistry").onclick = () => {
     select.value = String(3 + 2 * index);
     startScan();
@@ -617,6 +651,8 @@ export function brushView(box, initial, request) {
     choose(index);
   };
   function openAmylase() {
+    select.value = "0";
+    switcher.setAttribute("aria-pressed", "false");
     if (viewer.hidden) show(true);
     pause();
     close = false;

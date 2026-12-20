@@ -57,3 +57,11 @@ The neck bundle follows the regional geometry format. A template key participate
 The active-site viewer reads one vector of partial charges per stored cluster frame. The digestive history allocates two extra columns for pasta. They accumulate the pepsin-only and cumulative protein hydrolysis comparators across trajectories. These columns do not change the normalized nutrient pools.
 
 Version 0.27.1 reserves three additional history columns only for the rice recipe. Each stores a different cooking comparison evaluated at the same fragment exposures. The independent assay slider does not mutate those histories.
+
+## Molecular viewer in 0.28
+
+The pancreatic amylase structure and the water attack scan share the rotatable canvas. The deposited view uses src/amylase.json. The independent scan uses src/amylaseScan.json with the deposited B9D C5 position as its fixed coordinate origin. The audit builds src/amylaseShell.json in that coordinate system. The viewer checks nearest contacts using the sugar and water heavy atoms. Missing bond orders leave gaps in the graph. The coordinate control never advances the meal clock.
+
+## Interaction measurement
+
+Version 0.27.1 was tested in headless Edge at 1440 × 900 on Windows with an AMD Ryzen 7 5700X and an NVIDIA GeForce RTX 3060 installed. The Playwright launch allowed SwiftShader, so the actual rendering backend was not established. In one run of tests/benchmark.spec.js, the median and 95th percentile requestAnimationFrame intervals were 14.4 and 15.5 ms in atlas comparison and 10.6 and 13.5 ms in exterior comparison. The test dispatches synthetic drag input, discards four warmup intervals and measures twenty intervals per view. It does not measure GPU completion, input latency or the cost of loading a new level of detail.
