@@ -54,6 +54,9 @@ const rows = [
     "Phase reference",
     "Separate assay substrate",
     "Assay source",
+    "Meal evidence scope",
+    "Measurement or assumption",
+    "Shared phase parameter ID",
   ],
 ];
 for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
@@ -101,6 +104,72 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
               : id === 1 && food.study
                 ? "Transferred white bread phase fit"
                 : "Combined phase fit only";
+      // An enzyme row may point to an entire digestive phase. Keep its
+      // parameter identity stable across preparations, portions and isoforms.
+      let scope,
+        endpoint,
+        parameter = "";
+      if (enzyme === "Enteropeptidase") {
+        scope = "Activation";
+        endpoint = "No food conversion measured";
+      } else if (!food.mass[Math.floor(id / 3)]) {
+        scope = "Absent pool";
+        endpoint = "No modeled substrate";
+      } else if (id >= 6) {
+        scope = "Transferred activity";
+        endpoint = "Test meal fatty acid release per enzyme mass";
+      } else if (id === 2) {
+        scope = "Isolated substrate";
+        endpoint = "Disaccharide turnover on estimated pools";
+      } else if (fit) {
+        if (id === 0) {
+          scope = key === "rice" ? "Single endpoint" : "Chewing study";
+          endpoint =
+            key === "rice"
+              ? "Ground rice starch conversion at 2 min extrapolated to 15 s"
+              : "Starch affected after chewing with assumed 15 s duration";
+          parameter = food.study ? "bread-oral" : key + "-oral";
+        } else if (id === 1 && key === "pasta") {
+          scope = "Animal enzyme";
+          endpoint = "Pasta starch hydrolysis without added oil";
+          parameter = "pasta-starch-" + i;
+        } else if (id === 1 && food.study) {
+          scope = "Transferred matrix";
+          endpoint = "White bread starch hydrolysis";
+          parameter = "bread-starch";
+        } else if (key === "rice" && id === 1) {
+          scope = "Enzyme mixture";
+          endpoint = "Cooked rice starch conversion with amyloglucosidase";
+          parameter = "rice-starch";
+        } else if (key === "salmon") {
+          scope = "Digestive juice";
+          endpoint =
+            "Intact myofibrillar protein remaining in human " +
+            (id === 3 ? "gastric" : "duodenal") +
+            " juice";
+          parameter = id === 3 ? "salmon-gastric" : "salmon-duodenal";
+        } else throw Error("Unclassified phase fit: " + key + "/" + enzyme);
+      } else if (key === "chicken" && id === 4) {
+        scope = "Enzyme mixture";
+        endpoint =
+          "Peptide bond cleavage by trypsin and alpha-chymotrypsin combined. No isoform attribution";
+      } else if (key === "chicken" && id === 3) {
+        scope = "Phase comparator";
+        endpoint = "Gastric peptide bond cleavage at 60 min";
+      } else if (id === 3 && key === "rice") {
+        scope = "Phase comparator";
+        endpoint = "Apparent gastric protein digestibility";
+      } else if (id === 3 && (key === "pasta" || food.study)) {
+        scope = "Animal comparator";
+        endpoint =
+          (food.study ? "Egg white" : "Durum pasta") +
+          " peptide bond hydrolysis with porcine pepsin";
+      } else {
+        scope = "Missing";
+        endpoint = "No food-specific rate";
+      }
+      if (apply !== Boolean(parameter))
+        throw Error("Phase ID mismatch: " + key);
       rows.push([
         name + (prep ? " · " + prep.name : ""),
         enzyme,
@@ -110,6 +179,9 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
         ref || "",
         substrate,
         url,
+        scope,
+        endpoint,
+        parameter,
       ]);
     }
   }
