@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.28.2 · 2026-12-20
+
+- Distinguish four Allen orbital gyrus subdivisions using source paths and matched face arrays. Mark the shared reconstruction in comparisons and the surface export.
+
 ## 0.28.1 · 2026-12-20
 
 - Share two workers for atlas decoding and hair generation. Retain linked triangle order, avoid duplicate index storage and expose detail timing.

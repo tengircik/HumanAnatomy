@@ -10,6 +10,7 @@ import {
   linkCandidates,
   surfaceLatin,
   candidateTerm,
+  orbitalTemplate,
 } from "./register.js";
 import { placePin, updatePins, clearPins, exportPins } from "./pins.js";
 import {
@@ -322,17 +323,19 @@ function comparison() {
     "<h3>Surface comparison</h3><table><thead><tr><th>Set</th><th>cm²</th><th>mL</th></tr></thead><tbody>" +
     rows.join("") +
     "</tbody></table>" +
-    (measured.length === 2 && measured.every(Boolean)
-      ? "<small>Male − female · " +
-        (measured[1].area - measured[0].area).toPrecision(3) +
-        " cm²" +
-        (measured.every((m) => m.volume)
-          ? " · " +
-            (measured[1].volume - measured[0].volume).toPrecision(3) +
-            " mL"
-          : "") +
-        " · candidate pair, uncertainty unknown</small>"
-      : "") +
+    (orbitalTemplate(selected)
+      ? "<small>Shared Allen template. Both references use the same reconstructed surface. These measurements cannot establish a sex difference.</small>"
+      : measured.length === 2 && measured.every(Boolean)
+        ? "<small>Male − female · " +
+          (measured[1].area - measured[0].area).toPrecision(3) +
+          " cm²" +
+          (measured.every((m) => m.volume)
+            ? " · " +
+              (measured[1].volume - measured[0].volume).toPrecision(3) +
+              " mL"
+            : "") +
+          " · candidate pair, uncertainty unknown</small>"
+        : "") +
     "<small>Reference meshes only. A dash indicates an ambiguous match, missing data or an unverified enclosure.</small>"
   );
 }

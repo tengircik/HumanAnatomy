@@ -101,3 +101,7 @@ Run `node tools/template-check.mjs` to compare ordered face arrays in 569 arm, r
 ## Pancreatic amylase intermediate
 
 [Zhang et al., 3IJ7](https://www.rcsb.org/structure/3IJ7) supplies the experimental coordinates ([publication](https://pubmed.ncbi.nlm.nih.gov/19803533/), [wwPDB terms](https://www.wwpdb.org/about/usage-policies)). Rebuild src/amylase.json with `python tools/amylase.py`. The SHA-256 check pins the legacy PDB file. The selection includes chain A residues 197, 233 and 300 and all three chain B sugars. The viewer omits the rest of the protein, other ligands and solvent. Connectivity uses CONECT records for the analogue and standard covalent connectivity within each amino acid. Retain the deposited atom names when comparing coordinates, particularly B9D C5.
+
+## Allen orbital gyrus correspondence
+
+The female and male assemblies both contain four surfaces labeled UBERON:0002644. The export retains this parent term and the original source name. The sharedTemplate column identifies the anterior and posterior subdivisions within the matching left or right hemisphere paths. No new ontology terms are inferred. At both overview and full resolution the corresponding index arrays are identical. The range of coordinate differences along each axis is below 0.000001 m after accounting for a constant translation. The tests in tests/orbital.spec.js check these constraints and reject duplicate assignments. The surface inspector omits a sex difference for these shared reconstructions. Independent anatomical review is pending.

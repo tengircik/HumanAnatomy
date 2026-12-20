@@ -31,6 +31,25 @@ export function candidateTerm(d) {
   return "";
 }
 
+// The two pinned Allen assemblies share these specific subdivisions.
+// Their parent term alone cannot distinguish the anterior and posterior parts.
+export function orbitalTemplate(d) {
+  if (
+    d.system !== "nervous" ||
+    d.id !== "UBERON:0002644" ||
+    d.path[0] !== "Allen_brain" ||
+    d.path.length !== 3 ||
+    d.path[2] !== d.name ||
+    !/^Allen_(anterior|posterior)_intermediate_orbital_gyrus_[LR]$/.test(
+      d.name,
+    ) ||
+    d.path[1]?.toLowerCase() !==
+      "allen_brain_hemisphere_" + d.name.slice(-1).toLowerCase()
+  )
+    return "";
+  return d.name;
+}
+
 function side(d) {
   for (const name of [d.name, ...d.path.slice().reverse(), d.label || ""]) {
     const left = /(^|[_ ])left([_ ]|$)|_L$/i.test(name);
@@ -61,6 +80,7 @@ export function register(views, family, title) {
         laterality: side(d),
         source: source(d),
         sourceKey: d.key || "",
+        sharedTemplate: orbitalTemplate(d),
         proposedTerm: candidateTerm(d),
         latin: surfaceLatin(d),
         sourceLabel: d.label || "",
@@ -79,6 +99,7 @@ export function register(views, family, title) {
           r.group,
           r.ontologyId || r.surface,
           r.laterality,
+          r.sharedTemplate,
           r.sourceKey ? [r.sourceKey, r.surface, r.source, r.mirrored] : null,
         ]);
   for (const row of rows) {
@@ -95,7 +116,7 @@ export function register(views, family, title) {
         ? "Ambiguous"
         : row.proposedTerm
           ? "Crosswalk candidate"
-          : row.sourceKey
+          : row.sourceKey || row.sharedTemplate
             ? "Template candidate"
             : row.ontologyId
               ? "ID candidate"
@@ -161,6 +182,7 @@ export function registerBrowser(rows, open, exportRows) {
           r.laterality,
           r.ontologyId,
           r.sourceKey,
+          r.sharedTemplate,
           r.proposedTerm,
           r.source,
         ]
