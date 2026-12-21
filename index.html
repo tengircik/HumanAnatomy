@@ -65,6 +65,8 @@
             <option value="surface_right_foot">Right toenails</option>
           </optgroup>
           <optgroup label="Renal series">
+            <option value="kidney_L">Left kidney</option>
+            <option value="kidney_R">Right kidney</option>
             <option value="renal_pyramid_L">Left renal pyramids</option>
             <option value="renal_pyramid_R">Right renal pyramids</option>
             <option value="renal_papilla_L">Left renal papillae</option>
@@ -189,7 +191,7 @@
           <small id="areaDelta" hidden></small>
           <details id="cutReport" hidden>
             <summary>Surface measurements</summary>
-            <small>Union counts each location once. Yellow marks regions covered by two or more fills. Cyan traces show unfilled intersections. Their segments contribute no area to partial results.</small>
+            <small>Union counts each location once. Shared cuts join matching 3D edges. Their combined area appears on each contributing surface. Yellow marks regions covered by two or more fills. Cyan traces show unfilled intersections. Their segments contribute no area to partial results.</small>
             <div id="cutRows"></div>
           </details>
         </details>

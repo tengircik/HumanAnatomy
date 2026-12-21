@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.33.2 · 2026-12-21
+
+- Join open sections at exactly shared 3D edges and check each new region against independently intersected source triangles. Report combined areas once in the union.
+- Add left and right kidney selections with illustrative compartment colors and 36 additional audited sections.
+
 ## 0.33.1 · 2026-12-21
 
 - Link the two 2PTC scans across a modeled amine and water exchange. Follow conserved atom pairs across 50 geometries. Compare the second stage with two aligned structures and export 200 donor measurements.

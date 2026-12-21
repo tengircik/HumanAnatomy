@@ -180,3 +180,37 @@ export function areaSummary(items) {
       : null,
   };
 }
+
+export const renalViews = {
+  kidney_L: "Kidney (left)",
+  kidney_R: "Kidney (right)",
+  ...renalNames,
+};
+export function kidneySide(d) {
+  if (d.system !== "urinary" || d.path[0] !== "upper_urinary_tract") return "";
+  const member = renalSeries(d);
+  if (member) return "kidney_" + member.at(-1);
+  const side = d.name.slice(-1);
+  if (!["L", "R"].includes(side) || d.path.at(-1) !== d.name) return "";
+  const [, , region] = d.path;
+  if (
+    d.path[1] === "kidney" &&
+    region === (side === "L" ? "left_kidney" : "right_kidney") &&
+    /^(kidney_capsule|hilum_of_kidney|outer_cortex_of_kidney|renal_column)_[LR]$/.test(
+      d.name,
+    )
+  )
+    return "kidney_" + side;
+  if (
+    d.path[1] === "renal_pelvis_ureter" &&
+    region === "renal_pelvis_ureter_" + side &&
+    d.name === "renal_pelvis_" + side
+  )
+    return "kidney_" + side;
+  return "";
+}
+export function renalMatch(d, key) {
+  return key.startsWith("kidney_")
+    ? kidneySide(d) === key
+    : renalSeries(d) === key;
+}

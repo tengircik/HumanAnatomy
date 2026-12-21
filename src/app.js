@@ -1,6 +1,8 @@
 import {
   renalSeries,
-  renalNames,
+  renalViews,
+  kidneySide,
+  renalMatch,
   areaSummary,
   kneeGroup,
 } from "./atlasParts.js";
@@ -164,7 +166,7 @@ function updateCutReport() {
 
 function match(m) {
   const d = m.userData;
-  if (series) return renalSeries(d) === series;
+  if (series) return renalMatch(d, series);
   if (group)
     return family(d) === family(selected) || accompanies(family(selected), d);
   return d === selected || candidates.get(selected) === m;
@@ -407,6 +409,7 @@ function seriesTable() {
   );
 }
 function comparison() {
+  if (series.startsWith("kidney_")) return "";
   if (series) return seriesTable();
   if (group || !selected.metrics) return "";
   const measured = [];
@@ -465,7 +468,7 @@ function panel() {
     k = family(d),
     profile = profiles[k],
     thy = k === "thyroid_gland";
-  const name = renalNames[series] || title(group ? k : d.name);
+  const name = renalViews[series] || title(group ? k : d.name);
   const noteKey = "atlas:" + d.sex + ":" + (series || (group ? k : d.name));
   const counts = views.map((v) => v.meshes.filter(match).length);
   $("#panel").innerHTML = `<div class="eyebrow">Structure inspector</div>
@@ -485,10 +488,10 @@ function panel() {
  ${!series && specimen(d, group) && !(group && d.arm) ? '<button id="micro">Reference · ' + specimen(d, group)[1] + "</button>" : ""}
  ${["mouth", "esophagus", "stomach", "small_intestine", "colon", "rectum"].includes(k) ? '<button id="enterLumen">Explore lumen</button>' : ""}
  ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
- ${series ? "<h3>Comparison scope</h3><p>Same kidney side and structure class. Each row describes the entire source set. Select a surface in the viewer to inspect its individual record.</p>" : profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
+ ${series.startsWith("kidney_") ? "<h3>Kidney sections</h3><p>Includes the renal pelvis and calyces. Use Section plane, Fit to selection and Fill selected surfaces to compare cuts. Overlapping regions count once in the union. In Tissue mode, dark red marks pyramids and papillae, salmon marks cortex and columns, and tan marks calyces and pelvis. Shared cuts use the first contributing surface color.</p>" : series ? "<h3>Comparison scope</h3><p>Same kidney side and structure class. Each row describes the entire source set. Select a surface in the viewer to inspect its individual record.</p>" : profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
  <hr><details><summary>Notes & report</summary><textarea placeholder="Local notes..." rows="4"></textarea><button id="export">Export text report</button></details>`;
   if (k === "heart") $("#surfaceControls").after(monitor.panel);
-  const kidney = renalSeries(d);
+  const kidney = kidneySide(d);
   if (kidney || kneeGroup(d)) {
     const picker = document.createElement("select");
     picker.id = "partSelect";
@@ -497,7 +500,7 @@ function panel() {
       new Option(kidney ? "Browse renal series…" : "Browse knee surfaces…", ""),
     );
     if (kidney) {
-      for (const [key, label] of Object.entries(renalNames))
+      for (const [key, label] of Object.entries(renalViews))
         picker.add(new Option(label, key));
     } else {
       const source = views.find((v) => v.sex === d.sex);
@@ -510,7 +513,7 @@ function panel() {
       const source = views.find((v) => v.sex === d.sex);
       const mesh = source.meshes.find((m) =>
         kidney
-          ? renalSeries(m.userData) === picker.value
+          ? renalMatch(m.userData, picker.value)
           : family(m.userData) === k && m.userData.name === picker.value,
       );
       if (mesh) {
@@ -979,9 +982,9 @@ function bind() {
     }
     if (k === "penis" && mode !== "m") setMode("m");
     if (k === "vagina" && mode !== "f") setMode("f");
-    const renal = Object.hasOwn(renalNames, k);
+    const renal = Object.hasOwn(renalViews, k);
     const entry = visible()[0].meshes.find((m) =>
-      renal ? renalSeries(m.userData) === k : family(m.userData) === k,
+      renal ? renalMatch(m.userData, k) : family(m.userData) === k,
     );
     e.target.selectedIndex = 0;
     if (entry) {

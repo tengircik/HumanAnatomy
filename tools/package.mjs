@@ -17,6 +17,7 @@ for (const file of [
   "docs/rice-protein.csv",
   "docs/section-audit.csv",
   "docs/section-groups.csv",
+  "docs/section-parts.csv",
   "docs/amylase-scan.csv",
   "docs/trypsin-scan.csv",
   "docs/acylation-scan.csv",

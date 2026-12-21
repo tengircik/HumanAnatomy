@@ -13,6 +13,7 @@ export function checkTrace(mesh, axis, offset, outline) {
   const key = (v) =>
     axes.map((i) => Math.round(v.getComponent(i) * 1e9)).join(",");
   const pair = (a, b) => [a, b].sort().join("/");
+  const lines = [];
   const segments = new Map(),
     degree = new Map();
   const v = [new Vector3(), new Vector3(), new Vector3()];
@@ -31,6 +32,13 @@ export function checkTrace(mesh, axis, offset, outline) {
     }
     const [a, b] = points.map(key);
     if (a === b || segments.has(pair(a, b))) continue;
+    lines.push(
+      points.map((v) =>
+        [(axis + 1) % 3, (axis + 2) % 3].map(
+          (k) => Math.round(v.getComponent(k) * 1e9) / 1e9,
+        ),
+      ),
+    );
     segments.set(pair(a, b), points[0].distanceTo(points[1]));
     for (const id of [a, b]) degree.set(id, (degree.get(id) ?? 0) + 1);
   }
@@ -49,4 +57,5 @@ export function checkTrace(mesh, axis, offset, outline) {
     assert(segments.delete(id), "Unexpected trace segment " + id);
   }
   assert.equal(segments.size, 0);
+  return lines;
 }

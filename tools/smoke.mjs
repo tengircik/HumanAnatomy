@@ -22,11 +22,17 @@ try {
     throw Error("Incomplete knee list");
   await page.selectOption("#jump", "renal_pyramid_L");
   await page.locator("#renalStats").filter({ hasText: "11 / 11" }).waitFor();
-  await page.selectOption("#jump", "heart");
+  await page.selectOption("#jump", "knee_R");
   await page.getByText("Section plane", { exact: true }).click();
   await page.selectOption("#plane", { label: "Transverse" });
   await page.check("#localCut");
   await page.check("#cap");
+  await page
+    .locator("#capf")
+    .filter({ hasText: "joined" })
+    .waitFor({ timeout: 20000 });
+  await page.selectOption("#jump", "heart");
+  await page.selectOption("#plane", { label: "Transverse" });
   for (const id of ["#capf", "#capm"])
     await page
       .locator(id)

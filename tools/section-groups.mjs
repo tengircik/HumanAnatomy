@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
-import { kneeGroup, renalSeries } from "../src/atlasParts.js";
+import { kneeGroup, renalSeries, kidneySide } from "../src/atlasParts.js";
 import { checkTrace } from "./trace-check.mjs";
 import { surfaces } from "./section-audit.mjs";
-import { slice } from "../src/section.js";
+import { slice, joinSections } from "../src/section.js";
 import { sectionUnion } from "../src/sectionUnion.js";
 import { Box3 } from "three";
 
@@ -18,8 +18,16 @@ for (const sex of ["f", "m"]) {
     return kneeGroup(entry) || renalSeries(entry);
   });
   if (parts) {
+    const kidneys = Map.groupBy([...groups.values()].flat(), (s) =>
+      kidneySide(parts[s.index - 1]),
+    );
     groups.delete("");
     if (groups.size !== 10) throw Error("Missing knee or renal group");
+    for (const side of ["kidney_L", "kidney_R"]) {
+      const members = kidneys.get(side);
+      if (!members?.length) throw Error("Missing kidney");
+      groups.set(side, members);
+    }
   }
   for (const [name, rows] of groups) {
     if (rows.length < 2) continue;
@@ -30,7 +38,8 @@ for (const sex of ["f", "m"]) {
         const min = box.min.getComponent(axis),
           max = box.max.getComponent(axis);
         const offset = min + (max - min) * fraction;
-        const sets = [];
+        const sets = [],
+          traces = [];
         let invalid = 0;
         for (const { mesh } of rows) {
           const b = mesh.geometry.boundingBox;
@@ -43,10 +52,22 @@ for (const sex of ["f", "m"]) {
           const r = slice(mesh, axis, offset, false, diagnostic);
           if (r) sets.push(r.polygons);
           else if (diagnostic.reason !== "No intersection") {
-            checkTrace(mesh, axis, offset, diagnostic.outline);
+            diagnostic.outline.independent = checkTrace(
+              mesh,
+              axis,
+              offset,
+              diagnostic.outline,
+            );
             reasons[diagnostic.reason] = (reasons[diagnostic.reason] ?? 0) + 1;
+            if (diagnostic.reason === "Open contour")
+              traces.push(diagnostic.outline);
             invalid++;
           }
+        }
+        const joins = joinSections(traces, axis, offset);
+        for (const { members, result } of joins) {
+          sets.push(result.polygons);
+          invalid -= members.length;
         }
         let cm2 = null,
           shared = null;
@@ -69,6 +90,9 @@ for (const sex of ["f", "m"]) {
           fraction,
           offset,
           invalid,
+          lines: joins.map((j) => j.members.flatMap((t) => t.independent)),
+          joined: joins.length,
+          recovered: joins.reduce((n, j) => n + j.members.length, 0),
           cm2,
           shared,
           sets,

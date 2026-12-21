@@ -127,7 +127,39 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
           }
         }
       }
-      diagnostic.outline = { vertices, ends, mm: length * 1000 };
+      const seams = [];
+      if (reason === "Open contour") {
+        for (const [key, neighbors] of edges) {
+          if (neighbors.size === 2) continue;
+          if (neighbors.size !== 1) {
+            seams.length = 0;
+            break;
+          }
+          const edge = points.get(key).edge;
+          if (edge === undefined) continue;
+          const next = edge % 3 === 2 ? edge - 2 : edge + 1;
+          const vertex = (i) =>
+            mesh
+              .getVertexPosition(index ? index.getX(i) : i, new Vector3())
+              .applyMatrix4(mesh.matrixWorld);
+          const a = vertex(edge),
+            b = vertex(next);
+          // Do not infer correspondence at a shared vertex or a tangent.
+          if (
+            a.getComponent(axis) === offset ||
+            b.getComponent(axis) === offset
+          )
+            continue;
+          const ascending = a.getComponent(axis) < b.getComponent(axis);
+          const raw = ascending ? [a, b] : [b, a];
+          seams.push({
+            key,
+            ascending,
+            edge: raw.flatMap((v) => v.toArray()).join(","),
+          });
+        }
+      }
+      diagnostic.outline = { vertices, ends, seams, mm: length * 1000 };
     }
     return null;
   }
@@ -145,7 +177,7 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
     edges = new Map(),
     tri = [new Vector3(), new Vector3(), new Vector3()];
   mesh.updateWorldMatrix(true, false);
-  const project = (a, b) => {
+  const project = (a, b, edge) => {
     // Evaluate a shared edge in a consistent direction on both faces.
     if (a.getComponent(axis) > b.getComponent(axis)) [a, b] = [b, a];
     const t =
@@ -156,6 +188,7 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
       t,
     );
     const key = Math.round(p.x * 1e9) + "," + Math.round(p.y * 1e9);
+    if (diagnostic?.trace) p.edge = edge;
     points.set(key, p);
     return key;
   };
@@ -181,7 +214,7 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
       const belowA = a.getComponent(axis) < offset,
         belowB = b.getComponent(axis) < offset;
       if (belowA === belowB) continue;
-      const key = project(a, b);
+      const key = project(a, b, i + j);
       if (first === undefined) {
         first = key;
         continue;
@@ -202,6 +235,90 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
   for (const edge of edges.values())
     if (edge.size !== 2)
       return reject(edge.size > 2 ? "Branch point" : "Open contour");
+  return triangulate(points, edges, axis, offset, reverse, reject);
+}
+
+// A seam must be the same 3D source edge traversed in opposite directions.
+// Joining is all-or-nothing for a connected group of visible open surfaces.
+export function joinSections(traces, axis, offset, reverse = false) {
+  const byPoint = new Map(),
+    seen = new Set(),
+    joined = [];
+  for (const trace of traces) {
+    for (const seam of trace.seams) {
+      if (!byPoint.has(seam.key)) byPoint.set(seam.key, []);
+      byPoint.get(seam.key).push({ trace, ...seam });
+    }
+  }
+  for (const start of traces) {
+    if (seen.has(start)) continue;
+    const members = [],
+      stack = [start];
+    let ok = true;
+    while (stack.length) {
+      const trace = stack.pop();
+      if (seen.has(trace)) continue;
+      seen.add(trace);
+      members.push(trace);
+      if (!trace.ends || trace.ends !== trace.seams.length) ok = false;
+      for (const seam of trace.seams) {
+        const links = byPoint.get(seam.key);
+        if (links.length !== 2) {
+          ok = false;
+          continue;
+        }
+        const other = links.find((link) => link.trace !== trace);
+        if (
+          !other ||
+          other.edge !== seam.edge ||
+          other.ascending === seam.ascending
+        ) {
+          ok = false;
+          continue;
+        }
+        stack.push(other.trace);
+      }
+    }
+    if (!ok || members.length < 2) continue;
+    const points = new Map(),
+      edges = new Map();
+    for (const { vertices } of members) {
+      const key = (i) => {
+        const p = new Vector2(
+          vertices[i + ((axis + 1) % 3)],
+          vertices[i + ((axis + 2) % 3)],
+        );
+        const k = Math.round(p.x * 1e9) + "," + Math.round(p.y * 1e9);
+        points.set(k, p);
+        return k;
+      };
+      for (let i = 0; i < vertices.length; i += 6) {
+        const a = key(i),
+          b = key(i + 3);
+        if (!edges.has(a)) edges.set(a, new Set());
+        if (!edges.has(b)) edges.set(b, new Set());
+        if (edges.get(a).has(b)) ok = false;
+        edges.get(a).add(b);
+        edges.get(b).add(a);
+      }
+    }
+    if (!ok || [...edges.values()].some((e) => e.size !== 2)) continue;
+    const result = triangulate(
+      points,
+      edges,
+      axis,
+      offset,
+      reverse,
+      () => null,
+    );
+    if (result) joined.push({ members, result });
+  }
+  return joined;
+}
+
+function triangulate(points, edges, axis, offset, reverse, reject) {
+  const u = (axis + 1) % 3,
+    v = (axis + 2) % 3;
   const loops = [],
     visited = new Set();
   for (const start of edges.keys()) {
@@ -325,6 +442,16 @@ function cutMaterial() {
   };
   return material;
 }
+// Illustrative compartment colors on cut surfaces only.
+const renalTint = {
+  "UBERON:0004200": 0x9b5051, // Pyramid
+  "UBERON:0001228": 0x9b5051, // Papilla
+  "UBERON:0002189": 0xd78e78, // Cortex
+  "UBERON:0001284": 0xd78e78, // Column
+  "UBERON:0001224": 0xe8bb96, // Pelvis
+  "UBERON:0001226": 0xe8bb96, // Major calyx
+  "UBERON:0001227": 0xe8bb96, // Minor calyx
+};
 export function sectionCap(scene) {
   const cap = new Mesh(new BufferGeometry(), cutMaterial());
   cap.visible = false;
@@ -342,6 +469,7 @@ export function sectionCap(scene) {
     reverse,
     illustration = false,
     showTraces = true,
+    composite = null,
   ) {
     if (outline) outline.visible = false;
     update.traceBounds = null;
@@ -356,6 +484,11 @@ export function sectionCap(scene) {
       Number(illustration),
     );
     if (illustration) cap.material.color.setHex(0xe9a263);
+    else if (
+      mesh.userData.system === "urinary" &&
+      Object.hasOwn(renalTint, mesh.userData.id)
+    )
+      cap.material.color.setHex(renalTint[mesh.userData.id]);
     else cap.material.color.copy(mesh.material.color).lerp(cutTint, 0.21);
     cap.material.opacity = mesh.material.opacity;
     const transparent = mesh.material.opacity < 1;
@@ -377,13 +510,16 @@ export function sectionCap(scene) {
       offset,
       reverse,
     ].join("/");
-    if (signature !== last) {
+    if (signature !== last || update.composite !== composite) {
+      update.composite = composite;
       last = signature;
       const diagnostic = { trace: true };
-      const result = slice(mesh, axis, offset, reverse, diagnostic);
+      const result =
+        composite ?? slice(mesh, axis, offset, reverse, diagnostic);
       update.polygons = result?.polygons;
       update.reason = diagnostic.reason;
       const trace = diagnostic.outline;
+      update.open = diagnostic.reason === "Open contour" ? trace : null;
       info = "";
       if (trace) {
         if (!outline) {
@@ -454,6 +590,9 @@ export function sectionCap(scene) {
     }
     return message;
   }
+  update.hideTrace = () => {
+    if (outline) outline.visible = false;
+  };
   update.dispose = () => {
     if (outline) {
       scene.remove(outline);

@@ -6,11 +6,13 @@ import {
   MeshBasicMaterial,
   DoubleSide,
 } from "three";
-import { sectionCap } from "./section.js";
+import { sectionCap, joinSections } from "./section.js";
 import UnionWorker from "./sectionUnion.worker.js?worker&inline";
 
 export function sectionSet(scene, draw) {
   const fills = new Map();
+  let priorTraces = [],
+    composites = [];
   const bounds = new Box3(),
     box = new Box3();
   const overlay = new Mesh(
@@ -90,7 +92,8 @@ export function sectionSet(scene, draw) {
     showTraces = true,
   ) {
     const active = new Set(),
-      sets = [];
+      sets = [],
+      openings = new Map();
     let message = "",
       invalid = 0,
       area = 0,
@@ -127,12 +130,54 @@ export function sectionSet(scene, draw) {
           area: fill.area,
           reason: fill.reason + (fill.traceInfo ? " · " + fill.traceInfo : ""),
         });
+      if (fill.open)
+        openings.set(fill.open, { mesh: m, fill, row: update.rows.at(-1) });
       if (fill.bounds) {
         bounds.union(fill.bounds);
         sets.push(fill.polygons);
         area += fill.area;
         largest = Math.max(largest, fill.area);
       } else if (fill.reason !== "No intersection") invalid++;
+    }
+    const traces = [...openings.keys()];
+    if (
+      traces.length !== priorTraces.length ||
+      traces.some((item, i) => item !== priorTraces[i])
+    ) {
+      const prior = composites;
+      composites = joinSections(traces, axis, offset, reverse).map(
+        (join, index) => ({
+          ...join,
+          cap: prior[index]?.cap ?? sectionCap(scene),
+        }),
+      );
+      for (let i = composites.length; i < prior.length; i++)
+        prior[i].cap.dispose();
+      priorTraces = traces;
+    }
+    for (const [
+      idx,
+      { members, result: combined, cap },
+    ] of composites.entries()) {
+      const lead = openings.get(members[0]).mesh;
+      cap(lead, axis, offset, reverse, illustration, false, combined);
+      for (const member of members) {
+        const { fill, row } = openings.get(member);
+        fill.hideTrace();
+        row.reason =
+          "Shared cut " +
+          (idx + 1) +
+          " · " +
+          members.length +
+          " surfaces · " +
+          combined.cm2.toPrecision(4) +
+          " cm² combined";
+      }
+      bounds.union(cap.bounds);
+      sets.push(combined.polygons);
+      area += combined.cm2;
+      largest = Math.max(largest, combined.cm2);
+      invalid -= members.length;
     }
     for (const [m, fill] of fills)
       if (!active.has(m)) {
@@ -154,6 +199,7 @@ export function sectionSet(scene, draw) {
     const prefix =
       sets.length +
       " filled" +
+      (composites.length ? " · " + composites.length + " joined" : "") +
       (invalid
         ? " · " +
           invalid +

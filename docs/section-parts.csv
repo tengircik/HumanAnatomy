@@ -1,181 +1,217 @@
-Assembly,Source group,Axis,Fraction,Offset mm,Filled,Invalid,Union cm2,Overlap cm2,GEOS union cm2,GEOS overlap cm2,Result
-f,renal_papilla_L,x,0.25,72.217673,0,1,,,,,Not multiple
-f,renal_papilla_L,x,0.5,78.260452,1,3,,,,,Not multiple
-f,renal_papilla_L,x,0.75,84.30323,0,3,,,,,Not multiple
-f,renal_papilla_L,y,0.25,217.486639,0,0,,,,,Not multiple
-f,renal_papilla_L,y,0.5,235.541366,0,1,,,,,Not multiple
-f,renal_papilla_L,y,0.75,253.596094,0,0,,,,,Not multiple
-f,renal_papilla_L,z,0.25,-108.839221,0,2,,,,,Not multiple
-f,renal_papilla_L,z,0.5,-99.289261,0,0,,,,,Not multiple
-f,renal_papilla_L,z,0.75,-89.7393,0,3,,,,,Not multiple
-f,renal_pyramid_L,x,0.25,62.477048,4,0,6.757641386151175,0,6.757641386,0.0,Agreement
-f,renal_pyramid_L,x,0.5,77.000642,3,4,5.034423110797486,0,5.034423111,0.0,Agreement
-f,renal_pyramid_L,x,0.75,91.524237,7,0,10.583254015844258,0,10.583254016,0.0,Agreement
-f,renal_pyramid_L,y,0.25,210.355517,2,1,1.7031031472803129,0,1.703103147,0.0,Agreement
-f,renal_pyramid_L,y,0.5,237.863041,1,1,,,,,Not multiple
-f,renal_pyramid_L,y,0.75,265.370566,4,0,3.6421818478442702,0,3.642181848,0.0,Agreement
-f,renal_pyramid_L,z,0.25,-115.895169,4,1,8.101710138381383,0,8.101710138,0.0,Agreement
-f,renal_pyramid_L,z,0.5,-99.791188,7,0,7.380878154202899,0,7.380878154,0.0,Agreement
-f,renal_pyramid_L,z,0.75,-83.687207,3,2,3.4037664068228612,0,3.403766407,0.0,Agreement
-f,renal_papilla_R,x,0.25,-77.296251,0,0,,,,,Not multiple
-f,renal_papilla_R,x,0.5,-69.474313,0,1,,,,,Not multiple
-f,renal_papilla_R,x,0.75,-61.652375,0,1,,,,,Not multiple
-f,renal_papilla_R,y,0.25,233.711693,0,1,,,,,Not multiple
-f,renal_papilla_R,y,0.5,246.850632,0,0,,,,,Not multiple
-f,renal_papilla_R,y,0.75,259.989571,0,1,,,,,Not multiple
-f,renal_papilla_R,z,0.25,-106.017107,0,0,,,,,Not multiple
-f,renal_papilla_R,z,0.5,-97.24113,0,1,,,,,Not multiple
-f,renal_papilla_R,z,0.75,-88.465152,0,0,,,,,Not multiple
-f,renal_pyramid_R,x,0.25,-87.22502,7,0,8.122468459777007,0,8.12246846,0.0,Agreement
-f,renal_pyramid_R,x,0.5,-72.455145,5,2,4.232066767358798,0,4.232066767,0.0,Agreement
-f,renal_pyramid_R,x,0.75,-57.685271,1,0,,,,,Not multiple
-f,renal_pyramid_R,y,0.25,225.106262,3,0,3.296958848171811,0,3.296958848,0.0,Agreement
-f,renal_pyramid_R,y,0.5,246.91917,2,0,2.41153178573953,0,2.411531786,0.0,Agreement
-f,renal_pyramid_R,y,0.75,268.732078,3,2,2.1621284021994214,0,2.162128402,0.0,Agreement
-f,renal_pyramid_R,z,0.25,-112.865753,2,4,1.3694237513124718,0,1.369423751,0.0,Agreement
-f,renal_pyramid_R,z,0.5,-98.272666,2,1,1.1338663170712966,0,1.133866317,0.0,Agreement
-f,renal_pyramid_R,z,0.75,-83.679579,2,1,4.115098540443116,0,4.11509854,0.0,Agreement
-f,minor_calyx_R,x,0.25,-78.0272,1,3,,,,,Not multiple
-f,minor_calyx_R,x,0.5,-69.822244,0,2,,,,,Not multiple
-f,minor_calyx_R,x,0.75,-61.617289,0,2,,,,,Not multiple
-f,minor_calyx_R,y,0.25,232.817508,0,2,,,,,Not multiple
-f,minor_calyx_R,y,0.5,246.495441,0,0,,,,,Not multiple
-f,minor_calyx_R,y,0.75,260.173373,0,3,,,,,Not multiple
-f,minor_calyx_R,z,0.25,-106.77791,0,3,,,,,Not multiple
-f,minor_calyx_R,z,0.5,-96.790388,1,2,,,,,Not multiple
-f,minor_calyx_R,z,0.75,-86.802866,0,2,,,,,Not multiple
-f,major_calyx_R,x,0.25,-80.02718,0,1,,,,,Not multiple
-f,major_calyx_R,x,0.5,-75.26486,1,1,,,,,Not multiple
-f,major_calyx_R,x,0.75,-70.50254,0,2,,,,,Not multiple
-f,major_calyx_R,y,0.25,236.318603,0,1,,,,,Not multiple
-f,major_calyx_R,y,0.5,245.107442,0,0,,,,,Not multiple
-f,major_calyx_R,y,0.75,253.896281,0,2,,,,,Not multiple
-f,major_calyx_R,z,0.25,-103.33964,1,0,,,,,Not multiple
-f,major_calyx_R,z,0.5,-97.295616,0,2,,,,,Not multiple
-f,major_calyx_R,z,0.75,-91.251591,0,1,,,,,Not multiple
-f,minor_calyx_L,x,0.25,67.207376,1,0,,,,,Not multiple
-f,minor_calyx_L,x,0.5,75.513111,1,4,,,,,Not multiple
-f,minor_calyx_L,x,0.75,83.818846,0,4,,,,,Not multiple
-f,minor_calyx_L,y,0.25,217.891987,0,0,,,,,Not multiple
-f,minor_calyx_L,y,0.5,236.968972,1,0,,,,,Not multiple
-f,minor_calyx_L,y,0.75,256.045956,0,2,,,,,Not multiple
-f,minor_calyx_L,z,0.25,-107.453952,2,0,0.16601601424351675,0,0.166016014,0.0,Agreement
-f,minor_calyx_L,z,0.5,-98.062221,0,0,,,,,Not multiple
-f,minor_calyx_L,z,0.75,-88.67049,0,4,,,,,Not multiple
-f,major_calyx_L,x,0.25,69.031013,1,0,,,,,Not multiple
-f,major_calyx_L,x,0.5,73.700052,0,4,,,,,Not multiple
-f,major_calyx_L,x,0.75,78.36909,1,1,,,,,Not multiple
-f,major_calyx_L,y,0.25,223.63092,0,2,,,,,Not multiple
-f,major_calyx_L,y,0.5,236.657649,0,0,,,,,Not multiple
-f,major_calyx_L,y,0.75,249.684379,1,0,,,,,Not multiple
-f,major_calyx_L,z,0.25,-103.904212,1,0,,,,,Not multiple
-f,major_calyx_L,z,0.5,-97.626071,1,1,,,,,Not multiple
-f,major_calyx_L,z,0.75,-91.347931,0,2,,,,,Not multiple
-f,knee_R,x,0.25,-164.914206,5,5,62.63064714072581,0.3234289670066666,62.630647141,0.323428967,Agreement
-f,knee_R,x,0.5,-139.504522,4,6,62.522360724613854,0.03511811421905384,62.522360725,0.035118114,Agreement
-f,knee_R,x,0.75,-114.094839,3,4,10.811484692805848,0.4357408345102281,10.811484693,0.435740835,Agreement
-f,knee_R,y,0.25,-540.110121,2,0,5.542169193319075,0,5.542169193,0.0,Agreement
-f,knee_R,y,0.5,-347.163636,3,8,8.622849905283886,0.07547803148465757,8.622849905,0.075478031,Agreement
-f,knee_R,y,0.75,-154.217152,1,0,,,,,Not multiple
-f,knee_R,z,0.25,-91.918066,6,5,28.031031146004175,0.2563114980073951,28.031031146,0.256311498,Agreement
-f,knee_R,z,0.5,-64.298689,4,9,74.3390222767304,0.628295693070317,74.339022277,0.628295693,Agreement
-f,knee_R,z,0.75,-36.679312,1,4,,,,,Not multiple
-f,knee_L,x,0.25,93.218669,3,4,11.184801176324719,0.49534933335841025,11.184801176,0.495349333,Agreement
-f,knee_L,x,0.5,118.628353,4,6,65.86517778980003,0.05463367649233286,65.86517779,0.054633676,Agreement
-f,knee_L,x,0.75,144.038036,5,5,53.26812022794867,0.2477358330334271,53.268120228,0.247735833,Agreement
-f,knee_L,y,0.25,-540.110121,2,0,5.542172057731982,0,5.542172058,0.0,Agreement
-f,knee_L,y,0.5,-347.163636,3,8,8.622855369555076,0.07547946329579464,8.62285537,0.075479463,Agreement
-f,knee_L,y,0.75,-154.217152,1,0,,,,,Not multiple
-f,knee_L,z,0.25,-95.65031,6,5,28.00399865016463,0.28332759180377765,28.00399865,0.283327592,Agreement
-f,knee_L,z,0.5,-68.030927,4,9,74.30572437171227,0.6568287655588463,74.305724372,0.656828766,Agreement
-f,knee_L,z,0.75,-40.411545,1,4,,,,,Not multiple
-m,major_calyx_R,x,0.25,-61.694412,0,2,,,,,Not multiple
-m,major_calyx_R,x,0.5,-57.131294,1,1,,,,,Not multiple
-m,major_calyx_R,x,0.75,-52.568177,0,1,,,,,Not multiple
-m,major_calyx_R,y,0.25,273.574196,0,1,,,,,Not multiple
-m,major_calyx_R,y,0.5,284.958884,1,0,,,,,Not multiple
-m,major_calyx_R,y,0.75,296.343572,1,0,,,,,Not multiple
-m,major_calyx_R,z,0.25,-8.07452,0,1,,,,,Not multiple
-m,major_calyx_R,z,0.5,-0.743519,0,1,,,,,Not multiple
-m,major_calyx_R,z,0.75,6.587482,1,1,,,,,Not multiple
-m,minor_calyx_R,x,0.25,-66.391039,1,6,,,,,Not multiple
-m,minor_calyx_R,x,0.5,-62.255045,0,7,,,,,Not multiple
-m,minor_calyx_R,x,0.75,-58.119052,1,2,,,,,Not multiple
-m,minor_calyx_R,y,0.25,273.09411,0,2,,,,,Not multiple
-m,minor_calyx_R,y,0.5,286.869392,0,0,,,,,Not multiple
-m,minor_calyx_R,y,0.75,300.644673,0,1,,,,,Not multiple
-m,minor_calyx_R,z,0.25,-17.361379,0,3,,,,,Not multiple
-m,minor_calyx_R,z,0.5,-7.338882,0,1,,,,,Not multiple
-m,minor_calyx_R,z,0.75,2.683615,1,2,,,,,Not multiple
-m,major_calyx_L,x,0.25,67.239678,0,1,,,,,Not multiple
-m,major_calyx_L,x,0.5,71.235444,0,2,,,,,Not multiple
-m,major_calyx_L,x,0.75,75.231211,0,2,,,,,Not multiple
-m,major_calyx_L,y,0.25,295.596421,0,1,,,,,Not multiple
-m,major_calyx_L,y,0.5,305.354267,0,1,,,,,Not multiple
-m,major_calyx_L,y,0.75,315.112114,1,0,,,,,Not multiple
-m,major_calyx_L,z,0.25,-29.120401,1,0,,,,,Not multiple
-m,major_calyx_L,z,0.5,-22.274655,1,1,,,,,Not multiple
-m,major_calyx_L,z,0.75,-15.42891,0,1,,,,,Not multiple
-m,minor_calyx_L,x,0.25,66.614361,0,3,,,,,Not multiple
-m,minor_calyx_L,x,0.5,72.31815,0,2,,,,,Not multiple
-m,minor_calyx_L,x,0.75,78.021939,0,5,,,,,Not multiple
-m,minor_calyx_L,y,0.25,293.227665,0,0,,,,,Not multiple
-m,minor_calyx_L,y,0.5,305.88387,0,2,,,,,Not multiple
-m,minor_calyx_L,y,0.75,318.540074,0,0,,,,,Not multiple
-m,minor_calyx_L,z,0.25,-33.99702,0,3,,,,,Not multiple
-m,minor_calyx_L,z,0.5,-25.101256,2,0,0.06718258808092237,0,0.067182588,0.0,Agreement
-m,minor_calyx_L,z,0.75,-16.205491,0,2,,,,,Not multiple
-m,renal_papilla_L,x,0.25,66.937243,0,1,,,,,Not multiple
-m,renal_papilla_L,x,0.5,73.032459,0,1,,,,,Not multiple
-m,renal_papilla_L,x,0.75,79.127676,1,2,,,,,Not multiple
-m,renal_papilla_L,y,0.25,291.215464,0,1,,,,,Not multiple
-m,renal_papilla_L,y,0.5,304.356188,0,0,,,,,Not multiple
-m,renal_papilla_L,y,0.75,317.496911,0,0,,,,,Not multiple
-m,renal_papilla_L,z,0.25,-34.082503,0,1,,,,,Not multiple
-m,renal_papilla_L,z,0.5,-25.010803,0,2,,,,,Not multiple
-m,renal_papilla_L,z,0.75,-15.939103,0,2,,,,,Not multiple
-m,renal_pyramid_L,x,0.25,55.625599,1,0,,,,,Not multiple
-m,renal_pyramid_L,x,0.5,70.328265,3,2,2.357198819770042,0,2.35719882,0.0,Agreement
-m,renal_pyramid_L,x,0.75,85.030932,5,1,6.31999203673131,0,6.319992037,0.0,Agreement
-m,renal_pyramid_L,y,0.25,280.654468,2,1,2.2060564672762872,0,2.206056467,0.0,Agreement
-m,renal_pyramid_L,y,0.5,303.094521,0,1,,,,,Not multiple
-m,renal_pyramid_L,y,0.75,325.534575,1,1,,,,,Not multiple
-m,renal_pyramid_L,z,0.25,-44.953198,6,0,4.780851027399395,0,4.780851027,0.0,Agreement
-m,renal_pyramid_L,z,0.5,-28.360137,4,1,5.157043571836963,0,5.157043572,0.0,Agreement
-m,renal_pyramid_L,z,0.75,-11.767076,0,1,,,,,Not multiple
-m,renal_papilla_R,x,0.25,-66.835581,0,4,,,,,Not multiple
-m,renal_papilla_R,x,0.5,-62.902277,0,3,,,,,Not multiple
-m,renal_papilla_R,x,0.75,-58.968973,0,2,,,,,Not multiple
-m,renal_papilla_R,y,0.25,272.812679,0,1,,,,,Not multiple
-m,renal_papilla_R,y,0.5,286.622554,0,0,,,,,Not multiple
-m,renal_papilla_R,y,0.75,300.432429,0,1,,,,,Not multiple
-m,renal_papilla_R,z,0.25,-18.080501,0,1,,,,,Not multiple
-m,renal_papilla_R,z,0.5,-7.923216,0,1,,,,,Not multiple
-m,renal_papilla_R,z,0.75,2.234069,0,2,,,,,Not multiple
-m,renal_pyramid_R,x,0.25,-75.588622,6,0,5.573910671197979,0,5.573910671,0.0,Agreement
-m,renal_pyramid_R,x,0.5,-63.830437,4,2,4.040244292913235,0,4.040244293,0.0,Agreement
-m,renal_pyramid_R,x,0.75,-52.072252,3,0,4.327988970467921,0,4.32798897,0.0,Agreement
-m,renal_pyramid_R,y,0.25,261.096299,1,1,,,,,Not multiple
-m,renal_pyramid_R,y,0.5,285.566211,1,0,,,,,Not multiple
-m,renal_pyramid_R,y,0.75,310.036123,1,1,,,,,Not multiple
-m,renal_pyramid_R,z,0.25,-27.559092,4,1,3.89456822289187,0,3.894568223,0.0,Agreement
-m,renal_pyramid_R,z,0.5,-12.271787,6,0,3.4289284070361528,0,3.428928407,0.0,Agreement
-m,renal_pyramid_R,z,0.75,3.015518,2,2,1.4194179895809786,0,1.41941799,0.0,Agreement
-m,knee_R,x,0.25,-194.810452,2,0,38.885270517108566,0,38.885270517,0.0,Agreement
-m,knee_R,x,0.5,-151.456434,4,5,67.74109007639827,0.035800050800776535,67.741090076,0.035800051,Agreement
-m,knee_R,x,0.75,-108.102417,3,4,6.708967285213272,0.0907293298355286,6.708967285,0.09072933,Agreement
-m,knee_R,y,0.25,-610.454054,2,0,8.059540728587303,0,8.059540729,0.0,Agreement
-m,knee_R,y,0.5,-388.588192,3,8,8.330952656924676,0.010380090028331984,8.330952657,0.01038009,Agreement
-m,knee_R,y,0.75,-166.72233,1,0,,,,,Not multiple
-m,knee_R,z,0.25,-68.728617,2,0,44.5760915549839,0,44.576091555,0.0,Agreement
-m,knee_R,z,0.5,-27.589744,6,11,75.39054688891304,0.1725208267210836,75.390546889,0.172520827,Agreement
-m,knee_R,z,0.75,13.549129,2,5,6.055129118681218,0,6.055129119,0.0,Agreement
-m,knee_L,x,0.25,113.35898,3,4,6.708954115772005,0.09072680473258597,6.708954116,0.090726805,Agreement
-m,knee_L,x,0.5,156.712998,4,5,67.74109215308877,0.03580097266369977,67.741092153,0.035800973,Agreement
-m,knee_L,x,0.75,200.067015,2,0,38.885218502883475,0,38.885218503,0.0,Agreement
-m,knee_L,y,0.25,-611.600939,2,0,8.059545602798766,0,8.059545603,0.0,Agreement
-m,knee_L,y,0.5,-389.73511,3,8,8.330974630576792,0.010379671411553113,8.330974631,0.010379671,Agreement
-m,knee_L,y,0.75,-167.869281,1,0,,,,,Not multiple
-m,knee_L,z,0.25,-72.503051,2,0,44.57607754502017,0,44.576077545,0.0,Agreement
-m,knee_L,z,0.5,-31.364176,6,11,75.39052228920914,0.17252124765894553,75.390522289,0.172521248,Agreement
-m,knee_L,z,0.75,9.774698,2,5,6.055118071219922,0,6.055118071,0.0,Agreement
+Assembly,Source group,Axis,Fraction,Offset mm,Filled,Invalid,Union cm2,Overlap cm2,GEOS union cm2,GEOS overlap cm2,Result,Joined cuts,Joined traces
+f,renal_papilla_L,x,0.25,72.217673,0,1,,,,,Not multiple,0,0
+f,renal_papilla_L,x,0.5,78.260452,1,3,,,,,Not multiple,0,0
+f,renal_papilla_L,x,0.75,84.30323,0,3,,,,,Not multiple,0,0
+f,renal_papilla_L,y,0.25,217.486639,0,0,,,,,Not multiple,0,0
+f,renal_papilla_L,y,0.5,235.541366,0,1,,,,,Not multiple,0,0
+f,renal_papilla_L,y,0.75,253.596094,0,0,,,,,Not multiple,0,0
+f,renal_papilla_L,z,0.25,-108.839221,0,2,,,,,Not multiple,0,0
+f,renal_papilla_L,z,0.5,-99.289261,0,0,,,,,Not multiple,0,0
+f,renal_papilla_L,z,0.75,-89.7393,0,3,,,,,Not multiple,0,0
+f,renal_pyramid_L,x,0.25,62.477048,4,0,6.757641386151175,0,6.757641386,0.0,Agreement,0,0
+f,renal_pyramid_L,x,0.5,77.000642,3,4,5.034423110797486,0,5.034423111,0.0,Agreement,0,0
+f,renal_pyramid_L,x,0.75,91.524237,7,0,10.583254015844258,0,10.583254016,0.0,Agreement,0,0
+f,renal_pyramid_L,y,0.25,210.355517,2,1,1.7031031472803129,0,1.703103147,0.0,Agreement,0,0
+f,renal_pyramid_L,y,0.5,237.863041,1,1,,,,,Not multiple,0,0
+f,renal_pyramid_L,y,0.75,265.370566,4,0,3.6421818478442702,0,3.642181848,0.0,Agreement,0,0
+f,renal_pyramid_L,z,0.25,-115.895169,4,1,8.101710138381383,0,8.101710138,0.0,Agreement,0,0
+f,renal_pyramid_L,z,0.5,-99.791188,7,0,7.380878154202899,0,7.380878154,0.0,Agreement,0,0
+f,renal_pyramid_L,z,0.75,-83.687207,3,2,3.4037664068228612,0,3.403766407,0.0,Agreement,0,0
+f,renal_papilla_R,x,0.25,-77.296251,0,0,,,,,Not multiple,0,0
+f,renal_papilla_R,x,0.5,-69.474313,0,1,,,,,Not multiple,0,0
+f,renal_papilla_R,x,0.75,-61.652375,0,1,,,,,Not multiple,0,0
+f,renal_papilla_R,y,0.25,233.711693,0,1,,,,,Not multiple,0,0
+f,renal_papilla_R,y,0.5,246.850632,0,0,,,,,Not multiple,0,0
+f,renal_papilla_R,y,0.75,259.989571,0,1,,,,,Not multiple,0,0
+f,renal_papilla_R,z,0.25,-106.017107,0,0,,,,,Not multiple,0,0
+f,renal_papilla_R,z,0.5,-97.24113,0,1,,,,,Not multiple,0,0
+f,renal_papilla_R,z,0.75,-88.465152,0,0,,,,,Not multiple,0,0
+f,renal_pyramid_R,x,0.25,-87.22502,7,0,8.122468459777007,0,8.12246846,0.0,Agreement,0,0
+f,renal_pyramid_R,x,0.5,-72.455145,5,2,4.232066767358798,0,4.232066767,0.0,Agreement,0,0
+f,renal_pyramid_R,x,0.75,-57.685271,1,0,,,,,Not multiple,0,0
+f,renal_pyramid_R,y,0.25,225.106262,3,0,3.296958848171811,0,3.296958848,0.0,Agreement,0,0
+f,renal_pyramid_R,y,0.5,246.91917,2,0,2.41153178573953,0,2.411531786,0.0,Agreement,0,0
+f,renal_pyramid_R,y,0.75,268.732078,3,2,2.1621284021994214,0,2.162128402,0.0,Agreement,0,0
+f,renal_pyramid_R,z,0.25,-112.865753,2,4,1.3694237513124718,0,1.369423751,0.0,Agreement,0,0
+f,renal_pyramid_R,z,0.5,-98.272666,2,1,1.1338663170712966,0,1.133866317,0.0,Agreement,0,0
+f,renal_pyramid_R,z,0.75,-83.679579,2,1,4.115098540443116,0,4.11509854,0.0,Agreement,0,0
+f,minor_calyx_R,x,0.25,-78.0272,2,1,0.1415184099341793,0,0.14151841,0.0,Agreement,1,2
+f,minor_calyx_R,x,0.5,-69.822244,0,2,,,,,Not multiple,0,0
+f,minor_calyx_R,x,0.75,-61.617289,1,0,,,,,Not multiple,1,2
+f,minor_calyx_R,y,0.25,232.817508,0,2,,,,,Not multiple,0,0
+f,minor_calyx_R,y,0.5,246.495441,0,0,,,,,Not multiple,0,0
+f,minor_calyx_R,y,0.75,260.173373,0,3,,,,,Not multiple,0,0
+f,minor_calyx_R,z,0.25,-106.77791,0,3,,,,,Not multiple,0,0
+f,minor_calyx_R,z,0.5,-96.790388,1,2,,,,,Not multiple,0,0
+f,minor_calyx_R,z,0.75,-86.802866,0,2,,,,,Not multiple,0,0
+f,major_calyx_R,x,0.25,-80.02718,0,1,,,,,Not multiple,0,0
+f,major_calyx_R,x,0.5,-75.26486,1,1,,,,,Not multiple,0,0
+f,major_calyx_R,x,0.75,-70.50254,0,2,,,,,Not multiple,0,0
+f,major_calyx_R,y,0.25,236.318603,0,1,,,,,Not multiple,0,0
+f,major_calyx_R,y,0.5,245.107442,0,0,,,,,Not multiple,0,0
+f,major_calyx_R,y,0.75,253.896281,0,2,,,,,Not multiple,0,0
+f,major_calyx_R,z,0.25,-103.33964,1,0,,,,,Not multiple,0,0
+f,major_calyx_R,z,0.5,-97.295616,0,2,,,,,Not multiple,0,0
+f,major_calyx_R,z,0.75,-91.251591,0,1,,,,,Not multiple,0,0
+f,minor_calyx_L,x,0.25,67.207376,1,0,,,,,Not multiple,0,0
+f,minor_calyx_L,x,0.5,75.513111,2,1,0.1569690014327305,0,0.156969001,0.0,Agreement,1,3
+f,minor_calyx_L,x,0.75,83.818846,2,0,0.20966251987956588,0,0.20966252,0.0,Agreement,2,4
+f,minor_calyx_L,y,0.25,217.891987,0,0,,,,,Not multiple,0,0
+f,minor_calyx_L,y,0.5,236.968972,1,0,,,,,Not multiple,0,0
+f,minor_calyx_L,y,0.75,256.045956,0,2,,,,,Not multiple,0,0
+f,minor_calyx_L,z,0.25,-107.453952,2,0,0.16601601424351675,0,0.166016014,0.0,Agreement,0,0
+f,minor_calyx_L,z,0.5,-98.062221,0,0,,,,,Not multiple,0,0
+f,minor_calyx_L,z,0.75,-88.67049,1,2,,,,,Not multiple,1,2
+f,major_calyx_L,x,0.25,69.031013,1,0,,,,,Not multiple,0,0
+f,major_calyx_L,x,0.5,73.700052,1,1,,,,,Not multiple,1,3
+f,major_calyx_L,x,0.75,78.36909,1,1,,,,,Not multiple,0,0
+f,major_calyx_L,y,0.25,223.63092,0,2,,,,,Not multiple,0,0
+f,major_calyx_L,y,0.5,236.657649,0,0,,,,,Not multiple,0,0
+f,major_calyx_L,y,0.75,249.684379,1,0,,,,,Not multiple,0,0
+f,major_calyx_L,z,0.25,-103.904212,1,0,,,,,Not multiple,0,0
+f,major_calyx_L,z,0.5,-97.626071,1,1,,,,,Not multiple,0,0
+f,major_calyx_L,z,0.75,-91.347931,0,2,,,,,Not multiple,0,0
+f,knee_R,x,0.25,-164.914206,6,0,121.47697718941494,0.3234289670066666,121.476977189,0.323428967,Agreement,1,5
+f,knee_R,x,0.5,-139.504522,5,0,170.17804054628238,0.04571600103309608,170.178040546,0.045716001,Agreement,1,6
+f,knee_R,x,0.75,-114.094839,4,0,56.7733755415432,0.4357408345102281,56.773375542,0.435740835,Agreement,1,4
+f,knee_R,y,0.25,-540.110121,2,0,5.542169193319075,0,5.542169193,0.0,Agreement,0,0
+f,knee_R,y,0.5,-347.163636,4,0,44.6665290870653,0.14354020688893257,44.666529087,0.143540207,Agreement,1,8
+f,knee_R,y,0.75,-154.217152,1,0,,,,,Not multiple,0,0
+f,knee_R,z,0.25,-91.918066,7,0,61.75337353224306,0.2761767394734204,61.753373532,0.276176739,Agreement,1,5
+f,knee_R,z,0.5,-64.298689,5,0,226.8465317147604,0.7726959845322383,226.846531715,0.772695985,Agreement,1,9
+f,knee_R,z,0.75,-36.679312,2,0,6.760111931142418,0,6.760111931,0.0,Agreement,1,4
+f,knee_L,x,0.25,93.218669,4,0,57.14669279309736,0.49534933335841025,57.146692793,0.495349333,Agreement,1,4
+f,knee_L,x,0.5,118.628353,5,0,173.52085274427648,0.06523161771359241,173.520852744,0.065231618,Agreement,1,6
+f,knee_L,x,0.75,144.038036,6,0,112.11443393769072,0.2477358330334271,112.114433938,0.247735833,Agreement,1,5
+f,knee_L,y,0.25,-540.110121,2,0,5.542172057731982,0,5.542172058,0.0,Agreement,0,0
+f,knee_L,y,0.5,-347.163636,4,0,44.66653036814789,0.1435407910699843,44.666530368,0.143540791,Agreement,1,8
+f,knee_L,y,0.75,-154.217152,1,0,,,,,Not multiple,0,0
+f,knee_L,z,0.25,-95.65031,7,0,61.726311579806634,0.3031923453080534,61.72631158,0.303192345,Agreement,1,5
+f,knee_L,z,0.5,-68.030927,5,0,226.81321397165806,0.801229133475077,226.813213972,0.801229133,Agreement,1,9
+f,knee_L,z,0.75,-40.411545,2,0,6.760100122978998,0,6.760100123,0.0,Agreement,1,4
+f,kidney_L,x,0.25,58.329248,4,0,31.6935876948364,1.041833913787844,31.693587695,1.041833914,Agreement,1,2
+f,kidney_L,x,0.5,76.606927,15,0,52.85879534945576,1.8409489964377734,52.858795349,1.840948996,Agreement,7,14
+f,kidney_L,x,0.75,94.884607,10,0,41.58354194572883,1.373107928835819,41.583541946,1.373107929,Agreement,0,0
+f,kidney_L,y,0.25,206.990231,9,0,23.58062348264888,0.8915110128930824,23.580623483,0.891511013,Agreement,3,6
+f,kidney_L,y,0.5,238.204323,7,0,27.09070274563911,0.7497910799405323,27.090702746,0.74979108,Agreement,2,4
+f,kidney_L,y,0.75,269.418415,7,0,22.66740180089514,0.6834186389434714,22.667401801,0.683418639,Agreement,4,8
+f,kidney_L,z,0.25,-119.991499,7,0,36.584463710457655,1.1511984675424407,36.58446371,1.151198468,Agreement,0,0
+f,kidney_L,z,0.5,-100.596612,13,0,52.19037615398386,1.6856057691024602,52.190376154,1.685605769,Agreement,1,2
+f,kidney_L,z,0.75,-81.201726,8,0,31.26010453948528,0.9202680023336521,31.260104539,0.920268002,Agreement,3,6
+f,kidney_R,x,0.25,-90.373854,9,0,33.95145076990392,0.3221148033876925,33.95145077,0.322114803,Agreement,0,0
+f,kidney_R,x,0.5,-72.026176,13,0,34.81106103620746,0.6091485437379527,34.811061036,0.609148544,Agreement,6,12
+f,kidney_R,x,0.75,-53.678499,6,0,16.613315190160932,0.28242934475459297,16.61331519,0.282429345,Agreement,1,2
+f,kidney_R,y,0.25,223.059438,8,0,20.392681250223525,0.23159563660071156,20.39268125,0.231595637,Agreement,2,4
+f,kidney_R,y,0.5,247.523114,6,0,23.940824288360425,0.153714417715396,23.940824288,0.153714418,Agreement,1,2
+f,kidney_R,y,0.75,271.98679,9,0,22.567410305079004,0.24637087892480528,22.567410305,0.246370879,Agreement,2,4
+f,kidney_R,z,0.25,-117.053013,8,0,29.896794210129062,0.22726178690156265,29.89679421,0.227261787,Agreement,0,0
+f,kidney_R,z,0.5,-99.667974,10,1,21.8617104035596,0.28460715972345424,21.861710404,0.28460716,Agreement,3,7
+f,kidney_R,z,0.75,-82.282934,8,0,26.69060626683838,0.49325484337381126,26.690606267,0.493254843,Agreement,2,4
+m,major_calyx_R,x,0.25,-61.694412,0,2,,,,,Not multiple,0,0
+m,major_calyx_R,x,0.5,-57.131294,1,1,,,,,Not multiple,0,0
+m,major_calyx_R,x,0.75,-52.568177,0,1,,,,,Not multiple,0,0
+m,major_calyx_R,y,0.25,273.574196,0,1,,,,,Not multiple,0,0
+m,major_calyx_R,y,0.5,284.958884,1,0,,,,,Not multiple,0,0
+m,major_calyx_R,y,0.75,296.343572,1,0,,,,,Not multiple,0,0
+m,major_calyx_R,z,0.25,-8.07452,0,1,,,,,Not multiple,0,0
+m,major_calyx_R,z,0.5,-0.743519,0,1,,,,,Not multiple,0,0
+m,major_calyx_R,z,0.75,6.587482,1,1,,,,,Not multiple,0,0
+m,minor_calyx_R,x,0.25,-66.391039,3,0,0.17558153972938118,0,0.17558154,0.0,Agreement,2,6
+m,minor_calyx_R,x,0.5,-62.255045,0,7,,,,,Not multiple,0,0
+m,minor_calyx_R,x,0.75,-58.119052,1,2,,,,,Not multiple,0,0
+m,minor_calyx_R,y,0.25,273.09411,0,2,,,,,Not multiple,0,0
+m,minor_calyx_R,y,0.5,286.869392,0,0,,,,,Not multiple,0,0
+m,minor_calyx_R,y,0.75,300.644673,0,1,,,,,Not multiple,0,0
+m,minor_calyx_R,z,0.25,-17.361379,1,0,,,,,Not multiple,1,3
+m,minor_calyx_R,z,0.5,-7.338882,0,1,,,,,Not multiple,0,0
+m,minor_calyx_R,z,0.75,2.683615,2,0,0.07363072935393492,0,0.073630729,0.0,Agreement,1,2
+m,major_calyx_L,x,0.25,67.239678,0,1,,,,,Not multiple,0,0
+m,major_calyx_L,x,0.5,71.235444,0,2,,,,,Not multiple,0,0
+m,major_calyx_L,x,0.75,75.231211,0,2,,,,,Not multiple,0,0
+m,major_calyx_L,y,0.25,295.596421,0,1,,,,,Not multiple,0,0
+m,major_calyx_L,y,0.5,305.354267,0,1,,,,,Not multiple,0,0
+m,major_calyx_L,y,0.75,315.112114,1,0,,,,,Not multiple,0,0
+m,major_calyx_L,z,0.25,-29.120401,1,0,,,,,Not multiple,0,0
+m,major_calyx_L,z,0.5,-22.274655,1,1,,,,,Not multiple,0,0
+m,major_calyx_L,z,0.75,-15.42891,0,1,,,,,Not multiple,0,0
+m,minor_calyx_L,x,0.25,66.614361,0,3,,,,,Not multiple,0,0
+m,minor_calyx_L,x,0.5,72.31815,1,0,,,,,Not multiple,1,2
+m,minor_calyx_L,x,0.75,78.021939,0,5,,,,,Not multiple,0,0
+m,minor_calyx_L,y,0.25,293.227665,0,0,,,,,Not multiple,0,0
+m,minor_calyx_L,y,0.5,305.88387,0,2,,,,,Not multiple,0,0
+m,minor_calyx_L,y,0.75,318.540074,0,0,,,,,Not multiple,0,0
+m,minor_calyx_L,z,0.25,-33.99702,0,3,,,,,Not multiple,0,0
+m,minor_calyx_L,z,0.5,-25.101256,2,0,0.06718258808092237,0,0.067182588,0.0,Agreement,0,0
+m,minor_calyx_L,z,0.75,-16.205491,1,0,,,,,Not multiple,1,2
+m,renal_papilla_L,x,0.25,66.937243,0,1,,,,,Not multiple,0,0
+m,renal_papilla_L,x,0.5,73.032459,0,1,,,,,Not multiple,0,0
+m,renal_papilla_L,x,0.75,79.127676,1,2,,,,,Not multiple,0,0
+m,renal_papilla_L,y,0.25,291.215464,0,1,,,,,Not multiple,0,0
+m,renal_papilla_L,y,0.5,304.356188,0,0,,,,,Not multiple,0,0
+m,renal_papilla_L,y,0.75,317.496911,0,0,,,,,Not multiple,0,0
+m,renal_papilla_L,z,0.25,-34.082503,0,1,,,,,Not multiple,0,0
+m,renal_papilla_L,z,0.5,-25.010803,0,2,,,,,Not multiple,0,0
+m,renal_papilla_L,z,0.75,-15.939103,0,2,,,,,Not multiple,0,0
+m,renal_pyramid_L,x,0.25,55.625599,1,0,,,,,Not multiple,0,0
+m,renal_pyramid_L,x,0.5,70.328265,3,2,2.357198819770042,0,2.35719882,0.0,Agreement,0,0
+m,renal_pyramid_L,x,0.75,85.030932,5,1,6.31999203673131,0,6.319992037,0.0,Agreement,0,0
+m,renal_pyramid_L,y,0.25,280.654468,2,1,2.2060564672762872,0,2.206056467,0.0,Agreement,0,0
+m,renal_pyramid_L,y,0.5,303.094521,0,1,,,,,Not multiple,0,0
+m,renal_pyramid_L,y,0.75,325.534575,1,1,,,,,Not multiple,0,0
+m,renal_pyramid_L,z,0.25,-44.953198,6,0,4.780851027399395,0,4.780851027,0.0,Agreement,0,0
+m,renal_pyramid_L,z,0.5,-28.360137,4,1,5.157043571836963,0,5.157043572,0.0,Agreement,0,0
+m,renal_pyramid_L,z,0.75,-11.767076,0,1,,,,,Not multiple,0,0
+m,renal_papilla_R,x,0.25,-66.835581,0,4,,,,,Not multiple,0,0
+m,renal_papilla_R,x,0.5,-62.902277,0,3,,,,,Not multiple,0,0
+m,renal_papilla_R,x,0.75,-58.968973,0,2,,,,,Not multiple,0,0
+m,renal_papilla_R,y,0.25,272.812679,0,1,,,,,Not multiple,0,0
+m,renal_papilla_R,y,0.5,286.622554,0,0,,,,,Not multiple,0,0
+m,renal_papilla_R,y,0.75,300.432429,0,1,,,,,Not multiple,0,0
+m,renal_papilla_R,z,0.25,-18.080501,0,1,,,,,Not multiple,0,0
+m,renal_papilla_R,z,0.5,-7.923216,0,1,,,,,Not multiple,0,0
+m,renal_papilla_R,z,0.75,2.234069,0,2,,,,,Not multiple,0,0
+m,renal_pyramid_R,x,0.25,-75.588622,6,0,5.573910671197979,0,5.573910671,0.0,Agreement,0,0
+m,renal_pyramid_R,x,0.5,-63.830437,4,2,4.040244292913235,0,4.040244293,0.0,Agreement,0,0
+m,renal_pyramid_R,x,0.75,-52.072252,3,0,4.327988970467921,0,4.32798897,0.0,Agreement,0,0
+m,renal_pyramid_R,y,0.25,261.096299,1,1,,,,,Not multiple,0,0
+m,renal_pyramid_R,y,0.5,285.566211,1,0,,,,,Not multiple,0,0
+m,renal_pyramid_R,y,0.75,310.036123,1,1,,,,,Not multiple,0,0
+m,renal_pyramid_R,z,0.25,-27.559092,4,1,3.89456822289187,0,3.894568223,0.0,Agreement,0,0
+m,renal_pyramid_R,z,0.5,-12.271787,6,0,3.4289284070361528,0,3.428928407,0.0,Agreement,0,0
+m,renal_pyramid_R,z,0.75,3.015518,2,2,1.4194179895809786,0,1.41941799,0.0,Agreement,0,0
+m,knee_R,x,0.25,-194.810452,2,0,38.885270517108566,0,38.885270517,0.0,Agreement,0,0
+m,knee_R,x,0.5,-151.456434,5,0,112.8541237780317,0.035800050800776535,112.854123778,0.035800051,Agreement,1,5
+m,knee_R,x,0.75,-108.102417,4,0,63.69202106744086,0.1429186213753429,63.692021067,0.142918621,Agreement,1,4
+m,knee_R,y,0.25,-610.454054,2,0,8.059540728587303,0,8.059540729,0.0,Agreement,0,0
+m,knee_R,y,0.5,-388.588192,4,0,50.570844482237284,0.07887862753130662,50.570844482,0.078878628,Agreement,1,8
+m,knee_R,y,0.75,-166.72233,1,0,,,,,Not multiple,0,0
+m,knee_R,z,0.25,-68.728617,2,0,44.5760915549839,0,44.576091555,0.0,Agreement,0,0
+m,knee_R,z,0.5,-27.589744,7,0,131.65113967292626,0.2716376645049694,131.651139673,0.271637665,Agreement,1,11
+m,knee_R,z,0.75,13.549129,3,0,75.45708136620593,0,75.457081366,0.0,Agreement,1,5
+m,knee_L,x,0.25,113.35898,4,0,63.691999093747846,0.14291553147337138,63.691999094,0.142915531,Agreement,1,4
+m,knee_L,x,0.5,156.712998,5,0,112.85407966626273,0.03580097266369977,112.854079666,0.035800973,Agreement,1,5
+m,knee_L,x,0.75,200.067015,2,0,38.885218502883475,0,38.885218503,0.0,Agreement,0,0
+m,knee_L,y,0.25,-611.600939,2,0,8.059545602798766,0,8.059545603,0.0,Agreement,0,0
+m,knee_L,y,0.5,-389.73511,3,8,8.330974630576792,0.010379671411553113,8.330974631,0.010379671,Agreement,0,0
+m,knee_L,y,0.75,-167.869281,1,0,,,,,Not multiple,0,0
+m,knee_L,z,0.25,-72.503051,2,0,44.57607754502017,0,44.576077545,0.0,Agreement,0,0
+m,knee_L,z,0.5,-31.364176,7,0,131.6511158840152,0.27163785742279983,131.651115884,0.271637857,Agreement,1,11
+m,knee_L,z,0.75,9.774698,3,0,75.4570461286086,0,75.457046129,0.0,Agreement,1,5
+m,kidney_L,x,0.25,52.653323,3,1,17.946749082931504,0.35550174324627526,17.946749083,0.355501743,Agreement,1,2
+m,kidney_L,x,0.5,71.580919,11,0,40.229160157765136,0.9603984321852292,40.229160158,0.960398432,Agreement,4,10
+m,kidney_L,x,0.75,90.508514,8,0,34.524363461515804,1.3073340860508122,34.524363462,1.307334086,Agreement,0,0
+m,kidney_L,y,0.25,276.464663,6,0,18.014957024117596,0.3929127454616875,18.014957024,0.392912745,Agreement,0,0
+m,kidney_L,y,0.5,303.101674,5,0,20.549959386276377,0.49583659300208505,20.549959386,0.495836593,Agreement,3,7
+m,kidney_L,y,0.75,329.738684,6,2,25.87730336345194,0.6478026881849571,25.877303363,0.647802688,Agreement,2,4
+m,kidney_L,z,0.25,-48.042599,7,0,27.876002074394123,0.4787055443908213,27.876002074,0.478705544,Agreement,0,0
+m,kidney_L,z,0.5,-27.435027,11,0,38.17490739705565,1.0917455823465088,38.174907397,1.091745582,Agreement,2,4
+m,kidney_L,z,0.75,-6.827455,6,0,18.6812405167114,0.7509652587646782,18.681240517,0.750965259,Agreement,1,2
+m,kidney_R,x,0.25,-80.557481,7,0,29.666172121431657,0.1343774138745209,29.666172121,0.134377414,Agreement,0,0
+m,kidney_R,x,0.5,-64.183475,13,1,35.771239633426866,0.19255609252566425,35.771239633,0.192556093,Agreement,5,12
+m,kidney_R,x,0.75,-47.80947,6,1,26.838342620127,0.15790877214381738,26.83834262,0.157908772,Agreement,1,2
+m,kidney_R,y,0.25,257.146221,5,0,15.0521915055339,0.044417558384733456,15.052191506,0.044417558,Agreement,0,0
+m,kidney_R,y,0.5,285.279877,5,0,17.008644151542438,0.07575362366764325,17.008644152,0.075753624,Agreement,1,2
+m,kidney_R,y,0.75,313.413534,6,1,19.22924739868192,0.0986362355713313,19.229247399,0.098636236,Agreement,3,6
+m,kidney_R,z,0.25,-32.285532,6,0,23.573913588930193,0.10795436630389672,23.573913589,0.107954366,Agreement,0,0
+m,kidney_R,z,0.5,-13.19708,9,1,37.04613694469629,0.18493444487624064,37.046136945,0.184934445,Agreement,1,4
+m,kidney_R,z,0.75,5.891372,9,0,16.636852755071647,0.05515255921346199,16.636852755,0.055152559,Agreement,4,11

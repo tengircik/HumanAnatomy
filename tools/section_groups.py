@@ -1,4 +1,5 @@
 """Check section unions and multiply covered areas with GEOS via Shapely 2."""
+
 import argparse
 import csv
 import json
@@ -6,32 +7,49 @@ import math
 import subprocess
 from collections import Counter
 
-from shapely import MultiPolygon, Polygon, STRtree, union_all
+from shapely import (
+    MultiLineString,
+    build_area,
+    MultiPolygon,
+    Polygon,
+    STRtree,
+    union_all,
+)
 
 
 def check(row):
-    shapes = [MultiPolygon([Polygon(r[0], r[1:]) for r in polygons])
-              for polygons in row["sets"]]
+    shapes = [
+        MultiPolygon([Polygon(r[0], r[1:]) for r in polygons])
+        for polygons in row["sets"]
+    ]
     if len(shapes) < 2:
         return "", "", "Not multiple"
     if not all(s.is_valid for s in shapes):
         return "", "", "Invalid input"
     tree = STRtree(shapes)
-    pairs = [s.intersection(shapes[j]) for i, s in enumerate(shapes)
-             for j in tree.query(s) if j > i]
+    pairs = [
+        s.intersection(shapes[j])
+        for i, s in enumerate(shapes)
+        for j in tree.query(s)
+        if j > i
+    ]
     union = union_all(shapes).area * 1e4
     overlap = union_all(pairs).area * 1e4
     status = "Withheld"
     if row["cm2"] is not None:
-        matches = all(math.isclose(a, b, abs_tol=1e-6, rel_tol=1e-7) for a, b in
-                      [(row["cm2"], union), (row["shared"], overlap)])
+        matches = all(
+            math.isclose(a, b, abs_tol=1e-6, rel_tol=1e-7)
+            for a, b in [(row["cm2"], union), (row["shared"], overlap)]
+        )
         status = "Agreement" if matches else "Review"
     return round(union, 9), round(overlap, 9), status
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--parts", action="store_true", help="Audit knee and renal groups")
+    parser.add_argument(
+        "--parts", action="store_true", help="Audit knee and renal groups"
+    )
     parts = parser.parse_args().parts
     command = ["node", "tools/section-groups.mjs"]
     if parts:
@@ -39,25 +57,68 @@ def main():
     output = "docs/section-parts.csv" if parts else "docs/section-groups.csv"
     counts = Counter()
     rows = []
-    with subprocess.Popen(command,
-                          stdout=subprocess.PIPE, encoding="utf-8") as process:
+    with subprocess.Popen(command, stdout=subprocess.PIPE, encoding="utf-8") as process:
         for line in process.stdout:
             r = json.loads(line)
+            for segments, polygons in zip(
+                r["lines"], r["sets"][len(r["sets"]) - r["joined"] :], strict=True
+            ):
+                expected = build_area(MultiLineString(segments))
+                actual = MultiPolygon([Polygon(poly[0], poly[1:]) for poly in polygons])
+                if expected.is_empty or not actual.is_valid or not expected.is_valid:
+                    raise ValueError("Invalid joined geometry")
+                if expected.symmetric_difference(actual).area * 1e4 > 1e-5:
+                    raise ValueError((r["name"], "Joined region mismatch"))
             union, overlap, status = check(r)
             counts[status] += 1
-            rows.append([r["sex"], r["name"], r["axis"], r["fraction"],
-                         round(r["offset"] * 1000, 6), len(r["sets"]), r["invalid"],
-                         r["cm2"], r["shared"], union, overlap, status])
+            rows.append(
+                [
+                    r["sex"],
+                    r["name"],
+                    r["axis"],
+                    r["fraction"],
+                    round(r["offset"] * 1000, 6),
+                    len(r["sets"]),
+                    r["invalid"],
+                    r["cm2"],
+                    r["shared"],
+                    union,
+                    overlap,
+                    status,
+                    r["joined"],
+                    r["recovered"],
+                ]
+            )
         if process.wait():
             raise RuntimeError("Section export failed")
     with open(output, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(["Assembly", "Source group", "Axis", "Fraction", "Offset mm",
-                         "Filled", "Invalid", "Union cm2", "Overlap cm2",
-                         "GEOS union cm2", "GEOS overlap cm2", "Result"])
+        writer.writerow(
+            [
+                "Assembly",
+                "Source group",
+                "Axis",
+                "Fraction",
+                "Offset mm",
+                "Filled",
+                "Invalid",
+                "Union cm2",
+                "Overlap cm2",
+                "GEOS union cm2",
+                "GEOS overlap cm2",
+                "Result",
+                "Joined cuts",
+                "Joined traces",
+            ]
+        )
         writer.writerows(rows)
     print(counts, len(rows))
-    if counts["Review"] or counts["Invalid input"] or not counts["Agreement"]:
+    if (
+        counts["Review"]
+        or counts["Invalid input"]
+        or counts["Withheld"]
+        or not counts["Agreement"]
+    ):
         raise ValueError("Review section group audit")
 
 
