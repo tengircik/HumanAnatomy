@@ -1,3 +1,4 @@
+import { forcePanel, drawForce } from "./forcePanel.js";
 import trypsinReferences from "./trypsinReferences.json" with { type: "json" };
 import deacylationScan from "./deacylationScan.json" with { type: "json" };
 import acylationScan from "./acylationScan.json" with { type: "json" };
@@ -210,6 +211,7 @@ function orbit(canvas) {
       ctx.stroke();
       ctx.restore();
     }
+    if (frame?.arrow) drawForce(ctx, project, frame);
     if (frame?.comparison) {
       ctx.save();
       ctx.lineWidth = 2;
@@ -514,6 +516,7 @@ export function brushView(box, initial, request) {
       : "Show partial charges";
     renderScan();
   };
+  const forceStudy = forcePanel(rx.querySelector("#bondReadout"), renderScan);
   function renderScan() {
     const local = +coord.value % 25;
     if (linked) select.value = +coord.value < 25 ? "10" : "11";
@@ -749,6 +752,12 @@ export function brushView(box, initial, request) {
       : "";
     animate({
       ...frame,
+      arrow: forceStudy(
+        ["amylase", "trypsin", "elastase", "acylation", "deacylation"][
+          +select.value - 7
+        ],
+        local,
+      ),
       points: near ? [...frame.points, near.point] : frame.points,
       elements: near ? [...model.elements, near.element] : model.elements,
       colors,

@@ -1,6 +1,10 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.33.2 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.0 is an educational prototype with partial anatomical coverage.
+
+## Enzyme studies
+
+In the digestive tour, enable the meal and choose an egg sandwich. Expand **Egg white · trypsin after pepsin** to compare measured responses. The probe moves independently of the meal. In the pancreatic protease reaction viewer, expand **Energy and hydrogen force** and scrub the reaction coordinate. Each stage starts at its own zero. See [methods and scope](docs/SCIENCE.md).
 
 ## Comparing knees and kidneys
 

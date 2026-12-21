@@ -203,10 +203,15 @@ try {
     .filter({ hasText: "moves toward Ala16" })
     .waitFor();
   await page.click("#cycleMode");
+  await page.click("#forceStudy summary");
   await page.locator("#bondScan input").press("End");
   await page
     .locator("#trypsinDetails")
     .filter({ hasText: "H74 moves toward Ser195" })
+    .waitFor();
+  await page
+    .locator("#forceStudy output")
+    .filter({ hasText: "F(H74)" })
     .waitFor();
   await page.selectOption("#bondScan select", "7");
   await page.locator("#bondScan input").press("End");
@@ -288,6 +293,11 @@ try {
     .locator("#foodSummary")
     .filter({ hasText: "94.1" })
     .waitFor({ timeout: 5000 });
+  await page.click("#eggResponse summary");
+  await page
+    .locator("#eggResponse tbody")
+    .filter({ hasText: "0.0820" })
+    .waitFor();
   await page.selectOption("#recipe", "rice");
   await page
     .locator("#riceProtein tbody")

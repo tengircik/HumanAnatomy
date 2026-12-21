@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.0 · 2026-12-21
+
+- Inspect the hydrogen force vector and stage-relative energy for 125 active-site geometries. Check 45 force components by central differences.
+- Compare three preparations of egg white during simulated intestinal transit and probe the original bovine trypsin assay separately.
+
 ## 0.33.2 · 2026-12-21
 
 - Join open sections at exactly shared 3D edges and check each new region against independently intersected source triangles. Report combined areas once in the union.

@@ -1469,7 +1469,7 @@ details[open] .enzymeSite {
   margin-bottom: 4px;
 }
 
-:is(#eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein) {
+:is(#eggResponse, #eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein) {
   background: #102c39;
   border-radius: 8px;
   padding: 10px;
@@ -1477,13 +1477,13 @@ details[open] .enzymeSite {
   font-size: 12px;
   color: #daefff;
 }
-:is(#eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein)
+:is(#eggResponse, #eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein)
   :is(label, select, small, output) {
   display: block;
   margin: 6px 0;
   width: 100%;
 }
-:is(#eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein)
+:is(#eggResponse, #eggPancreas, #eggStudy, #pastaProtein, #riceProtein, #salmonProtein)
   output {
   color: #78edce;
 }
@@ -1712,4 +1712,45 @@ details[open] .enzymeSite {
 #cyclePhase {
   font-weight: 600;
   color: var(--accent);
+}
+
+#eggResponse {
+  --egg0: #80cdf6;
+  --egg1: #73e6c1;
+  --egg2: #ffc483;
+}
+#eggResponse table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  text-align: right;
+}
+#eggResponse th:first-child { text-align: left; }
+#eggResponse tbody tr:nth-child(1) { color: var(--egg0); }
+#eggResponse tbody tr:nth-child(2) { color: var(--egg1); }
+#eggResponse tbody tr:nth-child(3) { color: var(--egg2); }
+#eggResponse :is(svg, input) { display: block; width: 100%; margin: 6px 0; }
+
+#forceStudy {
+  font-size: 12px;
+  padding: 8px;
+  margin-top: 6px;
+  color: #daefff;
+  background: #102c39;
+  border-radius: 8px;
+}
+#forceStudy output { display: block; color: #ffacd6; margin-top: 6px; }
+#forceStudy svg,
+#eggResponse svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#enzymeList :is(#forceStudy, #eggResponse) summary {
+  display: list-item;
+  color: #daefff;
+}
+#enzymeList :is(#forceStudy, #eggResponse) {
+  padding: 9px;
+  margin: 6px 0;
 }

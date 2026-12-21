@@ -1,3 +1,4 @@
+import { eggMinutes, trypsinEgg, eggSignal } from "../src/eggResponse.js";
 import {
   pancreaticWindows,
   pancreasAssay,
@@ -353,4 +354,23 @@ for (const [i, { pure, juice, mean }] of pancreaticWindows.entries()) {
 writeFileSync(
   new URL("../docs/lipolysis.csv", import.meta.url),
   lipidTable.join("\n") + "\n",
+);
+
+writeFileSync(
+  new URL("../docs/egg-trypsin.csv", import.meta.url),
+  [
+    "Egg white,Bovine trypsin min,Delta OD570,Preceding interval delta OD570 per minute,Pepsin min at 37 C,Source table 3",
+    ...trypsinEgg.flatMap(([name, series]) =>
+      eggMinutes.map((t, j) =>
+        [
+          name,
+          t,
+          series[j].toFixed(3),
+          j ? eggSignal(series, t).slope.toFixed(9) : "",
+          60,
+          "https://www.jstage.jst.go.jp/article/jsnfs1983/44/3/44_3_195/_pdf#page=6",
+        ].join(","),
+      ),
+    ),
+  ].join("\n") + "\n",
 );

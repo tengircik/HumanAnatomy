@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.33.2
+## Status at 0.34.0
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
+
+Version 0.34.0 adds [energy and force checks](docs/scan-forces.csv) for five constrained active-site scans and [three egg-white response curves](docs/egg-trypsin.csv) following fixed pepsin pretreatment. Human isoform and whole-food calibration gaps remain open.
 
 - M2 adds seven thyroid and parathyroid surfaces per assembly, audits 569 supplementary template pairs and four shared Allen brain subdivisions and proposes a separate manubrium crosswalk. It uses reciprocal singleton candidates for linked selection and navigation. It provides a searchable, paginated register with filtered exports and candidate differences. Independent correspondence review and anatomy corrections are outstanding.
 - M3 includes localized cuts, reverse clipping and animated single and group caps with face-on viewing and area differences. Static dissection offsets and depth contours are available. Of 7,137 sampled planes on closed HRA meshes, 7,092 area results agree with projected flux, 37 have invalid contours and eight miss the mesh. Version 0.29 validates 375 group unions and overlap areas against GEOS. Of these, 181 are partial due to invalid contours. Version 0.30.2 displays unfilled intersections and checks 1,399 traces against an independent triangle edge calculation. Version 0.32.1 samples a further 180 knee and renal planes. All 59 multi-surface unions and overlap areas agree with GEOS, including 38 partial results. The independent edge calculation checks 336 open traces. Version 0.33.2 recovers 703 open traces as 217 shared cuts in the same 603 source-group planes. GEOS agrees on 407 unions, including 153 partial results. A separate regional audit now includes both kidneys as complete side selections. Additional irregular mesh validation and broader material studies remain open.

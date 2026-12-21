@@ -1,3 +1,4 @@
+import { trypsinEgg, eggSignal } from "./eggResponse.js";
 import { sucrosePool } from "./sucrase.js";
 import { oralProducts } from "./mastication.js";
 import { pancreaticEggFits, solubleProtein } from "./eggPancreas.js";
@@ -58,12 +59,13 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const jam = sucrosePool(food, count, outlet);
   const sucrose = jam ? new Array(end + 1) : null;
   const eggOffset = 66 + eggFits.length;
+  const signalOffset = eggOffset + 1 + pancreaticEggFits.length;
   const stride =
       66 +
       (salmon
         ? salmonFits.length
         : food.study
-          ? eggFits.length + 1 + pancreaticEggFits.length
+          ? signalOffset - 66 + 1 + trypsinEgg.length
           : pasta
             ? 2
             : rice
@@ -92,6 +94,14 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         if (positions[i] >= outlet) bowelMinutes[i] += dt;
         if (food.study) {
           const minutes = bowelMinutes[i];
+          if (minutes > 0 && minutes <= 300) {
+            output[offset + signalOffset]++;
+            for (const [j, [, data]] of trypsinEgg.entries())
+              output[offset + signalOffset + 1 + j] += eggSignal(
+                data,
+                minutes,
+              ).value;
+          }
           if (minutes >= 60 && minutes <= 420) {
             output[offset + eggOffset]++;
             for (const [j, fit] of pancreaticEggFits.entries())
@@ -258,6 +268,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       (output[j * stride + b] - output[i * stride + b]) * (f - i);
     // Use the last completed frame so eligibility stays a discrete count.
     const eligible = food.study ? output[i * stride + eggOffset] : 0;
+    const signalCount = food.study ? output[i * stride + signalOffset] : 0;
     const vector = (start) =>
       Array.from({ length: 9 }, (_, b) => read(start + b));
     return {
@@ -283,6 +294,17 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         ? salmonFits.map((_, i) => 100 - read(66 + i))
         : null,
       pastaProtein: pasta ? [read(66), read(67)] : null,
+      eggResponse: food.study
+        ? {
+            total: count,
+            eligible: signalCount,
+            values: trypsinEgg.map((_, j) =>
+              signalCount
+                ? output[i * stride + signalOffset + 1 + j] / signalCount
+                : null,
+            ),
+          }
+        : null,
       pancreaticEgg: food.study
         ? {
             eligible,
