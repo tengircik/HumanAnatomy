@@ -15,9 +15,10 @@ export function donorAudit() {
       "N-H-O degrees",
       "Acyl oxygen charge e",
       "Carbonyl WBO",
+      "Scan",
     ],
   ];
-  for (const name of ["acylation", "trypsin", "elastase"]) {
+  for (const name of ["acylation", "deacylation", "trypsin", "elastase"]) {
     const model = JSON.parse(
       readFileSync(new URL("../src/" + name + "Scan.json", import.meta.url)),
     );
@@ -53,6 +54,7 @@ export function donorAudit() {
           angle.toFixed(3),
           f.charges[oxygen],
           wbo,
+          name,
         ]);
       }
     }

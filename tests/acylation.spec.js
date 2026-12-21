@@ -116,9 +116,10 @@ test("Both backbone donor vectors agree with the three protease audits", () => {
     .split("\n")
     .slice(1)
     .map((r) => r.split(","));
-  expect(rows).toHaveLength(150);
+  expect(rows).toHaveLength(200);
   for (const [code, key] of [
     ["2PTC", "acylation"],
+    ["2PTC", "deacylation"],
     ["3VPK", "trypsin"],
     ["1QIX", "elastase"],
   ]) {
@@ -126,7 +127,7 @@ test("Both backbone donor vectors agree with the three protease audits", () => {
       .trim()
       .split("\n")
       .slice(1);
-    const records = rows.filter((r) => r[0] === code);
+    const records = rows.filter((r) => r[0] === code && r[9] === key);
     expect(records).toHaveLength(50);
     for (const [, i, donor, , distance, hydrogen, angle, , wbo] of records) {
       const row = audit[i].split(",");

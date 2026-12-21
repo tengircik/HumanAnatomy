@@ -1703,3 +1703,13 @@ details[open] .enzymeSite {
 #lipolysisStudy .lipidBin:last-of-type progress {
   opacity: 0.6;
 }
+
+#cyclePanel:not([hidden]) {
+  display: grid;
+  gap: 5px;
+  margin: 6px 0;
+}
+#cyclePhase {
+  font-weight: 600;
+  color: var(--accent);
+}

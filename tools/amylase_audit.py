@@ -28,24 +28,21 @@ if sys.argv[1:] in (["--trypsin"], ["--elastase"]):
 
     def calculate(folder, xyz):
         return xtb_cluster.calculate(folder, xyz, els, charge)
-elif sys.argv[1:] == ["--acylation"]:
-    from acylation_scan import (
-        data as pdb_bytes,
-        root,
-        els,
-        observed as pairs,
-        name,
-        code,
-        heavy,
-        seed,
-        free,
-        stiff,
-        targets as restraints,
-    )
+elif sys.argv[1:] in (["--acylation"], ["--deacylation"]):
+    if sys.argv[1] == "--deacylation":
+        import deacylation_scan as stage
+    else:
+        import acylation_scan as stage
 
-    # Only the inhibitor heavy atoms are checked against the remaining enzyme.
-    charge, excluded, targets = -1, set(), list(range(20, 34))
-    water = None
+    pdb_bytes, root, els, pairs = stage.data, stage.root, stage.els, stage.observed
+    name, code, heavy = stage.name, stage.code, stage.heavy
+    seed, free, stiff, restraints = stage.seed, stage.free, stage.stiff, stage.targets
+    # Do not compare Asp189 against the covalently adjacent enzyme backbone.
+    charge, excluded = -1, set()
+    targets = list(range(20, heavy - 4))
+    if name == "deacylation":
+        targets.append(stage.water)
+    water = None  # No experimental water positions in either model
 
     def calculate(folder, xyz):
         return xtb_cluster.calculate(folder, xyz, els, charge)
@@ -61,7 +58,7 @@ elif not sys.argv[1:]:
     )
 else:
     raise SystemExit(
-        "Usage: python tools/amylase_audit.py [--trypsin | --elastase | --acylation]"
+        "Usage: python tools/amylase_audit.py [--trypsin | --elastase | --acylation | --deacylation]"
     )
 
 model = json.loads((root / f"src/{name}Scan.json").read_text())
@@ -97,7 +94,8 @@ for line in pdb_bytes.decode("ascii").splitlines():
     if (
         not line.startswith("ATOM  ")
         or line[16] not in " A"
-        or line[21] != {"elastase": "B", "acylation": "E"}.get(name, "A")
+        or line[21]
+        != {"elastase": "B", "acylation": "E", "deacylation": "E"}.get(name, "A")
         or (name == "amylase" and int(line[22:26]) in excluded)
         or (
             name != "amylase"

@@ -1,3 +1,4 @@
+import deacylationShell from "./deacylationShell.json" with { type: "json" };
 import acylationShell from "./acylationShell.json" with { type: "json" };
 import elastaseShell from "./elastaseShell.json" with { type: "json" };
 import trypsinShell from "./trypsinShell.json" with { type: "json" };
@@ -7,7 +8,8 @@ import shells from "./contacts.json" with { type: "json" };
 // Return the closest non-hydrogen pair across the modeled reactants and
 // the retained protein shell. CB of the first Asp is fixed in both scans.
 export function frozenShell(model, frame) {
-  if (model.code === "2PTC") return acylationShell;
+  if (model.code === "2PTC")
+    return model.parentIndices ? deacylationShell : acylationShell;
   if (model.code === "1QIX") return elastaseShell;
   if (model.code === "3VPK") return trypsinShell;
   if (model.code === "3IJ7") return amylaseShell;
@@ -35,10 +37,15 @@ export function pocketCheck(model, frame, shell = frozenShell(model, frame)) {
     : model.code === "3IJ7"
       ? 13
       : 15;
-  const end = model.code === "2PTC" ? 34 : frame.points.length;
+  const end =
+    model.code === "2PTC" && !model.parentIndices ? 34 : frame.points.length;
   for (const { point, element, residue, name } of shell) {
     for (let i = first; i < end; i++) {
-      if (model.elements[i] === "H") continue;
+      if (
+        model.elements[i] === "H" ||
+        (model.parentIndices && i >= 31 && i < 35)
+      )
+        continue;
       const distance = Math.hypot(
         ...point.map((x, k) => x - frame.points[i][k]),
       );

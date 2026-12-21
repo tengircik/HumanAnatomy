@@ -127,3 +127,7 @@ Renal series require matching class, side, accession and parent path. The median
 ## Trypsin inhibitor interface
 
 [Protein Data Bank entry 2PTC](https://doi.org/10.2210/pdb2PTC/pdb) supplies bovine trypsin chain E and inhibitor chain I. See the [structure record](https://www.rcsb.org/structure/2PTC) and [RCSB usage policies](https://www.rcsb.org/pages/policies). The generator in `tools/acylation_scan.py` pins the input SHA-256 digest and enumerates the retained atoms. Cyan reference positions are translations of deposited coordinates. Added hydrogens, reaction frames, bond orders and charges are computational results.
+
+## Two-stage comparison structures
+
+[2AGE](https://www.rcsb.org/structure/2AGE) provides an experimental bovine trypsin acyl enzyme with a different ligand and water X 526. [3FP7](https://www.rcsb.org/structure/3FP7) provides cleaved BPTI bound to inactive rat trypsin S195A. The generator `tools/trypsin_references.py` checks file hashes for both entries and 2PTC before computing rigid transforms. See [RCSB usage policies](https://www.rcsb.org/pages/policies) and the [study of peptide resynthesis](https://pmc.ncbi.nlm.nih.gov/articles/PMC2708782/). Coordinates are derived from deposited heavy atoms. None of these records supplies a trajectory.

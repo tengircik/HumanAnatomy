@@ -20,6 +20,7 @@ for (const file of [
   "docs/amylase-scan.csv",
   "docs/trypsin-scan.csv",
   "docs/acylation-scan.csv",
+  "docs/deacylation-scan.csv",
   "docs/elastase-scan.csv",
   "docs/neck-audit.csv",
   "docs/microscopy-coverage.csv",

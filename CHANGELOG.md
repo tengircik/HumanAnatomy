@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.33.1 · 2026-12-21
+
+- Link the two 2PTC scans across a modeled amine and water exchange. Follow conserved atom pairs across 50 geometries. Compare the second stage with two aligned structures and export 200 donor measurements.
+
 ## 0.33.0 · 2026-12-21
 
 - Add 25 restrained geometries for a truncated bovine trypsin–inhibitor complex, a crystal overlay and a numerical audit. Track the Lys15–Ala16 peptide bond and the modeled Ser195–His57 proton relay.

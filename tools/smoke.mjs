@@ -196,6 +196,12 @@ try {
     .locator("#trypsinDetails")
     .filter({ hasText: "moves toward Ala16" })
     .waitFor();
+  await page.click("#cycleMode");
+  await page.locator("#bondScan input").press("End");
+  await page
+    .locator("#trypsinDetails")
+    .filter({ hasText: "H74 moves toward Ser195" })
+    .waitFor();
   await page.selectOption("#bondScan select", "7");
   await page.locator("#bondScan input").press("End");
   await page
