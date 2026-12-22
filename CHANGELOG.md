@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.4 · 2026-12-22
+
+- Follow a restrained human trypsin model through ester formation and hydrolysis with a recorded exchange of atoms.
+- Inspect the deposited SPINK1 interface and distinguish modeled catalytic atoms from observed positions.
+
 ## 0.34.3 · 2026-12-22
 
 - Explore mixed 3D pancreatic islets with capillaries and selectable delta and PP cells.

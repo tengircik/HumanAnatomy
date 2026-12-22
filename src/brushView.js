@@ -1,6 +1,9 @@
 import { forcePanel, drawForce } from "./forcePanel.js";
 import trypsinReferences from "./trypsinReferences.json" with { type: "json" };
 import deacylationScan from "./deacylationScan.json" with { type: "json" };
+import humanDeacylationScan from "./humanDeacylationScan.json" with { type: "json" };
+import humanTrypsinAudit from "./humanTrypsinAudit.json" with { type: "json" };
+import humanAcylationScan from "./humanAcylationScan.json" with { type: "json" };
 import acylationScan from "./acylationScan.json" with { type: "json" };
 import elastaseScan from "./elastaseScan.json" with { type: "json" };
 import trypsinScan from "./trypsinScan.json" with { type: "json" };
@@ -237,6 +240,7 @@ function orbit(canvas) {
       ctx.strokeStyle = "#a5f7ff";
       ctx.lineWidth = 1.6;
       frame.deposited.forEach((point, i) => {
+        if (!point) return;
         const [x, y] = project(point);
         const [u, v] = project(
           frame.points[
@@ -407,7 +411,7 @@ export function brushView(box, initial, request) {
  <div class="domainName"></div>
  <canvas width="560" height="424" aria-label="Rotatable enzyme backbone"></canvas>
 <div id="bondScan" hidden>
- <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup><optgroup label="Bovine trypsin"><option value="10">2PTC · forced peptide acylation</option><option value="11">2PTC · ester hydrolysis</option><option value="8">3VPK · acyl ester hydrolysis</option></optgroup><optgroup label="Porcine elastase"><option value="9">1QIX · peptide ester hydrolysis</option></optgroup></select>
+ <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup><optgroup label="Human trypsin"><option value="12">7QE8 · modeled peptide acylation</option><option value="13">7QE8 · modeled ester hydrolysis</option></optgroup><optgroup label="Bovine trypsin"><option value="10">2PTC · forced peptide acylation</option><option value="11">2PTC · ester hydrolysis</option><option value="8">3VPK · acyl ester hydrolysis</option></optgroup><optgroup label="Porcine elastase"><option value="9">1QIX · peptide ester hydrolysis</option></optgroup></select>
  <div id="cyclePanel" hidden><button id="cycleMode" aria-pressed="false">Link both stages</button><output id="cyclePhase"></output>
 <small>At the boundary 72 atoms carry over. A 10-atom amine leaves with H59. Modeled water enters with O73 and H74–75. Exchange and relaxation are discrete.</small>
 <div id="cycleCompare" hidden>
@@ -467,7 +471,8 @@ export function brushView(box, initial, request) {
   cycleMode.onclick = () => {
     stopScan();
     const next =
-      (+coord.value % 25) + (!linked && select.value === "11" ? 25 : 0);
+      (+coord.value % 25) +
+      (!linked && ["11", "13"].includes(select.value) ? 25 : 0);
     linked = !linked;
     coord.max = linked ? "49" : "24";
     coord.value = String(next);
@@ -519,7 +524,10 @@ export function brushView(box, initial, request) {
   const forceStudy = forcePanel(rx.querySelector("#bondReadout"), renderScan);
   function renderScan() {
     const local = +coord.value % 25;
-    if (linked) select.value = +coord.value < 25 ? "10" : "11";
+    if (linked) {
+      const base = +select.value >= 12 ? 12 : 10;
+      select.value = String(base + Number(+coord.value >= 25));
+    }
     const model = [
         ...reactions,
         ...activeSites,
@@ -528,20 +536,29 @@ export function brushView(box, initial, request) {
         elastaseScan,
         acylationScan,
         deacylationScan,
+        humanAcylationScan,
+        humanDeacylationScan,
       ][+select.value],
       frame = model.frames[local];
     const pancreatic = model === amylaseScan;
     const elastase = model === elastaseScan;
-    const acylation = model === acylationScan;
-    const deacylation = model === deacylationScan;
+    const human =
+      model === humanAcylationScan || model === humanDeacylationScan;
+    const acylation = model === acylationScan || model === humanAcylationScan;
+    const serine = human ? "Ser200" : "Ser195",
+      histidine = human ? "His63" : "His57";
+    const deacylation =
+      model === deacylationScan || model === humanDeacylationScan;
     const inhibitor = acylation || deacylation;
     const protease = model === trypsinScan || elastase || inhibitor;
     cyclePanel.hidden = !inhibitor;
-    compare.hidden = !deacylation;
-    const comparison = deacylation ? trypsinReferences[referenceCode] : null;
+    compare.hidden = !deacylation || human;
+    const comparison = !compare.hidden
+      ? trypsinReferences[referenceCode]
+      : null;
     for (const b of compare.querySelectorAll("button"))
       b.setAttribute("aria-pressed", String(referenceCode === b.dataset.ref));
-    if (deacylation) {
+    if (!compare.hidden) {
       const display = compare.querySelector("#cycleDistances");
       display.replaceChildren();
       if (comparison) {
@@ -667,29 +684,35 @@ export function brushView(box, initial, request) {
         ).toFixed(1);
       };
       details.querySelector("#attackGeometry").textContent =
-        (acylation ? "Ser195 O–C21–O22 · " : "Water O–C21–O22 · ") +
+        (acylation ? serine + " O–C21–O22 · " : "Water O–C21–O22 · ") +
         angle(frame.points, water) +
         (deacylation
           ? "° modeled · no crystal water reference"
-          : "° modeled · " +
-            angle(
-              model.deposited,
-              acylation ? 19 : model.deposited.length - 1,
-            ) +
-            "° crystal");
+          : human
+            ? "° modeled · Ser Oγ restored from 1TRN"
+            : "° modeled · " +
+              angle(
+                model.deposited,
+                acylation ? 19 : model.deposited.length - 1,
+              ) +
+              "° crystal");
       const source = details.querySelector("a");
       source.href = "https://doi.org/10.2210/pdb" + model.code + "/pdb";
       source.textContent = model.code + " ↗";
       details.querySelector("strong").textContent =
         local < 12
-          ? (acylation ? "Ser195 attack · H" : "Water attack · H") +
+          ? (acylation ? serine + " attack · H" : "Water attack · H") +
             (proton + 1) +
-            " moves toward His57"
+            " moves toward " +
+            histidine
           : local === 12
-            ? "Tetrahedral model · His57 holds H" + (proton + 1)
+            ? "Tetrahedral model · " + histidine + " holds H" + (proton + 1)
             : acylation
-              ? "Peptide cleavage · H" + (proton + 1) + " moves toward Ala16"
-              : "Ester cleavage · H" + (proton + 1) + " moves toward Ser195";
+              ? "Peptide cleavage · H" +
+                (proton + 1) +
+                " moves toward " +
+                (human ? "Ile42" : "Ala16")
+              : "Ester cleavage · H" + (proton + 1) + " moves toward " + serine;
     }
     rx.querySelector("#bondReadout").classList.toggle("trypsin", protease);
     switcher.textContent = pancreatic
@@ -697,7 +720,7 @@ export function brushView(box, initial, request) {
       : protease
         ? "Return to brush border"
         : "Return to protein";
-    shellToggle.hidden = !site && !pancreatic && !protease;
+    shellToggle.hidden = human || (!site && !pancreatic && !protease);
     chargeView.hidden = !frame.charges;
     chargeView.lastElementChild.hidden = !chargesShown;
     let colors;
@@ -730,32 +753,53 @@ export function brushView(box, initial, request) {
         .join("");
     }
     const shell =
-      site || pancreatic || protease ? frozenShell(model, frame) : null;
+      !human && (site || pancreatic || protease)
+        ? frozenShell(model, frame)
+        : null;
     const near = shell ? pocketCheck(model, frame, shell) : null;
-    rx.querySelector("#pocketDistance").textContent = near
-      ? "Closest shell atom · " +
-        near.residue +
-        " " +
-        near.name +
-        " (gold) ↔ " +
-        model.elements[near.i] +
-        (near.i + 1) +
+    const contact = human
+      ? humanTrypsinAudit[deacylation ? "humanDeacylation" : "humanAcylation"][
+          local
+        ]
+      : null;
+    rx.querySelector("#pocketDistance").textContent = contact
+      ? "Restored " +
+        model.labels[contact.index] +
+        " ↔ omitted crystal " +
+        contact.label +
         " · " +
-        near.distance.toFixed(2) +
-        " Å. " +
-        (near.distance < 2.5 ? "Possible overlap. " : "") +
-        (pancreatic || protease
-          ? "Crystal neighbors · display only. Max gradient "
-          : "Frozen shell · short-range repulsion. Max gradient ") +
-        frame.maxGradient.toExponential(2) +
-        " Eₕ/Å."
-      : "";
+        contact.distance.toFixed(2) +
+        " Å. Omitted atoms exert no force."
+      : near
+        ? "Closest shell atom · " +
+          near.residue +
+          " " +
+          near.name +
+          " (gold) ↔ " +
+          model.elements[near.i] +
+          (near.i + 1) +
+          " · " +
+          near.distance.toFixed(2) +
+          " Å. " +
+          (near.distance < 2.5 ? "Possible overlap. " : "") +
+          (pancreatic || protease
+            ? "Crystal neighbors · display only. Max gradient "
+            : "Frozen shell · short-range repulsion. Max gradient ") +
+          frame.maxGradient.toExponential(2) +
+          " Eₕ/Å."
+        : "";
     animate({
       ...frame,
       arrow: forceStudy(
-        ["amylase", "trypsin", "elastase", "acylation", "deacylation"][
-          +select.value - 7
-        ],
+        [
+          "amylase",
+          "trypsin",
+          "elastase",
+          "acylation",
+          "deacylation",
+          "humanAcylation",
+          "humanDeacylation",
+        ][+select.value - 7],
         local,
       ),
       points: near ? [...frame.points, near.point] : frame.points,
@@ -780,20 +824,20 @@ export function brushView(box, initial, request) {
       deposited: protease && showCrystal ? model.deposited : null,
       labels: protease
         ? [
-            [0, "His57"],
-            [6, "Asp102"],
-            [17, "Ser195"],
-            [13, "Gly193"],
+            [0, histidine],
+            [6, human ? "Asp107" : "Asp102"],
+            [17, serine],
+            [13, human ? "Gly198" : "Gly193"],
             ...(deacylation
               ? [
-                  [22, "Lys15"],
-                  [31, "Asp189"],
+                  [22, human ? "Lys41" : "Lys15"],
+                  [31, human ? "Asp194" : "Asp189"],
                 ]
               : acylation
                 ? [
-                    [22, "Lys15"],
-                    [27, "Ala16"],
-                    [34, "Asp189"],
+                    [22, human ? "Lys41" : "Lys15"],
+                    [27, human ? "Ile42" : "Ala16"],
+                    [34, human ? "Asp194" : "Asp189"],
                   ]
                 : []),
           ]
@@ -806,42 +850,53 @@ export function brushView(box, initial, request) {
           : undefined,
       site: model.residues,
     });
-    rx.querySelector("#scanNote").textContent = deacylation
-      ? "2PTC · forced hydrolysis of the preceding Lys15 ester. Modeled O73 attacks C21. His57 relays H74 to Ser195. The water replaces the removed amine in a truncated inhibitor model. No reaction time or measured turnover."
-      : acylation
-        ? "2PTC · bovine trypsin bound to a protein inhibitor. Forced acylation of the Lys15–Ala16 bond. Ser195 O20 adds to C21. His57 N6 relays H59 to N27. Implicit solvent and capped fragments. This is a hypothetical path, not observed inhibitor turnover. The 3VPK ester model uses a different ligand."
-        : elastase
-          ? "Porcine pancreatic elastase · truncated β-casomorphin-7. Water O66 attacks Ile7 C21. His57 N6 relays H67 to Ser195 O20. Restrained model in implicit water. Crystal neighbors are visual references. No human isoform, meal rate or reaction time inferred."
-          : protease
-            ? "Bovine trypsin · restrained deacylation. Ser195 O20 releases C21 as water O50 adds. His57 N6 transfers H51. N13 and N17 mark the Gly193 and Ser195 backbone donors. Truncated acyl analogue, capped residues and implicit solvent. No meal rate or physical time. "
-            : pancreatic
-              ? "Restrained model · C15 releases Asp197 O3 as water O47 adds. H48 moves to Glu233 O9. Three capped residues, truncated fluorinated sugar and modeled water. Neighbors exert no forces. "
-              : site
-                ? "α-Maltose model · two capped Asp groups · restrained attack. " +
-                  (model.step === 1
-                    ? "Intermediate forms as glucose leaves."
-                    : "Water replaces glucose between scans. The catalyst is regenerated.")
-                : "Constrained models without enzyme.";
+    rx.querySelector("#scanNote").textContent = human
+      ? deacylation
+        ? "Human trypsin · modeled water attack on the preceding SPINK1-derived ester. The amine exits before the water enters. 7QE8 positions are available for retained deposited atoms."
+        : "Human trypsin with SPINK1 · forced Lys41–Ile42 acylation. 7QE8 has S200A and a displaced His63. The active Ser oxygen and His rotamer come from 1TRN. The crystal overlay shows 7QE8 heavy atoms. Steps represent imposed geometries in a truncated cluster."
+      : deacylation
+        ? "2PTC · forced hydrolysis of the preceding Lys15 ester. Modeled O73 attacks C21. His57 relays H74 to Ser195. The water replaces the removed amine in a truncated inhibitor model. No reaction time or measured turnover."
+        : acylation
+          ? "2PTC · bovine trypsin bound to a protein inhibitor. Forced acylation of the Lys15–Ala16 bond. Ser195 O20 adds to C21. His57 N6 relays H59 to N27. Implicit solvent and capped fragments. This is a hypothetical path, not observed inhibitor turnover. The 3VPK ester model uses a different ligand."
+          : elastase
+            ? "Porcine pancreatic elastase · truncated β-casomorphin-7. Water O66 attacks Ile7 C21. His57 N6 relays H67 to Ser195 O20. Restrained model in implicit water. Crystal neighbors are visual references. No human isoform, meal rate or reaction time inferred."
+            : protease
+              ? "Bovine trypsin · restrained deacylation. Ser195 O20 releases C21 as water O50 adds. His57 N6 transfers H51. N13 and N17 mark the Gly193 and Ser195 backbone donors. Truncated acyl analogue, capped residues and implicit solvent. No meal rate or physical time. "
+              : pancreatic
+                ? "Restrained model · C15 releases Asp197 O3 as water O47 adds. H48 moves to Glu233 O9. Three capped residues, truncated fluorinated sugar and modeled water. Neighbors exert no forces. "
+                : site
+                  ? "α-Maltose model · two capped Asp groups · restrained attack. " +
+                    (model.step === 1
+                      ? "Intermediate forms as glucose leaves."
+                      : "Water replaces glucose between scans. The catalyst is regenerated.")
+                  : "Constrained models without enzyme.";
 
-    viewer.querySelector(".domainName").textContent = deacylation
-      ? "Trypsin · 2PTC deacylation"
-      : acylation
-        ? "Trypsin · 2PTC acylation"
-        : elastase
-          ? "Elastase · 1QIX model"
-          : protease
-            ? "Trypsin · 3VPK model"
-            : pancreatic
-              ? "α-Amylase · modeled water attack"
-              : site
-                ? model.code + " · " + model.residues.join(" / ")
-                : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
-                    +select.value
-                  ] + " + H₂O";
+    viewer.querySelector(".domainName").textContent = human
+      ? "Human trypsin · 7QE8 " +
+        (deacylation ? "deacylation" : "acylation") +
+        " model"
+      : deacylation
+        ? "Trypsin · 2PTC deacylation"
+        : acylation
+          ? "Trypsin · 2PTC acylation"
+          : elastase
+            ? "Elastase · 1QIX model"
+            : protease
+              ? "Trypsin · 3VPK model"
+              : pancreatic
+                ? "α-Amylase · modeled water attack"
+                : site
+                  ? model.code + " · " + model.residues.join(" / ")
+                  : ["Dimethoxymethane", "N-methylacetamide", "Methyl acetate"][
+                      +select.value
+                    ] + " + H₂O";
     const extent = Number(coord.max);
     const x = 5 + (250 * coord.value) / extent;
     const plot = linked
-      ? [...acylationScan.frames, ...deacylationScan.frames]
+      ? [
+          ...(human ? humanAcylationScan : acylationScan).frames,
+          ...(human ? humanDeacylationScan : deacylationScan).frames,
+        ]
       : model.frames;
     rx.querySelector("#orderPlot").innerHTML =
       '<path stroke="#455f72" d="M5 16H255M5 59H255"/>' +
@@ -1081,6 +1136,11 @@ export function brushView(box, initial, request) {
     openElastase() {
       if (viewer.hidden) show(true);
       select.value = "9";
+      startScan();
+    },
+    openHumanTrypsin() {
+      if (viewer.hidden) show(true);
+      select.value = "12";
       startScan();
     },
     openTrypsin() {

@@ -231,6 +231,17 @@ try {
     .locator("#forceStudy output")
     .filter({ hasText: "F(H74)" })
     .waitFor();
+  await page.selectOption("#bondScan select", "12");
+  await page
+    .locator("#trypsinDetails")
+    .filter({ hasText: "restored from 1TRN" })
+    .waitFor();
+  await page.click("#cycleMode");
+  await page.locator("#bondScan input").press("End");
+  await page
+    .locator("#trypsinDetails")
+    .filter({ hasText: "moves toward Ser200" })
+    .waitFor();
   await page.selectOption("#bondScan select", "7");
   await page.locator("#bondScan input").press("End");
   await page

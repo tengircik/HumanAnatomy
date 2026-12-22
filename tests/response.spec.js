@@ -7,7 +7,7 @@ import data from "../src/scanForces.json" with { type: "json" };
 import { readFileSync } from "node:fs";
 
 test("Energy differences reproduce the forces for each transferred H", () => {
-  expect(Object.keys(data)).toHaveLength(5);
+  expect(Object.keys(data)).toHaveLength(7);
   for (const [key, { proton, rows }] of Object.entries(data)) {
     const model = JSON.parse(readFileSync("src/" + key + "Scan.json"));
     expect(model.elements[proton]).toBe("H");

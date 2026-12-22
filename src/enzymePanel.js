@@ -172,6 +172,11 @@ export function enzymePanel(scope, initial, request) {
   acylation.textContent = "Bovine trypsin · 2PTC forced acylation";
   acylation.onclick = molecular.openAcylation;
   trypsin.before(acylation);
+  const humanTrypsin = document.createElement("button");
+  humanTrypsin.id = "inspectHumanTrypsin";
+  humanTrypsin.textContent = "Human trypsin · 7QE8 peptide model";
+  humanTrypsin.onclick = molecular.openHumanTrypsin;
+  acylation.before(humanTrypsin);
   const adduct = document.createElement("button");
   adduct.id = "inspectAmylase";
   adduct.textContent = "View covalent intermediate · 3IJ7";

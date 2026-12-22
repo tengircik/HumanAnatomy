@@ -6,8 +6,8 @@ import numpy as np
 import acylation_scan as first
 
 root, data, code = first.root, first.data, first.code
-name = "deacylation"
-source = json.loads((root / "src/acylationScan.json").read_text())
+name = "humanDeacylation" if first.human else "deacylation"
+source = json.loads((root / f"src/{first.name}Scan.json").read_text())
 end = source["frames"][-1]
 if source["code"] != code or source["elements"] != first.els:
     raise ValueError("First stage changed")
@@ -51,7 +51,9 @@ free = np.r_[first.free[keep], [True] * 3]
 stiff = np.r_[first.stiff[keep], [0.0] * 3]
 pairs = np.array([[19, 20], [20, water], [water, h], [5, h], [19, h]])
 observed = np.vstack((pairs, [[20, 21], [12, 21], [16, 21]]))
-out = root / "release/deacylation-scan"
+out = root / (
+    "release/human-deacylation-scan" if first.human else "release/deacylation-scan"
+)
 
 
 def targets(frame):
@@ -104,7 +106,13 @@ def export():
         pairs=observed.tolist(),
         frames=frames,
     )
-    (root / "src/deacylationScan.json").write_text(
+    if first.human:
+        result.update(
+            restored=[mapped[i] for i in source["restored"]],
+            template="1TRN",
+            variant=source["variant"],
+        )
+    (root / f"src/{name}Scan.json").write_text(
         json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n", newline="\n"
     )
 

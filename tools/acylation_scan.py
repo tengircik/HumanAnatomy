@@ -4,14 +4,16 @@ from pathlib import Path
 from hashlib import sha256
 from urllib.request import urlopen
 import json
+import sys
 import xtb_cluster
 import numpy as np
 from rdkit import Chem
 
 root = Path(__file__).resolve().parents[1]
 
-code = "2PTC"
-name = "acylation"
+human = "--human" in sys.argv
+code = "7QE8" if human else "2PTC"
+name = "humanAcylation" if human else "acylation"
 path = root / f"release/{code}.pdb"
 path.parent.mkdir(exist_ok=True)
 data = (
@@ -19,16 +21,26 @@ data = (
     if path.exists()
     else urlopen(f"https://files.rcsb.org/download/{code}.pdb", timeout=30).read()
 )
-if (
-    sha256(data).hexdigest()
-    != "0b3880b05cfba506159267e7e2f3c851b89ea736e9ce822e0c0102d720e26ee9"
+if sha256(data).hexdigest() != (
+    "fe0426ba0bf181ac790539b912aca6063228da207005c5c9a432de661fab9204"
+    if human
+    else "0b3880b05cfba506159267e7e2f3c851b89ea736e9ce822e0c0102d720e26ee9"
 ):
     raise ValueError(code + " changed")
 if not path.exists():
     path.write_bytes(data)
-pos = {}
-for line in data.decode("ascii").splitlines():
-    if line.startswith(("ATOM  ", "HETATM")) and line[21] in "EI" and line[16] in " A":
+
+
+def positions(data, chains):
+    pos = {}
+    for line in data.decode("ascii").splitlines():
+        if not (
+            line.startswith(("ATOM  ", "HETATM"))
+            and line[21] in chains
+            and line[16] in " A"
+            and line[26] == " "
+        ):
+            continue
         label = (
             line[17:20]
             + " "
@@ -39,6 +51,10 @@ for line in data.decode("ascii").splitlines():
             + line[12:16].strip()
         )
         pos[label] = np.array([float(line[i : i + 8]) for i in (30, 38, 46)])
+    return pos
+
+
+pos = positions(data, "AD" if human else "EI")
 labels = [
     res + " " + name
     for res, names in [
@@ -57,6 +73,53 @@ labels = [
     ]
     for name in names.split()
 ]
+if human:
+    # 7QE8 has catalytic S200A in UniProt numbering. Fit 1TRN Ser195 to
+    # A200 N, CA, C, CB. Keep every deposited coordinate except the absent OG.
+    template = root / "release/1TRN.pdb"
+    template_data = (
+        template.read_bytes()
+        if template.exists()
+        else urlopen("https://files.rcsb.org/download/1TRN.pdb", timeout=30).read()
+    )
+    if (
+        sha256(template_data).hexdigest()
+        != "eddfbeb803f811f44fbf4caab5ec6cb530c2869c472a4128281556b917ae394b"
+    ):
+        raise ValueError("1TRN changed")
+    template.write_bytes(template_data)
+    ref = positions(template_data, "A")
+    anchors = ("N", "CA", "C", "CB")
+
+    def restored_atoms(source, target, names):
+        a = np.array([ref[f"{source} {atom}"] for atom in anchors])
+        b = np.array([pos[f"{target} {atom}"] for atom in anchors])
+        u, _, vt = np.linalg.svd((a - a.mean(axis=0)).T @ (b - b.mean(axis=0)))
+        correction = np.diag([1.0, 1.0, np.linalg.det(u @ vt)])
+        rotate = u @ correction @ vt
+        return [
+            (ref[f"{source} {atom}"] - a.mean(axis=0)) @ rotate + b.mean(axis=0)
+            for atom in names
+        ]
+
+    (pos["SER A 200 OG"],) = restored_atoms("SER A 195", "ALA A 200", ("OG",))
+    # SPINK1 displaces the crystallographic His63. Use the donor's catalytic
+    # rotamer as an explicit alternate scenario and retain the observed ring.
+    ring = ("CG", "ND1", "CD2", "CE1", "NE2")
+    observed_ring = {f"HIS A 63 {name}": pos[f"HIS A 63 {name}"] for name in ring}
+    pos.update(zip(observed_ring, restored_atoms("HIS A 57", "HIS A 63", ring)))
+    for atom in ("N", "CA", "CB"):
+        pos["SER A 200 " + atom] = pos["ALA A 200 " + atom]
+    enzyme = {57: 63, 102: 107, 192: 197, 193: 198, 194: 199, 195: 200, 189: 194}
+    inhibitor = {14: ("THR", 40), 15: ("LYS", 41), 16: ("ILE", 42)}
+    for i, label in enumerate(labels):
+        res, chain, number, atom = label.split()
+        if chain == "E":
+            chain, number = "A", enzyme[int(number)]
+        else:
+            res, number = inhibitor[int(number)]
+            chain = "D"
+        labels[i] = f"{res} {chain} {number} {atom}"
 heavy = len(labels)
 mol = Chem.RWMol()
 conf = Chem.Conformer(len(labels))
@@ -116,7 +179,7 @@ stiff[:heavy] = 0.055
 stiff[[5, 19, 20, 21, 26]] = 0.012
 pairs = np.array([[20, 26], [20, 19], [19, h], [5, h], [26, h]])
 observed = np.vstack((pairs, [[20, 21], [12, 21], [16, 21]]))
-out = root / "release/acylation-scan"
+out = root / ("release/human-acylation-scan" if human else "release/acylation-scan")
 
 
 def targets(frame):
@@ -166,6 +229,16 @@ def export():
         pairs=observed.tolist(),
         frames=frames,
     )
+    if human:
+        result["deposited"][19] = None
+        for i, label in enumerate(labels):
+            if label in observed_ring:
+                result["deposited"][i] = (
+                    (observed_ring[label] - seed[20]).round(5).tolist()
+                )
+        result.update(
+            restored=[1, 2, 3, 4, 5, 19], template="1TRN", variant="7QE8 S200A"
+        )
     (root / f"src/{name}Scan.json").write_text(
         json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n", newline="\n"
     )
@@ -174,6 +247,8 @@ def export():
 if __name__ == "__main__":
     out.mkdir(exist_ok=True)
     xyz = seed.copy()
+    if human and not (2.0 < targets(0)[1] < 5.0 and 1.2 < targets(0)[3] < 3.2):
+        raise ValueError("Restored catalytic groups are outside the active site")
     print(len(els), h, targets(0), flush=True)
     for frame in range(25):
         xtb_cluster.restrain(
