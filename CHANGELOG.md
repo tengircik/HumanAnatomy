@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.34.2 · 2026-12-22
+
+- Follow nutrient equivalents from intestinal uptake to liver arrival or venous entry, with adjustable transit delays and a conserved mass balance.
+
 ## 0.34.1 · 2026-12-21
 
 - Browse ten labeled liver patches per assembly, including the separate quadrate surface. Flag conflicting labels for segment II.

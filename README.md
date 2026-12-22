@@ -1,12 +1,14 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.1 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.2 is an educational prototype with partial anatomical coverage.
 
 ## Liver segments
 
 Choose **Liver segments** from the region menu. Select a color in the inspector to isolate the corresponding surface in both bodies. Choose **All liver segments** to restore the complete set. Under **Section plane**, select **Transverse**, **Fit to selection** and **Fill selected surfaces**. Brown indicates a shared cut across the outer surface. Cyan traces show unfilled contours. See [data and limitations](docs/DATA.md#liver-surface-study-and-regional-correspondence-in-0341).
 
 ## Enzyme studies
+
+In the digestive tour, open **Digestion**, select a nutrient and expand **After absorption**. The panel tracks intestinal uptake, mass in transit and arrival at the liver or venous blood. The transit delay is adjustable.
 
 In the digestive tour, enable the meal and choose an egg sandwich. Expand **Egg white · trypsin after pepsin** to compare measured responses. The probe moves independently of the meal. In the pancreatic protease reaction viewer, expand **Energy and hydrogen force** and scrub the reaction coordinate. Each stage starts at its own zero. See [methods and scope](docs/SCIENCE.md).
 

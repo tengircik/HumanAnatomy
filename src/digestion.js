@@ -7,7 +7,8 @@ import { riceFits, riceDigestibility } from "./riceProtein.js";
 import { pastaDegree } from "./pastaProtein.js";
 import { eggFits, eggDegree } from "./egg.js";
 import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
-import { elapsed, environment } from "./physiology.js";
+import { elapsed, environment, tourTime } from "./physiology.js";
+import { transportBalance } from "./nutrientTransport.js";
 import { hydrolysis, branchShare } from "./brush.js";
 import { baseline } from "./food.js";
 import {
@@ -280,6 +281,21 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       nutrients: nutrients.map((_, k) =>
         [0, 1, 2, 3].map((n) => read(k * 4 + n)),
       ),
+      transport(index, delayMinutes) {
+        return transportBalance(
+          (seconds) => {
+            const frame = tourTime(seconds, food.timing) * hz;
+            const low = Math.min(end, Math.floor(frame));
+            const high = Math.min(end, low + 1);
+            const column = index * 4 + 3;
+            const a = output[low * stride + column];
+            const b = output[high * stride + column];
+            return food.mass[index] * (a + (b - a) * (frame - low));
+          },
+          elapsed(time, food.timing),
+          delayMinutes * 60,
+        );
+      },
       flux: vector(12),
       secretion: vector(21),
       secreted: vector(30),

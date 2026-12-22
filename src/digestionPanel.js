@@ -1,5 +1,12 @@
 import { nutrients, digestiveStage } from "./digestion.js";
+import { defaultDelayMinutes, nutrientRoutes } from "./nutrientTransport.js";
 import fields from "./fields.json" with { type: "json" };
+
+const delayChoices = [
+  [0, 0.25, 0.5, 1],
+  [0, 0.25, 0.5, 1],
+  [0, 15, 30, 60],
+];
 
 export function digestionPanel(scope, path, initial, request, study) {
   scope.insertAdjacentHTML(
@@ -15,6 +22,20 @@ export function digestionPanel(scope, path, initial, request, study) {
  <div id="fragmentStage"></div>
  <div id="reaction"></div>
  <button id="enzymeField"></button>
+ <details id="nutrientTransport">
+ <summary>After absorption</summary>
+ <p id="transportRoute"></p>
+ <label>Assumed transit time <select id="transportDelay"></select></label>
+ <dl>
+ <dt>Crossed intestinal wall</dt><dd id="transportAbsorbed"></dd>
+ <dt>In transit</dt><dd id="transportPending"></dd>
+ <dt id="transportDestination"></dt><dd id="transportArrived"></dd>
+ <dt>Absorption rate</dt><dd id="transportUptake"></dd>
+ <dt>Arrival rate</dt><dd id="transportRate"></dd>
+ </dl>
+ <small>Grams of original nutrient equivalent. Rates use up to the last physiological minute. Transit times are editable assumptions. Hepatic extraction and the separate sucrose assay are outside this balance.</small>
+ <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look" target="_blank" rel="noopener">Absorption pathways ↗</a>
+ </details>
  </section></div>`,
   );
   const el = (id) => scope.querySelector("#" + id),
@@ -23,7 +44,13 @@ export function digestionPanel(scope, path, initial, request, study) {
     toggle = el("digestion");
   const rows = [...panel.querySelectorAll(".poolRow")],
     bars = [...panel.querySelectorAll("i")];
-  let field;
+  const transport = el("nutrientTransport"),
+    delay = el("transportDelay"),
+    assumptions = defaultDelayMinutes.map((min, index) => {
+      const saved = initial?.transportDelays?.[index];
+      return delayChoices[index].includes(saved) ? saved : min;
+    });
+  let field, transportIndex;
   select.value = initial?.nutrient ?? "0";
   function expand(open) {
     panel.hidden = !open;
@@ -32,8 +59,14 @@ export function digestionPanel(scope, path, initial, request, study) {
   }
   toggle.onclick = () => expand(panel.hidden);
   select.onchange = request;
+  transport.ontoggle = request;
+  delay.onchange = () => {
+    assumptions[transportIndex] = Number(delay.value);
+    request();
+  };
   el("enzymeField").onclick = () => study(field);
   panel.hidden = !initial?.expanded;
+  transport.open = !!initial?.transportOpen;
   toggle.setAttribute("aria-expanded", String(!panel.hidden));
   const write = (node, value) => {
     if (node.textContent !== value) node.textContent = value;
@@ -43,7 +76,12 @@ export function digestionPanel(scope, path, initial, request, study) {
       el("chemistry").hidden = !active;
     },
     save() {
-      return { expanded: !panel.hidden, nutrient: select.value };
+      return {
+        expanded: !panel.hidden,
+        nutrient: select.value,
+        transportOpen: transport.open,
+        transportDelays: [...assumptions],
+      };
     },
     draw(state) {
       if (panel.hidden) return;
@@ -81,6 +119,29 @@ export function digestionPanel(scope, path, initial, request, study) {
       write(el("fragmentStage"), "Tracked fragment · " + region);
       write(el("reaction"), text);
       write(el("enzymeField"), "Microscopy · " + fields[id].label);
+      if (!transport.open) return;
+      if (transportIndex !== index) {
+        transportIndex = index;
+        const lipid = index === 2;
+        delay.replaceChildren(
+          ...delayChoices[index].map(
+            (min) => new Option(min > 1 ? min + " min" : min * 60 + " s", min),
+          ),
+        );
+        delay.value = assumptions[index];
+        write(el("transportRoute"), nutrientRoutes[index]);
+        write(
+          el("transportDestination"),
+          lipid ? "Reached venous blood" : "Reached liver",
+        );
+      }
+      const { absorbed, inTransit, arrived, uptakeRate, arrivalRate } =
+        state.transport(index, assumptions[index]);
+      write(el("transportAbsorbed"), absorbed.toFixed(3) + " g");
+      write(el("transportPending"), inTransit.toFixed(3) + " g");
+      write(el("transportArrived"), arrived.toFixed(3) + " g");
+      write(el("transportUptake"), uptakeRate.toFixed(3) + " g/min");
+      write(el("transportRate"), arrivalRate.toFixed(3) + " g/min");
     },
   };
 }

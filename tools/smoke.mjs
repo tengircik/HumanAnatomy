@@ -328,6 +328,11 @@ try {
   await page.click("#digestion");
   await page.selectOption("#nutrient", "2");
   await page.getByText("Absorbed · Lymph via lacteals").waitFor();
+  await page.click("#nutrientTransport summary");
+  await page
+    .locator("#transportRoute")
+    .filter({ hasText: "thoracic duct" })
+    .waitFor();
   await page.click("#digestion");
   await page.locator("#gutTime").press("End");
   await page
