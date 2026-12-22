@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.3 · 2026-12-22
+
+- Explore mixed 3D pancreatic islets with capillaries and selectable delta and PP cells.
+- Add three licensed human pancreas micrographs with somatostatin, pancreatic polypeptide and CK19 staining.
+
 ## 0.34.2 · 2026-12-22
 
 - Follow nutrient equivalents from intestinal uptake to liver arrival or venous entry, with adjustable transit delays and a conserved mass balance.

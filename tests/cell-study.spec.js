@@ -86,6 +86,12 @@ test("Organ models, regional records and cell selection use one viewport", async
   await expect(page.locator("#f .scale")).toContainText(
     "Cell · Pancreatic alpha",
   );
+  await page.selectOption("#modelType", "delta");
+  await expect(page.locator("#f .scale")).toContainText(
+    "Cell · Pancreatic delta",
+  );
+  await page.selectOption("#modelType", "pancreaticPP");
+  await expect(page.locator("#f .scale")).toContainText("Cell · Pancreatic PP");
   await find("retina");
   await page.click("#cellAtlas summary");
   await expect(page.locator("#cellAtlas small")).toContainText("Region match");

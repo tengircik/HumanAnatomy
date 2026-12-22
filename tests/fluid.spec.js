@@ -5,13 +5,13 @@ import { tract } from "../src/tract.js";
 import { profiles } from "../src/cellProfiles.js";
 import { reference, namedField } from "../src/fields.js";
 import fields from "../src/fields.json" with { type: "json" };
-test("All 63 model profiles use distinct microscopy sources", () => {
+test("Model profiles use distinct microscopy sources", () => {
   const ids = Object.keys(profiles).map((k) => reference(k));
   const signatures = ids.map((id) => {
     const f = fields[id];
     return f.url ?? [f.dzi, f.z, f.x, f.y].join("/");
   });
-  expect(new Set(signatures).size).toBe(63);
+  expect(new Set(signatures).size).toBe(ids.length);
   expect(namedField("eye", "retinal cone cell")).toBe("cone");
   expect(namedField("allen-brain", "Mgl_4")).toBeUndefined();
 });

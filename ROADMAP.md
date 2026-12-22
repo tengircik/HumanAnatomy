@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.2
+## Status at 0.34.3
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
+
+Version 0.34.3 adds a mixed pancreatic islet cutaway and marker-stained micrographs for delta cells, PP cells and duct epithelium. The microscopy catalogue has 102 references and 65 example 3D cell profiles. Unregistered imaging and incomplete subtype coverage remain open.
 
 Version 0.34.2 connects intestinal uptake to a conserved transport balance. The portal route terminates at liver arrival and the lymphatic route at venous entry. The model uses configurable transit delays. Measuring meal-specific transit, first-pass extraction and systemic redistribution remains open.
 

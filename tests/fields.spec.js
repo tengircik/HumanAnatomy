@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const fields = JSON.parse(readFileSync("src/fields.json"));
 const catalog = JSON.parse(readFileSync("src/catalog.json"));
 test("All model and catalogue references resolve", () => {
-  expect(Object.keys(profiles)).toHaveLength(63);
+  expect(Object.keys(profiles)).toHaveLength(65);
   for (const key of Object.keys(profiles))
     expect(fields[reference(key)]).toBeTruthy();
   for (const [table, { cells }] of Object.entries(catalog)) {
@@ -13,6 +13,10 @@ test("All model and catalogue references resolve", () => {
       if (!fields[reference(table, label)]) throw Error(table + " " + label);
   }
   expect(reference("pancreas", "Beta cell")).toBe("beta");
+  expect(reference("pancreas", "Delta cell")).toBe("delta");
+  expect(reference("pancreas", "PP cell")).toBe("pancreaticPP");
+  expect(reference("pancreas", "Ductal cell")).toBe("ductCK19");
+  expect(reference("thyroid", "Delta cell")).toBeUndefined();
   expect(reference("eye", "unknown subtype")).toBe("retinaLayer");
 });
 test("Offline microscopy gallery decodes and magnifies real images", async ({
@@ -33,6 +37,15 @@ test("Offline microscopy gallery decodes and magnifies real images", async ({
   await expect(page.locator("#fields")).toHaveValue("beta");
   await expect(page.locator("dialog p").first()).toContainText(
     "subtype unverified",
+  );
+  await page.click("dialog .close");
+  await page
+    .getByLabel("ASCT+B cell record")
+    .selectOption({ label: "Delta cell · CL:0000173" });
+  await page.click("#recordField");
+  await expect(page.locator("#fields")).toHaveValue("delta");
+  await expect(page.locator("dialog p").first()).toContainText(
+    "Marker-stained reference",
   );
   await page.click("dialog .close");
   await page.click("#modelField");

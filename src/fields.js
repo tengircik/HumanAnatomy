@@ -7,6 +7,7 @@ const modelFields = {
   thymus: "thymic",
   rod: "retina",
   pigment: "iris",
+  pancreaticDuct: "ductCK19",
 };
 const contexts = {
   "allen-brain": "neural",
@@ -116,6 +117,15 @@ const terms = {
 };
 export function namedField(key, record) {
   const normalized = record.toLowerCase().trim();
+  if (key === "pancreas") {
+    const immunostains = {
+      "delta cell": "delta",
+      "pp cell": "pancreaticPP",
+      "ductal cell": "ductCK19",
+    };
+    if (Object.hasOwn(immunostains, normalized))
+      return immunostains[normalized];
+  }
   if (
     key !== "pancreas" &&
     ["acinar cell", "alpha cell", "beta cell"].includes(normalized)
@@ -172,9 +182,11 @@ export function fieldViewer(article, id, title, record = false, back) {
     ? field.tissue.replaceAll("+", " ") + " · " + field.label
     : field.label;
   article.querySelector("p").textContent =
-    (record
-      ? "Related field only · record subtype unverified · "
-      : "Reference field · ") + caption;
+    (record && record === "named" && field.immunostain
+      ? "Marker-stained reference · separate specimen · "
+      : record
+        ? "Related field only · record subtype unverified · "
+        : "Reference field · ") + caption;
   const [source, license] = article.querySelectorAll("small a");
   source.href = field.source;
   article.querySelector("small span").textContent =

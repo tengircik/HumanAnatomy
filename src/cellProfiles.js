@@ -32,6 +32,8 @@ export const profiles = {
   acinar: ["Pancreatic acinus · acinar cell", "acinar", "zymogen"],
   beta: ["Pancreatic beta cell", "islet", "insulin"],
   alpha: ["Pancreatic alpha cell", "islet", "glucagon"],
+  delta: ["Pancreatic delta cell", "islet", "somatostatin"],
+  pancreaticPP: ["Pancreatic PP cell", "islet", "pancreaticPolypeptide"],
   liver: ["Hepatocyte", "liver", "glycogen"],
   lymph: ["Lymphoid tissue · lymphocyte", "lymph"],
   thymus: ["Thymocyte", "lymph"],
@@ -193,7 +195,14 @@ const alternatives = {
   esophagus: ["squamous", "smooth", "striated"],
   small_intestine: ["gut", "goblet"],
   colon: ["colon", "goblet"],
-  pancreas: ["acinar", "beta", "alpha", "pancreaticDuct"],
+  pancreas: [
+    "acinar",
+    "beta",
+    "alpha",
+    "delta",
+    "pancreaticPP",
+    "pancreaticDuct",
+  ],
   uterus: ["smooth", "endometrium", "cervix"],
   upper_urinary_tract: ["renal", "collecting", "bladder"],
   lungs: ["lung", "alveolar", "macrophage"],
@@ -257,6 +266,19 @@ export function cellControls(host, d, group, choose, microscopy) {
   select.onchange = () => choose(select.value);
   select.disabled = options.length === 1;
   host.append(select);
+  if (k === "pancreas") {
+    const legend = document.createElement("small");
+    legend.textContent =
+      "Islet model colors · teal beta, orange alpha, violet delta, olive PP. Dark red marks capillaries.";
+    host.append(legend);
+    const showLegend = () => {
+      legend.hidden = !["beta", "alpha", "delta", "pancreaticPP"].includes(
+        select.value,
+      );
+    };
+    select.addEventListener("change", showLegend);
+    showLegend();
+  }
   const image = document.createElement("button");
   image.id = "modelField";
   image.textContent = "View micrograph";

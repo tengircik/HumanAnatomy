@@ -31,7 +31,15 @@ function build([label, type, feature], draw) {
   let seed = 2987;
   const rand = () =>
     (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const isletColors = {
+    insulin: 0x79b5a1,
+    glucagon: 0xd99f70,
+    somatostatin: 0xa99cce,
+    pancreaticPolypeptide: 0xb5ba76,
+  };
+  const pancreaticIslet = Object.hasOwn(isletColors, feature);
   const color =
+    isletColors[feature] ??
     {
       neural: 0xe7a266,
       fat: 0xe6b255,
@@ -42,7 +50,8 @@ function build([label, type, feature], draw) {
       nerve: 0x83c9bf,
       lung: 0xe69890,
       skin: 0xe3a183,
-    }[type] || 0xd88c92;
+    }[type] ??
+    0xd88c92;
   const obj = new T.Object3D(),
     axis = new V(0, 1, 0);
   function batch(group, geo, tint, count, alpha = 1) {
@@ -146,7 +155,85 @@ function build([label, type, feature], draw) {
       rot,
     );
   }
-  if (ring) {
+  if (pancreaticIslet) {
+    // A cutaway opens toward the selected cell at the origin.
+    const branches = [
+      [
+        [-62, -30, -19],
+        [-35, -10, -24],
+        [-5, 5, -26],
+        [24, 11, -20],
+        [62, 39, -16],
+      ],
+      [
+        [-35, -10, -24],
+        [-24, 16, -34],
+        [-11, 39, -38],
+        [3, 62, -34],
+      ],
+      [
+        [24, 11, -20],
+        [32, -13, -29],
+        [26, -34, -31],
+        [51, -47, -32],
+      ],
+    ].map((branch) => branch.map((xyz) => new V(...xyz)));
+    const vessels = fiber(tissue, 0xa75566, 80);
+    const walls = batch(tissue, sphere(), 0xa75566, 57);
+    const paths = branches.map((points) =>
+      new T.CatmullRomCurve3(points).getPoints(18),
+    );
+    const corridors = paths.flatMap((points) =>
+      points.slice(1).map((p, i) => new T.Line3(points[i], p)),
+    );
+    for (const { start, end } of corridors) {
+      segment(vessels, start, end, 3.1);
+    }
+    for (const point of paths.flat()) {
+      // Endpoints meet at branch junctions. Segments overlap between samples.
+      put(walls, point, 3.1, 3.1, 3.1);
+    }
+    const groups = Object.values(isletColors).map((tint) =>
+      batch(tissue, sphere(), tint, 420, 0.87),
+    );
+    const closest = new V();
+    for (let layer = 0; layer < 6; layer++)
+      for (let row = -6; row <= 6; row++)
+        for (let col = -7; col <= 7; col++) {
+          const p = new V(
+            12 * col + 6 * ((row + layer) & 1) + (rand() - 0.5) * 2,
+            11 * row + 3 * (layer & 1) + (rand() - 0.5) * 2,
+            -10.5 * layer + (rand() - 0.5) * 2,
+          );
+          const boundary =
+            (p.x / 76) ** 2 + (p.y / 58) ** 2 + ((p.z + 19) / 43) ** 2;
+          if (
+            boundary > 0.92 + rand() * 0.16 ||
+            p.length() < 15 ||
+            corridors.some(
+              (edge) =>
+                edge
+                  .closestPointToPoint(p, true, closest)
+                  .distanceToSquared(p) < 94,
+            )
+          )
+            continue;
+          // Mixed populations with modest local enrichment and no universal mantle.
+          const bias = 0.08 * Math.sin(p.x * 0.08 + p.y * 0.07);
+          const selector = rand();
+          const family =
+            selector < 0.6 + bias
+              ? 0
+              : selector < 0.89
+                ? 1
+                : selector < 0.97
+                  ? 2
+                  : 3;
+          const size = 5.3 + rand() * 0.65;
+          put(groups[family], p, size, size * 0.94, size * 0.95);
+          put(nuclei, p, 2.5, 2.4, 2.55);
+        }
+  } else if (ring) {
     const contents = batch(
       tissue,
       sphere(),
@@ -431,6 +518,8 @@ function build([label, type, feature], draw) {
     pth: ["PTH secretory granule", 0xdfac65],
     insulin: ["Insulin granule", 0x64cbbc],
     glucagon: ["Glucagon granule", 0xf9a653],
+    somatostatin: ["Somatostatin granule", 0xba9fdb],
+    pancreaticPolypeptide: ["Pancreatic polypeptide granule", 0xc8ce77],
     mucin: ["Mucin vesicle", 0x7bc7c7],
     pigment: ["Melanosome", 0x492b1b],
     lysosomes: ["Lysosome", 0xc680c1],

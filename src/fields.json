@@ -889,5 +889,38 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Parathyroid_oxyphil_and_chief_cells.jpg",
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Parathyroid_oxyphil_and_chief_cells.jpg"
+  },
+  "delta": {
+    "file": "delta.jpg",
+    "label": "Pancreatic delta cells · somatostatin in red",
+    "tissue": "pancreas",
+    "author": "Somatostatin secretion in pancreas islets · Anne Clark, University of Oxford · Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://wellcomecollection.org/works/skj2tn2c/images?id=gkgrwugs",
+    "url": "https://iiif.wellcomecollection.org/image/B0005454/full/760,/0/default.jpg",
+    "immunostain": true
+  },
+  "pancreaticPP": {
+    "file": "pancreaticPP.jpg",
+    "label": "Pancreatic PP cells · pancreatic polypeptide in red",
+    "tissue": "pancreas",
+    "author": "Secretion of pancreatic polypeptide in human pancreas · Anne Clark, University of Oxford · Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://wellcomecollection.org/works/g57xtskq/images?id=scvzk93m",
+    "url": "https://iiif.wellcomecollection.org/image/B0005453/full/760,/0/default.jpg",
+    "immunostain": true
+  },
+  "ductCK19": {
+    "file": "ductCK19.jpg",
+    "label": "Pancreatic duct epithelium · CK19 in brown",
+    "tissue": "pancreas",
+    "author": "Development of islet cells from pancreatic ducts · Anne Clark, University of Oxford · Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://wellcomecollection.org/works/js7dxyv8/images?id=jjb4zk44",
+    "url": "https://iiif.wellcomecollection.org/image/B0005465/full/760,/0/default.jpg",
+    "immunostain": true
   }
 }

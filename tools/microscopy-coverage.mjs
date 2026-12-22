@@ -26,18 +26,21 @@ for (const [key, [name]] of Object.entries(profiles)) {
   add("3D model", key, name, "", "Selected example", reference(key));
 }
 let matches = 0,
+  markers = 0,
   total = 0;
 for (const [table, { cells }] of Object.entries(catalog)) {
   for (const [name, id] of cells) {
     const term = namedField(table, name);
-    matches += Number(!!term);
+    const stained = !!fields[term]?.immunostain;
+    matches += Number(!!term && !stained);
+    markers += Number(stained);
     total++;
     add(
       "ASCT+B",
       table,
       name,
       id,
-      term ? "Name match" : "Tissue context",
+      stained ? "Marker-stained field" : term ? "Name match" : "Tissue context",
       reference(table, name),
     );
   }
@@ -51,5 +54,6 @@ console.log({
   models: Object.keys(profiles).length,
   records: total,
   nameMatches: matches,
-  tissueContext: total - matches,
+  markerFields: markers,
+  tissueContext: total - matches - markers,
 });

@@ -129,6 +129,16 @@ try {
     .locator("#f .scale")
     .filter({ hasText: "Cell · Pancreatic beta" })
     .waitFor({ timeout: 8000 });
+  await page.selectOption("#modelType", "delta");
+  await page
+    .locator("#f .scale")
+    .filter({ hasText: "Cell · Pancreatic delta" })
+    .waitFor();
+  await page.click("#modelField");
+  await page.locator("dialog output").filter({ hasText: "1.0×" }).waitFor();
+  if ((await page.locator("#fields").inputValue()) !== "delta")
+    throw Error("Missing delta microscopy");
+  await page.click("dialog .close");
   await page.selectOption("#jump", "breathing");
   await page.locator("#breath").fill("1.6");
   await page
