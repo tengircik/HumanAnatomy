@@ -1,3 +1,4 @@
+import { regionalPair } from "./liverParts.js";
 // The male HRA paths include a lower_limb wrapper. Preserve the deposited
 // path on each mesh, but use a common side-specific key for knee navigation.
 export function kneeGroup(d) {
@@ -40,6 +41,8 @@ const paths = {
   right_anterior_basal_bronchus: ["FMA:7418", "FMA:7399"],
 };
 export function pathCandidate(d) {
+  const pair = regionalPair(d);
+  if (pair) return pair;
   if (
     !Object.hasOwn(paths, d.name) ||
     !["f", "m"].includes(d.sex) ||
@@ -56,7 +59,10 @@ export function pathCandidate(d) {
   return d.path.join("/") === parent + "/" + d.name ? d.name : "";
 }
 export function sourceConflict(d) {
-  if (!pathCandidate(d)) return "";
+  const key = pathCandidate(d);
+  if (!key) return "";
+  if (key === "liver segment II" && d.sex === "f")
+    return "Source conflict · lateral parent, medial surface name";
   if (d.name.endsWith("_vein") && d.label?.includes("artery"))
     return "Source conflict · vein path, artery label";
   if (

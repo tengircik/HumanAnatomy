@@ -1754,3 +1754,15 @@ details[open] .enzymeSite {
   padding: 9px;
   margin: 6px 0;
 }
+
+#hepaticLegend {
+  display: grid;
+  gap: 3px;
+  margin: 8px 0;
+}
+#hepaticLegend button {
+  justify-content: start;
+  font-size: 12px;
+  min-height: 28px;
+  text-align: left;
+}

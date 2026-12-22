@@ -483,7 +483,10 @@ export function sectionCap(scene) {
       mesh.material.userData.kind ?? 0,
       Number(illustration),
     );
-    if (illustration) cap.material.color.setHex(0xe9a263);
+    // A joined liver contour contains no internal segment boundaries.
+    if (composite && mesh.userData.path?.[1] === "couinaud_liver_segment")
+      cap.material.color.setHex(0x99554b);
+    else if (illustration) cap.material.color.setHex(0xe9a263);
     else if (
       mesh.userData.system === "urinary" &&
       Object.hasOwn(renalTint, mesh.userData.id)

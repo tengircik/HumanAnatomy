@@ -48,7 +48,7 @@ def check(row):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--parts", action="store_true", help="Audit knee and renal groups"
+        "--parts", action="store_true", help="Audit knee, liver and renal groups"
     )
     parts = parser.parse_args().parts
     command = ["node", "tools/section-groups.mjs"]
@@ -57,11 +57,14 @@ def main():
     output = "docs/section-parts.csv" if parts else "docs/section-groups.csv"
     counts = Counter()
     rows = []
+    hepatic = []
     with subprocess.Popen(command, stdout=subprocess.PIPE, encoding="utf-8") as process:
         for line in process.stdout:
             r = json.loads(line)
-            for segments, polygons in zip(
-                r["lines"], r["sets"][len(r["sets"]) - r["joined"] :], strict=True
+            reference = None
+            for segments, polygons, area in zip(
+                r["lines"], r["sets"][len(r["sets"]) - r["joined"] :],
+                r["joinedAreas"], strict=True
             ):
                 expected = build_area(MultiLineString(segments))
                 actual = MultiPolygon([Polygon(poly[0], poly[1:]) for poly in polygons])
@@ -69,6 +72,19 @@ def main():
                     raise ValueError("Invalid joined geometry")
                 if expected.symmetric_difference(actual).area * 1e4 > 1e-5:
                     raise ValueError((r["name"], "Joined region mismatch"))
+                reference = expected.area * 1e4
+                if not math.isclose(area, reference, abs_tol=1e-5, rel_tol=1e-7):
+                    raise ValueError((r["name"], "Joined area mismatch"))
+            if parts and r["name"] == "liver_segments":
+                if len(r["sets"]) != r["joined"] or r["joined"] > 1:
+                    raise ValueError("Check liver contour count")
+                closed = bool(r["joined"]) and not r["invalid"]
+                hepatic.append([
+                    r["sex"], r["axis"], r["fraction"], r["recovered"], r["invalid"],
+                    round(r["joinedAreas"][0], 7) if closed else "",
+                    round(reference, 7) if closed else "",
+                    "Closed" if closed else "Withheld",
+                ])
             union, overlap, status = check(r)
             counts[status] += 1
             rows.append(
@@ -112,6 +128,14 @@ def main():
             ]
         )
         writer.writerows(rows)
+    if parts:
+        if len(hepatic) != 18:
+            raise ValueError("Missing hepatic planes")
+        with open("docs/liver-sections.csv", "w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file, lineterminator="\n")
+            writer.writerow(["Assembly", "Axis", "Fraction", "Joined traces",
+                             "Open traces", "Area cm2", "GEOS area cm2", "Status"])
+            writer.writerows(hepatic)
     print(counts, len(rows))
     if (
         counts["Review"]

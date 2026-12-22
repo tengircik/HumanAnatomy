@@ -131,3 +131,19 @@ Renal series require matching class, side, accession and parent path. The median
 ## Two-stage comparison structures
 
 [2AGE](https://www.rcsb.org/structure/2AGE) provides an experimental bovine trypsin acyl enzyme with a different ligand and water X 526. [3FP7](https://www.rcsb.org/structure/3FP7) provides cleaved BPTI bound to inactive rat trypsin S195A. The generator `tools/trypsin_references.py` checks file hashes for both entries and 2PTC before computing rigid transforms. See [RCSB usage policies](https://www.rcsb.org/pages/policies) and the [study of peptide resynthesis](https://pmc.ncbi.nlm.nih.gov/articles/PMC2708782/). Coordinates are derived from deposited heavy atoms. None of these records supplies a trajectory.
+
+## Liver surface study and regional correspondence in 0.34.1
+
+The register now contains 1,407 reciprocal candidates. The previous 1,399 associations are unchanged. Eight new pairs are keyed to exact records in the two shipped assemblies. Numbers are one-based surface indices.
+
+| Region | Female | Male | Basis |
+| --- | --- | --- | --- |
+| Abdominal fat near umbilicus, right upper quadrant, left upper quadrant | 1, 2, 3 | 3, 2, 1 | Identical site paths. Only male records have an accession. |
+| Caudate | 479 | 444 | UBERON:0001117 and matching label. The female path places it under the right lobe. |
+| Left lateral superior candidate | 471 | 450 | Conflicting female name. Both source groups are lateral and the patches lie above the anterolateral surfaces. |
+| Left medial superior candidate | 472 | 451 | Medial parent and superior location, different spellings. |
+| Inferior rectal veins, left and right | 652, 653 | 617, 618 | Same side-specific path. The female records use a broader term. |
+
+The liver view uses the [Couinaud segment scheme](https://radiologyassistant.nl/abdomen/liver/segmental-anatomy) as a teaching key. The two source assemblies store a separate quadrate patch under the inferior medial segment. It is included to preserve source edges. It is not an additional numbered territory. Slots II and IVa use source parent groups and bounding-box ordering. For II the inspector displays both surface names and suppresses measurement differences. Segment boundaries have no independent portal vessel registration. The rendered patches do not enclose individual segment volumes.
+
+Reproduce the [liver area checks](liver-sections.csv) with `python tools/section_groups.py --parts` using Shapely 2. Each of the three axes is sampled at 25%, 50% and 75% of the full-detail surface extent before motion. GEOS reconstructs the reference region from independently intersected triangle segments. Thirteen of 18 planes have a closed outer contour (nine female and four male). The remaining five male cuts have unresolved edges. Their areas are blank. Shared fills span multiple surfaces and convey no internal boundaries. The broader [region audit](section-parts.csv) records these single contours as “Not multiple” because no inter-contour union is required.

@@ -17,6 +17,14 @@ try {
   await page.locator("#regResults button").first().click();
   await page.click("[data-mode=both]");
   await page.locator("#panel").filter({ hasText: "Shared geometry" }).waitFor();
+  await page.selectOption("#jump", "liver_segments");
+  if ((await page.locator("#hepaticLegend button").count()) !== 10)
+    throw Error("Incomplete hepatic surface set");
+  await page.selectOption("#partSelect", "II");
+  await page
+    .locator(".sourceWarning")
+    .filter({ hasText: "lateral parent" })
+    .waitFor();
   await page.selectOption("#jump", "knee_L");
   if ((await page.locator("#partSelect option").count()) !== 27)
     throw Error("Incomplete knee list");

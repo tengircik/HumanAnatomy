@@ -1,3 +1,4 @@
+import { liverPart } from "./liverParts.js";
 import { kneeGroup } from "./atlasParts.js";
 import { diaphragm } from "./diaphragm.js";
 import { breathing } from "./breathing.js";
@@ -585,11 +586,13 @@ export async function body(sex, events) {
         !(m === skin && state.opacity === 0) &&
         !(adipose(d) && state.fat === 0);
       mat.color.set(
-        d.name === "diaphragm"
-          ? "#ffffff"
-          : state.art
-            ? colors[d.system]
-            : pigment(d),
+        state.hepatic && liverPart(d)
+          ? liverPart(d)[2]
+          : d.name === "diaphragm"
+            ? "#ffffff"
+            : state.art
+              ? colors[d.system]
+              : pigment(d),
       );
       if (m === skin)
         mat.color.lerp(

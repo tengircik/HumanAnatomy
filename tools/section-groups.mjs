@@ -1,3 +1,4 @@
+import { liverPart } from "../src/liverParts.js";
 import { readFileSync } from "node:fs";
 import { kneeGroup, renalSeries, kidneySide } from "../src/atlasParts.js";
 import { checkTrace } from "./trace-check.mjs";
@@ -15,14 +16,17 @@ for (const sex of ["f", "m"]) {
   const groups = Map.groupBy(surfaces(sex, false, false), (s) => {
     if (!parts) return s.group;
     const entry = parts[s.index - 1];
-    return kneeGroup(entry) || renalSeries(entry);
+    return liverPart({ ...entry, sex })
+      ? "liver_segments"
+      : kneeGroup(entry) || renalSeries(entry);
   });
   if (parts) {
     const kidneys = Map.groupBy([...groups.values()].flat(), (s) =>
       kidneySide(parts[s.index - 1]),
     );
     groups.delete("");
-    if (groups.size !== 10) throw Error("Missing knee or renal group");
+    if (groups.size !== 11 || groups.get("liver_segments")?.length !== 10)
+      throw Error("Missing knee, hepatic or renal group");
     for (const side of ["kidney_L", "kidney_R"]) {
       const members = kidneys.get(side);
       if (!members?.length) throw Error("Missing kidney");
@@ -91,6 +95,7 @@ for (const sex of ["f", "m"]) {
           offset,
           invalid,
           lines: joins.map((j) => j.members.flatMap((t) => t.independent)),
+          joinedAreas: joins.map((j) => j.result.cm2),
           joined: joins.length,
           recovered: joins.reduce((n, j) => n + j.members.length, 0),
           cm2,

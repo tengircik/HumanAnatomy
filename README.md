@@ -1,6 +1,10 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.0 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.1 is an educational prototype with partial anatomical coverage.
+
+## Liver segments
+
+Choose **Liver segments** from the region menu. Select a color in the inspector to isolate the corresponding surface in both bodies. Choose **All liver segments** to restore the complete set. Under **Section plane**, select **Transverse**, **Fit to selection** and **Fill selected surfaces**. Brown indicates a shared cut across the outer surface. Cyan traces show unfilled contours. See [data and limitations](docs/DATA.md#liver-surface-study-and-regional-correspondence-in-0341).
 
 ## Enzyme studies
 

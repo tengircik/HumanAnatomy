@@ -98,7 +98,7 @@ test("Knee cuts include visible matching surfaces and remove stale group caps on
 test("Group and region audits retain exact seams and mark incomplete unions", () => {
   for (const [name, total, valid, partial, joined, recovered] of [
     ["groups", 603, 407, 153, 217, 703],
-    ["parts", 216, 102, 26, 102, 314],
+    ["parts", 234, 102, 26, 115, 373],
   ]) {
     const rows = readFileSync("docs/section-" + name + ".csv", "utf8")
       .trim()

@@ -1,4 +1,13 @@
 Assembly,Source group,Axis,Fraction,Offset mm,Filled,Invalid,Union cm2,Overlap cm2,GEOS union cm2,GEOS overlap cm2,Result,Joined cuts,Joined traces
+f,liver_segments,x,0.25,-73.009457,1,0,,,,,Not multiple,1,7
+f,liver_segments,x,0.5,-11.291556,1,0,,,,,Not multiple,1,4
+f,liver_segments,x,0.75,50.426345,1,0,,,,,Not multiple,1,2
+f,liver_segments,y,0.25,305.122577,1,0,,,,,Not multiple,1,6
+f,liver_segments,y,0.5,347.557321,1,0,,,,,Not multiple,1,5
+f,liver_segments,y,0.75,389.992066,1,0,,,,,Not multiple,1,5
+f,liver_segments,z,0.25,-112.23467,1,0,,,,,Not multiple,1,3
+f,liver_segments,z,0.5,-70.692321,1,0,,,,,Not multiple,1,4
+f,liver_segments,z,0.75,-29.149972,1,0,,,,,Not multiple,1,6
 f,renal_papilla_L,x,0.25,72.217673,0,1,,,,,Not multiple,0,0
 f,renal_papilla_L,x,0.5,78.260452,1,3,,,,,Not multiple,0,0
 f,renal_papilla_L,x,0.75,84.30323,0,3,,,,,Not multiple,0,0
@@ -107,6 +116,15 @@ f,kidney_R,y,0.75,271.98679,9,0,22.567410305079004,0.24637087892480528,22.567410
 f,kidney_R,z,0.25,-117.053013,8,0,29.896794210129062,0.22726178690156265,29.89679421,0.227261787,Agreement,0,0
 f,kidney_R,z,0.5,-99.667974,10,1,21.8617104035596,0.28460715972345424,21.861710404,0.28460716,Agreement,3,7
 f,kidney_R,z,0.75,-82.282934,8,0,26.69060626683838,0.49325484337381126,26.690606267,0.493254843,Agreement,2,4
+m,liver_segments,x,0.25,-84.9418,1,0,,,,,Not multiple,1,7
+m,liver_segments,x,0.5,-37.605053,1,0,,,,,Not multiple,1,6
+m,liver_segments,x,0.75,9.731694,0,3,,,,,Not multiple,0,0
+m,liver_segments,y,0.25,324.178055,1,0,,,,,Not multiple,1,2
+m,liver_segments,y,0.5,367.261916,0,7,,,,,Not multiple,0,0
+m,liver_segments,y,0.75,410.345778,0,5,,,,,Not multiple,0,0
+m,liver_segments,z,0.25,-36.641773,1,0,,,,,Not multiple,1,2
+m,liver_segments,z,0.5,11.350445,0,5,,,,,Not multiple,0,0
+m,liver_segments,z,0.75,59.342664,0,6,,,,,Not multiple,0,0
 m,major_calyx_R,x,0.25,-61.694412,0,2,,,,,Not multiple,0,0
 m,major_calyx_R,x,0.5,-57.131294,1,1,,,,,Not multiple,0,0
 m,major_calyx_R,x,0.75,-52.568177,0,1,,,,,Not multiple,0,0

@@ -1,3 +1,4 @@
+import { liverPart, liverParts } from "./liverParts.js";
 import {
   renalSeries,
   renalViews,
@@ -166,6 +167,7 @@ function updateCutReport() {
 
 function match(m) {
   const d = m.userData;
+  if (series === "liver_segments") return !!liverPart(d);
   if (series) return renalMatch(d, series);
   if (group)
     return family(d) === family(selected) || accompanies(family(selected), d);
@@ -232,6 +234,7 @@ function paint() {
       contour: $("#contour").checked,
       context: !isolated && enabled.size > 1,
       art,
+      hepatic: series === "liver_segments",
       selected: match,
       plane: offset === null ? 0 : axis + 1,
       offset,
@@ -368,7 +371,7 @@ function sourceNote(d) {
         (item) =>
           (item.sex === "f" ? "Female" : "Male") +
           " · " +
-          item.label +
+          (item.label === "-" ? title(item.name) : item.label) +
           " · " +
           item.id,
       );
@@ -381,7 +384,7 @@ function sourceNote(d) {
     );
   }
   if (other && pathCandidate(d))
-    return "<small>Path candidate · matching source paths, unreviewed</small>";
+    return "<small>Path candidate · source-based alignment, unreviewed</small>";
   const part = atlasPart(d);
   return part ? "<small>Source subdivision · " + part + "</small>" : "";
 }
@@ -409,7 +412,7 @@ function seriesTable() {
   );
 }
 function comparison() {
-  if (series.startsWith("kidney_")) return "";
+  if (series.startsWith("kidney_") || series === "liver_segments") return "";
   if (series) return seriesTable();
   if (group || !selected.metrics) return "";
   const measured = [];
@@ -468,7 +471,10 @@ function panel() {
     k = family(d),
     profile = profiles[k],
     thy = k === "thyroid_gland";
-  const name = renalViews[series] || title(group ? k : d.name);
+  const hepatic = series === "liver_segments";
+  const name = hepatic
+    ? "Liver segments"
+    : renalViews[series] || title(group ? k : d.name);
   const noteKey = "atlas:" + d.sex + ":" + (series || (group ? k : d.name));
   const counts = views.map((v) => v.meshes.filter(match).length);
   $("#panel").innerHTML = `<div class="eyebrow">Structure inspector</div>
@@ -488,11 +494,55 @@ function panel() {
  ${!series && specimen(d, group) && !(group && d.arm) ? '<button id="micro">Reference · ' + specimen(d, group)[1] + "</button>" : ""}
  ${["mouth", "esophagus", "stomach", "small_intestine", "colon", "rectum"].includes(k) ? '<button id="enterLumen">Explore lumen</button>' : ""}
  ${thy ? '<button id="goiter">' + (enlarged ? "Reset enlargement" : "Goiter · illustrate enlargement") + "</button>" : ""}
- ${series.startsWith("kidney_") ? "<h3>Kidney sections</h3><p>Includes the renal pelvis and calyces. Use Section plane, Fit to selection and Fill selected surfaces to compare cuts. Overlapping regions count once in the union. In Tissue mode, dark red marks pyramids and papillae, salmon marks cortex and columns, and tan marks calyces and pelvis. Shared cuts use the first contributing surface color.</p>" : series ? "<h3>Comparison scope</h3><p>Same kidney side and structure class. Each row describes the entire source set. Select a surface in the viewer to inspect its individual record.</p>" : profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
+ ${hepatic ? "<h3>Segment study</h3><p>Surface patches only. The quadrate patch belongs to the inferior medial region. Colors identify proposed territories. Portal boundaries are unverified. Segment II has conflicting source names.</p><p>The brown cut face spans the outer contour. Internal segment boundaries are unavailable. Cyan traces indicate incomplete cuts.</p>" : series.startsWith("kidney_") ? "<h3>Kidney sections</h3><p>Includes the renal pelvis and calyces. Use Section plane, Fit to selection and Fill selected surfaces to compare cuts. Overlapping regions count once in the union. In Tissue mode, dark red marks pyramids and papillae, salmon marks cortex and columns, and tan marks calyces and pelvis. Shared cuts use the first contributing surface color.</p>" : series ? "<h3>Comparison scope</h3><p>Same kidney side and structure class. Each row describes the entire source set. Select a surface in the viewer to inspect its individual record.</p>" : profile ? `<h3>${group ? "Function" : title(k) + " · organ context"}</h3><p>${profile[1]}</p><h3>Location</h3><p>${profile[2]}</p>${thy ? thyroidInfo : ""}<p><a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/${profile[3]}">OpenStax · Anatomy & Physiology ↗</a></p>` : "<h3>Reference path</h3><p>" + d.path.map(title).join(" › ") + "</p><small>Functional description pending review.</small>"}
  <hr><details><summary>Notes & report</summary><textarea placeholder="Local notes..." rows="4"></textarea><button id="export">Export text report</button></details>`;
   if (k === "heart") $("#surfaceControls").after(monitor.panel);
   const kidney = kidneySide(d);
-  if (kidney || kneeGroup(d)) {
+  if (k === "liver") {
+    const holder = $("#partPicker");
+    const picker = document.createElement("select");
+    picker.id = "partSelect";
+    picker.setAttribute("aria-label", "Browse liver segments");
+    picker.add(new Option("All liver segments", "liver_segments"));
+    if (!hepatic) picker.add(new Option("Browse liver segments…", ""));
+    const source = views.find((v) => v.sex === d.sex);
+    const members = source.meshes.filter((m) => liverPart(m.userData));
+    const legend = document.createElement("div");
+    legend.id = "hepaticLegend";
+    for (const [code, label, color] of liverParts) {
+      if (!members.some((m) => liverPart(m.userData)[0] === code)) continue;
+      const text =
+        code === "Q"
+          ? label
+          : code + " · " + label + (code === "II" ? " *" : "");
+      picker.add(new Option(text, code));
+      const button = document.createElement("button");
+      button.style.borderLeft = "6px solid " + color;
+      button.textContent = text;
+      button.onclick = () => selectPart(code);
+      legend.append(button);
+    }
+    function selectPart(key) {
+      if (!key) return;
+      const all = key === "liver_segments";
+      const item = all
+        ? members[0]
+        : members.find((m) => liverPart(m.userData)[0] === key);
+      if (item) {
+        isolated = true;
+        choose(item.userData, all, true, all ? key : "");
+      }
+    }
+    picker.value = hepatic ? series : group ? "" : liverPart(d)?.[0] || "";
+    picker.onchange = () => selectPart(picker.value);
+    holder.append(picker);
+    if (hepatic) {
+      const note = document.createElement("small");
+      note.textContent =
+        "* Segment II is provisional. The female source name conflicts with its parent.";
+      holder.append(note, legend);
+    }
+  } else if (kidney || kneeGroup(d)) {
     const picker = document.createElement("select");
     picker.id = "partSelect";
     picker.setAttribute("aria-label", "Browse related surfaces");
@@ -982,15 +1032,20 @@ function bind() {
     }
     if (k === "penis" && mode !== "m") setMode("m");
     if (k === "vagina" && mode !== "f") setMode("f");
+    const hepatic = k === "liver_segments";
     const renal = Object.hasOwn(renalViews, k);
     const entry = visible()[0].meshes.find((m) =>
-      renal ? renalMatch(m.userData, k) : family(m.userData) === k,
+      hepatic
+        ? liverPart(m.userData)
+        : renal
+          ? renalMatch(m.userData, k)
+          : family(m.userData) === k,
     );
     e.target.selectedIndex = 0;
     if (entry) {
       isolated = true;
       $("#plane").selectedIndex = 0;
-      choose(entry.userData, true, true, renal ? k : "");
+      choose(entry.userData, true, true, renal || hepatic ? k : "");
       if (
         neckStudy ||
         cardio ||

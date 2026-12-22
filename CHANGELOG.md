@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.1 · 2026-12-21
+
+- Browse ten labeled liver patches per assembly, including the separate quadrate surface. Flag conflicting labels for segment II.
+- Link eight additional regional candidates across liver, abdominal fat and rectal veins.
+- Audit 18 liver sections with independent GEOS area checks and withhold areas on five unresolved planes.
+
 ## 0.34.0 · 2026-12-21
 
 - Inspect the hydrogen force vector and stage-relative energy for 125 active-site geometries. Check 45 force components by central differences.

@@ -34,8 +34,8 @@ test("Source subdivisions preserve side and reject ambiguous renal members", () 
       ),
     ),
   ).toBeTruthy();
-  expect(rows.filter((r) => r.warning)).toHaveLength(6);
-  expect(rows.filter((r) => r.match === "Path candidate")).toHaveLength(16);
+  expect(rows.filter((r) => r.warning)).toHaveLength(7);
+  expect(rows.filter((r) => r.match === "Path candidate")).toHaveLength(32);
   const sets = rows.filter((r) => r.series);
   expect(sets).toHaveLength(130);
   expect(new Set(sets.map((r) => r.series)).size).toBe(8);
@@ -92,9 +92,9 @@ test("Browse paired knees, unequal renal sets and conflicting records", async ({
   await expect(page.locator("#renalStats")).toBeVisible();
   await page.click("#register summary");
   await page.selectOption("#regMatch", "Path candidate");
-  await expect(page.locator("#regCount")).toContainText("16 results");
+  await expect(page.locator("#regCount")).toContainText("32 results");
   await page.fill("#regQuery", "source conflict");
-  await expect(page.locator("#regCount")).toContainText("6 results");
+  await expect(page.locator("#regCount")).toContainText("7 results");
   await page.fill("#regQuery", "female inferior mesenteric vein");
   await page.locator("#regResults button").first().click();
   await page.click("[data-mode=both]");

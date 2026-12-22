@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.0
+## Status at 0.34.1
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -15,6 +15,8 @@ Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
 
+Version 0.34.1 adds eight [regional candidates](docs/DATA.md#liver-surface-study-and-regional-correspondence-in-0341) for a total of 1,407. The register has 72 unmatched and 76 ambiguous female records, and 56 unmatched and 67 ambiguous male records. The 234-plane regional audit includes 18 [liver cuts](docs/liver-sections.csv). Thirteen have closed contours checked against GEOS. Five remain open. Segment labels and portal territories require independent review.
+
 Version 0.34.0 adds [energy and force checks](docs/scan-forces.csv) for five constrained active-site scans and [three egg-white response curves](docs/egg-trypsin.csv) following fixed pepsin pretreatment. Human isoform and whole-food calibration gaps remain open.
 
 - M2 adds seven thyroid and parathyroid surfaces per assembly, audits 569 supplementary template pairs and four shared Allen brain subdivisions and proposes a separate manubrium crosswalk. It uses reciprocal singleton candidates for linked selection and navigation. It provides a searchable, paginated register with filtered exports and candidate differences. Independent correspondence review and anatomy corrections are outstanding.
@@ -28,7 +30,7 @@ Web and Windows clients, independent and linked cameras, reference comparison, l
 
 ## M2 · Coverage and correspondence (in progress)
 
-Version 0.32.1 retains the previous 1,327 reciprocal candidates and adds 72, including 52 across the knees. The register still has 80 unmatched and 76 ambiguous female entries and 64 unmatched and 67 ambiguous male entries. The renal series cover 130 ambiguous entries without guessing one-to-one links. See [source rules](docs/DATA.md#reference-correspondence-in-0321).
+Version 0.32.1 retains the previous 1,327 reciprocal candidates and adds 72, including 52 across the knees. At that release the register had 80 unmatched and 76 ambiguous female entries and 64 unmatched and 67 ambiguous male entries. The renal series cover 130 ambiguous entries without guessing one-to-one links. See [source rules](docs/DATA.md#reference-correspondence-in-0321).
 
 Version 0.13 connects 20 digestive segments in a single navigable surface for each reference. Direct registration to the outer organ surfaces and expert review of the connecting paths remain open.
 
