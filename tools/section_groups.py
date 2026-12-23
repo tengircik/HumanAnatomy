@@ -84,6 +84,7 @@ def main():
                     round(r["joinedAreas"][0], 7) if closed else "",
                     round(reference, 7) if closed else "",
                     "Closed" if closed else "Withheld",
+                    round(r["gapMicrometres"], 6) if closed else "",
                 ])
             union, overlap, status = check(r)
             counts[status] += 1
@@ -134,7 +135,8 @@ def main():
         with open("docs/liver-sections.csv", "w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(["Assembly", "Axis", "Fraction", "Joined traces",
-                             "Open traces", "Area cm2", "GEOS area cm2", "Status"])
+                             "Open traces", "Area cm2", "GEOS area cm2", "Status",
+                             "Maximum corrected gap um"])
             writer.writerows(hepatic)
     print(counts, len(rows))
     if (

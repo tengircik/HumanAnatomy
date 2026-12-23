@@ -95,10 +95,56 @@ test("Knee cuts include visible matching surfaces and remove stale group caps on
   expect(errors).toEqual([]);
 });
 
+test("Reviewed liver edges must be boundary edges and have one close opposed partner", () => {
+  const [face, rest] = pieces();
+  function liverTrace(mesh, name, reverse = false) {
+    const caudate = name === "caudate_lobe_of_liver";
+    mesh.userData = {
+      system: "digestive",
+      sex: "m",
+      full: true,
+      id: caudate ? "UBERON:0001117" : "-",
+      path: [
+        "liver",
+        "couinaud_liver_segment",
+        ...(caudate ? [] : ["left_lobe_of_liver", "left_lateral_lobe"]),
+        name,
+      ],
+      name,
+    };
+    return trace(mesh, reverse);
+  }
+  const faceName = "caudate_lobe_of_liver";
+  const restName = "left_posterolateral_segment";
+  face.position.x = 2e-6;
+  for (const reverse of [false, true]) {
+    const a = liverTrace(face, faceName, reverse);
+    const b = liverTrace(rest, restName, reverse);
+    const cuts = joinSections([a, b], 1, 0, reverse);
+    expect(cuts).toHaveLength(1);
+    expect(cuts[0].largestGap).toBeCloseTo(2e-6, 9);
+    // Each corrected corner tapers to the next side vertex, at mid-depth.
+    expect(cuts[0].result.cm2).toBeCloseTo(32.0012, 5);
+    expect(
+      joinSections([a, b, liverTrace(rest, restName, reverse)], 1, 0, reverse),
+    ).toHaveLength(0);
+    a.seams[0].boundary = false;
+    expect(joinSections([a, b], 1, 0, reverse)).toHaveLength(0);
+  }
+  face.position.x = 4e-6;
+  expect(
+    joinSections(
+      [liverTrace(face, faceName), liverTrace(rest, restName)],
+      1,
+      0,
+    ),
+  ).toHaveLength(0);
+});
+
 test("Group and region audits retain exact seams and mark incomplete unions", () => {
   for (const [name, total, valid, partial, joined, recovered] of [
     ["groups", 603, 407, 153, 217, 703],
-    ["parts", 234, 102, 26, 115, 373],
+    ["parts", 234, 102, 26, 118, 390],
   ]) {
     const rows = readFileSync("docs/section-" + name + ".csv", "utf8")
       .trim()

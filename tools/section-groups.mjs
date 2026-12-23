@@ -45,7 +45,8 @@ for (const sex of ["f", "m"]) {
         const sets = [],
           traces = [];
         let invalid = 0;
-        for (const { mesh } of rows) {
+        for (const { mesh, index } of rows) {
+          if (parts) mesh.userData = { ...parts[index - 1], sex, full: true };
           const b = mesh.geometry.boundingBox;
           if (
             offset < b.min.getComponent(axis) ||
@@ -94,7 +95,20 @@ for (const sex of ["f", "m"]) {
           fraction,
           offset,
           invalid,
-          lines: joins.map((j) => j.members.flatMap((t) => t.independent)),
+          lines: joins.map((j) =>
+            j.members.flatMap((trace) =>
+              trace.independent.map((segment) =>
+                segment.map((point) => {
+                  const key = point
+                    .map((value) => Math.round(value * 1e9))
+                    .join(",");
+                  const snap = j.corrections.get(trace)?.get(key);
+                  return snap ? snap.map((value) => value / 1e9) : point;
+                }),
+              ),
+            ),
+          ),
+          gapMicrometres: Math.max(0, ...joins.map((j) => j.largestGap * 1e6)),
           joinedAreas: joins.map((j) => j.result.cm2),
           joined: joins.length,
           recovered: joins.reduce((n, j) => n + j.members.length, 0),

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.9 · 2026-12-23
+
+- Close three additional male liver cuts by aligning uniquely paired boundary edges at reviewed source interfaces.
+- Show the largest source gap in the section report. Withhold area from cuts with unresolved boundaries.
+
 ## 0.34.8 · 2026-12-23
 
 - Use pH-weighted gastric starch conversion for sandwich starch and boiled dry pasta.

@@ -113,9 +113,18 @@ test("Inspect all liver patches, source conflict, shared cuts and return to the 
     timeout: 20000,
   });
   await expect(page.locator("#capf")).toContainText("joined");
+  await expect(page.locator("#capm")).toContainText(/joined.*149\.2/);
+  await expect(page.locator("#cutRows")).toContainText(
+    "source seams aligned within 2.50 μm",
+  );
+  await page.selectOption("#plane", { label: "Sagittal" });
+  await page.locator("#cut").fill("75");
   await expect(page.locator("#capm")).toContainText("partial");
+  await page.selectOption("#plane", { label: "Transverse" });
+  await page.locator("#cut").fill("50");
+  await expect(page.locator("#capm")).toContainText("joined");
   await page.click("#faceCut");
-  await page.screenshot({ path: "release/liverCut341.png" });
+  await page.screenshot({ path: "release/liverCut349.png" });
   await page.selectOption("#partSelect", "I");
   await page.click("#parent");
   await expect(page.locator("#panel h1")).toHaveText("Liver");

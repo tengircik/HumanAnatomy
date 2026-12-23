@@ -157,7 +157,7 @@ export function sectionSet(scene, draw) {
     }
     for (const [
       idx,
-      { members, result: combined, cap },
+      { members, result: combined, cap, largestGap },
     ] of composites.entries()) {
       const lead = openings.get(members[0]).mesh;
       cap(lead, axis, offset, reverse, illustration, false, combined);
@@ -171,7 +171,12 @@ export function sectionSet(scene, draw) {
           members.length +
           " surfaces · " +
           combined.cm2.toPrecision(4) +
-          " cm² combined";
+          " cm² combined" +
+          (largestGap
+            ? " · source seams aligned within " +
+              (largestGap * 1e6).toFixed(2) +
+              " μm"
+            : "");
       }
       bounds.union(cap.bounds);
       sets.push(combined.polygons);

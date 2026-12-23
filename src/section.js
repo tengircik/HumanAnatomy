@@ -13,6 +13,11 @@ import {
   DoubleSide,
   Mesh,
 } from "three";
+import {
+  liverBoundaryEdge,
+  liverSeamGap,
+  liverSeamSource,
+} from "./liverSeams.js";
 
 // Classify each vertex once in the current pose. Only crossing triangles
 // need full three-component positions and contour topology.
@@ -128,6 +133,7 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
         }
       }
       const seams = [];
+      const liverSource = liverSeamSource(mesh.userData);
       if (reason === "Open contour") {
         for (const [key, neighbors] of edges) {
           if (neighbors.size === 2) continue;
@@ -156,10 +162,24 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
             key,
             ascending,
             edge: raw.flatMap((v) => v.toArray()).join(","),
+            boundary:
+              !!liverSource &&
+              !!index &&
+              liverBoundaryEdge(
+                mesh.geometry,
+                index.getX(edge),
+                index.getX(next),
+              ),
           });
         }
       }
-      diagnostic.outline = { vertices, ends, seams, mm: length * 1000 };
+      diagnostic.outline = {
+        vertices,
+        ends,
+        seams,
+        mm: length * 1000,
+        liverSource,
+      };
     }
     return null;
   }
@@ -238,23 +258,70 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
   return triangulate(points, edges, axis, offset, reverse, reject);
 }
 
-// A seam must be the same 3D source edge traversed in opposite directions.
-// Joining is all-or-nothing for a connected group of visible open surfaces.
+// Exact edges always take precedence. Only the reviewed liver interfaces
+// admit a small correction when both directions have a unique partner.
 export function joinSections(traces, axis, offset, reverse = false) {
   const byPoint = new Map(),
     seen = new Set(),
-    joined = [];
+    joined = [],
+    linksByTrace = new Map(),
+    partners = new Map();
   for (const trace of traces) {
+    const local = new Map();
+    linksByTrace.set(trace, local);
     for (const seam of trace.seams) {
       if (!byPoint.has(seam.key)) byPoint.set(seam.key, []);
-      byPoint.get(seam.key).push({ trace, ...seam });
+      const link = { trace, ...seam };
+      byPoint.get(seam.key).push(link);
+      local.set(seam.key, link);
     }
+  }
+  for (const links of byPoint.values()) {
+    if (links.length !== 2) continue;
+    const [a, b] = links;
+    if (
+      a.trace !== b.trace &&
+      a.ascending !== b.ascending &&
+      a.edge === b.edge
+    ) {
+      partners.set(a, { other: b });
+      partners.set(b, { other: a });
+    }
+  }
+  const unmatched = [...byPoint.values()]
+    .flat()
+    .filter(
+      (link) =>
+        link.trace.liverSource &&
+        !partners.has(link) &&
+        byPoint.get(link.key).length <= 2,
+    );
+  const candidates = new Map(unmatched.map((link) => [link, []]));
+  for (let i = 0; i < unmatched.length; i++)
+    for (let j = i + 1; j < unmatched.length; j++) {
+      const a = unmatched[i],
+        b = unmatched[j];
+      const gap = liverSeamGap(a, b);
+      if (gap === null) continue;
+      candidates.get(a).push({ other: b, gap });
+      candidates.get(b).push({ other: a, gap });
+    }
+  for (const [link, options] of candidates) {
+    if (options.length !== 1 || candidates.get(options[0].other).length !== 1)
+      continue;
+    const { other, gap } = options[0];
+    const a = link.key.split(",").map(Number),
+      b = other.key.split(",").map(Number);
+    const point = a.map((v, i) => Math.round((v + b[i]) / 2));
+    partners.set(link, { other, gap, point });
   }
   for (const start of traces) {
     if (seen.has(start)) continue;
     const members = [],
       stack = [start];
-    let ok = true;
+    const corrections = new Map();
+    let ok = true,
+      largestGap = 0;
     while (stack.length) {
       const trace = stack.pop();
       if (seen.has(trace)) continue;
@@ -262,33 +329,35 @@ export function joinSections(traces, axis, offset, reverse = false) {
       members.push(trace);
       if (!trace.ends || trace.ends !== trace.seams.length) ok = false;
       for (const seam of trace.seams) {
-        const links = byPoint.get(seam.key);
-        if (links.length !== 2) {
+        const partner = partners.get(linksByTrace.get(trace).get(seam.key));
+        if (!partner) {
           ok = false;
           continue;
         }
-        const other = links.find((link) => link.trace !== trace);
-        if (
-          !other ||
-          other.edge !== seam.edge ||
-          other.ascending === seam.ascending
-        ) {
-          ok = false;
-          continue;
+        if (partner.point) {
+          if (!corrections.has(trace)) corrections.set(trace, new Map());
+          corrections.get(trace).set(seam.key, partner.point);
+          largestGap = Math.max(largestGap, partner.gap);
         }
-        stack.push(other.trace);
+        stack.push(partner.other.trace);
       }
     }
     if (!ok || members.length < 2) continue;
     const points = new Map(),
       edges = new Map();
-    for (const { vertices } of members) {
+    for (const member of members) {
+      const { vertices } = member;
       const key = (i) => {
         const p = new Vector2(
           vertices[i + ((axis + 1) % 3)],
           vertices[i + ((axis + 2) % 3)],
         );
-        const k = Math.round(p.x * 1e9) + "," + Math.round(p.y * 1e9);
+        let k = Math.round(p.x * 1e9) + "," + Math.round(p.y * 1e9);
+        const corrected = corrections.get(member)?.get(k);
+        if (corrected) {
+          p.set(corrected[0] / 1e9, corrected[1] / 1e9);
+          k = corrected.join(",");
+        }
         points.set(k, p);
         return k;
       };
@@ -297,7 +366,7 @@ export function joinSections(traces, axis, offset, reverse = false) {
           b = key(i + 3);
         if (!edges.has(a)) edges.set(a, new Set());
         if (!edges.has(b)) edges.set(b, new Set());
-        if (edges.get(a).has(b)) ok = false;
+        if (a === b || edges.get(a).has(b)) ok = false;
         edges.get(a).add(b);
         edges.get(b).add(a);
       }
@@ -311,7 +380,7 @@ export function joinSections(traces, axis, offset, reverse = false) {
       reverse,
       () => null,
     );
-    if (result) joined.push({ members, result });
+    if (result) joined.push({ members, result, corrections, largestGap });
   }
   return joined;
 }

@@ -120,10 +120,10 @@ m,liver_segments,x,0.25,-84.9418,1,0,,,,,Not multiple,1,7
 m,liver_segments,x,0.5,-37.605053,1,0,,,,,Not multiple,1,6
 m,liver_segments,x,0.75,9.731694,0,3,,,,,Not multiple,0,0
 m,liver_segments,y,0.25,324.178055,1,0,,,,,Not multiple,1,2
-m,liver_segments,y,0.5,367.261916,0,7,,,,,Not multiple,0,0
-m,liver_segments,y,0.75,410.345778,0,5,,,,,Not multiple,0,0
+m,liver_segments,y,0.5,367.261916,1,0,,,,,Not multiple,1,7
+m,liver_segments,y,0.75,410.345778,1,0,,,,,Not multiple,1,5
 m,liver_segments,z,0.25,-36.641773,1,0,,,,,Not multiple,1,2
-m,liver_segments,z,0.5,11.350445,0,5,,,,,Not multiple,0,0
+m,liver_segments,z,0.5,11.350445,1,0,,,,,Not multiple,1,5
 m,liver_segments,z,0.75,59.342664,0,6,,,,,Not multiple,0,0
 m,major_calyx_R,x,0.25,-61.694412,0,2,,,,,Not multiple,0,0
 m,major_calyx_R,x,0.5,-57.131294,1,1,,,,,Not multiple,0,0
