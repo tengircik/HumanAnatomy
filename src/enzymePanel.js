@@ -6,6 +6,7 @@ import { eggPancreasPanel } from "./eggPancreas.js";
 import { salmonPanel } from "./salmon.js";
 import { ricePanel } from "./riceProtein.js";
 import { breadGastricPanel } from "./breadGastric.js";
+import { starchAssayPanel } from "./starchAssay.js";
 import { pastaProteinPanel } from "./pastaProtein.js";
 import { eggPanel } from "./egg.js";
 import { salivaPanel } from "./saliva.js";
@@ -144,6 +145,7 @@ export function enzymePanel(scope, initial, request) {
   const rows = [...list.querySelectorAll(":scope > details")];
   const showRice = ricePanel(cleavageBox);
   const showBreadGastric = breadGastricPanel(cleavageBox);
+  const showStarchAssay = starchAssayPanel(cleavageBox);
   const showSalmon = salmonPanel(cleavageBox);
   const showPastaProtein = pastaProteinPanel(cleavageBox);
   const showSucrose = sucrasePanel(rows[routes.findIndex((r) => r[1] === 2)]);
@@ -238,6 +240,7 @@ export function enzymePanel(scope, initial, request) {
       riceProtein,
       riceCooking,
       breadGastric,
+      nutrients,
       sucrose,
       oral,
       salmonProtein,
@@ -258,6 +261,7 @@ export function enzymePanel(scope, initial, request) {
       showEggResponse(eggResponse);
       showRice(riceProtein, riceCooking);
       showBreadGastric(breadGastric);
+      showStarchAssay({ food, nutrients });
       showSalmon(salmonProtein);
       showPastaProtein(pastaProtein);
       cleavageBox.hidden = food.key !== "chicken";

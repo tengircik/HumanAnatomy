@@ -334,6 +334,13 @@ try {
   await page.getByLabel("Baguette assay minutes").fill("30");
   await page.locator("#breadProbe").filter({ hasText: "pH 4.0" }).waitFor();
   await page.click("#breadGastric summary");
+  await page.click("#starchAssay summary");
+  await page.getByLabel("Starch assay minutes").fill("240");
+  await page
+    .locator("#starchAssay tbody")
+    .filter({ hasText: "88.2%" })
+    .waitFor();
+  await page.click("#starchAssay summary");
   await page.selectOption("#recipe", "rice");
   await page
     .locator("#riceProtein tbody")

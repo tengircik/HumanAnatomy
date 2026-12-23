@@ -1,12 +1,14 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.6 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.7 is an educational prototype with partial anatomical coverage.
 
 ## Liver segments
 
 Choose **Liver segments** from the region menu. Select a color in the inspector to isolate the corresponding surface in both bodies. Choose **All liver segments** to restore the complete set. Under **Section plane**, select **Transverse**, **Fit to selection** and **Fill selected surfaces**. Brown indicates a shared cut across the outer surface. Cyan traces show unfilled contours. See [data and limitations](docs/DATA.md#liver-surface-study-and-regional-correspondence-in-0341).
 
 ## Enzyme studies
+
+Choose pasta or a sandwich and expand **Starch · short products by phase**. The assay time control compares short products and total starch release for three foods. The live meal percentage uses the simulator’s own clock.
 
 Choose an egg sandwich in the digestive tour and expand **Baguette · oral and gastric assay**. Compare the saliva trials with the water control. The probe moves independently of the live meal comparison.
 

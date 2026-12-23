@@ -20,6 +20,7 @@ for (const file of [
   "docs/rice-protein.csv",
   "docs/rice-cooking.csv",
   "docs/bread-gastric.csv",
+  "docs/starch-short-products.csv",
   "docs/section-audit.csv",
   "docs/section-groups.csv",
   "docs/section-parts.csv",

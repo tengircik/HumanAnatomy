@@ -936,24 +936,31 @@ details[open] .enzymeSite {
 #riceCookingDiscrepancy[hidden] {
   display: none;
 }
-#breadGastric:not([hidden]) {
+:is(#breadGastric, #starchAssay):not([hidden]) {
   border-radius: 8px;
   background: #102c39;
   padding: 10px;
   margin: 8px 0;
   font-size: 12px;
 }
-#breadGastric :is(label, select, input, output, canvas, small, a) {
+:is(#breadGastric, #starchAssay) :is(label, select, input, output, canvas, small, a) {
   display: block;
   width: 100%;
   margin: 6px 0;
 }
-#breadGastric output {
+:is(#breadGastric, #starchAssay) output {
   color: #78edce;
 }
 #breadGastric canvas {
   height: auto;
   aspect-ratio: 56 / 23;
+}
+#starchAssay table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+#starchAssay :is(td, th):not(:first-child) {
+  text-align: right;
 }
 #nutrientTransport {
   margin-top: 10px;

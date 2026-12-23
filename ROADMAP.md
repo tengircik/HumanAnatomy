@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.6
+## Status at 0.34.7
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
+
+Version 0.34.7 adds 60 starch and short-product readings for three foods across gastric and intestinal assay phases. It separates measured short products from total solubilization and exposes within-phase interval changes. Pancreatin is an enzyme mixture. The assay remains a comparison to the existing meal model.
 
 Version 0.34.6 adds four dynamic bread comparators and 86 digitized starch and protein measurements. A matched water control helps distinguish saliva-associated release from background solubilization. The transfer to a sandwich is a reference comparison. Calibration of whole-meal conversion remains open.
 

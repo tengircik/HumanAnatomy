@@ -20,6 +20,11 @@ import {
 import { eggSource, eggFits, eggDegree } from "../src/egg.js";
 import { writeFileSync } from "node:fs";
 import {
+  gastricAssayEnd,
+  starchAssays,
+  starchAssaySource,
+} from "../src/starchAssay.js";
+import {
   breadGastric,
   breadAssayPH,
   breadGastricSource,
@@ -365,6 +370,29 @@ for (const [i, { pure, juice, mean }] of pancreaticWindows.entries()) {
 writeFileSync(
   new URL("../docs/lipolysis.csv", import.meta.url),
   lipidTable.join("\n") + "\n",
+);
+
+writeFileSync(
+  new URL("../docs/starch-short-products.csv", import.meta.url),
+  [
+    "Food,Assay minute,Phase,Released percent approx,Short products percent approx,Released marker Y,Short marker Y,Axis zero Y,Axis 100 Y,Source Figure 3",
+    ...starchAssays.flatMap((assay) =>
+      assay.points.map((p) =>
+        [
+          assay.label,
+          p.minute,
+          p.minute <= gastricAssayEnd ? "Gastric" : "Intestinal",
+          p.released.toFixed(1),
+          p.short.toFixed(1),
+          p.releasedY,
+          p.shortY,
+          assay.zero,
+          assay.full,
+          starchAssaySource,
+        ].join(","),
+      ),
+    ),
+  ].join("\n") + "\n",
 );
 
 writeFileSync(

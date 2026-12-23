@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.7 · 2026-12-23
+
+- Compare total starch release with short-chain products for bread, wheat spaghetti and gluten-free spaghetti across gastric and intestinal phases.
+- Preserve selected measurements and their pixel readings in a reproducible export. Leave the laboratory phase switch visible.
+
 ## 0.34.6 · 2026-12-23
 
 - Compare starch and protein release in four dynamic baguette trials, including the water control.
