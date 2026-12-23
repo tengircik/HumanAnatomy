@@ -234,6 +234,7 @@ export function enzymePanel(scope, initial, request) {
       eggResponse,
       pancreaticEgg,
       riceProtein,
+      riceCooking,
       sucrose,
       oral,
       salmonProtein,
@@ -252,7 +253,7 @@ export function enzymePanel(scope, initial, request) {
       showEgg(egg);
       showEggPancreas(pancreaticEgg);
       showEggResponse(eggResponse);
-      showRice(riceProtein);
+      showRice(riceProtein, riceCooking);
       showSalmon(salmonProtein);
       showPastaProtein(pastaProtein);
       cleavageBox.hidden = food.key !== "chicken";

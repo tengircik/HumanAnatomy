@@ -933,6 +933,9 @@ details[open] .enzymeSite {
   margin: 9px 0 6px;
   color: #bacad6;
 }
+#riceCookingDiscrepancy[hidden] {
+  display: none;
+}
 #nutrientTransport {
   margin-top: 10px;
   border-top: 1px solid #54707c;

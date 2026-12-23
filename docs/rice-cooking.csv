@@ -1,0 +1,13 @@
+Cultivar,Preparation,Gastric minutes,Intestinal minutes,Gastric percent approx,Final percent approx,Gastric rate per min,Intestinal mixture rate per min,Gastric bar Y,Final bar Y,Axis zero Y,Axis 80 Y,Source Figure 1
+X2,Raw,120,120,52.2,65.7,0.00614456,0.00276376,205,132,487,54.5,https://doi.org/10.1002/fsn3.884
+X2,Washed,120,120,53.8,66.2,0.00643972,0.00260437,196,129,487,54.5,https://doi.org/10.1002/fsn3.884
+X2,Soaked,120,120,53.6,66.4,0.00640640,0.00268345,197,128,487,54.5,https://doi.org/10.1002/fsn3.884
+X2,Normal cooking,120,120,47.4,54.9,0.00534628,0.00129619,231,190,487,54.5,https://doi.org/10.1002/fsn3.884
+X2,Pressure cooking,120,120,45.7,55.3,0.00508685,0.00162430,240,188,487,54.5,https://doi.org/10.1002/fsn3.884
+X2,Microwave cooking,120,120,46.8,54.8,0.00525890,0.00134943,234,191,487,54.5,https://doi.org/10.1002/fsn3.884
+T15,Raw,120,120,60.2,76.6,0.00767290,0.00444693,678,597,974,580.5,https://doi.org/10.1002/fsn3.884
+T15,Washed,120,120,61.4,76.4,0.00793216,0.00411545,672,598,974,580.5,https://doi.org/10.1002/fsn3.884
+T15,Soaked,120,120,61.4,76.8,0.00793216,0.00426054,672,596,974,580.5,https://doi.org/10.1002/fsn3.884
+T15,Normal cooking,120,120,50.2,63.0,0.00581231,0.00247857,727,664,974,580.5,https://doi.org/10.1002/fsn3.884
+T15,Pressure cooking,120,120,46.6,62.4,0.00522122,0.00293332,745,667,974,580.5,https://doi.org/10.1002/fsn3.884
+T15,Microwave cooking,120,120,48.8,64.2,0.00557743,0.00299300,734,658,974,580.5,https://doi.org/10.1002/fsn3.884

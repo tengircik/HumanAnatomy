@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.4
+## Status at 0.34.5
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
+
+Version 0.34.5 adds 12 two-phase rice protein comparators derived from 24 digitized Figure 1 means. It tracks each cooking condition along the meal trajectory and flags the X2 pressure-cooking source discrepancy. The intestinal assay uses an enzyme mixture. Individual enzyme and whole-meal kinetics remain open.
 
 Version 0.34.4 adds a linked human PRSS1–SPINK1 cluster model from the 7QE8 interface and 1TRN catalytic coordinates. This extends atomic bond tracking to a human protease. The imposed reaction path uses a reference inhibitor. Full-protein reactive dynamics and independent food-substrate kinetics remain open.
 

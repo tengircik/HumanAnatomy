@@ -332,6 +332,15 @@ try {
     .locator("#riceProtein tbody")
     .filter({ hasText: "49.49" })
     .waitFor({ timeout: 5000 });
+  await page.locator("#riceCooking summary").click();
+  await page.selectOption("#riceCookingSample", "4");
+  await page.locator("#riceCookingDiscrepancy").waitFor();
+  await page.selectOption("#riceCookingSample", "9");
+  await page
+    .locator("#riceCookingEnds")
+    .filter({ hasText: "~63.0%" })
+    .waitFor();
+  await page.locator("#riceCooking summary").click();
   await page.locator("#portion").press("End");
   await page
     .locator("#portionLabel")

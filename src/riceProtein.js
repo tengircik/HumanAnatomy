@@ -1,3 +1,5 @@
+import { riceCooking, riceCookingSource } from "./riceCooking.js";
+
 // Bao et al., PMID 43145529. The abstract supplies only three numeric endpoints.
 export const riceStudy = "https://doi.org/10.1002/jsfa.71301";
 export const riceMinutes = 120;
@@ -31,7 +33,17 @@ export function ricePanel(parent) {
     <label>Exposure (min)<input type="range" aria-label="Rice assay minutes" min="0" max="120" value="60"></label>
     <output></output>
     <p>These cooking comparisons are independent of meal protein mass and pepsin secretion. EW1 has no numerical endpoint in the abstract.</p>
-    <a target="_blank" rel="noopener" href="${riceStudy}">Bao et al. · gastric study ↗</a></details>`;
+    <a target="_blank" rel="noopener" href="${riceStudy}">Bao et al. · gastric study ↗</a></details>
+    <details id="riceCooking"><summary>Cultivar and cooking · two-phase assay</summary>
+    <label>Rice sample<select id="riceCookingSample">
+    ${riceCooking.map((fit, i) => '<option value="' + i + '">' + fit.cultivar + " · " + fit.cooking + "</option>").join("")}
+    </select></label>
+    <output id="riceCookingLive"></output>
+    <small id="riceCookingEnds"></small>
+    <small>First-order interpolation by fragment. Pepsin then a pancreatic enzyme mixture, 120 min per phase at 37 °C. Apparent digestibility measures soluble protein. Values read from Figure 1 are approximate.</small>
+    <small id="riceCookingDiscrepancy" hidden>X2 pressure-cooked endpoint differs between Figure 1 and the text. This estimate uses the figure.</small>
+    <a target="_blank" rel="noopener" href="${riceCookingSource}">Liu et al. · methods and Figure 1 ↗</a>
+    </details>`;
   parent.after(box);
   const live = box.querySelectorAll("tbody tr td:first-of-type");
   const input = box.querySelector("input"),
@@ -53,8 +65,34 @@ export function ricePanel(parent) {
         .join("\n");
   };
   input.oninput();
-  return (values) => {
+  const cookingDetails = box.querySelector("#riceCooking"),
+    sample = box.querySelector("#riceCookingSample"),
+    now = box.querySelector("#riceCookingLive"),
+    ends = box.querySelector("#riceCookingEnds"),
+    discrepancy = box.querySelector("#riceCookingDiscrepancy");
+  sample.value = "3";
+  let sampleValues;
+  function drawCooking() {
+    if (!cookingDetails.open || !sampleValues) return;
+    const index = Number(sample.value),
+      fit = riceCooking[index];
+    const current = "Model now · " + sampleValues[index].toFixed(1) + "%";
+    discrepancy.hidden =
+      fit.cultivar !== "X2" || fit.cooking !== "Pressure cooking";
+    if (now.textContent !== current) now.textContent = current;
+    const endpoints =
+      "Assay · ~" +
+      (fit.gastric * 100).toFixed(1) +
+      "% after pepsin · ~" +
+      (fit.final * 100).toFixed(1) +
+      "% after both phases";
+    if (ends.textContent !== endpoints) ends.textContent = endpoints;
+  }
+  sample.onchange = cookingDetails.ontoggle = drawCooking;
+  return (values, cooking) => {
     box.hidden = !values;
+    sampleValues = cooking;
+    drawCooking();
     if (values)
       live.forEach((cell, i) => {
         const s = values[i].toFixed(2);

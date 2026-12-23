@@ -4,6 +4,7 @@ import { oralProducts } from "./mastication.js";
 import { pancreaticEggFits, solubleProtein } from "./eggPancreas.js";
 import { salmonFits, intactSalmon } from "./salmon.js";
 import { riceFits, riceDigestibility } from "./riceProtein.js";
+import { riceCooking, riceCookingDigestibility } from "./riceCooking.js";
 import { pastaDegree } from "./pastaProtein.js";
 import { eggFits, eggDegree } from "./egg.js";
 import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
@@ -70,7 +71,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
           : pasta
             ? 2
             : rice
-              ? riceFits.length
+              ? riceFits.length + riceCooking.length
               : 0),
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
@@ -86,13 +87,20 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     ) {
       for (let i = 0; i < count; i++) {
         if (positions[i] < bulb) gastricMinutes[i] += dt;
+        if (positions[i] >= outlet) bowelMinutes[i] += dt;
         if (rice) {
           for (let j = 0; j < riceFits.length; j++)
             output[offset + 66 + j] +=
               riceDigestibility(riceFits[j], gastricMinutes[i]) / count;
+          for (let j = 0; j < riceCooking.length; j++)
+            output[offset + 66 + riceFits.length + j] +=
+              riceCookingDigestibility(
+                riceCooking[j],
+                gastricMinutes[i],
+                bowelMinutes[i],
+              ) / count;
           continue;
         }
-        if (positions[i] >= outlet) bowelMinutes[i] += dt;
         if (food.study) {
           const minutes = bowelMinutes[i];
           if (minutes > 0 && minutes <= 300) {
@@ -306,6 +314,9 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       },
       substrate: vector(48),
       riceProtein: rice ? riceFits.map((_, j) => read(66 + j)) : null,
+      riceCooking: rice
+        ? riceCooking.map((_, j) => read(66 + riceFits.length + j))
+        : null,
       salmonProtein: salmon
         ? salmonFits.map((_, i) => 100 - read(66 + i))
         : null,

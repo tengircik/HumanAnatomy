@@ -19,6 +19,11 @@ import {
 } from "../src/pastaProtein.js";
 import { eggSource, eggFits, eggDegree } from "../src/egg.js";
 import { writeFileSync } from "node:fs";
+import {
+  phaseMinutes,
+  riceCooking,
+  riceCookingSource,
+} from "../src/riceCooking.js";
 import { assays, lipases } from "../src/assays.js";
 import { recipes, mealProfile } from "../src/food.js";
 import { referenceMeals } from "../src/physiology.js";
@@ -107,7 +112,8 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
         status = "Disaccharide assay applied to modeled pools";
         ref = url;
       } else if (key === "rice" && id === 3) {
-        status = "Apparent gastric digestibility · three cooking comparators";
+        status =
+          "Apparent gastric digestibility · Bao endpoints and Liu cooking comparators";
         ref = riceStudy;
         apply = false;
       } else if (key === "pasta" && id === 3) {
@@ -354,6 +360,30 @@ for (const [i, { pure, juice, mean }] of pancreaticWindows.entries()) {
 writeFileSync(
   new URL("../docs/lipolysis.csv", import.meta.url),
   lipidTable.join("\n") + "\n",
+);
+
+writeFileSync(
+  new URL("../docs/rice-cooking.csv", import.meta.url),
+  [
+    "Cultivar,Preparation,Gastric minutes,Intestinal minutes,Gastric percent approx,Final percent approx,Gastric rate per min,Intestinal mixture rate per min,Gastric bar Y,Final bar Y,Axis zero Y,Axis 80 Y,Source Figure 1",
+    ...riceCooking.map((f) =>
+      [
+        f.cultivar,
+        f.cooking,
+        phaseMinutes,
+        phaseMinutes,
+        (f.gastric * 100).toFixed(1),
+        (f.final * 100).toFixed(1),
+        f.gastricRate.toFixed(8),
+        f.intestinalRate.toFixed(8),
+        f.gastricY,
+        f.finalY,
+        f.zero,
+        f.eighty,
+        riceCookingSource,
+      ].join(","),
+    ),
+  ].join("\n") + "\n",
 );
 
 writeFileSync(

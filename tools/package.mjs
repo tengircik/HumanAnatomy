@@ -18,6 +18,7 @@ for (const file of [
   "docs/human-trypsin-contacts.csv",
   "docs/pasta-protein.csv",
   "docs/rice-protein.csv",
+  "docs/rice-cooking.csv",
   "docs/section-audit.csv",
   "docs/section-groups.csv",
   "docs/section-parts.csv",
