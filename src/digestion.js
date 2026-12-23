@@ -1,4 +1,5 @@
 import { trypsinEgg, eggSignal } from "./eggResponse.js";
+import { breadGastric, breadRelease } from "./breadGastric.js";
 import { sucrosePool } from "./sucrase.js";
 import { oralProducts } from "./mastication.js";
 import { pancreaticEggFits, solubleProtein } from "./eggPancreas.js";
@@ -62,12 +63,13 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const sucrose = jam ? new Array(end + 1) : null;
   const eggOffset = 66 + eggFits.length;
   const signalOffset = eggOffset + 1 + pancreaticEggFits.length;
+  const breadOffset = signalOffset + 1 + trypsinEgg.length;
   const stride =
       66 +
       (salmon
         ? salmonFits.length
         : food.study
-          ? signalOffset - 66 + 1 + trypsinEgg.length
+          ? breadOffset - 66 + 2 * breadGastric.length
           : pasta
             ? 2
             : rice
@@ -102,6 +104,12 @@ export function digestiveHistory(path, history, hz, food = baseline) {
           continue;
         }
         if (food.study) {
+          for (const [j, trial] of breadGastric.entries()) {
+            output[offset + breadOffset + j * 2] +=
+              breadRelease(trial, gastricMinutes[i], "starch") / count;
+            output[offset + breadOffset + j * 2 + 1] +=
+              breadRelease(trial, gastricMinutes[i], "protein") / count;
+          }
           const minutes = bowelMinutes[i];
           if (minutes > 0 && minutes <= 300) {
             output[offset + signalOffset]++;
@@ -345,6 +353,14 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         : null,
       egg: food.study ? eggFits.map((_, j) => read(66 + j)) : null,
       cleavage: [read(63), read(64), read(65)],
+      breadGastric: food.study
+        ? time > 8.6
+          ? breadGastric.map((_, j) => [
+              read(breadOffset + j * 2),
+              read(breadOffset + j * 2 + 1),
+            ])
+          : []
+        : null,
       environment: environment(time, food.scale, food.timing),
       time,
     };

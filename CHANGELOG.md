@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.6 · 2026-12-23
+
+- Compare starch and protein release in four dynamic baguette trials, including the water control.
+- Add a separate assay probe and a live comparison based on gastric exposure in the sandwich studies.
+
 ## 0.34.5 · 2026-12-22
 
 - Follow two rice cultivars across six preparations using a two-phase protein solubility assay.

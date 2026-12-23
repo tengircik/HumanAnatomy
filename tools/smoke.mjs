@@ -176,7 +176,9 @@ try {
     .getByRole("heading", { name: "Rectum", exact: true })
     .waitFor({ timeout: 5000 });
   await page.selectOption("#jump", "digestive_tour");
-  await page.locator("#scope canvas").waitFor();
+  await page
+    .locator('#scope canvas[aria-label="Inside the digestive tract"]')
+    .waitFor();
   await page.click("#meal");
   const pancreatic = page
     .locator("#enzymeList summary")
@@ -327,6 +329,11 @@ try {
     .locator("#eggResponse tbody")
     .filter({ hasText: "0.0820" })
     .waitFor();
+  await page.click("#breadGastric summary");
+  await page.locator("#breadGastric select").selectOption({ index: 2 });
+  await page.getByLabel("Baguette assay minutes").fill("30");
+  await page.locator("#breadProbe").filter({ hasText: "pH 4.0" }).waitFor();
+  await page.click("#breadGastric summary");
   await page.selectOption("#recipe", "rice");
   await page
     .locator("#riceProtein tbody")

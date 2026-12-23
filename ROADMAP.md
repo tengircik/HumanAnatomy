@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.5
+## Status at 0.34.6
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
+
+Version 0.34.6 adds four dynamic bread comparators and 86 digitized starch and protein measurements. A matched water control helps distinguish saliva-associated release from background solubilization. The transfer to a sandwich is a reference comparison. Calibration of whole-meal conversion remains open.
 
 Version 0.34.5 adds 12 two-phase rice protein comparators derived from 24 digitized Figure 1 means. It tracks each cooking condition along the meal trajectory and flags the X2 pressure-cooking source discrepancy. The intestinal assay uses an enzyme mixture. Individual enzyme and whole-meal kinetics remain open.
 

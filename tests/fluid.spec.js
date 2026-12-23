@@ -65,7 +65,9 @@ test("3D flow overlay can be paused, inspected and reset", async ({ page }) => {
     "aria-pressed",
     "true",
   );
-  const c = page.locator("#scope canvas");
+  const c = page.locator(
+    '#scope canvas[aria-label="Inside the digestive tract"]',
+  );
   const on = await c.screenshot();
   await page.screenshot({ path: "release/flow-preview.png" });
   await page.click("#flowVectors");

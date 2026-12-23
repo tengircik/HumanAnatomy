@@ -45,7 +45,9 @@ test("Follow the same meal on one canvas and resume after inspection", async ({
   await page.goto("/");
   await page.locator("#focus").waitFor();
   await page.selectOption("#jump", "digestive_tour");
-  const canvas = await page.waitForSelector("#scope canvas");
+  const canvas = await page.waitForSelector(
+    '#scope canvas[aria-label="Inside the digestive tract"]',
+  );
   await page.click("#meal");
   const clock = page.locator("#gutTime");
   const scrub = (t) =>
@@ -68,7 +70,13 @@ test("Follow the same meal on one canvas and resume after inspection", async ({
   await page.click("#mealStatus");
   await expect(page.locator("#segment")).toHaveValue(/duodenum/);
   expect(
-    await canvas.evaluate((c) => c === document.querySelector("#scope canvas")),
+    await canvas.evaluate(
+      (c) =>
+        c ===
+        document.querySelector(
+          '#scope canvas[aria-label="Inside the digestive tract"]',
+        ),
+    ),
   ).toBe(true);
   await scrub(39);
   await expect(page.locator("#segment")).toHaveValue("jejunum");

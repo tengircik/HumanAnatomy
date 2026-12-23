@@ -61,9 +61,13 @@ test("Brain to neuron and both bowel routes", async ({ page }) => {
     await page.click('[data-mode="' + sex + '"]');
     await page.selectOption("#jump", key);
     await page.locator("#enterLumen").click({ timeout: 5000 });
-    await expect(page.locator("#scope canvas")).toBeVisible();
+    await expect(
+      page.locator('#scope canvas[aria-label="Inside the digestive tract"]'),
+    ).toBeVisible();
     await page.selectOption("#segment", section);
-    await page.locator("#scope canvas").hover();
+    await page
+      .locator('#scope canvas[aria-label="Inside the digestive tract"]')
+      .hover();
     await page.mouse.wheel(0, 400);
     await page.waitForTimeout(350);
     const value = await page.inputValue("#travel");

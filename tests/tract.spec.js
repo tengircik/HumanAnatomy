@@ -70,7 +70,9 @@ test("One canvas plays every digestive segment and reverses", async ({
   await page.goto("/");
   await page.locator("#focus").waitFor();
   await page.selectOption("#jump", "digestive_tour");
-  const canvas = await page.waitForSelector("#scope canvas");
+  const canvas = await page.waitForSelector(
+    '#scope canvas[aria-label="Inside the digestive tract"]',
+  );
   await page.evaluate(() => {
     const menu = document.querySelector("#segment");
     window.stops = [menu.value];
@@ -92,7 +94,13 @@ test("One canvas plays every digestive segment and reverses", async ({
   await page.click("#turn");
   await page.click("#ahead");
   expect(
-    await canvas.evaluate((c) => c === document.querySelector("#scope canvas")),
+    await canvas.evaluate(
+      (c) =>
+        c ===
+        document.querySelector(
+          '#scope canvas[aria-label="Inside the digestive tract"]',
+        ),
+    ),
   ).toBe(true);
   await page.selectOption("#segment", "stomach");
   await expect(page.locator("#wall")).toBeDisabled();
