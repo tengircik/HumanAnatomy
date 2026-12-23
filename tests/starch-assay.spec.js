@@ -35,6 +35,9 @@ test("Laboratory observations can be probed separately from the simulated portio
     "Wheat spaghetti",
   );
   await expect(page.locator("#starchMealContext")).toContainText("Meal now");
+  await expect(page.locator("#starchMealContext")).toContainText(
+    "Gastric assay fit",
+  );
   const probe = page.getByLabel("Starch assay minutes");
   await probe.fill("135");
   await expect(page.locator("#starchAssay tbody td")).toHaveText(["—", "—"]);

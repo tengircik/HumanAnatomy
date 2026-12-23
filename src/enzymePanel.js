@@ -241,6 +241,7 @@ export function enzymePanel(scope, initial, request) {
       riceCooking,
       breadGastric,
       nutrients,
+      gastricStarch,
       sucrose,
       oral,
       salmonProtein,
@@ -261,7 +262,7 @@ export function enzymePanel(scope, initial, request) {
       showEggResponse(eggResponse);
       showRice(riceProtein, riceCooking);
       showBreadGastric(breadGastric);
-      showStarchAssay({ food, nutrients });
+      showStarchAssay({ food, nutrients, gastricStarch });
       showSalmon(salmonProtein);
       showPastaProtein(pastaProtein);
       cleavageBox.hidden = food.key !== "chicken";
@@ -341,13 +342,17 @@ export function enzymePanel(scope, initial, request) {
                     " nmol";
           write(dose, source);
           const fraction = saturation(substrate[id], km);
-          const fitted = matrixFit(food, id) && (id !== 0 || time <= 1.6);
+          const gastricModel = id === 0 && time > 8.6 && gastricStarch !== null;
+          const fitted =
+            gastricModel || (matrixFit(food, id) && (id !== 0 || time <= 1.6));
           bar.hidden = !!fitted;
           if (row.open) bar.value = fraction;
           write(
             info,
             fitted
-              ? "Matrix model · " +
+              ? (gastricModel
+                  ? "Gastric short-product model · "
+                  : "Matrix model · ") +
                   ((rate * food.mass[Math.floor(id / 3)]) / 100).toFixed(3) +
                   " g/min · supply tracked separately"
               : "Substrate " +

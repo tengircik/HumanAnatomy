@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.7 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.8 is an educational prototype with partial anatomical coverage.
 
 ## Liver segments
 
@@ -8,7 +8,7 @@ Choose **Liver segments** from the region menu. Select a color in the inspector 
 
 ## Enzyme studies
 
-Choose pasta or a sandwich and expand **Starch · short products by phase**. The assay time control compares short products and total starch release for three foods. The live meal percentage uses the simulator’s own clock.
+Choose pasta or a sandwich and expand **Starch · short products by phase**. The assay time control compares short products and total starch release for three foods. The live meal percentage uses the simulator’s own clock. Sandwiches and dry boiled pasta use the gastric short-product fit. Other preparations display the assay as a comparison.
 
 Choose an egg sandwich in the digestive tour and expand **Baguette · oral and gastric assay**. Compare the saliva trials with the water control. The probe moves independently of the live meal comparison.
 

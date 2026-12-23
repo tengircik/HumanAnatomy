@@ -335,6 +335,10 @@ try {
   await page.locator("#breadProbe").filter({ hasText: "pH 4.0" }).waitFor();
   await page.click("#breadGastric summary");
   await page.click("#starchAssay summary");
+  await page
+    .locator("#starchMealContext")
+    .filter({ hasText: "Gastric assay fit" })
+    .waitFor();
   await page.getByLabel("Starch assay minutes").fill("240");
   await page
     .locator("#starchAssay tbody")

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.8 · 2026-12-23
+
+- Use pH-weighted gastric starch conversion for sandwich starch and boiled dry pasta.
+- Preserve chewing, intestinal conversion and mass balance. Expose the new gastric contribution and unused laboratory observations.
+
 ## 0.34.7 · 2026-12-23
 
 - Compare total starch release with short-chain products for bread, wheat spaghetti and gluten-free spaghetti across gastric and intestinal phases.

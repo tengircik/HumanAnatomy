@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.7
+## Status at 0.34.8
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
+
+Version 0.34.8 transfers the white bread and wheat spaghetti gastric short-product anchors to three sandwich portions and the dry boiled pasta preset. It integrates the existing salivary pH response and preserves mass. Held-out points from the same experiment reveal up to 5.17 percentage points of deviation for bread. Other foods and preparation-specific rates remain open.
 
 Version 0.34.7 adds 60 starch and short-product readings for three foods across gastric and intestinal assay phases. It separates measured short products from total solubilization and exposes within-phase interval changes. Pancreatin is an enzyme mixture. The assay remains a comparison to the existing meal model.
 

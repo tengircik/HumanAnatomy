@@ -1,5 +1,6 @@
 import { salmonFits } from "./salmon.js";
 import { salivaData } from "./saliva.js";
+import { gastricStarchFit, gastricStarchSource } from "./gastricStarch.js";
 // Matrix-level fits. The phase constants describe different assay endpoints.
 const source = (id) => "https://pmc.ncbi.nlm.nih.gov/articles/PMC" + id + "/";
 const oral = (fraction, name) => ({
@@ -84,7 +85,8 @@ export function fraction(fit, dt) {
 }
 export function evidence(food, id) {
   const fit = matrixFit(food, id);
-  if (fit)
+  if (fit) {
+    const gastric = id === 0 ? gastricStarchFit(food) : null;
     return (
       '<a href="' +
       fit.url +
@@ -97,8 +99,16 @@ export function evidence(food, id) {
         ? " · accessible fraction " +
           (100 * fit.limit).toFixed(1) +
           "% of incoming starch"
+        : "") +
+      (gastric
+        ? ' <a href="' +
+          gastricStarchSource +
+          '" target="_blank" rel="noopener">Gastric assay ↗</a> ' +
+          gastric.label +
+          " · transferred short-product anchors at 30 and 120 min."
         : "")
     );
+  }
   if (food.key === "rice" && id === 3)
     return "See Rice · gastric protein digestibility for three cooking conditions. The study does not isolate human pepsin kinetics.";
   if (food.key === "pasta" && id === 3)

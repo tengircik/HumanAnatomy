@@ -132,7 +132,12 @@ export function starchAssayPanel(parent) {
       meal,
       "Meal now · " +
         model +
-        "% of starch has entered modeled shorter products. The meal uses its own exposure times and product pools.",
+        "% of starch has entered modeled shorter products." +
+        (state.gastricStarch === null
+          ? " This preparation uses the baseline gastric model."
+          : " Gastric assay fit accounts for " +
+            (100 * state.gastricStarch).toFixed(1) +
+            " percentage points."),
     );
   }
   panel.ontoggle = () => {

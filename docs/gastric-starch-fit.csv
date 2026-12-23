@@ -1,0 +1,13 @@
+Food,Gastric minutes,Effective minutes,Oral short fraction,Digitized short percent,Fitted short percent,Residual percentage points,Role
+White bread,30,23.553768,0.125000,47.5294,47.5294,0.0000,Anchor
+White bread,45,31.156710,0.125000,50.3529,51.0774,0.7245,Held-out from same experiment
+White bread,60,34.824063,0.125000,47.5294,52.7021,5.1727,Held-out from same experiment
+White bread,75,34.832813,0.125000,51.0588,52.7059,1.6471,Held-out from same experiment
+White bread,90,34.832813,0.125000,51.0588,52.7059,1.6471,Held-out from same experiment
+White bread,120,34.832813,0.125000,52.7059,52.7059,0.0000,Anchor
+Wheat spaghetti,30,23.553768,0.092000,15.2225,15.2225,0.0000,Anchor
+Wheat spaghetti,45,31.156710,0.092000,15.2225,15.5385,0.3160,Held-out from same experiment
+Wheat spaghetti,60,34.824063,0.092000,15.9251,15.6905,-0.2346,Held-out from same experiment
+Wheat spaghetti,75,34.832813,0.092000,16.6276,15.6909,-0.9368,Held-out from same experiment
+Wheat spaghetti,90,34.832813,0.092000,16.8618,15.6909,-1.1710,Held-out from same experiment
+Wheat spaghetti,120,34.832813,0.092000,15.6909,15.6909,0.0000,Anchor

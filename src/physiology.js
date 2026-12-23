@@ -82,6 +82,17 @@ export function chewingClock(timing, seconds) {
     throw RangeError("Invalid chewing duration");
   return [[0, 0], [1.6, seconds], [8.6, seconds + 7], ...base.slice(3)];
 }
+export const salivaryActivity = (pH) =>
+  interpolate(
+    [
+      [3.3, 0],
+      [3.8, 0.35],
+      [5.5, 0.85],
+      [6.7, 1],
+    ],
+    pH,
+  );
+
 export function environment(t, scale = 1, timing = scale) {
   const min = elapsed(t, timing) / 60;
   const gastricPH = interpolate(
@@ -107,15 +118,7 @@ export function environment(t, scale = 1, timing = scale) {
     ],
     min <= 60 ? min : 60 + (min - 60) / scale,
   );
-  const saliva = interpolate(
-    [
-      [3.3, 0],
-      [3.8, 0.35],
-      [5.5, 0.85],
-      [6.7, 1],
-    ],
-    gastricPH,
-  );
+  const saliva = salivaryActivity(gastricPH);
   const pepsin = interpolate(
     [
       [1.7, 1],

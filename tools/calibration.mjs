@@ -20,6 +20,13 @@ import {
 import { eggSource, eggFits, eggDegree } from "../src/egg.js";
 import { writeFileSync } from "node:fs";
 import {
+  assayExposure,
+  gastricStarchFits,
+  gastricStarchFit,
+  gastricShortFraction,
+} from "../src/gastricStarch.js";
+import { mouthfuls, oralProducts } from "../src/mastication.js";
+import {
   gastricAssayEnd,
   starchAssays,
   starchAssaySource,
@@ -79,6 +86,7 @@ const rows = [
     "Meal evidence scope",
     "Measurement or assumption",
     "Shared phase parameter ID",
+    "Transferred gastric short-product fit",
   ],
 ];
 for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
@@ -102,6 +110,7 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
           sucrase.turnover +
           " per second. Assumed enzyme amount"
         : "No modeled sucrose",
+      "",
       "",
     ]);
     for (const [id, enzyme, substrate, , , url] of enzymes) {
@@ -233,6 +242,7 @@ for (const [key, [name]] of Object.entries({ ...recipes, ...referenceMeals })) {
         scope,
         endpoint,
         parameter,
+        id === 0 && gastricStarchFit(food) ? starchAssaySource : "",
       ]);
     }
   }
@@ -370,6 +380,37 @@ for (const [i, { pure, juice, mean }] of pancreaticWindows.entries()) {
 writeFileSync(
   new URL("../docs/lipolysis.csv", import.meta.url),
   lipidTable.join("\n") + "\n",
+);
+
+writeFileSync(
+  new URL("../docs/gastric-starch-fit.csv", import.meta.url),
+  [
+    "Food,Gastric minutes,Effective minutes,Oral short fraction,Digitized short percent,Fitted short percent,Residual percentage points,Role",
+    ...gastricStarchFits.flatMap((fit, i) => {
+      const mouthful = mouthfuls[i ? "pasta" : "bread"];
+      // The report conditions on the same net oral fraction as the simulation.
+      const oralFraction = oralProducts(mouthful, mouthful.seconds).short;
+      return starchAssays[i].points
+        .filter((p) => p.minute <= gastricAssayEnd)
+        .map((p) => {
+          const exposure = assayExposure(p.minute);
+          const prediction =
+            100 * gastricShortFraction(fit, oralFraction, exposure);
+          return [
+            fit.label,
+            p.minute,
+            exposure.toFixed(6),
+            oralFraction.toFixed(6),
+            p.short.toFixed(4),
+            prediction.toFixed(4),
+            (prediction - p.short).toFixed(4),
+            p.minute === 30 || p.minute === gastricAssayEnd
+              ? "Anchor"
+              : "Held-out from same experiment",
+          ].join(",");
+        });
+    }),
+  ].join("\n") + "\n",
 );
 
 writeFileSync(

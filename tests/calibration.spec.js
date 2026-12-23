@@ -45,6 +45,9 @@ test("Phase rates remain separate from enzyme-specific assays", () => {
   expect(counts.get("salmon-duodenal")).toBe(7);
   expect(parameters.get("salmon-duodenal")[3]).toBe("Digestive juice");
   expect(counts.get("pasta-oral")).toBe(6);
+  const gastric = lines.filter((row) => row[11]);
+  expect(gastric).toHaveLength(4);
+  expect(gastric.every((row) => row[1] === "Salivary α-amylase")).toBe(true);
 });
 
 test("Pancreatic windows integrate to published means and keep two-phase endpoints separate", () => {
