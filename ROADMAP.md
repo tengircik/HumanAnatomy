@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.9
+## Status at 0.34.10
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
+
+Version 0.34.10 adds six [thyroid and parathyroid microscopy references](docs/CELLS.md#microscopy-register), including three fields centered on labelled cells and three immunostains. The gallery groups fields from the same tissue. Specimen registration and exhaustive cell-type coverage remain open.
 
 Version 0.34.8 transfers the white bread and wheat spaghetti gastric short-product anchors to three sandwich portions and the dry boiled pasta preset. It integrates the existing salivary pH response and preserves mass. Held-out points from the same experiment reveal up to 5.17 percentage points of deviation for bread. Other foods and preparation-specific rates remain open.
 

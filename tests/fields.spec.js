@@ -16,8 +16,20 @@ test("All model and catalogue references resolve", () => {
   expect(reference("pancreas", "Delta cell")).toBe("delta");
   expect(reference("pancreas", "PP cell")).toBe("pancreaticPP");
   expect(reference("pancreas", "Ductal cell")).toBe("ductCK19");
+  expect(reference("parathyroid")).toBe("parathyroidChief");
   expect(reference("thyroid", "Delta cell")).toBeUndefined();
   expect(reference("eye", "unknown subtype")).toBe("retinaLayer");
+  const annotated = Object.values(fields).filter((field) => field.annotation);
+  expect(annotated).toHaveLength(47);
+  for (const { x, y, annotation } of annotated) {
+    const px = annotation.x * annotation.slideWidth - x * 254;
+    const py = annotation.y * annotation.slideWidth - y * 254;
+    expect(px >= 0 && px < 762 && py >= 0 && py < 762).toBe(true);
+  }
+  expect(fields.liver.annotation.sourceId).toBe(
+    fields.kupffer.annotation.sourceId,
+  );
+  expect(fields.liver.annotation.x).not.toBe(fields.kupffer.annotation.x);
 });
 test("Offline microscopy gallery decodes and magnifies real images", async ({
   page,
@@ -58,6 +70,19 @@ test("Offline microscopy gallery decodes and magnifies real images", async ({
       .getAttribute("href");
     expect(source).toBe(fields[key].source);
   }
+  await page.selectOption("#fields", "liver");
+  await expect(page.locator("dialog output")).toHaveText("1.0×");
+  const region = page.getByRole("button", { name: "Source region" });
+  const pixels = () =>
+    page.locator("dialog canvas").evaluate((c) => c.toDataURL());
+  const hepatocyte = await pixels();
+  await region.click();
+  const unmarked = await pixels();
+  await page.selectOption("#fields", "kupffer");
+  await expect(page.locator("dialog output")).toHaveText("1.0×");
+  expect((await pixels()) === hepatocyte).toBe(false);
+  await region.click();
+  expect((await pixels()) === unmarked).toBe(true);
   await page.selectOption("#fields", "chief");
   await expect(page.locator("dialog output")).toHaveText("1.0×");
   await page.screenshot({ path: "release/microscopy-preview.png" });
@@ -76,12 +101,53 @@ test("Neck surfaces link to the chief cell field and individual FMA records", as
   await page.selectOption("#jump", "neck_study");
   await expect(page.locator("h1")).toHaveText("Thyroid gland");
   await expect(page.locator("#panel")).toContainText(/Female 3.*Male 3/);
+  await page.click("#modelField");
+  const gallery = page.locator("#fields");
+  await expect(gallery).toHaveValue("thyroid");
+  const thyroid = gallery.locator('optgroup[label="thyroid gland"]');
+  await expect(thyroid.locator("option")).toHaveCount(4);
+  const region = page.getByRole("button", { name: "Source region" });
+  await expect(region).toHaveAttribute("aria-pressed", "true");
+  await gallery.selectOption("thyroidC");
+  await expect(page.locator("dialog p").first()).toContainText(
+    "Parafollicular cells",
+  );
+  await expect(page.locator("dialog output")).toHaveText("1.0×");
+  await page.screenshot({ path: "release/thyroidC3410.png" });
+  const pixels = () =>
+    page.locator("dialog canvas").evaluate((c) => c.toDataURL());
+  const marked = await pixels();
+  await region.click();
+  expect((await pixels()) === marked).toBe(false);
+  await region.click();
+  expect((await pixels()) === marked).toBe(true);
+  await gallery.selectOption("thyroTPO");
+  await expect(region).toHaveCount(0);
+  await expect(page.locator("dialog p").first()).toContainText(
+    "Marker-stained reference · separate specimen",
+  );
+  await expect(page.locator("dialog p").first()).toContainText(
+    "Primary cultured",
+  );
+  await expect(page.getByRole("link", { name: "CC BY 3.0" })).toHaveAttribute(
+    "href",
+    "https://creativecommons.org/licenses/by/3.0/",
+  );
+  await expect(page.locator("dialog output")).toHaveText("1.0×");
+  await page.click("dialog .close");
   await page.selectOption("#jump", "parathyroid_glands");
   await expect(page.locator("#panel")).toContainText(/Female 4.*Male 4/);
   await expect(page.locator("#panel")).toContainText("parathyroid hormone");
   await page.click("#modelField");
-  await expect(page.locator("#fields")).toHaveValue("parathyroid");
+  await expect(gallery).toHaveValue("parathyroidChief");
+  const parathyroid = gallery.locator('optgroup[label="parathyroid gland"]');
+  await expect(parathyroid.locator("option")).toHaveCount(4);
+  await gallery.selectOption("parathyroidOxyphil");
+  await expect(page.locator("dialog p").first()).toContainText(
+    "Oxyphil cell cluster",
+  );
   await expect(page.locator("dialog output")).toHaveText("1.0×");
+  await page.screenshot({ path: "release/oxyphil3410.png" });
   await page.click("dialog .close");
   const box = page.getByRole("searchbox", { name: "Search structures" });
   await box.fill("FMA:55561");

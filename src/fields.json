@@ -6,7 +6,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbc37a92939942766250.dzi",
     "z": 16,
     "x": 140,
-    "y": 55
+    "y": 55,
+    "annotation": {
+      "slideWidth": 59751.0,
+      "x": 0.603200507867388,
+      "y": 0.24191274928285142,
+      "angle": -2.243275,
+      "sourceId": "2069"
+    }
   },
   "purkinje": {
     "tissue": "cerebellum",
@@ -15,7 +22,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbb3dce6022592461088.dzi",
     "z": 17,
     "x": 300,
-    "y": 170
+    "y": 170,
+    "annotation": {
+      "slideWidth": 89261.0,
+      "x": 0.856785506255479,
+      "y": 0.4866692399425393,
+      "angle": -0.406971,
+      "sourceId": "2068"
+    }
   },
   "glia": {
     "tissue": "cerebellum",
@@ -24,7 +38,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbb3dce6022592461088.dzi",
     "z": 17,
     "x": 309,
-    "y": 161
+    "y": 161,
+    "annotation": {
+      "slideWidth": 89261.0,
+      "x": 0.8849216409503936,
+      "y": 0.46147305182302567,
+      "rx": 0.00032059262197248195,
+      "ry": 0.00032059262197248195,
+      "sourceId": "2068"
+    }
   },
   "nerve": {
     "tissue": "adipose+tissue",
@@ -42,7 +64,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd3d3e061e0903596864.dzi",
     "z": 17,
     "x": 240,
-    "y": 155
+    "y": 155,
+    "annotation": {
+      "slideWidth": 105554.0,
+      "x": 0.5805788321649543,
+      "y": 0.37551562956304246,
+      "angle": 2.557512,
+      "sourceId": "2085"
+    }
   },
   "striated": {
     "tissue": "skeletal+muscle",
@@ -51,7 +80,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd42aa4fe4e044699853.dzi",
     "z": 17,
     "x": 71,
-    "y": 69
+    "y": 69,
+    "annotation": {
+      "slideWidth": 103635.0,
+      "x": 0.17716042358954298,
+      "y": 0.17393166722592848,
+      "angle": 1.095101,
+      "sourceId": "2093"
+    }
   },
   "smooth": {
     "tissue": "smooth+muscle",
@@ -78,7 +114,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f4e01222bc9d568079076.dzi",
     "z": 16,
     "x": 101,
-    "y": 73
+    "y": 73,
+    "annotation": {
+      "slideWidth": 55619.0,
+      "x": 0.46993306199955776,
+      "y": 0.33834841681484285,
+      "rx": 0.0016396950187867465,
+      "ry": 0.0016396950187867465,
+      "sourceId": "2167"
+    }
   },
   "vessel": {
     "tissue": "bone+marrow",
@@ -87,7 +131,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebabcd1cb253234900562.dzi",
     "z": 15,
     "x": 18,
-    "y": 16
+    "y": 16,
+    "annotation": {
+      "slideWidth": 22719.0,
+      "x": 0.21534426645255783,
+      "y": 0.1916740766406922,
+      "angle": 2.636302,
+      "sourceId": "2064"
+    }
   },
   "chief": {
     "tissue": "stomach",
@@ -96,7 +147,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999bb7de2ed268599831.dzi",
     "z": 17,
     "x": 225,
-    "y": 125
+    "y": 125,
+    "annotation": {
+      "slideWidth": 102676.0,
+      "x": 0.559911871956496,
+      "y": 0.312090644647057,
+      "angle": -0.02083,
+      "sourceId": "2021"
+    }
   },
   "parietal": {
     "tissue": "stomach",
@@ -105,7 +163,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999bb7de2ed268599831.dzi",
     "z": 17,
     "x": 223,
-    "y": 124
+    "y": 124,
+    "annotation": {
+      "slideWidth": 102676.0,
+      "x": 0.5542487417697698,
+      "y": 0.3100611952627353,
+      "angle": -0.046478,
+      "sourceId": "2021"
+    }
   },
   "squamous": {
     "tissue": "esophagus",
@@ -123,7 +188,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999d30cda49319915832.dzi",
     "z": 17,
     "x": 356,
-    "y": 98
+    "y": 98,
+    "annotation": {
+      "slideWidth": 110442.0,
+      "x": 0.8211423662602981,
+      "y": 0.22819766670823097,
+      "angle": -0.2783,
+      "sourceId": "2028"
+    }
   },
   "colon": {
     "tissue": "colon",
@@ -132,7 +204,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e9f0102597ae655481068.dzi",
     "z": 17,
     "x": 293,
-    "y": 90
+    "y": 90,
+    "annotation": {
+      "slideWidth": 97674.0,
+      "x": 0.7663466327333036,
+      "y": 0.23804311606353865,
+      "angle": 1.18148,
+      "sourceId": "2037"
+    }
   },
   "airway": {
     "tissue": "bronchus",
@@ -141,7 +220,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f4e01222bc9d568079076.dzi",
     "z": 16,
     "x": 106,
-    "y": 52
+    "y": 52,
+    "annotation": {
+      "slideWidth": 55619.0,
+      "x": 0.49128955598913226,
+      "y": 0.24506834004112882,
+      "angle": -0.80865,
+      "sourceId": "2167"
+    }
   },
   "lung": {
     "tissue": "lung",
@@ -150,7 +236,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e998cc3050ef333190901.dzi",
     "z": 17,
     "x": 51,
-    "y": 166
+    "y": 166,
+    "annotation": {
+      "slideWidth": 90274.0,
+      "x": 0.14870076535202278,
+      "y": 0.470189666427867,
+      "angle": 3.141593,
+      "sourceId": "2019"
+    }
   },
   "alveolar": {
     "tissue": "lung",
@@ -159,7 +252,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e998cc3050ef333190901.dzi",
     "z": 17,
     "x": 52,
-    "y": 166
+    "y": 166,
+    "annotation": {
+      "slideWidth": 90274.0,
+      "x": 0.15094991793194612,
+      "y": 0.4722633532036829,
+      "angle": 3.141593,
+      "sourceId": "2019"
+    }
   },
   "renal": {
     "tissue": "kidney",
@@ -177,11 +277,26 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
     "z": 16,
     "x": 99,
-    "y": 73
+    "y": 73,
+    "annotation": {
+      "slideWidth": 43824.0,
+      "x": 0.5824896711113074,
+      "y": 0.43324280764293355,
+      "angle": 0.0,
+      "sourceId": "2182"
+    }
   },
   "thyroid": {
     "tissue": "thyroid+gland",
     "label": "Follicular cells",
+    "annotation": {
+      "slideWidth": 80136,
+      "x": 0.771916023853568,
+      "y": 0.3304902747777937,
+      "width": 0.0026828247978436526,
+      "height": 0.0010060592991913975,
+      "sourceId": "2074"
+    },
     "source": "https://www.proteinatlas.org/learn/dictionary/normal/thyroid+gland",
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbf958005df256832693.dzi",
     "z": 17,
@@ -195,7 +310,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb986535b8a5956243229.dzi",
     "z": 17,
     "x": 242,
-    "y": 117
+    "y": 117,
+    "annotation": {
+      "slideWidth": 97878.0,
+      "x": 0.6331025533526595,
+      "y": 0.3070458580643496,
+      "angle": 3.082837,
+      "sourceId": "2061"
+    }
   },
   "islet": {
     "tissue": "pancreas",
@@ -213,7 +335,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb56adb412e1847438951.dzi",
     "z": 17,
     "x": 138,
-    "y": 136
+    "y": 136,
+    "annotation": {
+      "slideWidth": 94116.0,
+      "x": 0.37625056962432446,
+      "y": 0.3697558800812533,
+      "angle": 0.643501,
+      "sourceId": "2060"
+    }
   },
   "lymph": {
     "tissue": "spleen",
@@ -222,7 +351,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebacb77d891a050777989.dzi",
     "z": 17,
     "x": 44,
-    "y": 29
+    "y": 29,
+    "annotation": {
+      "slideWidth": 57238.0,
+      "x": 0.20229761681467612,
+      "y": 0.13468558192162228,
+      "rx": 0.002253651574129073,
+      "ry": 0.002253651574129073,
+      "sourceId": "2067"
+    }
   },
   "tonsil": {
     "tissue": "tonsil",
@@ -240,7 +377,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebaa17e379a7989345256.dzi",
     "z": 17,
     "x": 127,
-    "y": 115
+    "y": 115,
+    "annotation": {
+      "slideWidth": 103816.0,
+      "x": 0.31500540661706955,
+      "y": 0.2841343165310523,
+      "angle": -0.348771,
+      "sourceId": "2062"
+    }
   },
   "ovary": {
     "tissue": "ovary",
@@ -249,7 +393,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06f2bcd55af304062036.dzi",
     "z": 16,
     "x": 91,
-    "y": 235
+    "y": 235,
+    "annotation": {
+      "slideWidth": 58466.0,
+      "x": 0.4018001760777886,
+      "y": 1.0292034927661202,
+      "angle": 3.141593,
+      "sourceId": "2154"
+    }
   },
   "testis": {
     "tissue": "testis",
@@ -258,7 +409,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06fc18edb78237925031.dzi",
     "z": 17,
     "x": 206,
-    "y": 140
+    "y": 140,
+    "annotation": {
+      "slideWidth": 108521.0,
+      "x": 0.4847045762807777,
+      "y": 0.3303205482643198,
+      "angle": -2.853005,
+      "sourceId": "2156"
+    }
   },
   "oral": {
     "tissue": "oral+mucosa",
@@ -276,7 +434,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebaba76566a5401778440.dzi",
     "z": 15,
     "x": 41,
-    "y": 26
+    "y": 26,
+    "annotation": {
+      "slideWidth": 21710.0,
+      "x": 0.5008935637833956,
+      "y": 0.3215021691325598,
+      "angle": -0.489957,
+      "sourceId": "2063"
+    }
   },
   "duct": {
     "tissue": "liver",
@@ -285,7 +450,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb56adb412e1847438951.dzi",
     "z": 17,
     "x": 136,
-    "y": 135
+    "y": 135,
+    "annotation": {
+      "slideWidth": 94116.0,
+      "x": 0.37187758688154465,
+      "y": 0.3672504167627136,
+      "angle": 3.141593,
+      "sourceId": "2060"
+    }
   },
   "pancreaticDuct": {
     "tissue": "pancreas",
@@ -294,7 +466,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb986535b8a5956243229.dzi",
     "z": 17,
     "x": 237,
-    "y": 116
+    "y": 116,
+    "annotation": {
+      "slideWidth": 97878.0,
+      "x": 0.6176818417085201,
+      "y": 0.3043287075000503,
+      "rx": 0.0010586300899867451,
+      "ry": 0.0010586300899867451,
+      "sourceId": "2061"
+    }
   },
   "gall": {
     "tissue": "gallbladder",
@@ -303,7 +483,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb562531fd5b014875186.dzi",
     "z": 17,
     "x": 146,
-    "y": 135
+    "y": 135,
+    "annotation": {
+      "slideWidth": 93407.0,
+      "x": 0.4019032618994277,
+      "y": 0.3706926211365343,
+      "rx": 0.0034953971003335305,
+      "ry": 0.0021276330175943325,
+      "sourceId": "2059"
+    }
   },
   "tube": {
     "tissue": "fallopian+tube",
@@ -312,7 +500,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e8614ce9ca9f213804177.dzi",
     "z": 16,
     "x": 78,
-    "y": 30
+    "y": 30,
+    "annotation": {
+      "slideWidth": 36880.0,
+      "x": 0.5478075148815468,
+      "y": 0.21453296560117535,
+      "rx": 0.002772234273318852,
+      "ry": 0.004763557483731029,
+      "sourceId": "2157"
+    }
   },
   "cervix": {
     "tissue": "cervix",
@@ -339,7 +535,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9bf9680f074282451440.dzi",
     "z": 17,
     "x": 232,
-    "y": 139
+    "y": 139,
+    "annotation": {
+      "slideWidth": 95191.0,
+      "x": 0.6230078546910921,
+      "y": 0.3746137416884826,
+      "angle": -2.097424,
+      "sourceId": "2177"
+    }
   },
   "breast": {
     "tissue": "breast",
@@ -348,7 +551,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebc016066dfd241198334.dzi",
     "z": 17,
     "x": 223,
-    "y": 18
+    "y": 18,
+    "annotation": {
+      "slideWidth": 80975.0,
+      "x": 0.7030905820890355,
+      "y": 0.059786660778142695,
+      "angle": 2.983824,
+      "sourceId": "2075"
+    }
   },
   "salivary": {
     "tissue": "salivary+gland",
@@ -366,7 +576,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd2c7669849581627371.dzi",
     "z": 17,
     "x": 134,
-    "y": 112
+    "y": 112,
+    "annotation": {
+      "slideWidth": 55713.0,
+      "x": 0.6159917612583139,
+      "y": 0.517508110631276,
+      "angle": 0.0,
+      "sourceId": "2081"
+    }
   },
   "seminal": {
     "tissue": "seminal+vesicle",
@@ -375,7 +592,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebd3789c535d473950068.dzi",
     "z": 16,
     "x": 63,
-    "y": 65
+    "y": 65,
+    "annotation": {
+      "slideWidth": 41746.0,
+      "x": 0.39111108082251134,
+      "y": 0.4053937935503459,
+      "angle": 1.549061,
+      "sourceId": "2083"
+    }
   },
   "goblet": {
     "tissue": "colon",
@@ -384,7 +608,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e9f0102597ae655481068.dzi",
     "z": 17,
     "x": 295,
-    "y": 89
+    "y": 89,
+    "annotation": {
+      "slideWidth": 97674.0,
+      "x": 0.7712859150695651,
+      "y": 0.23587722755245075,
+      "angle": -0.623199,
+      "sourceId": "2037"
+    }
   },
   "endometrium": {
     "tissue": "endometrium",
@@ -393,7 +624,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebc0d76eefaf862356006.dzi",
     "z": 17,
     "x": 194,
-    "y": 189
+    "y": 189,
+    "annotation": {
+      "slideWidth": 65371.0,
+      "x": 0.7592363662570745,
+      "y": 0.7401450203662309,
+      "angle": 3.141593,
+      "sourceId": "2077"
+    }
   },
   "macrophage": {
     "tissue": "lung",
@@ -402,7 +640,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e998cc3050ef333190901.dzi",
     "z": 17,
     "x": 51,
-    "y": 164
+    "y": 164,
+    "annotation": {
+      "slideWidth": 90274.0,
+      "x": 0.14682840185966342,
+      "y": 0.46496510614416237,
+      "angle": 0.588003,
+      "sourceId": "2019"
+    }
   },
   "marrow": {
     "tissue": "bone+marrow",
@@ -411,7 +656,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebabcd1cb253234900562.dzi",
     "z": 15,
     "x": 56,
-    "y": 38
+    "y": 38,
+    "annotation": {
+      "slideWidth": 22719.0,
+      "x": 0.6462076242534338,
+      "y": 0.4428889276350133,
+      "angle": 0.96007,
+      "sourceId": "2064"
+    }
   },
   "node": {
     "tissue": "lymph+node",
@@ -420,7 +672,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebac1c9f212b414431794.dzi",
     "z": 17,
     "x": 175,
-    "y": 68
+    "y": 68,
+    "annotation": {
+      "slideWidth": 66467.0,
+      "x": 0.676120970678761,
+      "y": 0.26372076161594354,
+      "rx": 0.003561817336839801,
+      "ry": 0.0036161962274786075,
+      "sourceId": "2065"
+    }
   },
   "spleen": {
     "tissue": "spleen",
@@ -438,7 +698,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebabcd1cb253234900562.dzi",
     "z": 15,
     "x": 58,
-    "y": 37
+    "y": 37,
+    "annotation": {
+      "slideWidth": 22719.0,
+      "x": 0.660908975545304,
+      "y": 0.43118066582771547,
+      "angle": -1.475845,
+      "sourceId": "2064"
+    }
   },
   "mega": {
     "tissue": "bone+marrow",
@@ -447,7 +714,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebabcd1cb253234900562.dzi",
     "z": 15,
     "x": 57,
-    "y": 38
+    "y": 38,
+    "annotation": {
+      "slideWidth": 22719.0,
+      "x": 0.6499489861091493,
+      "y": 0.43831126136449083,
+      "rx": 0.0036093137902196704,
+      "ry": 0.0023328491570931975,
+      "sourceId": "2064"
+    }
   },
   "podocyte": {
     "tissue": "kidney",
@@ -456,7 +731,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
     "z": 16,
     "x": 35,
-    "y": 136
+    "y": 136,
+    "annotation": {
+      "slideWidth": 43824.0,
+      "x": 0.21233056133294942,
+      "y": 0.7965301696542892,
+      "angle": 3.115283,
+      "sourceId": "2182"
+    }
   },
   "paneth": {
     "tissue": "small+intestine",
@@ -465,7 +747,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999d30cda49319915832.dzi",
     "z": 17,
     "x": 355,
-    "y": 99
+    "y": 99,
+    "annotation": {
+      "slideWidth": 110442.0,
+      "x": 0.8201355588244199,
+      "y": 0.23071468529792655,
+      "angle": 0.024995,
+      "sourceId": "2028"
+    }
   },
   "kupffer": {
     "tissue": "liver",
@@ -474,7 +763,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb56adb412e1847438951.dzi",
     "z": 17,
     "x": 138,
-    "y": 136
+    "y": 136,
+    "annotation": {
+      "slideWidth": 94116.0,
+      "x": 0.37708995931364403,
+      "y": 0.37056339421275064,
+      "angle": 0.0,
+      "sourceId": "2060"
+    }
   },
   "plasma": {
     "tissue": "colon",
@@ -483,7 +779,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e9f0102597ae655481068.dzi",
     "z": 17,
     "x": 296,
-    "y": 89
+    "y": 89,
+    "annotation": {
+      "slideWidth": 97674.0,
+      "x": 0.7742177885418918,
+      "y": 0.23606212047412897,
+      "angle": 1.614247,
+      "sourceId": "2037"
+    }
   },
   "basal": {
     "tissue": "bronchus",
@@ -492,7 +795,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f4e01222bc9d568079076.dzi",
     "z": 16,
     "x": 105,
-    "y": 52
+    "y": 52,
+    "annotation": {
+      "slideWidth": 55619.0,
+      "x": 0.4859033016081092,
+      "y": 0.24443803367739209,
+      "angle": -3.09995,
+      "sourceId": "2167"
+    }
   },
   "sertoli": {
     "tissue": "testis",
@@ -501,7 +811,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06fc18edb78237925031.dzi",
     "z": 17,
     "x": 206,
-    "y": 139
+    "y": 139,
+    "annotation": {
+      "slideWidth": 108521.0,
+      "x": 0.4852127000645157,
+      "y": 0.3292861534188531,
+      "angle": -0.836635,
+      "sourceId": "2156"
+    }
   },
   "leydig": {
     "tissue": "testis",
@@ -510,7 +827,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06fc18edb78237925031.dzi",
     "z": 17,
     "x": 205,
-    "y": 140
+    "y": 140,
+    "annotation": {
+      "slideWidth": 108521.0,
+      "x": 0.48352500321138586,
+      "y": 0.3311553230518894,
+      "angle": 2.556991,
+      "sourceId": "2156"
+    }
   },
   "oocyte": {
     "tissue": "ovary",
@@ -519,7 +843,14 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f06f2bcd55af304062036.dzi",
     "z": 16,
     "x": 90,
-    "y": 233
+    "y": 233,
+    "annotation": {
+      "slideWidth": 58466.0,
+      "x": 0.3980537085907259,
+      "y": 1.0208242966660228,
+      "angle": 3.110353,
+      "sourceId": "2154"
+    }
   },
   "skin": {
     "tissue": "skin",
@@ -888,7 +1219,8 @@
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Parathyroid_oxyphil_and_chief_cells.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Parathyroid_oxyphil_and_chief_cells.jpg"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Parathyroid_oxyphil_and_chief_cells.jpg",
+    "tissue": "parathyroid+gland"
   },
   "delta": {
     "file": "delta.jpg",
@@ -922,5 +1254,71 @@
     "source": "https://wellcomecollection.org/works/js7dxyv8/images?id=jjb4zk44",
     "url": "https://iiif.wellcomecollection.org/image/B0005465/full/760,/0/default.jpg",
     "immunostain": true
+  },
+  "parathyroidChief": {
+    "tissue": "parathyroid+gland",
+    "label": "Chief cells · H&E · source annotation",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/parathyroid+gland#Normal-parathyroid-gland",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbf0d6cfd5d883024748.dzi",
+    "z": 15,
+    "x": 43,
+    "y": 48
+  },
+  "parathyroidOxyphil": {
+    "tissue": "parathyroid+gland",
+    "label": "Oxyphil cell cluster · H&E · source annotation",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/parathyroid+gland#Normal-parathyroid-gland",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbf0d6cfd5d883024748.dzi",
+    "z": 15,
+    "x": 48,
+    "y": 41
+  },
+  "thyroidC": {
+    "tissue": "thyroid+gland",
+    "label": "Parafollicular cells · H&E · source annotation",
+    "annotation": {
+      "slideWidth": 80136.0,
+      "x": 0.7734328384215372,
+      "y": 0.3219182473084321,
+      "rx": 0.0014464074302102947,
+      "ry": 0.0014464074302102947,
+      "sourceId": "2074"
+    },
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/thyroid+gland#Normal-thyroid-gland",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5ebbf958005df256832693.dzi",
+    "z": 17,
+    "x": 243,
+    "y": 100
+  },
+  "thyroidCALCA": {
+    "tissue": "thyroid+gland",
+    "label": "CALCA immunohistochemistry · antibody HPA064453",
+    "source": "https://www.proteinatlas.org/ENSG00000110680-CALCA/tissue/thyroid+gland",
+    "dzi": "https://images.proteinatlas.org/ih_additional_tissue/64453/1591.dzi",
+    "z": 16,
+    "x": 73,
+    "y": 75,
+    "immunostain": true,
+    "author": "Human Protein Atlas · extended tissue profiling"
+  },
+  "parathyroidPTH": {
+    "file": "parathyroidPTH.jpg",
+    "tissue": "parathyroid+gland",
+    "label": "PTH immunohistochemistry · glandular cells",
+    "source": "https://www.proteinatlas.org/ENSG00000152266-PTH/tissue/parathyroid+gland",
+    "url": "https://images.proteinatlas.org/48540/165696_A_2_8.jpg",
+    "immunostain": true,
+    "author": "Human Protein Atlas · tissue protein expression"
+  },
+  "thyroTPO": {
+    "file": "thyroTPO.jpg",
+    "tissue": "thyroid+gland",
+    "label": "Primary cultured thyrocytes · TPO in green · Figure 1b",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4454767/#fig1",
+    "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/deda/4454767/35eca859f8ff/IJE2015-864852.001.jpg",
+    "immunostain": true,
+    "author": "Ana Paula Santin Bertoni et al.",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   }
 }

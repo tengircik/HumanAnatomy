@@ -8,6 +8,7 @@ const modelFields = {
   rod: "retina",
   pigment: "iris",
   pancreaticDuct: "ductCK19",
+  parathyroid: "parathyroidChief",
 };
 const contexts = {
   "allen-brain": "neural",
@@ -182,7 +183,7 @@ export function fieldViewer(article, id, title, record = false, back) {
     ? field.tissue.replaceAll("+", " ") + " · " + field.label
     : field.label;
   article.querySelector("p").textContent =
-    (record && record === "named" && field.immunostain
+    (record !== true && field.immunostain
       ? "Marker-stained reference · separate specimen · "
       : record
         ? "Related field only · record subtype unverified · "
@@ -198,10 +199,22 @@ export function fieldViewer(article, id, title, record = false, back) {
       ? field.source
       : "https://creativecommons.org/licenses/by/4.0/");
   const select = article.querySelector("#fields");
-  for (const [key, v] of Object.entries(fields).sort((a, b) =>
+  const entries = Object.entries(fields).sort((a, b) =>
     a[1].label.localeCompare(b[1].label),
-  ))
-    select.add(new Option(v.label, key));
+  );
+  const sameTissue = ([, candidate]) =>
+    field.tissue && candidate.tissue === field.tissue;
+  const related = entries.filter(sameTissue);
+  if (related.length > 1) {
+    const group = document.createElement("optgroup");
+    group.label = field.tissue.replaceAll("+", " ");
+    group.append(...related.map(([key, v]) => new Option(v.label, key)));
+    select.add(group);
+  }
+  for (const [key, v] of entries) {
+    if (related.length <= 1 || !sameTissue([key, v]))
+      select.add(new Option(v.label, key));
+  }
   select.value = id;
   select.onchange = () =>
     fieldViewer(article, select.value, fields[select.value].label, false, back);
@@ -215,6 +228,19 @@ export function fieldViewer(article, id, title, record = false, back) {
   const canvas = article.querySelector("canvas"),
     out = article.querySelector("output");
   const ctx = canvas.getContext("2d");
+  const annotation = field.annotation;
+  let showRegion = !!annotation;
+  if (annotation) {
+    const toggle = document.createElement("button");
+    toggle.textContent = "Source region";
+    toggle.setAttribute("aria-pressed", "true");
+    toggle.onclick = () => {
+      showRegion = !showRegion;
+      toggle.setAttribute("aria-pressed", String(showRegion));
+      draw();
+    };
+    select.before(toggle);
+  }
   let image,
     x = 0,
     y = 0,
@@ -238,6 +264,46 @@ export function fieldViewer(article, id, title, record = false, back) {
       w,
       h,
     );
+    if (showRegion) {
+      // HPA expresses both axes in units of the full-resolution slide width.
+      const unit = annotation.slideWidth * scale;
+      const left = (canvas.width - w) / 2 + x - field.x * 254 * scale;
+      const top = (canvas.height - h) / 2 + y - field.y * 254 * scale;
+      const px = left + annotation.x * unit;
+      const py = top + annotation.y * unit;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left + field.x * 254 * scale, top + field.y * 254 * scale, w, h);
+      ctx.clip();
+      ctx.beginPath();
+      if (annotation.angle !== undefined) {
+        // Keep the arrow readable at any zoom. Its tip stays on the source point.
+        ctx.translate(px, py);
+        ctx.rotate(annotation.angle);
+        ctx.moveTo(58, 0);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(16, -9);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(16, 9);
+      } else if (annotation.rx)
+        ctx.ellipse(
+          px,
+          py,
+          annotation.rx * unit,
+          annotation.ry * unit,
+          0,
+          0,
+          Math.PI * 2,
+        );
+      else ctx.rect(px, py, annotation.width * unit, annotation.height * unit);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#122231";
+      ctx.stroke();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#68ffed";
+      ctx.stroke();
+      ctx.restore();
+    }
     out.textContent = zoom.toFixed(1) + "×";
   }
   function magnify(factor, a = 0, b = 0) {

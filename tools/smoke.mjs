@@ -62,12 +62,12 @@ try {
   await page.getByText("Section plane", { exact: true }).click();
   await page.selectOption("#jump", "parathyroid_glands");
   await page.click("#modelField");
-  if ((await page.inputValue("#fields")) !== "parathyroid")
+  if ((await page.inputValue("#fields")) !== "parathyroidChief")
     throw Error("Incorrect parathyroid field");
-  await page
-    .locator("dialog output")
-    .filter({ hasText: "1.0×" })
-    .waitFor({ timeout: 8000 });
+  const imageReady = page.locator("dialog output").filter({ hasText: "1.0×" });
+  await imageReady.waitFor({ timeout: 8000 });
+  await page.selectOption("#fields", "parathyroidOxyphil");
+  await imageReady.waitFor({ timeout: 8000 });
   await page.click("dialog .close");
   await page.locator("#search input").fill("thyroid gland");
   await page.locator("#hits button").first().click();

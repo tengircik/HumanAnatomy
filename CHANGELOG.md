@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.10 · 2026-12-28
+
+- Add separate H&E fields for thyroid parafollicular cells, parathyroid chief cells and oxyphil cells.
+- Show source markers on 47 H&E fields during zoom and pan, with a toggle to inspect the original pixels.
+- Add reference microscopy for CALCA, PTH and cultured thyrocyte TPO staining. Group fields from the same tissue in the viewer.
+
 ## 0.34.9 · 2026-12-23
 
 - Close three additional male liver cuts by aligning uniquely paired boundary edges at reviewed source interfaces.
