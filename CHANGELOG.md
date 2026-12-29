@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.34.12 · 2026-12-29
+
+- Add searchable Latin terms for 35 lung surfaces and flag a bronchus label on a male lower-lobe surface. Preserve the separate airway pair and suppress differences for the disputed segment.
+
 ## 0.34.11 · 2026-12-28
 
 - Calculate gastric and pancreatic secretion for each sandwich portion from its energy and lipid content.

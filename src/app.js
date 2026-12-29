@@ -371,6 +371,7 @@ function sourceNote(d) {
         (item) =>
           (item.sex === "f" ? "Female" : "Male") +
           " · " +
+          (surfaceLatin(item) ? surfaceLatin(item) + " · " : "") +
           (item.label === "-" ? title(item.name) : item.label) +
           " · " +
           item.id,

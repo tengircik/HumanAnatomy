@@ -40,7 +40,37 @@ const paths = {
   right_apical_bronchus: ["FMA:7398", "FMA:7416"],
   right_anterior_basal_bronchus: ["FMA:7418", "FMA:7399"],
 };
+// Keep the deposited spelling. FMA:7508 also identifies a separate airway.
+const basal = {
+  f: [
+    "FMA:7380",
+    "left_lungs_L/L_lung_lower_lobe",
+    "posterior",
+    "Left posterior basal bronchopulmonary segment",
+  ],
+  m: [
+    "FMA:7508",
+    "lungs_L/lungs_L_lower_lobe",
+    "posetrior",
+    "Left posterior basal segmental bronchus",
+  ],
+};
 export function pathCandidate(d) {
+  if (
+    d.system === "respiratory" &&
+    d.path[0] === "lungs" &&
+    Object.hasOwn(basal, d.sex)
+  ) {
+    const [id, parent, spelling, label] = basal[d.sex];
+    const leaf = "left_" + spelling + "_basal_bronchopulmonary_segment";
+    return d.id === id &&
+      d.label === label &&
+      d.name === leaf &&
+      d.path.length === 4 &&
+      d.path.join("/") === "lungs/" + parent + "/" + leaf
+      ? "left posterior basal bronchopulmonary segment"
+      : "";
+  }
   const pair = regionalPair(d);
   if (pair) return pair;
   if (
@@ -61,6 +91,8 @@ export function pathCandidate(d) {
 export function sourceConflict(d) {
   const key = pathCandidate(d);
   if (!key) return "";
+  if (key === "left posterior basal bronchopulmonary segment" && d.sex === "m")
+    return "Source conflict · lung segment path, bronchus label";
   if (key === "liver segment II" && d.sex === "f")
     return "Source conflict · lateral parent, medial surface name";
   if (d.name.endsWith("_vein") && d.label?.includes("artery"))

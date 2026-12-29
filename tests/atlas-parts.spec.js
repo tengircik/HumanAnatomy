@@ -1,7 +1,12 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { register } from "../src/register.js";
-import { kneeGroup, renalSeries, atlasPart } from "../src/atlasParts.js";
+import {
+  pathCandidate,
+  kneeGroup,
+  renalSeries,
+  atlasPart,
+} from "../src/atlasParts.js";
 import { surfaces } from "../tools/section-audit.mjs";
 import { Vector3 } from "three";
 
@@ -34,8 +39,33 @@ test("Source subdivisions preserve side and reject ambiguous renal members", () 
       ),
     ),
   ).toBeTruthy();
-  expect(rows.filter((r) => r.warning)).toHaveLength(7);
-  expect(rows.filter((r) => r.match === "Path candidate")).toHaveLength(32);
+  expect(rows.filter((r) => r.warning)).toHaveLength(8);
+  expect(rows.filter((r) => r.match === "Path candidate")).toHaveLength(34);
+  const lungs = rows.filter((r) => r.group === "lungs");
+  expect(lungs.filter((r) => r.latin)).toHaveLength(35);
+  expect(lungs.find((r) => r.index === 740)).toMatchObject({
+    otherIndex: 710,
+    latin: "Segmentum basale posterius pulmonis sinistri",
+  });
+  expect(lungs.find((r) => r.index === 710)).toMatchObject({
+    otherIndex: 740,
+    latin: "",
+    ontologyId: "FMA:7508",
+  });
+  expect(rows.find((r) => r.body === "Male" && r.index === 745)).toMatchObject({
+    otherIndex: 780,
+    match: "ID candidate",
+    warning: "",
+  });
+  const male = views[1].meshes[709].userData;
+  for (const change of [
+    { sex: "f" },
+    { id: "FMA:7380" },
+    { label: "unknown" },
+    { system: "digestive" },
+    { path: ["lungs", "lungs_R", ...male.path.slice(2)] },
+  ])
+    expect(pathCandidate({ ...male, ...change })).toBe("");
   const sets = rows.filter((r) => r.series);
   expect(sets).toHaveLength(130);
   expect(new Set(sets.map((r) => r.series)).size).toBe(8);
@@ -47,13 +77,28 @@ test("Full detail segment ordering agrees in both assemblies", () => {
   for (const sex of ["f", "m"]) {
     const entries = JSON.parse(readFileSync("public/" + sex + ".json"));
     const y = {};
+    const boxes = new Map();
+    const [posterior, anterior, opposite, airway] =
+      sex === "f" ? [740, 741, 747, 780] : [710, 707, 720, 745];
     for (const { mesh, index } of surfaces(sex, false, false)) {
       const d = entries[index - 1];
+      if ([posterior, anterior, opposite, airway].includes(index))
+        boxes.set(index, mesh.geometry.boundingBox.clone());
       const part = atlasPart(d);
       if (part)
         y[part.startsWith("source") ? d.name : part] =
           mesh.geometry.boundingBox.getCenter(new Vector3()).y;
     }
+    // Compare within each assembly. Their origins differ.
+    const center = (index) => boxes.get(index).getCenter(new Vector3());
+    expect(center(posterior).x).toBeGreaterThan(0);
+    expect(center(opposite).x).toBeLessThan(0);
+    expect(center(posterior).z).toBeLessThan(center(anterior).z);
+    expect(boxes.get(posterior).containsPoint(center(airway))).toBe(true);
+    for (const axis of ["x", "y", "z"])
+      expect(boxes.get(posterior).getSize(new Vector3())[axis]).toBeGreaterThan(
+        boxes.get(airway).getSize(new Vector3())[axis],
+      );
     expect(y.dome).toBeGreaterThan(y.base);
     for (const v of ["inferior_vena_cava", "descending_aorta"])
       expect(y[v + "_a"]).toBeGreaterThan(y[v + "_b"]);
@@ -92,12 +137,20 @@ test("Browse paired knees, unequal renal sets and conflicting records", async ({
   await expect(page.locator("#renalStats")).toBeVisible();
   await page.click("#register summary");
   await page.selectOption("#regMatch", "Path candidate");
-  await expect(page.locator("#regCount")).toContainText("32 results");
+  await expect(page.locator("#regCount")).toContainText("34 results");
   await page.fill("#regQuery", "source conflict");
-  await expect(page.locator("#regCount")).toContainText("7 results");
+  await expect(page.locator("#regCount")).toContainText("8 results");
   await page.fill("#regQuery", "female inferior mesenteric vein");
   await page.locator("#regResults button").first().click();
   await page.click("[data-mode=both]");
   await expect(page.locator(".sourceWarning")).toContainText("UBERON:0001215");
+  await expect(page.locator("#panel")).not.toContainText("Male − female");
+  await page.fill("#regQuery", "segmentum basale posterius pulmonis sinistri");
+  await expect(page.locator("#regResults button")).toHaveCount(1);
+  await page.locator("#regResults button").click();
+  await expect(page.locator(".sourceWarning")).toContainText(
+    "lung segment path, bronchus label",
+  );
+  await expect(page.locator(".sourceWarning")).toContainText("FMA:7508");
   await expect(page.locator("#panel")).not.toContainText("Male − female");
 });

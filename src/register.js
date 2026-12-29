@@ -15,8 +15,42 @@ const heartTerms = {
   "UBERON:0002135": "Valva atrioventricularis sinistra",
   "UBERON:0002134": "Valva atrioventricularis dextra",
 };
-export const surfaceLatin = (d) =>
-  d.path[0] === "heart" ? (heartTerms[d.id] ?? "") : "";
+// TA2 part 3, 3285–3314. The atlas splits left S1+2 into two
+// surfaces. Neither alone represents the combined TA2 segment.
+const lungTerms = {
+  L: {
+    "FMA:7373": "anterius",
+    "FMA:7374": "lingulare superius",
+    "FMA:7375": "lingulare inferius",
+    "FMA:7376": "superius",
+    "FMA:7377": "basale mediale",
+    "FMA:7378": "basale anterius",
+    "FMA:7379": "basale laterale",
+    "FMA:7380": "basale posterius",
+  },
+  R: {
+    "FMA:7338": "apicale",
+    "FMA:7339": "posterius",
+    "FMA:7359": "anterius",
+    "FMA:7361": "laterale",
+    "FMA:7360": "mediale",
+    "FMA:7366": "superius",
+    "FMA:7365": "basale mediale",
+    "FMA:7364": "basale anterius",
+    "FMA:7363": "basale laterale",
+    "FMA:7362": "basale posterius",
+  },
+};
+export function surfaceLatin(d) {
+  if (d.path[0] === "heart") return heartTerms[d.id] ?? "";
+  if (d.system !== "respiratory" || d.path[0] !== "lungs") return "";
+  const side = /^(?:left_)?lungs_([LR])$/.exec(d.path[1])?.[1];
+  const term = lungTerms[side]?.[d.id];
+  if (!term || !/bronchopulmonary segment$/i.test(d.label)) return "";
+  return (
+    "Segmentum " + term + " pulmonis " + (side === "L" ? "sinistri" : "dextri")
+  );
+}
 
 // The deposited HRA term is broad. This crosswalk is specific to these two
 // meshes and never asserts global equivalence between the source identifiers.
@@ -271,6 +305,7 @@ export function registerBrowser(rows, open, exportRows) {
           r.laterality,
           r.subdivision,
           r.sourcePart,
+          r.latin,
           r.warning,
           r.series,
           r.sharedSpreadNm !== "" ? "Shared geometry" : "",
