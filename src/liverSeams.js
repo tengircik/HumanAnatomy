@@ -8,6 +8,12 @@ const neighbors = new Set([
   "left_anterolateral_segment/left_inferomedial_segment",
   "left_anterolateral_segment/quadrate_lobe_of_liver",
 ]);
+// Two directed pairs in the full male buffers. Adjacent boundary vertices
+// follow the reverse chain on the other patch (see the topology test).
+const reviewedEdges = new Set([
+  "caudate_lobe_of_liver:1413:320/left_posterolateral_segment:134:135",
+  "left_anterolateral_segment:847:419/quadrate_lobe_of_liver:333:334",
+]);
 const boundaryEdges = new WeakMap();
 const edgeKey = (a, b) => (a < b ? a + ":" + b : b + ":" + a);
 
@@ -70,8 +76,13 @@ export function liverSeamGap(a, b) {
   const split = [a.key, b.key].map((key) => key.split(",").map(Number));
   const cutGap =
     Math.hypot(split[0][0] - split[1][0], split[0][1] - split[1][1]) / 1e9;
-  return gap <= liverSeamTolerance &&
-    cutGap <= liverSeamTolerance &&
+  const key = [a, b]
+    .map((s) => s.trace.liverSource + ":" + s.sourceEdge)
+    .sort()
+    .join("/");
+  const tolerance = reviewedEdges.has(key) ? 25e-6 : liverSeamTolerance;
+  return gap <= tolerance &&
+    cutGap <= tolerance &&
     gap <= 0.01 * Math.min(length, otherLength)
     ? Math.max(gap, cutGap)
     : null;

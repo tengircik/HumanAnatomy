@@ -95,6 +95,10 @@ for (const sex of ["f", "m"]) {
           fraction,
           offset,
           invalid,
+          rawLiver:
+            name === "liver_segments"
+              ? joins.flatMap((j) => j.members.flatMap((t) => t.independent))
+              : undefined,
           lines: joins.map((j) =>
             j.members.flatMap((trace) =>
               trace.independent.map((segment) =>

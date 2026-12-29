@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.12
+## Status at 0.34.13
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Version 0.34.3 adds a mixed pancreatic islet cutaway and marker-stained microgra
 
 Version 0.34.2 connects intestinal uptake to a conserved transport balance. The portal route terminates at liver arrival and the lymphatic route at venous entry. The model uses configurable transit delays. Measuring meal-specific transit, first-pass extraction and systemic redistribution remains open.
 
-Version 0.34.1 adds eight [regional candidates](docs/DATA.md#liver-surface-study-and-regional-correspondence-in-0341) and 0.34.12 adds one provisional lung segment pair for a total of 1,408. The register has 71 unmatched and 76 ambiguous female records, and 55 unmatched and 67 ambiguous male records. With the small source seam corrections in 0.34.9, 16 of 18 [sampled liver cuts](docs/liver-sections.csv) have closed contours checked against GEOS. Two remain open. Segment labels and portal territories require independent review.
+Version 0.34.1 adds eight [regional candidates](docs/DATA.md#liver-surface-study-and-regional-correspondence-in-0341) and 0.34.12 adds one provisional lung segment pair for a total of 1,408. The register has 71 unmatched and 76 ambiguous female records, and 55 unmatched and 67 ambiguous male records. All 18 [sampled liver cuts](docs/liver-sections.csv) close in 0.34.13. GEOS checks the areas and an alternate closure of the raw outlines. Other plane offsets can still have unresolved seams. Segment labels and portal territories require independent review.
 
 Version 0.34.0 adds [energy and force checks](docs/scan-forces.csv) for five constrained active-site scans and [three egg-white response curves](docs/egg-trypsin.csv) following fixed pepsin pretreatment. Human isoform and whole-food calibration gaps remain open.
 

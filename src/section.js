@@ -162,6 +162,10 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
             key,
             ascending,
             edge: raw.flatMap((v) => v.toArray()).join(","),
+            sourceEdge:
+              liverSource && index
+                ? [index.getX(edge), index.getX(next)].join(":")
+                : "",
             boundary:
               !!liverSource &&
               !!index &&

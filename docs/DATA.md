@@ -150,6 +150,10 @@ Reproduce the [liver area checks](liver-sections.csv) with `python tools/section
 
 Version 0.34.9 closes three additional male contours. The check accepts only uniquely paired, oppositely directed boundary edges at three reviewed male HRA source interfaces. Both edge endpoints and the plane intersection must agree within 3 μm. The endpoint discrepancy must also fit within 1% of the shorter edge. Each accepted pair shares a midpoint in the planar contour. The source meshes retain their original vertices. GEOS polygonizes independently intersected triangle segments using these same planar corrections. Sixteen of 18 sampled cuts close with agreement on area (nine female and seven male). The largest recorded gap is 2.496 μm. The sagittal and frontal male cuts at 75% still have unresolved edges and their areas remain blank.
 
+Version 0.34.13 permits up to 25 μm on two directed male boundary pairs only. Caudate 1413→320 opposes posterolateral 134→135. Anterolateral 847→419 opposes quadrate 333→334. Indices are zero-based within each full-detail source patch. The test checks six consecutive boundary edges on each side in opposite order. The 1% edge-length limit, unique correspondence and cut-distance checks still apply. All other eligible pairs retain the 3 μm limit.
+
+All 18 sampled cuts now close. The additional GEOS check connects unique raw endpoints within 25 μm by straight lines independently of the runtime seam mapping. It requires complete boundary coverage. The largest symmetric difference between this fill and the midpoint fill was 0.000048692 cm². This tests sensitivity to the closure method on the sampled planes only. It does not validate anatomical boundaries or unsampled cuts.
+
 ## Lung segment correspondence in 0.34.12
 
 [TA2 part 3, entries 3285–3314](https://cdn.dal.ca/content/dam/dalhousie/pdf/library/FIPAT/TA2/FIPAT-TA2-Part-3.pdf#page=19) supplies terms for 35 surfaces. The atlas separates left apical and posterior surfaces, so neither receives the combined apicoposterior term.

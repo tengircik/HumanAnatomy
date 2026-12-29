@@ -144,7 +144,7 @@ test("Reviewed liver edges must be boundary edges and have one close opposed par
 test("Group and region audits retain exact seams and mark incomplete unions", () => {
   for (const [name, total, valid, partial, joined, recovered] of [
     ["groups", 603, 407, 153, 217, 703],
-    ["parts", 234, 102, 26, 118, 390],
+    ["parts", 234, 102, 26, 120, 399],
   ]) {
     const rows = readFileSync("docs/section-" + name + ".csv", "utf8")
       .trim()

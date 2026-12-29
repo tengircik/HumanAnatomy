@@ -10,6 +10,48 @@ const views = ["f", "m"].map((sex) => ({
     userData: { ...d, sex },
   })),
 }));
+test("Extended seams follow opposing source boundaries in both directions", () => {
+  const meshes = new Map(
+    [...surfaces("m", false, false)]
+      .filter((r) => r.group === "liver")
+      .map((r) => [r.name, r.mesh]),
+  );
+  function chain(name, ids) {
+    const mesh = meshes.get(name);
+    const index = mesh.geometry.index;
+    for (let k = 1; k < ids.length; k++) {
+      const a = ids[k - 1],
+        b = ids[k];
+      let forward = 0,
+        backward = 0;
+      for (let i = 0; i < index.count; i++) {
+        const u = index.getX(i),
+          v = index.getX(i % 3 === 2 ? i - 2 : i + 1);
+        if (u === a && v === b) forward++;
+        if (u === b && v === a) backward++;
+      }
+      expect([forward, backward]).toEqual([1, 0]);
+    }
+    return ids.map((i) => mesh.getVertexPosition(i, new Vector3()));
+  }
+  for (const [first, second] of [
+    [
+      chain("caudate_lobe_of_liver", [151, 153, 1413, 320, 322, 1416, 483]),
+      chain("left_posterolateral_segment", [130, 128, 753, 134, 135, 136, 76]),
+    ],
+    [
+      chain("left_anterolateral_segment", [453, 454, 847, 419, 420, 415, 416]),
+      chain("quadrate_lobe_of_liver", [548, 118, 120, 333, 334, 335, 337]),
+    ],
+  ]) {
+    second.reverse();
+    for (const [i, p] of first.entries()) {
+      const gap = p.distanceTo(second[i]);
+      expect(gap).toBeLessThan(i === 2 || i === 3 ? 25e-6 : 40e-6);
+      expect(second.filter((q) => p.distanceTo(q) <= gap)).toHaveLength(1);
+    }
+  }
+});
 test("Hepatic slots and regional candidates use pinned source paths", () => {
   const rows = register(
     views,
@@ -119,7 +161,11 @@ test("Inspect all liver patches, source conflict, shared cuts and return to the 
   );
   await page.selectOption("#plane", { label: "Sagittal" });
   await page.locator("#cut").fill("75");
-  await expect(page.locator("#capm")).toContainText("partial");
+  await expect(page.locator("#capm")).toContainText(/joined.*38\.94/);
+  await expect(page.locator("#cutRows")).toContainText("18.52 μm");
+  await page.selectOption("#plane", { label: "Coronal" });
+  await expect(page.locator("#capm")).toContainText(/joined.*86\.69/);
+  await expect(page.locator("#cutRows")).toContainText("23.82 μm");
   await page.selectOption("#plane", { label: "Transverse" });
   await page.locator("#cut").fill("50");
   await expect(page.locator("#capm")).toContainText("joined");

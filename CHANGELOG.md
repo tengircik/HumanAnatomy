@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.13 · 2026-12-29
+
+- Close the two remaining sampled male liver contours at 75% sagittal and coronal depth. Limit the additional corrections to two identified pairs of directed source edges.
+- Compare the filled areas with an independent straight bridge across each unique gap in the original section lines.
+
 ## 0.34.12 · 2026-12-29
 
 - Add searchable Latin terms for 35 lung surfaces and flag a bronchus label on a male lower-lobe surface. Preserve the separate airway pair and suppress differences for the disputed segment.

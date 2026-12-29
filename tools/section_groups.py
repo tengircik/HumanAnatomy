@@ -17,6 +17,26 @@ from shapely import (
 )
 
 
+def bridge_reference(lines):
+    """Connect unique open ends directly, without using runtime midpoint corrections."""
+    degrees = Counter(tuple(point) for line in lines for point in line)
+    if any(n > 2 for n in degrees.values()):
+        raise ValueError("Branched liver outline")
+    ends = [p for p, n in degrees.items() if n == 1]
+    bridges = []
+    for p in ends:
+        matches = [q for q in ends if q != p and math.dist(p, q) <= 25e-6]
+        if len(matches) != 1:
+            raise ValueError("Ambiguous liver bridge")
+        if p < matches[0]:
+            bridges.append([p, matches[0]])
+    outline = MultiLineString(lines + bridges)
+    region = build_area(outline)
+    if region.is_empty or not region.is_valid or not region.boundary.equals(outline):
+        raise ValueError("Incomplete liver bridge polygon")
+    return region
+
+
 def check(row):
     shapes = [
         MultiPolygon([Polygon(r[0], r[1:]) for r in polygons])
@@ -79,12 +99,19 @@ def main():
                 if len(r["sets"]) != r["joined"] or r["joined"] > 1:
                     raise ValueError("Check liver contour count")
                 closed = bool(r["joined"]) and not r["invalid"]
+                difference = None
+                if closed:
+                    bridged = bridge_reference(r["rawLiver"])
+                    difference = bridged.symmetric_difference(actual).area * 1e4
+                    if difference > 0.001:
+                        raise ValueError(("Liver closure sensitivity", difference))
                 hepatic.append([
                     r["sex"], r["axis"], r["fraction"], r["recovered"], r["invalid"],
                     round(r["joinedAreas"][0], 7) if closed else "",
                     round(reference, 7) if closed else "",
                     "Closed" if closed else "Withheld",
                     round(r["gapMicrometres"], 6) if closed else "",
+                    round(difference, 9) if closed else "",
                 ])
             union, overlap, status = check(r)
             counts[status] += 1
@@ -136,7 +163,7 @@ def main():
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(["Assembly", "Axis", "Fraction", "Joined traces",
                              "Open traces", "Area cm2", "GEOS area cm2", "Status",
-                             "Maximum corrected gap um"])
+                             "Maximum corrected gap um", "Bridge symmetric difference cm2"])
             writer.writerows(hepatic)
     print(counts, len(rows))
     if (
