@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.11 · 2026-12-28
+
+- Calculate gastric and pancreatic secretion for each sandwich portion from its energy and lipid content.
+- Integrate declining substrate concentration during generic Michaelis–Menten steps. Check mass transfer against the integrated equation and subdivided steps.
+
 ## 0.34.10 · 2026-12-28
 
 - Add separate H&E fields for thyroid parafollicular cells, parathyroid chief cells and oxyphil cells.

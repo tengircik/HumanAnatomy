@@ -3,7 +3,12 @@ import { mealProfile, recipes } from "../src/food.js";
 import { mealFlow } from "../src/meal.js";
 import { tract } from "../src/tract.js";
 import { elapsed, tourTime } from "../src/physiology.js";
-import { saturation, conversion } from "../src/catalysis.js";
+import {
+  saturation,
+  conversion,
+  kinetics,
+  molecularWeights,
+} from "../src/catalysis.js";
 test("Catalytic saturation and finite supply", () => {
   expect(saturation(100, 100)).toBe(0.5);
   expect(saturation(1e8, 100)).toBeCloseTo(1, 5);
@@ -12,6 +17,69 @@ test("Catalytic saturation and finite supply", () => {
   expect(consumed(50)).toBeGreaterThan(consumed(25));
   expect(consumed(50)).toBeLessThan(2 * consumed(25));
 });
+test("Substrate depletion integrates the rate law across changes in step size", () => {
+  for (const grams of [0.001, 1, 200]) {
+    for (const dose of [1e-10, 0.1, 1, 100, 200, 500]) {
+      const sites = dose / (200 * 60 * 162 * 1e-9);
+      const fraction = conversion(1, grams, 0.3, sites, 1, 1);
+      expect(fraction).toBeGreaterThan(0);
+      expect(fraction).toBeLessThanOrEqual(1);
+      if (fraction < 0.99999) {
+        const expected =
+          grams * fraction - ((80 * 162 * 0.3) / 1000) * Math.log1p(-fraction);
+        expect(expected / dose).toBeCloseTo(1, 9);
+      }
+      let remaining = grams;
+      for (let i = 0; i < 60; i++)
+        remaining *= 1 - conversion(1, remaining, 0.3, sites, 1, 1 / 60);
+      expect(remaining / grams).toBeCloseTo(1 - fraction, 11);
+    }
+  }
+});
+
+test("All generic reaction pools agree with an independent fraction-space bisection", () => {
+  let maximumError = 0;
+  for (const id of [0, 1, 3, 4, 5, 6, 7, 8]) {
+    const [km, turnover] = kinetics[id];
+    const mass = molecularWeights[Math.floor(id / 3)];
+    for (const volume of [0.1625, 0.26, 0.4, 0.7]) {
+      const halfMass = (km * mass * volume) / 1000;
+      for (const grams of [1e-12, 1e-6, 0.01, 0.2, 1, 10, 50, 150]) {
+        for (const ratio of [1e-10, 0.001, 0.1, 0.5, 0.9, 1, 1.1, 3, 10, 100]) {
+          const dose = grams * ratio;
+          const sites = dose / (turnover * 60 * mass * 1e-9);
+          const actual = conversion(id, grams, volume, sites, 1, 1);
+          let low = 0,
+            high = 1;
+          for (let iteration = 0; iteration < 90; iteration++) {
+            const mid = (low + high) / 2;
+            if (grams * mid - halfMass * Math.log1p(-mid) < dose) low = mid;
+            else high = mid;
+          }
+          maximumError = Math.max(
+            maximumError,
+            Math.abs(actual - (low + high) / 2),
+          );
+        }
+      }
+    }
+  }
+  expect(maximumError).toBeLessThan(1e-12);
+});
+
+test("Sandwich secretion uses the selected portion's energy and lipid share", () => {
+  const flow = mealFlow(tract("m"));
+  for (const key of ["quarter", "half", "full"]) {
+    const food = mealProfile(key);
+    const drive =
+      ((1 - Math.exp(-food.kcal / 175)) / (1 - Math.exp(-260 / 175))) *
+      (1 + 0.22 * ((9 * food.mass[2]) / food.kcal - 36 / 260));
+    flow.setFood(food);
+    const sample = flow.sample(tourTime(45 * 60, food.timing));
+    expect(sample.secretion[1]).toBeCloseTo((1450 * drive) / 6, 8);
+  }
+});
+
 test("Portion, composition and mass conservation across recipes", () => {
   const flow = mealFlow(tract("f"));
   for (const key of Object.keys(recipes)) {

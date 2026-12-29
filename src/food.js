@@ -9,6 +9,13 @@ export const recipes = {
   salmon: ["Salmon fillet", 0, 22, 13],
   pasta: ["Pasta with oil", 24, 5, 8],
 };
+function secretionDrive(kcal, fatKcal) {
+  const response = (x) => -Math.expm1(-x / 175);
+  return (
+    (response(kcal) / response(260)) * (1 + 0.22 * (fatKcal / kcal - 36 / 260))
+  );
+}
+
 export function mealProfile(
   key = "mixed",
   grams = 200,
@@ -19,10 +26,13 @@ export function mealProfile(
     const row = referenceMeals[key],
       fraction = row[1];
     // Preserve the experimental portion fraction. The 74 kcal jam is a separate carbohydrate proxy outside starch hydrolysis.
-    const food = mealProfile("mixed", 200 * fraction);
+    const grams = 200 * fraction;
     const mouthful = timed ? mouthfuls.bread : null;
     return {
-      ...food,
+      grams,
+      volume: 0.2 + grams * 0.001,
+      preparation: 0,
+      drive: secretionDrive(255 * fraction, 5.1 * fraction),
       mouthful,
       key,
       study: row,
@@ -50,9 +60,7 @@ export function mealProfile(
   const fatty = (9 * mass[2]) / kcal;
   const scale =
     (0.43 + 0.57 * (kcal / 260) ** 0.74) * (1 + 0.24 * (fatty - 36 / 260));
-  const response = (x) => 1 - Math.exp(-x / 175);
-  const drive =
-    (response(kcal) / response(260)) * (1 + 0.22 * (fatty - 36 / 260));
+  const drive = secretionDrive(kcal, 9 * mass[2]);
   const mouthful = timed && key === "pasta" ? mouthfuls.pasta : null;
   const volume = 0.2 + grams * 0.001;
   return {

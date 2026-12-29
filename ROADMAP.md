@@ -1,6 +1,6 @@
 # Development roadmap
 
-## Status at 0.34.10
+## Status at 0.34.11
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 Milestones overlap. Counts of meshes and experiments measure coverage only.
 
 ### Current evidence
+
+Version 0.34.11 integrates substrate depletion within each generic Michaelis–Menten reaction step and uses sandwich-specific energy and fat inputs for secretion. The numerical checks cover fixed enzyme activity. Independent food-specific kinetic and secretion measurements remain open.
 
 Version 0.34.10 adds six [thyroid and parathyroid microscopy references](docs/CELLS.md#microscopy-register), including three fields centered on labelled cells and three immunostains. The gallery groups fields from the same tissue. Specimen registration and exhaustive cell-type coverage remain open.
 

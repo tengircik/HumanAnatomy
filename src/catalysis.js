@@ -41,13 +41,23 @@ export function conversion(
   minutes,
   model = kinetics,
 ) {
-  if (!grams || !sites || !minutes) return 0;
+  if (!grams || !sites || !minutes || !activity) return 0;
   const [km, kcat] = model[id],
     mw = molecularWeights[Math.floor(id / 3)];
-  const substrate = (1000 * grams) / (mw * liters);
   const capacity = kcat * sites * 60 * mw * 1e-9 * activity;
-  // Integrate the specific rate over this short interval without overdrawing a pool.
-  return -Math.expm1((-minutes * capacity * saturation(substrate, km)) / grams);
+  const dose = minutes * capacity;
+  const halfMass = (km * mw * liters) / 1000;
+  // Integrated Michaelis–Menten in mass units. Solve for log(initial / remaining)
+  // to retain precision for very small conversions and near depletion.
+  let loss = Math.max(dose / (grams + halfMass), (dose - grams) / halfMass);
+  for (let step = 0; step < 16; step++) {
+    if (loss >= 38) return 1;
+    const fraction = -Math.expm1(-loss);
+    const residual = dose - (grams * fraction + halfMass * loss);
+    if (Math.abs(residual) <= 1e-13 * dose) return fraction;
+    loss += residual / (grams * (1 - fraction) + halfMass);
+  }
+  return -Math.expm1(-loss);
 }
 
 // Secreted activity is delivered to a finite pool with first-order clearance.
