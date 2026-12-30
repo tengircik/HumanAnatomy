@@ -268,7 +268,15 @@
     "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
     "z": 16,
     "x": 33,
-    "y": 133
+    "y": 133,
+    "annotation": {
+      "slideWidth": 43824,
+      "x": 0.20260828475932016,
+      "y": 0.7805310885560439,
+      "rx": 0.011730308937658224,
+      "ry": 0.007358102879076567,
+      "sourceId": "2182"
+    }
   },
   "collecting": {
     "tissue": "kidney",
@@ -1320,5 +1328,102 @@
     "author": "Ana Paula Santin Bertoni et al.",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "renalDistal": {
+    "tissue": "kidney",
+    "label": "Distal tubules",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 33,
+    "y": 135,
+    "annotation": {
+      "slideWidth": 43824,
+      "x": 0.19738296532345423,
+      "y": 0.7932211500431469,
+      "rx": 0.005012041091544878,
+      "ry": 0.002239422615371134,
+      "sourceId": "2182"
+    }
+  },
+  "renalMesangial": {
+    "tissue": "kidney",
+    "label": "Mesangial cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 36,
+    "y": 137,
+    "annotation": {
+      "slideWidth": 43824,
+      "x": 0.21707681909125537,
+      "y": 0.8001583186137635,
+      "angle": 0.0,
+      "sourceId": "2182"
+    }
+  },
+  "renalCapsule": {
+    "tissue": "kidney",
+    "label": "Bowmans capsule",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 36,
+    "y": 136,
+    "annotation": {
+      "slideWidth": 43824,
+      "x": 0.21764728276412867,
+      "y": 0.7956858834184367,
+      "angle": -2.547843,
+      "sourceId": "2182"
+    }
+  },
+  "renalLoop": {
+    "tissue": "kidney",
+    "label": "Capillary loop",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 35,
+    "y": 136,
+    "annotation": {
+      "slideWidth": 43824,
+      "x": 0.21148627509709692,
+      "y": 0.7997019476754649,
+      "angle": -3.121595,
+      "sourceId": "2182"
+    }
+  },
+  "henleThin": {
+    "tissue": "kidney",
+    "label": "Henle's loop, thin",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 100,
+    "y": 72,
+    "annotation": {
+      "slideWidth": 43824,
+      "x": 0.5872213249995879,
+      "y": 0.4259481745651679,
+      "angle": -3.102397,
+      "sourceId": "2182"
+    }
+  },
+  "henleThick": {
+    "tissue": "kidney",
+    "label": "Henle's loop, thick",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/kidney",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5f9fe9fbd8ca4499343163.dzi",
+    "z": 16,
+    "x": 98,
+    "y": 73,
+    "annotation": {
+      "slideWidth": 43824,
+      "x": 0.5746364400050643,
+      "y": 0.43228990512376597,
+      "angle": 3.141593,
+      "sourceId": "2182"
+    }
   }
 }

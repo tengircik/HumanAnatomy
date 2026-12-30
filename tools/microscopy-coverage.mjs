@@ -1,6 +1,6 @@
 // Regenerate an auditable list of cell references and missing subtype evidence.
 import { writeFileSync } from "node:fs";
-import { namedField, reference } from "../src/fields.js";
+import { fieldSelection, reference } from "../src/fields.js";
 import { profiles } from "../src/cellProfiles.js";
 import catalog from "../src/catalog.json" with { type: "json" };
 import fields from "../src/fields.json" with { type: "json" };
@@ -27,12 +27,16 @@ for (const [key, [name]] of Object.entries(profiles)) {
 }
 let matches = 0,
   markers = 0,
+  regions = 0,
   total = 0;
 for (const [table, { cells }] of Object.entries(catalog)) {
   for (const [name, id] of cells) {
-    const term = namedField(table, name);
-    const stained = !!fields[term]?.immunostain;
-    matches += Number(!!term && !stained);
+    const { id: field, basis } = fieldSelection(table, name);
+    const region = basis === "region";
+    const term = basis === "named";
+    regions += Number(region);
+    const stained = term && !!fields[field].immunostain;
+    matches += Number(term && !stained);
     markers += Number(stained);
     total++;
     add(
@@ -40,8 +44,14 @@ for (const [table, { cells }] of Object.entries(catalog)) {
       table,
       name,
       id,
-      stained ? "Marker-stained field" : term ? "Name match" : "Tissue context",
-      reference(table, name),
+      stained
+        ? "Marker-stained field"
+        : term
+          ? "Name match"
+          : region
+            ? "Source region"
+            : "Tissue context",
+      field,
     );
   }
 }
@@ -55,5 +65,6 @@ console.log({
   records: total,
   nameMatches: matches,
   markerFields: markers,
-  tissueContext: total - matches - markers,
+  sourceRegions: regions,
+  tissueContext: total - matches - markers - regions,
 });

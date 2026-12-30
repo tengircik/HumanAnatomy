@@ -20,7 +20,7 @@ test("All model and catalogue references resolve", () => {
   expect(reference("thyroid", "Delta cell")).toBeUndefined();
   expect(reference("eye", "unknown subtype")).toBe("retinaLayer");
   const annotated = Object.values(fields).filter((field) => field.annotation);
-  expect(annotated).toHaveLength(47);
+  expect(annotated).toHaveLength(54);
   for (const { x, y, annotation } of annotated) {
     const px = annotation.x * annotation.slideWidth - x * 254;
     const py = annotation.y * annotation.slideWidth - y * 254;
@@ -31,6 +31,44 @@ test("All model and catalogue references resolve", () => {
   );
   expect(fields.liver.annotation.x).not.toBe(fields.kupffer.annotation.x);
 });
+test("Renal records distinguish tissue regions from named cells", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  await page.click("#cellAtlas summary");
+  await page.getByLabel("Reference table").selectOption("kidney");
+  for (const [name, id] of [
+    ["Mesangial Cell", "renalMesangial"],
+    ["Distal Convoluted Tubule Cell", "renalDistal"],
+    ["Descending Thin Limb Cell", "henleThin"],
+    ["Thick Ascending Limb Cell", "henleThick"],
+    ["Collecting Duct Cell", "collecting"],
+    ["Glomerular Capillary Endothelial Cell", "renalLoop"],
+    ["Parietal Epithelial Cell", "renalCapsule"],
+    ["Proximal Tubule Epithelial Cell", "renal"],
+  ]) {
+    const cell = catalog.kidney.cells.find((c) => c[0] === name);
+    await page
+      .getByLabel("ASCT+B cell record")
+      .selectOption({ label: name + " · " + cell[1] });
+    await page.click("#recordField");
+    await expect(page.locator("#fields")).toHaveValue(id);
+    await expect(page.locator("dialog output")).toHaveText("1.0×");
+    await expect(page.locator("dialog p").first()).toContainText(
+      id === "renalMesangial" ? "Name match" : "Source region",
+    );
+    await expect(
+      page.getByRole("button", { name: "Source region" }),
+    ).toBeVisible();
+    await page.click("dialog .close");
+  }
+  expect(reference("lung", "Mesangial Cell")).toBe("lung");
+  expect(reference("kidney", "Connecting Tubule Principal Cell")).not.toBe(
+    "collecting",
+  );
+});
+
 test("Offline microscopy gallery decodes and magnifies real images", async ({
   page,
 }) => {

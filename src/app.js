@@ -31,7 +31,7 @@ import {
 } from "./breathing.js";
 import { cellControls, keyFor } from "./cellProfiles.js";
 import { inspect, specimen } from "./microscopy.js";
-import { fieldViewer, reference, namedField } from "./fields.js";
+import { fieldViewer, fieldSelection } from "./fields.js";
 import { adipose } from "./adipose.js";
 import { lumen } from "./lumen.js";
 import { plate } from "./cells.js";
@@ -677,12 +677,8 @@ function panel() {
       draw();
     },
     (key, title, record = false) => {
-      fieldViewer(
-        article,
-        reference(key, record ? title : null),
-        title,
-        record && namedField(key, title) ? "named" : record,
-      );
+      const { id, basis } = fieldSelection(key, record ? title : null);
+      fieldViewer(article, id, title, basis);
       dialog.showModal();
     },
   );

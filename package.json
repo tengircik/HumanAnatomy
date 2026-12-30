@@ -1,6 +1,6 @@
 {
   "name": "human-anatomy",
-  "version": "0.34.14",
+  "version": "0.34.15",
   "description": "",
   "main": "desktop.cjs",
   "scripts": {

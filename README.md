@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.14 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.15 is an educational prototype with partial anatomical coverage.
 
 ## Liver segments
 
@@ -122,7 +122,7 @@ To package alongside a running desktop build, use `npm run package -- --versione
 
 - Rotate, pan and zoom at the same drawing resolution used for a stationary view. Loaded high-detail geometry stays active during interaction. Larger zoom steps take longer so you can follow the transition into the tissue.
 - Search **Pancreas**. Under **Cell study**, choose **Pancreatic beta cell** and rotate the [3D example](docs/beta.png). Switch to an alpha cell without leaving the current scale. Other examples include retinal rods and cones, cartilage, cerebellar Purkinje cells and ciliated cells of the uterine tube.
-- Choose **View micrograph** under **Cell study** to inspect an offline specimen for any of the 63 model profiles. Each profile opens a distinct reference. The [coverage report](docs/microscopy-coverage.csv) distinguishes cell name matches from tissue context in the catalogue. Scroll to zoom, drag to pan and switch fields using **Browse microscopy**. **Related microscopy** under **Cell records** shows a reference for the selected cell family or tissue. A reference does not establish the precise subtype. See the [microscopy register](docs/CELLS.md#microscopy-register) for sources and reuse terms.
+- Choose **View micrograph** under **Cell study** to inspect an offline specimen for any of the 65 model profiles. Each profile opens a distinct reference. The [coverage report](docs/microscopy-coverage.csv) distinguishes cell name matches from tissue context in the catalogue. Scroll to zoom, drag to pan and switch fields using **Browse microscopy**. **Related microscopy** under **Cell records** shows a reference for the selected cell family or tissue. A reference does not establish the precise subtype. See the [microscopy register](docs/CELLS.md#microscopy-register) for sources and reuse terms.
 - Expand **Cell records** to inspect [HuBMAP ASCT+B annotations](docs/CELLS.md). The record selector shows cell names, available Cell Ontology IDs and example markers. Select a different reference table for independent browsing. A regional match uses a name or identifier. A table overview covers a broader structure.
 - The 63 teaching profiles share geometry families. The 1,719 table entries include overlapping cell types and subtypes across sources. There are 606 distinct Cell Ontology IDs. The app does not contain 1,719 reconstructed cell meshes.
 

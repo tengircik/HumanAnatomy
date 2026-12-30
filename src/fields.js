@@ -116,8 +116,36 @@ const terms = {
   "type i pneumocyte": "alveolar",
   "type ii pneumocyte": "lung",
 };
+// HPA names the structure here, without identifying a cellular subtype.
+export function regionalField(key, record) {
+  if (key !== "kidney") return;
+  const name = record.trim().toLowerCase();
+  if (name === "parietal epithelial cell") return "renalCapsule";
+  if (name === "glomerular capillary endothelial cell") return "renalLoop";
+  if (
+    /^proximal tubule (epithelial cell|cell epithelial)( segment [123])?$/.test(
+      name,
+    )
+  )
+    return "renal";
+  if (/^distal convoluted tubule cell( type [12])?$/.test(name))
+    return "renalDistal";
+  if (/^(descending|ascending) thin limb cell( type [123])?$/.test(name))
+    return "henleThin";
+  if (/^((medullary|cortical) )?thick ascending limb cell$/.test(name))
+    return "henleThick";
+  if (
+    /^((cortical|inner medullary|outer medullary) )?collecting duct ((principal|intercalated) )?cell( type [ab])?$/.test(
+      name,
+    )
+  )
+    return "collecting";
+}
+
 export function namedField(key, record) {
   const normalized = record.toLowerCase().trim();
+  if (key === "kidney" && normalized === "mesangial cell")
+    return "renalMesangial";
   if (key === "pancreas") {
     const immunostains = {
       "delta cell": "delta",
@@ -134,9 +162,16 @@ export function namedField(key, record) {
     return;
   return Object.hasOwn(terms, normalized) ? terms[normalized] : undefined;
 }
+export function fieldSelection(key, record) {
+  if (!record) return { id: modelFields[key] ?? key, basis: false };
+  const named = namedField(key, record);
+  if (named) return { id: named, basis: "named" };
+  const region = regionalField(key, record);
+  if (region) return { id: region, basis: "region" };
+  return { id: contexts[key], basis: true };
+}
 export function reference(key, record) {
-  if (!record) return modelFields[key] ?? key;
-  return namedField(key, record) ?? contexts[key];
+  return fieldSelection(key, record).id;
 }
 
 async function loadImage(file) {
@@ -185,9 +220,13 @@ export function fieldViewer(article, id, title, record = false, back) {
   article.querySelector("p").textContent =
     (record !== true && field.immunostain
       ? "Marker-stained reference · separate specimen · "
-      : record
-        ? "Related field only · record subtype unverified · "
-        : "Reference field · ") + caption;
+      : record === "region"
+        ? "Source region · record subtype unverified · "
+        : record === "named"
+          ? "Name match · record subtype unverified · "
+          : record
+            ? "Related field only · record subtype unverified · "
+            : "Reference field · ") + caption;
   const [source, license] = article.querySelectorAll("small a");
   source.href = field.source;
   article.querySelector("small span").textContent =

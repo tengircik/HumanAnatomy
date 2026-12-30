@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.15 · 2026-12-30
+
+- Add six annotated kidney fields from the Human Protein Atlas and restore the proximal tubule region on the existing field.
+- Distinguish a cell name match from a renal region or broader tissue reference in both the viewer and the coverage export.
+
 ## 0.34.14 · 2026-12-30
 
 - Add a pancreatin assay option for sandwich portions and dry boiled pasta. Limit intestinal starch transfer to 120 minutes per parcel under this option.
