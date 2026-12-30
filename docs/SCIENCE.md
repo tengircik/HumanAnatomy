@@ -481,6 +481,10 @@ Run `python tools/acylation_scan.py --human`, then `python tools/deacylation_sca
 
 Run `node tools/human-trypsin-audit.mjs` to regenerate the [contact audit](human-trypsin-contacts.csv) against omitted SPINK1 chain D heavy atoms. At frame 0, the nearest pair is His63 CD2–Thr40 OG1 at 1.94 Å. His63 NE2 is 2.05 Å from the same oxygen. This close contact shows why the restored rotamer and the fixed inhibitor pose require further refinement. Omitted atoms exert no forces in the cluster calculation. The exported energy uses the same cluster composition within each stage. No free energy or kinetic rate is fitted.
 
+In the human trypsin viewer, use **SPINK1 contact** to track one of the six reconstructed atoms or follow the closest pair. Gold marks the nearest omitted inhibitor heavy atom for that selection. The dashed line shows separation in the model. The 2.5 Å warning is a visual screening threshold and does not account for element-specific radii. The nearest overall contact remains listed independently of the selection.
+
+The CSV reports six distances for each of 50 frames. Its crystal column measures the same pair using deposited coordinates, even when a different neighbor would be closer in the crystal. The 50 Ser200 Oγ comparisons are blank because 7QE8 contains alanine at that position. Reusing a single crystal structure across frames does not provide independent observations of the reaction.
+
 ## Rice cultivar and preparation (0.34.5)
 
 Liu et al. measured trichloroacetic-acid-soluble protein after 120 minutes of pepsin and after a further 120 minutes with a pancreatic enzyme preparation at 37 °C. The gastric assay uses acid and the intestinal phase starts at pH 8.0. We digitize Figure 1 for X2 and T15 under six preparations each. The [24 endpoints and fits](rice-cooking.csv) report values at approximately 0.2 percentage points per image pixel. [Liu et al., methods and Figure 1](https://doi.org/10.1002/fsn3.884)

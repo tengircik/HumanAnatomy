@@ -41,6 +41,29 @@ test("Human cluster preserves the ester and atom identities across solvent excha
     ["humanDeacylation", hydro],
   ]) {
     expect(audit[name]).toHaveLength(25);
+    for (const [i, row] of audit[name].entries()) {
+      expect(row.contacts.map((c) => c.index)).toEqual(model.restored);
+      expect(Math.min(...row.contacts.map((c) => c.distance))).toBe(
+        row.distance,
+      );
+      for (const c of row.contacts) {
+        const distance = (p) =>
+          Math.hypot(
+            ...p.map(
+              (v, j) => v + model.origin[j] - [23.667, -16.522, -2.068][j],
+            ),
+          );
+        expect(c.label).toBe("THR D 40 OG1");
+        expect(distance(c.point)).toBeCloseTo(0, 9);
+        expect(distance(model.frames[i].points[c.index])).toBeCloseTo(
+          c.distance,
+          4,
+        );
+        if (c.index === 19) expect(c.crystal).toBeNull();
+        else
+          expect(distance(model.deposited[c.index])).toBeCloseTo(c.crystal, 4);
+      }
+    }
     expect(
       audit[name].every(
         (row) =>
@@ -67,6 +90,34 @@ test("Human stages scrub in both directions without borrowing bovine crystals", 
   await expect(page.locator("#pocketDistance")).toContainText(
     "omitted crystal",
   );
+  const guide = page.locator("#omittedField output");
+  const atom = page.getByLabel("Restored atom");
+  await expect(guide).toContainText("1.94 Å · 7QE8 3.69 Å");
+  const canvas = page.locator("#molecules canvas");
+  await expect(canvas).toBeInViewport({ ratio: 0.95 });
+  const guidePixels = () =>
+    canvas.evaluate((c) => {
+      const { data } = c.getContext("2d").getImageData(0, 0, c.width, c.height);
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4)
+        if (
+          data[i] > 245 &&
+          Math.abs(data[i + 1] - 202) < 8 &&
+          Math.abs(data[i + 2] - 99) < 8
+        )
+          count++;
+      return count;
+    });
+  const marked = await guidePixels();
+  await atom.selectOption("off");
+  const unmarked = await guidePixels();
+  expect(marked).toBeGreaterThan(unmarked + 15);
+  await atom.selectOption("5");
+  await expect(guide).toContainText("2.05 Å · 7QE8 4.30 Å");
+  await atom.selectOption("19");
+  await expect(guide).toContainText("7QE8 lacks Ser");
+  await atom.selectOption("nearest");
+  expect(await guidePixels()).toBeGreaterThan(unmarked + 15);
   await page.click("#trypsinReference");
   await page.click("#cycleMode");
   const control = page.getByLabel("Reaction coordinate", { exact: true });
@@ -80,7 +131,12 @@ test("Human stages scrub in both directions without borrowing bovine crystals", 
   await expect(page.locator("#trypsinDetails")).toContainText("Ser200");
   await page.click("#forceStudy summary");
   await expect(page.locator("#forceStudy")).toContainText("F(H74)");
-  await page.screenshot({ path: "release/humanTrypsin344.png" });
+  await expect(guide).toContainText("1.97 Å · 7QE8 3.69 Å");
+  await page
+    .locator("#molecules")
+    .evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await expect(page.locator("#molecules canvas")).toBeInViewport();
+  await page.screenshot({ path: "release/humanTrypsin3418.png" });
   await control.fill("12");
   await expect(page.locator("#trypsinDetails")).toContainText(
     "His63 holds H59",

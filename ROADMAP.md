@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.17
+## Status at 0.34.18
+
+Version 0.34.18 compares six restored human trypsin atoms with omitted SPINK1 neighbors across both reaction stages. The [contact distances](docs/human-trypsin-contacts.csv) expose a persistent close approach. Refining the interface and validating food-specific rates remain open.
 
 Version 0.34.17 adds distributed transit and a [first-pass glucose scenario](docs/SCIENCE.md#distributed-transit-and-first-pass-uptake-03417). It accounts for systemic entry without predicting blood glucose concentrations. Meal-specific extraction, recirculation and independent validation remain open.
 

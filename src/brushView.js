@@ -328,6 +328,29 @@ function orbit(canvas) {
         }
       ctx.restore();
     }
+    if (frame?.omitted) {
+      const { point, index } = frame.omitted;
+      const [x, y] = project(point);
+      const [u, v] = project(frame.points[index]);
+      ctx.save();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ffca63";
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(u, v);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(x, y, 0.4 * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = "rgba(255,189,66,0.55)";
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(u, v, 0.54 * scale, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
+    }
     if (frame?.selected) {
       const { i, j } = frame.selected;
       const [a, b] = [i, j].map((k) => project(frame.points[k]));
@@ -409,7 +432,13 @@ export function brushView(box, initial, request) {
   viewer.innerHTML = `<div class="switchDomain"><button>ntMGAM</button><button>ntSI</button><button>Binding site</button></div>
  <button id="amylaseToggle">α-Amylase · trapped intermediate</button><button id="reactionToggle" aria-pressed="false">Hydrolysis · bond changes</button>
  <div class="domainName"></div>
+ <div class="scanStage">
  <canvas width="560" height="424" aria-label="Rotatable enzyme backbone"></canvas>
+ <div id="omittedField" hidden>
+ <label>SPINK1 contact<select aria-label="Restored atom"><option value="nearest">Nearest restored atom</option></select></label>
+ <output></output>
+ <small>Gold · omitted inhibitor atom and distance guide. No force or bond is applied.</small>
+ </div></div>
 <div id="bondScan" hidden>
  <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup><optgroup label="Human trypsin"><option value="12">7QE8 · modeled peptide acylation</option><option value="13">7QE8 · modeled ester hydrolysis</option></optgroup><optgroup label="Bovine trypsin"><option value="10">2PTC · forced peptide acylation</option><option value="11">2PTC · ester hydrolysis</option><option value="8">3VPK · acyl ester hydrolysis</option></optgroup><optgroup label="Porcine elastase"><option value="9">1QIX · peptide ester hydrolysis</option></optgroup></select>
  <div id="cyclePanel" hidden><button id="cycleMode" aria-pressed="false">Link both stages</button><output id="cyclePhase"></output>
@@ -445,6 +474,12 @@ export function brushView(box, initial, request) {
   toggle.setAttribute("aria-label", toggle.title);
   box.querySelector(".enzymeHead button").after(toggle);
   const canvas = viewer.querySelector("canvas");
+  const contactPanelElement = viewer.querySelector("#omittedField");
+  const contactAtom = contactPanelElement.querySelector("select");
+  for (const i of humanAcylationScan.restored)
+    contactAtom.add(new Option(humanAcylationScan.labels[i], String(i)));
+  contactAtom.add(new Option("Hide contact guide", "off"));
+  contactAtom.onchange = () => renderScan();
   const { reset, animate } = orbit(canvas);
   const displayContacts = contactPanel(viewer, animate);
   const amylase = viewer.querySelector("#amylaseStudy"),
@@ -757,11 +792,36 @@ export function brushView(box, initial, request) {
         ? frozenShell(model, frame)
         : null;
     const near = shell ? pocketCheck(model, frame, shell) : null;
-    const contact = human
+    const audit = human
       ? humanTrypsinAudit[deacylation ? "humanDeacylation" : "humanAcylation"][
           local
         ]
       : null;
+    const contact = audit;
+    const guide =
+      human && contactAtom.value !== "off"
+        ? audit.contacts.find(
+            (c) =>
+              c.index ===
+              (contactAtom.value === "nearest"
+                ? audit.index
+                : Number(contactAtom.value)),
+          )
+        : null;
+    contactPanelElement.hidden = !human;
+    contactPanelElement.querySelector("output").textContent = guide
+      ? model.labels[guide.index] +
+        " ↔ " +
+        guide.label +
+        " · " +
+        guide.distance.toFixed(2) +
+        " Å · " +
+        (guide.crystal === null
+          ? "7QE8 lacks Ser Oγ"
+          : "7QE8 " + guide.crystal.toFixed(2) + " Å") +
+        (guide.distance < 2.5 ? " · possible overlap" : "")
+      : "";
+    contactPanelElement.querySelector("small").hidden = !guide;
     rx.querySelector("#pocketDistance").textContent = contact
       ? "Restored " +
         model.labels[contact.index] +
@@ -806,6 +866,7 @@ export function brushView(box, initial, request) {
       elements: near ? [...model.elements, near.element] : model.elements,
       colors,
       shell: shellShown ? shell : null,
+      omitted: guide,
       neighbor: near ? model.elements.length : null,
       tracked: !!target,
       selected: target
@@ -1084,7 +1145,7 @@ export function brushView(box, initial, request) {
   function show(on) {
     pause();
     viewer.hidden = !on;
-    if (on) viewer.querySelector("#bondScan").before(canvas);
+    if (on) viewer.querySelector(".scanStage").prepend(canvas);
     else canvas.remove();
     toggle.setAttribute("aria-pressed", String(on));
     if (on) {

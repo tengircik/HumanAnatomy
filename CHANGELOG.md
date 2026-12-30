@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.18 · 2026-12-30
+
+- Keep the molecular view visible while scrolling through reaction controls on wide screens.
+- Inspect individual human trypsin contacts with SPINK1 during both reaction stages. Export all 300 modeled distances and the 250 available crystal comparisons.
+
 ## 0.34.17 · 2026-12-30
 
 - Compare fixed and distributed transit after intestinal absorption. Preserve transport choices across microscopy and timeline navigation.
