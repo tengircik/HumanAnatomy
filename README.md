@@ -1,6 +1,6 @@
 # Human Anatomy
 
-An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.16 is an educational prototype with partial anatomical coverage.
+An interactive 3D anatomy atlas for the web and Windows x64. Compare female and male reference assemblies, isolate surfaces and inspect their source labels. Version 0.34.17 is an educational prototype with partial anatomical coverage.
 
 ## Liver segments
 
@@ -14,7 +14,7 @@ Choose an egg sandwich in the digestive tour and expand **Baguette · oral and g
 
 In **Pancreatic proteases**, open **Human trypsin · 7QE8 peptide model**. Link the acylation and hydrolysis stages to follow the inhibitor peptide bond, ester and water oxygen. Toggle crystal positions to inspect where the model differs from the deposited interface.
 
-In the digestive tour, open **Digestion**, select a nutrient and expand **After absorption**. The panel tracks intestinal uptake, mass in transit and arrival at the liver or venous blood. The transit delay is adjustable.
+In the digestive tour, open **Digestion**, select a nutrient and expand **After absorption**. The panel tracks intestinal uptake, mass in transit and arrival at the liver or venous blood. Choose a fixed delay or distributed transit with the same mean. For starch, vary the assumed first-pass uptake to see how much reaches systemic blood. Values track original nutrient equivalents.
 
 In the digestive tour, enable the meal and choose an egg sandwich. Expand **Egg white · trypsin after pepsin** to compare measured responses. The probe moves independently of the meal. In the pancreatic protease reaction viewer, expand **Energy and hydrogen force** and scrub the reaction coordinate. Each stage starts at its own zero. See [methods and scope](docs/SCIENCE.md).
 

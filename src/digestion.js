@@ -11,7 +11,7 @@ import { pastaDegree } from "./pastaProtein.js";
 import { eggFits, eggDegree } from "./egg.js";
 import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
 import { elapsed, environment, tourTime } from "./physiology.js";
-import { transportBalance } from "./nutrientTransport.js";
+import { transportBalance, dispersedArrival } from "./nutrientTransport.js";
 import { hydrolysis, branchShare } from "./brush.js";
 import { baseline } from "./food.js";
 import {
@@ -312,6 +312,22 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     if (phaseMinutes) output[offset + phaseOffset + 2] = intestinalConverted;
     if (gastricFit) output[offset + gastricTransferOffset] = gastricConverted;
   }
+  const arrivalCache = new Map();
+  let sampleTimes;
+  function distributed(index, delayMinutes) {
+    const cached = arrivalCache.get(index);
+    if (cached?.delayMinutes === delayMinutes) return cached.arrival;
+    sampleTimes ??= Float64Array.from({ length: end + 1 }, (_, i) =>
+      elapsed(i / hz, food.timing),
+    );
+    const masses = Float64Array.from(
+      sampleTimes,
+      (_, i) => food.mass[index] * output[i * stride + index * 4 + 3],
+    );
+    const arrival = dispersedArrival(sampleTimes, masses, delayMinutes * 60);
+    arrivalCache.set(index, { delayMinutes, arrival });
+    return arrival;
+  }
   return (time) => {
     const f = Math.min(end, Math.max(0, time * hz)),
       i = Math.floor(f),
@@ -344,7 +360,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
           }
         : null,
       gastricStarch: gastricFit ? read(gastricTransferOffset) : null,
-      transport(index, delayMinutes) {
+      transport(index, delayMinutes, spread = false) {
         return transportBalance(
           (seconds) => {
             const frame = tourTime(seconds, food.timing) * hz;
@@ -357,6 +373,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
           },
           elapsed(time, food.timing),
           delayMinutes * 60,
+          spread && delayMinutes > 0 ? distributed(index, delayMinutes) : null,
         );
       },
       flux: vector(12),

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.17 · 2026-12-30
+
+- Compare fixed and distributed transit after intestinal absorption. Preserve transport choices across microscopy and timeline navigation.
+- Split starch-derived portal delivery into first-pass liver uptake and systemic entry, with cumulative amounts and rates.
+
 ## 0.34.16 · 2026-12-30
 
 - Preserve the stationary comparison canvas when rotating or zooming with cameras unlinked. Camera-only frames reuse the current pose and section geometry.

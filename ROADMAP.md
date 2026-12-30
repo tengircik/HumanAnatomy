@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.16
+## Status at 0.34.17
+
+Version 0.34.17 adds distributed transit and a [first-pass glucose scenario](docs/SCIENCE.md#distributed-transit-and-first-pass-uptake-03417). It accounts for systemic entry without predicting blood glucose concentrations. Meal-specific extraction, recirculation and independent validation remain open.
 
 Version 0.34.16 isolates independent camera redraws and suspends the atlas frame loop at rest. The [interaction checks](ARCHITECTURE.md#interaction-measurement) cover both independent and linked controls. Device-wide performance and complete section coverage remain open.
 
