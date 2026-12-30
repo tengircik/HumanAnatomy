@@ -1,0 +1,7 @@
+Food,k per min,Lower k one pixel,Upper k one pixel,Accessible fraction,Check minute,Observed percent,Predicted percent,Error pp,Figure 3
+White bread,0.102006,0.084967,0.138629,0.318409,60,67.294,67.732,0.438,https://doi.org/10.1016/j.foodchem.2018.09.025
+White bread,0.102006,0.084967,0.138629,0.318409,90,68.706,67.763,-0.943,https://doi.org/10.1016/j.foodchem.2018.09.025
+Wheat spaghetti,0.070711,0.068617,0.072943,0.719593,60,71.663,75.487,3.825,https://doi.org/10.1016/j.foodchem.2018.09.025
+Wheat spaghetti,0.070711,0.068617,0.072943,0.719593,90,78.689,76.255,-2.434,https://doi.org/10.1016/j.foodchem.2018.09.025
+Gluten-free spaghetti,0.051635,0.050675,0.052621,0.937120,60,88.290,91.256,2.965,https://doi.org/10.1016/j.foodchem.2018.09.025
+Gluten-free spaghetti,0.051635,0.050675,0.052621,0.937120,90,89.461,94.025,4.564,https://doi.org/10.1016/j.foodchem.2018.09.025

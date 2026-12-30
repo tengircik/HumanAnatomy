@@ -27,6 +27,9 @@ import {
 } from "../src/gastricStarch.js";
 import { mouthfuls, oralProducts } from "../src/mastication.js";
 import {
+  fitIntestinalStarch,
+  intestinalStarchFits,
+  intestinalCheck,
   gastricAssayEnd,
   starchAssays,
   starchAssaySource,
@@ -500,5 +503,43 @@ writeFileSync(
         ].join(","),
       ),
     ),
+  ].join("\n") + "\n",
+);
+
+// Perturb each of the three marker centers separately by up to one pixel.
+// Keep the axes fixed and report the range over all 27 combinations.
+writeFileSync(
+  new URL("../docs/intestinal-starch.csv", import.meta.url),
+  [
+    "Food,k per min,Lower k one pixel,Upper k one pixel,Accessible fraction,Check minute,Observed percent,Predicted percent,Error pp,Figure 3",
+    ...starchAssays.flatMap((trial, i) => {
+      const fit = intestinalStarchFits[i];
+      const rates = Array.from({ length: 27 }, (_, n) => {
+        const points = [120, 150, 240].map((minute, j) => {
+          const p = trial.points.find((row) => row.minute === minute);
+          const dy = (Math.floor(n / 3 ** j) % 3) - 1;
+          return {
+            minute,
+            short:
+              (100 * (trial.zero - p.shortY - dy)) / (trial.zero - trial.full),
+          };
+        });
+        return fitIntestinalStarch({ points }).k;
+      });
+      return intestinalCheck(trial, fit).map((r) =>
+        [
+          trial.label,
+          fit.k.toFixed(6),
+          Math.min(...rates).toFixed(6),
+          Math.max(...rates).toFixed(6),
+          fit.limit.toFixed(6),
+          r.minute,
+          r.observed.toFixed(3),
+          r.predicted.toFixed(3),
+          r.error.toFixed(3),
+          starchAssaySource,
+        ].join(","),
+      );
+    }),
   ].join("\n") + "\n",
 );

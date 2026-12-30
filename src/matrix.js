@@ -1,3 +1,4 @@
+import { intestinalStarchFits } from "./starchAssay.js";
 import { salmonFits } from "./salmon.js";
 import { salivaData } from "./saliva.js";
 import { gastricStarchFit, gastricStarchSource } from "./gastricStarch.js";
@@ -76,6 +77,11 @@ export const matrices = {
   },
 };
 export function matrixFit(food, id) {
+  if (id === 1 && food.phaseFit) {
+    if (food.study) return intestinalStarchFits[0];
+    if (food.key === "pasta" && food.preparation === 0)
+      return intestinalStarchFits[1];
+  }
   if (id === 0 && food.mouthful) return food.mouthful;
   if (food.key === "pasta" && id === 1) return pastaFits[food.preparation ?? 0];
   return matrices[food.key]?.[id];

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.14 · 2026-12-30
+
+- Add a pancreatin assay option for sandwich portions and dry boiled pasta. Limit intestinal starch transfer to 120 minutes per parcel under this option.
+- Report live intestinal starch conversion, flux and parcel counts inside and past the assay window.
+- Show measured and predicted short products at two withheld times for each of three foods. Export sensitivity to marker placement.
+
 ## 0.34.13 · 2026-12-29
 
 - Close the two remaining sampled male liver contours at 75% sagittal and coronal depth. Limit the additional corrections to two identified pairs of directed source edges.

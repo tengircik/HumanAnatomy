@@ -242,6 +242,7 @@ export function enzymePanel(scope, initial, request) {
       breadGastric,
       nutrients,
       gastricStarch,
+      intestinalStarch,
       sucrose,
       oral,
       salmonProtein,
@@ -262,7 +263,7 @@ export function enzymePanel(scope, initial, request) {
       showEggResponse(eggResponse);
       showRice(riceProtein, riceCooking);
       showBreadGastric(breadGastric);
-      showStarchAssay({ food, nutrients, gastricStarch });
+      showStarchAssay({ food, nutrients, gastricStarch, intestinalStarch });
       showSalmon(salmonProtein);
       showPastaProtein(pastaProtein);
       cleavageBox.hidden = food.key !== "chicken";

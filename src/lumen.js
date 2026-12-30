@@ -123,6 +123,7 @@ export function lumen(article, d, sex, initial) {
     .map(([key, [name]]) => '<option value="' + key + '">' + name + "</option>")
     .join("")}</select>
 <select id="pastaPrep" aria-label="Pasta preparation" hidden>${pastaFits.map((fit, i) => '<option value="' + i + '">' + fit.name + "</option>").join("")}</select>
+<select id="starchModel" aria-label="Intestinal starch model" hidden><option value="standard">Starch · standard matrix</option><option value="phase">Starch · pancreatin assay</option></select>
 <select id="chewingStudy" aria-label="Chewing protocol" hidden><option value="timed">Chewing · timed study</option><option value="legacy">Chewing · assumed 15 s</option></select>
 <select id="sucroseShare" aria-label="Jam sucrose share" hidden><option value="">Jam · unknown</option>${[0, 25, 50, 75, 100].map((n) => '<option value="' + n + '">Jam · ' + n + "% sucrose</option>").join("")}</select>
 <select id="lipidRef" aria-label="Lipase calibration" title="Transfer test-meal lipase activity and output to this scenario. Transit stays fixed.">${lipidRefs.map((r, i) => '<option value="' + i + '">Lipase · ' + r.name + "</option>").join("")}</select>
@@ -177,6 +178,8 @@ export function lumen(article, d, sex, initial) {
   el("lipidRef").onchange = updateFood;
   el("recipe").value = food.key;
   el("pastaPrep").value = food.preparation ?? 0;
+  el("starchModel").value = food.phaseFit ? "phase" : "standard";
+  el("starchModel").onchange = updateFood;
   el("pastaPrep").onchange = updateFood;
   el("chewingStudy").value = initial?.chewingStudy ?? "timed";
   el("chewingStudy").onchange = updateFood;
@@ -190,6 +193,11 @@ export function lumen(article, d, sex, initial) {
       +el("pastaPrep").value,
       el("chewingStudy").value === "timed",
     );
+    const eligible =
+      !!next.study || (next.key === "pasta" && next.preparation === 0);
+    el("starchModel").hidden = !eligible;
+    if (!eligible) el("starchModel").value = "standard";
+    next.phaseFit = eligible && el("starchModel").value === "phase";
     el("chewingStudy").hidden = !next.study && next.key !== "pasta";
     el("sucroseShare").hidden = !next.study;
     if (next.study && el("sucroseShare").value !== "")
@@ -197,6 +205,7 @@ export function lumen(article, d, sex, initial) {
     next.lipidRef = +el("lipidRef").value;
     el("pastaPrep").hidden = next.key !== "pasta";
     if (
+      !!food.phaseFit !== next.phaseFit ||
       food.sucroseShare !== next.sucroseShare ||
       food.mouthful !== next.mouthful ||
       food.lipidRef !== next.lipidRef ||

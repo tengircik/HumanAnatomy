@@ -63,6 +63,67 @@ export function starchAssayAt(assay, minutes) {
   };
 }
 
+// Fit the gain in DP ≤ 10 products relative to starch remaining at the
+// switch. With x = exp(-30k), gain120/gain30 = 1 + x + x² + x³.
+export function fitIntestinalStarch(trial) {
+  const value = (t) =>
+    trial.points.find((p) => p.minute === gastricAssayEnd + t)?.short;
+  const start = value(0),
+    first = value(30) - start,
+    last = value(120) - start;
+  if (!(
+    start >= 0 &&
+    first > 0 &&
+    first < last &&
+    last < 4 * first &&
+    last <= 100 - start
+  ))
+    throw RangeError("Incompatible intestinal starch anchors");
+  let lo = 0,
+    hi = 1;
+  for (let n = 0; n < 55; n++) {
+    const x = (lo + hi) / 2;
+    if (1 + x * (1 + x * (1 + x)) < last / first) lo = x;
+    else hi = x;
+  }
+  const k = -Math.log((lo + hi) / 2) / 30;
+  const limit = last / ((100 - start) * -Math.expm1(-120 * k));
+  if (!(limit > 0 && limit <= 1))
+    throw RangeError("Invalid accessible starch fraction");
+  return {
+    start,
+    k,
+    limit,
+    minutes: 120,
+    url: starchAssaySource,
+    note:
+      trial.label +
+      " · pancreatin mixture, short products up to 10 units. Transferred to incoming starch for at most 120 min per parcel. Excludes meal additions.",
+  };
+}
+export const intestinalStarchFits = starchAssays.map(fitIntestinalStarch);
+export function predictedShort(fit, minutes) {
+  if (!Number.isFinite(minutes) || minutes < 0 || minutes > fit.minutes)
+    return null;
+  return (
+    fit.start + (100 - fit.start) * fit.limit * -Math.expm1(-fit.k * minutes)
+  );
+}
+export function intestinalCheck(trial, fit) {
+  return trial.points
+    .filter((p) => [60, 90].includes(p.minute - gastricAssayEnd))
+    .map((p) => {
+      const minute = p.minute - gastricAssayEnd;
+      const predicted = predictedShort(fit, minute);
+      return {
+        minute,
+        predicted,
+        observed: p.short,
+        error: predicted - p.short,
+      };
+    });
+}
+
 export function starchAssayPanel(parent) {
   const holder = document.createElement("div");
   const panel = document.createElement("details");
@@ -75,7 +136,11 @@ export function starchAssayPanel(parent) {
   <table><thead><tr><th>Sample</th><th>Released</th><th>Short</th></tr></thead>
   <tbody><tr><th>Assay probe</th><td></td><td></td></tr></tbody></table>
   <output id="starchAssayRate"></output>
+  <output id="intestinalRate"></output>
+  <table aria-label="Intestinal holdout readings"><thead><tr><th>Gut min</th><th>Observed</th><th>Fit</th><th>Δ pp</th></tr></thead><tbody id="starchChecks"></tbody></table>
+  <small>Pancreatin mixture · fit at 30 and 120 intestinal minutes after the switch. Checks use two other readings from the same experiment. Δ is fit minus observation in percentage points.</small>
   <output id="starchMealContext"></output>
+  <output id="starchWindow" hidden></output>
   <small>Percent of starting starch. Short products have up to 10 glucose units. Recovery can exceed 100% in the figure. The laboratory adds pancreatin after 120 min. The gap after the switch covers unselected early samples.</small>
   <a href="${starchAssaySource}" target="_blank" rel="noopener">Freitas and Le Feunteun · Figure 3 ↗</a>`;
   holder.append(panel);
@@ -84,6 +149,7 @@ export function starchAssayPanel(parent) {
     input = panel.querySelector("input"),
     phase = panel.querySelector("#starchAssayPhase"),
     rate = panel.querySelector("#starchAssayRate"),
+    coverage = panel.querySelector("#starchWindow"),
     meal = panel.querySelector("#starchMealContext"),
     [released, short] = panel.querySelectorAll("td");
   let key, state;
@@ -101,6 +167,29 @@ export function starchAssayPanel(parent) {
         " min · " +
         (minutes <= gastricAssayEnd ? "Gastric" : "Intestinal"),
     );
+    const fit = intestinalStarchFits[select.selectedIndex];
+    write(
+      panel.querySelector("#intestinalRate"),
+      "Intestinal k · " +
+        fit.k.toFixed(4) +
+        " min⁻¹ · accessible " +
+        (100 * fit.limit).toFixed(1) +
+        "% of remaining starch",
+    );
+    panel.querySelector("#starchChecks").innerHTML = intestinalCheck(trial, fit)
+      .map(
+        (r) =>
+          "<tr><th>" +
+          r.minute +
+          "</th><td>" +
+          r.observed.toFixed(1) +
+          "%</td><td>" +
+          r.predicted.toFixed(1) +
+          "%</td><td>" +
+          r.error.toFixed(2) +
+          "</td></tr>",
+      )
+      .join("");
     write(released, assay ? assay.released.toFixed(1) + "%" : "—");
     write(short, assay ? assay.short.toFixed(1) + "%" : "—");
     const rightIndex = trial.points.findIndex(
@@ -127,10 +216,43 @@ export function starchAssayPanel(parent) {
   }
   function compareMeal() {
     if (!panel.open || !state) return;
+    const phaseState = state.intestinalStarch;
+    coverage.hidden = !phaseState;
+    if (phaseState) {
+      const {
+        minutes,
+        within,
+        completed,
+        total,
+        convertedGrams,
+        gramsPerMinute,
+      } = phaseState;
+      write(
+        coverage,
+        "Meal · intestinal starch conversion " +
+          convertedGrams.toFixed(2) +
+          " g · " +
+          gramsPerMinute.toFixed(3) +
+          " g/min. Parcels within " +
+          minutes +
+          " min: " +
+          within +
+          " of " +
+          total +
+          " · exposure complete: " +
+          completed +
+          ". Conversion by this model stops at the time limit. Absorption continues.",
+      );
+    }
     const model = (100 * (1 - state.nutrients[0][0])).toFixed(1);
     write(
       meal,
       "Meal now · " +
+        (state.food.phaseFit
+          ? "Pancreatin proxy (" +
+            (state.food.study ? "white bread" : "wheat spaghetti") +
+            ") · "
+          : "Standard matrix · ") +
         model +
         "% of starch has entered modeled shorter products." +
         (state.gastricStarch === null

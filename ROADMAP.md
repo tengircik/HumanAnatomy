@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.13
+## Status at 0.34.14
+
+Version 0.34.14 adds three [intestinal starch fits](docs/intestinal-starch.csv) with six withheld readings from the same experiment. The optional bread and wheat pasta modes transfer mixture-level rates to individual parcels. Independent food studies and enzyme-specific validation remain open.
 
 | Milestone | Status | Next evidence needed |
 | --- | --- | --- |

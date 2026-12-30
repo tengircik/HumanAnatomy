@@ -943,7 +943,7 @@ details[open] .enzymeSite {
   margin: 8px 0;
   font-size: 12px;
 }
-:is(#breadGastric, #starchAssay) :is(label, select, input, output, canvas, small, a) {
+:is(#breadGastric, #starchAssay) :is(label, select, input, output, canvas, small, a):not([hidden]) {
   display: block;
   width: 100%;
   margin: 6px 0;

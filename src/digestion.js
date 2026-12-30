@@ -57,7 +57,8 @@ export function digestiveHistory(path, history, hz, food = baseline) {
   const gastricFit = gastricStarchFit(food);
   const exposure = gastricFit ? new Float64Array(count) : null;
   const initialShort = gastricFit ? new Float64Array(count).fill(-1) : null;
-  let gastricConverted = 0;
+  let gastricConverted = 0,
+    intestinalConverted = 0;
   const branches = new Float64Array(count);
   const gastricMinutes = new Float64Array(count),
     bowelMinutes = new Float64Array(count);
@@ -80,7 +81,9 @@ export function digestiveHistory(path, history, hz, food = baseline) {
             : rice
               ? riceFits.length + riceCooking.length
               : 0),
-    stride = gastricTransferOffset + Number(!!gastricFit),
+    phaseOffset = gastricTransferOffset + Number(!!gastricFit),
+    phaseMinutes = fits[1]?.minutes,
+    stride = phaseOffset + (phaseMinutes ? 3 : 0),
     output = new Float64Array((end + 1) * stride);
   for (let frame = 0; frame <= end; frame++) {
     const t = frame / hz,
@@ -254,8 +257,17 @@ export function digestiveHistory(path, history, hz, food = baseline) {
             entered[i] = 1;
             inaccessible[i] = p[j] * (1 - intestinalFit.limit);
           }
+          // bowelMinutes includes this step. Split the last exposure exactly
+          // at the laboratory endpoint, independently for each parcel.
+          const activeStep =
+            intestinalFit?.minutes && bowelMinutes[i] > intestinalFit.minutes
+              ? fraction(
+                  intestinalFit,
+                  Math.max(0, dt - (bowelMinutes[i] - intestinalFit.minutes)),
+                )
+              : pancreas;
           let converted = intestinal
-            ? Math.max(0, p[j] - (k ? 0 : inaccessible[i])) * pancreas
+            ? Math.max(0, p[j] - (k ? 0 : inaccessible[i])) * activeStep
             : positions[i] < bulb
               ? !k && oralStep !== null
                 ? oralStep
@@ -271,6 +283,11 @@ export function digestiveHistory(path, history, hz, food = baseline) {
             );
             converted = Math.max(0, p[j] - (1 - target) / count);
             gastricConverted += converted;
+          }
+          if (!k && intestinal && phaseMinutes) {
+            intestinalConverted += converted;
+            const pastWindow = bowelMinutes[i] >= phaseMinutes;
+            output[offset + phaseOffset + Number(pastWindow)]++;
           }
           const branch = k === 0 ? branches[i] : 0;
           const split = intestinal ? branch * branchFinish : 0;
@@ -292,6 +309,7 @@ export function digestiveHistory(path, history, hz, food = baseline) {
         for (let b = 0; b < 4; b++) output[offset + k * 4 + b] += p[j + b];
       }
     }
+    if (phaseMinutes) output[offset + phaseOffset + 2] = intestinalConverted;
     if (gastricFit) output[offset + gastricTransferOffset] = gastricConverted;
   }
   return (time) => {
@@ -315,6 +333,16 @@ export function digestiveHistory(path, history, hz, food = baseline) {
       nutrients: nutrients.map((_, k) =>
         [0, 1, 2, 3].map((n) => read(k * 4 + n)),
       ),
+      intestinalStarch: phaseMinutes
+        ? {
+            minutes: phaseMinutes,
+            total: count,
+            within: output[i * stride + phaseOffset],
+            completed: output[i * stride + phaseOffset + 1],
+            convertedGrams: food.mass[0] * read(phaseOffset + 2),
+            gramsPerMinute: (food.mass[0] * read(13)) / 100,
+          }
+        : null,
       gastricStarch: gastricFit ? read(gastricTransferOffset) : null,
       transport(index, delayMinutes) {
         return transportBalance(
