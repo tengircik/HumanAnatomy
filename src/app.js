@@ -119,7 +119,27 @@ const hidden = new Set();
 const fades = new Map();
 const overlays = new Set();
 const visible = () => views.filter((v) => mode === "both" || v.sex === mode);
-const draw = () => (dirty = true);
+let ready = false,
+  scheduled = false;
+function schedule() {
+  if (!ready || scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(loop);
+}
+function draw() {
+  dirty = true;
+  schedule();
+}
+// Both WebGL canvases preserve their drawing buffers. Camera changes can
+// reuse the current pose and section geometry until model data changes.
+const cameraViews = new Set();
+function cameraChanged(view) {
+  cameraViews.add(view);
+  schedule();
+  if (linked && mode === "both") {
+    for (const peer of views) cameraViews.add(peer);
+  }
+}
 let timeout;
 function hint(msg, delay = 3600) {
   $("#hint").textContent = msg;
@@ -1123,7 +1143,7 @@ function bind() {
   for (const v of views)
     v.controls.addEventListener("change", () => {
       sync(v);
-      draw();
+      cameraChanged(v);
     });
   $$("#modes button").forEach(
     (b) => (b.onclick = () => setMode(b.dataset.mode)),
@@ -1248,6 +1268,7 @@ function bind() {
     linked = !linked;
     $("#sync").classList.toggle("active", linked);
     sync(views.find((v) => v.sex === active));
+    if (linked) draw();
   };
   $("#overlay").onclick = () => {
     if (mode !== "both") setMode("both");
@@ -1378,9 +1399,13 @@ function updatePlay() {
   $("#play").innerHTML = icon(playing ? "pause" : "play");
   icons();
 }
-let last = performance.now();
+let last;
 function loop(now) {
-  for (const view of visible()) view.nav.step(now);
+  // Keep the current frame scheduled while controls dispatch change events.
+  // Step every flight even if another independent view also needs a frame.
+  let flying = false;
+  for (const view of visible()) if (view.nav.step(now)) flying = true;
+  last ??= now;
   if (playing) {
     const dt = Math.min(0.1, (now - last) / 1000) * speed;
     time += dt;
@@ -1393,6 +1418,7 @@ function loop(now) {
   }
   last = now;
   if (dirty || playing) {
+    cameraViews.clear();
     dirty = false;
     const state = cardiovascular.sample(pumpTime);
     monitor.draw(pumpTime, state);
@@ -1456,8 +1482,17 @@ function loop(now) {
         " cm² · reference sections, alignment unverified";
       if (delta.textContent !== caption) delta.textContent = caption;
     }
+  } else if (cameraViews.size) {
+    const pending = visible().filter((v) => cameraViews.has(v));
+    cameraViews.clear();
+    for (const v of pending) {
+      v.render();
+      updatePins(v);
+    }
   }
-  requestAnimationFrame(loop);
+  scheduled = false;
+  if (playing || flying || dirty || cameraViews.size) schedule();
+  else last = undefined;
 }
 async function start() {
   icons();
@@ -1469,6 +1504,7 @@ async function start() {
       if (!measuring) choose(d, false, true);
     },
     draw,
+    cameraChanged,
     select,
     hint,
     error: hint,
@@ -1522,7 +1558,8 @@ async function start() {
   panel();
   home();
   $("#loading").remove();
-  requestAnimationFrame(loop);
+  ready = true;
+  draw();
 }
 start().catch((e) => {
   console.error(e);

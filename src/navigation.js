@@ -204,7 +204,7 @@ export function navigation(view, events, pick) {
       delta,
       direction: cam.position.clone().sub(start).normalize(),
     };
-    events.draw();
+    events.cameraChanged(view);
   }
   function step(now) {
     if (!flight) return;
@@ -217,8 +217,8 @@ export function navigation(view, events, pick) {
     view.pair = { delta: f.initial.clone().lerp(f.delta, ease), weight: 1 };
     controls.update();
     if (distance < 0.1) events.sync(view);
-    events.draw();
-    if (t < 1) return;
+    events.cameraChanged(view);
+    if (t < 1) return true;
     flight = null;
     if (f.goal >= full() * 0.98) {
       view.focused = false;

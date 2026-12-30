@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.16 · 2026-12-30
+
+- Preserve the stationary comparison canvas when rotating or zooming with cameras unlinked. Camera-only frames reuse the current pose and section geometry.
+- Stop scheduling atlas frames when idle and resume on interaction, asset arrival or playback. Exclude idle time from the playback clock.
+
 ## 0.34.15 · 2026-12-30
 
 - Add six annotated kidney fields from the Human Protein Atlas and restore the proximal tubule region on the existing field.

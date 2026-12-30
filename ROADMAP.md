@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.15
+## Status at 0.34.16
+
+Version 0.34.16 isolates independent camera redraws and suspends the atlas frame loop at rest. The [interaction checks](ARCHITECTURE.md#interaction-measurement) cover both independent and linked controls. Device-wide performance and complete section coverage remain open.
 
 Version 0.34.15 adds six [kidney microscopy fields](docs/CELLS.md#microscopy-register). The source identifies a mesangial cell by name. Twenty-seven other records now point to specific renal structures with no claim of subtype verification.
 
