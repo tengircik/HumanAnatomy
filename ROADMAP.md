@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.22
+## Status at 0.34.23
+
+Version 0.34.23 adds three [vascular comparisons](docs/DATA.md#vessel-series-in-03423). The 13 vascular records and 130 renal records cover all 143 ambiguous entries as sets. Individual correspondence, unmatched records and independent review remain open.
 
 Version 0.34.22 includes all twelve [egg white pepsin fits](docs/egg-assays.csv) from Ruan et al. and compares temperature series at live or fixed exposures. Human enzyme secretion and meal-specific protein conversion remain open.
 

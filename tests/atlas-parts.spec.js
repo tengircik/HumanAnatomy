@@ -7,6 +7,7 @@ import {
   renalSeries,
   atlasPart,
 } from "../src/atlasParts.js";
+import { vesselNames, vesselSeries } from "../src/vesselSeries.js";
 import { surfaces } from "../tools/section-audit.mjs";
 import { Vector3 } from "three";
 
@@ -67,8 +68,40 @@ test("Source subdivisions preserve side and reject ambiguous renal members", () 
   ])
     expect(pathCandidate({ ...male, ...change })).toBe("");
   const sets = rows.filter((r) => r.series);
-  expect(sets).toHaveLength(130);
-  expect(new Set(sets.map((r) => r.series)).size).toBe(8);
+  expect(
+    sets.filter((r) => !Object.values(vesselNames).includes(r.series)),
+  ).toHaveLength(130);
+  expect(sets).toHaveLength(143);
+  expect(new Set(sets.map((r) => r.series)).size).toBe(11);
+  expect(rows.filter((r) => r.match === "Ambiguous" && !r.series)).toEqual([]);
+  for (const [series, female, male] of [
+    ["sigmoid_arteries", [675, 676, 677], [633, 634, 635]],
+    ["sigmoid_veins", [660, 661, 663], [609]],
+    ["coronary_diagonals", [712], [656, 659]],
+  ]) {
+    for (const [body, expected] of [
+      ["Female", female],
+      ["Male", male],
+    ]) {
+      const members = sets.filter(
+        (r) => r.body === body && r.series === vesselNames[series],
+      );
+      expect(members.map((r) => r.index)).toEqual(expected);
+      for (const r of members) {
+        const d = views[Number(body === "Male")].meshes[r.index - 1].userData;
+        expect(r.match).toBe("Ambiguous");
+        for (const change of [
+          { id: "-" },
+          { sex: "unknown" },
+          { system: "digestive" },
+          { label: "unknown" },
+          { path: [...d.path.slice(1)] },
+          { name: d.name + "_other" },
+        ])
+          expect(vesselSeries({ ...d, ...change })).toBe("");
+      }
+    }
+  }
   expect(sets.every((r) => !r.otherIndex)).toBeTruthy();
   const kidney = views[0].meshes.find((m) => renalSeries(m.userData)).userData;
   expect(renalSeries({ ...kidney, id: "" })).toBe("");
@@ -153,4 +186,58 @@ test("Browse paired knees, unequal renal sets and conflicting records", async ({
   );
   await expect(page.locator(".sourceWarning")).toContainText("FMA:7508");
   await expect(page.locator("#panel")).not.toContainText("Male − female");
+});
+test("Vessel comparisons preserve source membership across modes and individual inspection", async ({
+  page,
+}) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  for (const [key, f, m] of [
+    ["sigmoid_arteries", 3, 3],
+    ["sigmoid_veins", 3, 1],
+    ["coronary_diagonals", 1, 2],
+  ]) {
+    await page.selectOption("#jump", key);
+    await expect(page.locator("#panel h1")).toHaveText(vesselNames[key]);
+    await expect(page.locator("#vesselStats tbody tr")).toHaveText([
+      new RegExp(f + " / " + f),
+      new RegExp(m + " / " + m),
+    ]);
+    await expect(page.locator("#partSelect option")).toHaveCount(1 + f + m);
+    await expect(page.locator("#modelType")).toHaveValue("vessel");
+    await expect(page.locator("#panel")).not.toContainText("Same kidney");
+    await expect(page.locator("#panel")).not.toContainText("Male − female");
+    if (key === "sigmoid_veins") {
+      await page
+        .locator("#panel details")
+        .filter({ hasText: "Notes & report" })
+        .locator("summary")
+        .click();
+      const download = page.waitForEvent("download");
+      await page.click("#export");
+      const report = readFileSync(await (await download).path(), "utf8");
+      expect(report).toContain("Female · 3/3 measured · median 1.578 cm²");
+      expect(report).toContain("Male · 1/1 measured · median 17.46 cm²");
+      for (const id of [660, 661, 663, 609])
+        expect(report).toContain("#" + id + " · FMA:15395");
+    }
+    await page.selectOption("#partSelect", "0");
+    await expect(page.locator("#panel")).toContainText(/Female 1.*Male 0/);
+    await page.selectOption("#partSelect", "all");
+    await page.selectOption("#partSelect", String(f));
+    await expect(page.locator("#panel")).toContainText(/Female 0.*Male 1/);
+    await page.click("[data-mode=f]");
+    await expect(page.locator("#panel h1")).toHaveText(vesselNames[key]);
+    await expect(page.locator("#partSelect option")).toHaveCount(1 + f);
+    await page.click("[data-mode=m]");
+    await expect(page.locator("#partSelect option")).toHaveCount(1 + m);
+    await page.click("[data-mode=both]");
+  }
+  await page.click("#register summary");
+  await page.selectOption("#regMatch", "Ambiguous");
+  await page.fill("#regQuery", "sigmoid veins");
+  await expect(page.locator("#regResults button")).toHaveCount(4);
+  expect(errors).toEqual([]);
 });

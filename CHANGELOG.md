@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.23 · 2026-12-31
+
+- Inspect sigmoid arteries, sigmoid veins and left coronary diagonal branches as separate sets. Switch between whole sets and individual source records.
+- Export source paths, areas and identifiers alongside the set medians. Keep ambiguous branches unpaired.
+
 ## 0.34.22 · 2026-12-31
 
 - Show the live porcine pepsin assay slope and active gastric tracer count for each sandwich portion.

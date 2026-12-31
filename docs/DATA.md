@@ -116,6 +116,18 @@ There are 282 Allen brain pairs, 14 eye pairs and five extraocular muscle pairs.
 
 [Protein Data Bank entry 1QIX](https://doi.org/10.2210/pdb1QIX/pdb) supplies the porcine enzyme in chain B, the peptide in chain A and the water coordinate used in the deacylation model. The source digest and exact atom names are in `tools/trypsin_scan.py`. See [RCSB data usage policies](https://www.rcsb.org/pages/policies) and the [original study](https://doi.org/10.1038/nsb0697-456). Computed trajectories, fitted hydrogens and partial charges are derived model outputs.
 
+## Vessel series in 0.34.23
+
+Choose **Vessel series** in the region menu. Use the surface selector to inspect an individual record or restore the set. Switching directly from a single member to the other body opens the corresponding set. The register and CSV retain the individual ambiguity flags. The text report includes all source members regardless of visibility.
+
+| Series | HRA source accession | Female indices | Male indices |
+| --- | --- | --- | --- |
+| Sigmoid arteries | UBERON:0035180 | 675, 676, 677 | 633, 634, 635 |
+| Sigmoid veins | FMA:15395 | 660, 661, 663 | 609 |
+| Left coronary diagonal branches | FMA:3860 | 712 | 656, 659 |
+
+The classifier checks the assembly, system, exact source label, accession, parent hierarchy and leaf. The female venous B record sits directly under the large intestine veins. The other two have a sigmoid vein parent. The male coronary paths include an extra cardiac artery level. Counts reflect source segmentation. Surface medians use finite positive reference areas in cm². Different segment boundaries and unverified branch identities preclude individual comparisons based on matching suffixes or inferred sex differences.
+
 ## Reference correspondence in 0.32.1
 
 The HRA paths in the bundled metadata remain unchanged. The knee lookup accepts the additional lower limb folder in the male assembly and checks laterality before grouping. Condyle subdivisions use the facet labels. The vessel A/B distinction is limited to five named vessels with matching identifiers and source paths. The full-detail bounding box centers have the same vertical order in each assembly. This test also checks the bladder dome and base. It cannot establish equal segment boundaries.

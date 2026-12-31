@@ -1,3 +1,4 @@
+import { vesselSeries, vesselNames } from "./vesselSeries.js";
 import { renalSeries, renalNames } from "./atlasParts.js";
 import { atlasPart, pathCandidate, sourceConflict } from "./atlasParts.js";
 import sharedPairs from "./sharedSurfaces.json" with { type: "json" };
@@ -164,7 +165,8 @@ export function register(views, family, title) {
         laterality: side(d),
         subdivision: subdivision(d),
         sourcePart: atlasPart(d),
-        series: renalNames[renalSeries(d)] || "",
+        series:
+          renalNames[renalSeries(d)] || vesselNames[vesselSeries(d)] || "",
         pathCandidate: pathCandidate(d),
         warning: sourceConflict(d),
         sharedSpreadNm: "",
