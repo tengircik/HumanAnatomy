@@ -1841,3 +1841,18 @@ details[open] .enzymeSite {
   min-height: 28px;
   text-align: left;
 }
+
+#wallStudy {
+  padding: 6px;
+  background: #142e3d;
+  border-radius: 8px;
+}
+#wallStudy button[aria-pressed="true"] {
+  background: #68dfce;
+  color: #092234;
+}
+#wallStudy output {
+  display: block;
+  color: #ffda84;
+  font-variant-numeric: tabular-nums;
+}

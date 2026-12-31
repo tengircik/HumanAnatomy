@@ -1,3 +1,5 @@
+import wallAcyl from "./humanAcylationWallScan.json" with { type: "json" };
+import wallHydro from "./humanDeacylationWallScan.json" with { type: "json" };
 import { forcePanel, drawForce } from "./forcePanel.js";
 import trypsinReferences from "./trypsinReferences.json" with { type: "json" };
 import deacylationScan from "./deacylationScan.json" with { type: "json" };
@@ -443,6 +445,9 @@ export function brushView(box, initial, request) {
  <select aria-label="Hydrolysis model"><option value="0">Carbohydrate · acetal</option><option value="1">Protein · amide</option><option value="2">Fat · ester</option><optgroup label="α-Maltose · active-site models"><option value="3">ntMGAM · 1 · intermediate</option><option value="4">ntMGAM · 2 · water attack</option><option value="5">ntSI · 1 · intermediate</option><option value="6">ntSI · 2 · water attack</option></optgroup><optgroup label="Pancreatic α-amylase"><option value="7">3IJ7 model · water attack</option></optgroup><optgroup label="Human trypsin"><option value="12">7QE8 · modeled peptide acylation</option><option value="13">7QE8 · modeled ester hydrolysis</option></optgroup><optgroup label="Bovine trypsin"><option value="10">2PTC · forced peptide acylation</option><option value="11">2PTC · ester hydrolysis</option><option value="8">3VPK · acyl ester hydrolysis</option></optgroup><optgroup label="Porcine elastase"><option value="9">1QIX · peptide ester hydrolysis</option></optgroup></select>
  <div id="cyclePanel" hidden><button id="cycleMode" aria-pressed="false">Link both stages</button><output id="cyclePhase"></output>
 <small>At the boundary 72 atoms carry over. A 10-atom amine leaves with H59. Modeled water enters with O73 and H74–75. Exchange and relaxation are discrete.</small>
+<div id="wallStudy" hidden><button aria-pressed="false">Thr40 repulsion</button>
+<small>Compare independent minimizations at the same imposed step. A fixed Thr40 oxygen repels six restored atoms. This restraint is a sensitivity test.</small>
+<output></output></div>
 <div id="cycleCompare" hidden>
 <div class="switchDomain"><button data-ref="2AGE" aria-pressed="false">2AGE · ester</button><button data-ref="3FP7" aria-pressed="false">3FP7 · product</button></div>
 <small id="cycleDistances"></small></div></div>
@@ -557,7 +562,17 @@ export function brushView(box, initial, request) {
     renderScan();
   };
   const forceStudy = forcePanel(rx.querySelector("#bondReadout"), renderScan);
+  const study = rx.querySelector("#wallStudy");
+  const wallButton = study.querySelector("button");
+  let wall = false;
+  wallButton.onclick = () => {
+    wall = !wall;
+    wallButton.setAttribute("aria-pressed", String(wall));
+    renderScan();
+  };
   function renderScan() {
+    const acylModel = wall ? wallAcyl : humanAcylationScan;
+    const hydroModel = wall ? wallHydro : humanDeacylationScan;
     const local = +coord.value % 25;
     if (linked) {
       const base = +select.value >= 12 ? 12 : 10;
@@ -571,19 +586,17 @@ export function brushView(box, initial, request) {
         elastaseScan,
         acylationScan,
         deacylationScan,
-        humanAcylationScan,
-        humanDeacylationScan,
+        acylModel,
+        hydroModel,
       ][+select.value],
       frame = model.frames[local];
     const pancreatic = model === amylaseScan;
     const elastase = model === elastaseScan;
-    const human =
-      model === humanAcylationScan || model === humanDeacylationScan;
-    const acylation = model === acylationScan || model === humanAcylationScan;
+    const human = model === acylModel || model === hydroModel;
+    const acylation = model === acylationScan || model === acylModel;
     const serine = human ? "Ser200" : "Ser195",
       histidine = human ? "His63" : "His57";
-    const deacylation =
-      model === deacylationScan || model === humanDeacylationScan;
+    const deacylation = model === deacylationScan || model === hydroModel;
     const inhibitor = acylation || deacylation;
     const protease = model === trypsinScan || elastase || inhibitor;
     cyclePanel.hidden = !inhibitor;
@@ -649,7 +662,12 @@ export function brushView(box, initial, request) {
       Math.hypot(...frame.points[a].map((v, k) => v - frame.points[b][k]));
     if (currentModel !== model) {
       // Preserve a selected pair only when both atom identities survive exchange.
-      const oldPair = linked && currentModel?.pairs[tracked];
+      const oldPair =
+        (linked ||
+          (human &&
+            currentModel?.code === model.code &&
+            currentModel.elements.length === model.elements.length)) &&
+        currentModel?.pairs[tracked];
       const parent = (m, i) => (m.parentIndices ? m.parentIndices[i] : i);
       const ids = oldPair && oldPair.map((i) => parent(currentModel, i));
       tracked =
@@ -792,11 +810,20 @@ export function brushView(box, initial, request) {
         ? frozenShell(model, frame)
         : null;
     const near = shell ? pocketCheck(model, frame, shell) : null;
-    const audit = human
-      ? humanTrypsinAudit[deacylation ? "humanDeacylation" : "humanAcylation"][
-          local
-        ]
-      : null;
+    const stageName = deacylation ? "humanDeacylation" : "humanAcylation";
+    const scanKey = stageName + (wall ? "Wall" : "");
+    study.hidden = !human;
+    const audit = human ? humanTrypsinAudit[scanKey][local] : null;
+    if (human) {
+      const nearest = (key) =>
+        humanTrypsinAudit[key][local].distance.toFixed(2);
+      study.querySelector("output").textContent =
+        "Closest contact · baseline " +
+        nearest(stageName) +
+        " Å · restrained " +
+        nearest(stageName + "Wall") +
+        " Å";
+    }
     const contact = audit;
     const guide =
       human && contactAtom.value !== "off"
@@ -821,7 +848,11 @@ export function brushView(box, initial, request) {
           : "7QE8 " + guide.crystal.toFixed(2) + " Å") +
         (guide.distance < 2.5 ? " · possible overlap" : "")
       : "";
-    contactPanelElement.querySelector("small").hidden = !guide;
+    const hint = contactPanelElement.querySelector("small");
+    hint.hidden = !guide;
+    hint.textContent = wall
+      ? "Gold · crystal neighbor. Thr40 Oγ1 repulsion enabled."
+      : "Gold · omitted inhibitor atom and distance guide. No force or bond is applied.";
     rx.querySelector("#pocketDistance").textContent = contact
       ? "Restored " +
         model.labels[contact.index] +
@@ -829,7 +860,9 @@ export function brushView(box, initial, request) {
         contact.label +
         " · " +
         contact.distance.toFixed(2) +
-        " Å. Omitted atoms exert no force."
+        (wall
+          ? " Å. Fixed Thr40 Oγ1 restraint applied."
+          : " Å. Omitted atoms exert no force.")
       : near
         ? "Closest shell atom · " +
           near.residue +
@@ -851,15 +884,11 @@ export function brushView(box, initial, request) {
     animate({
       ...frame,
       arrow: forceStudy(
-        [
-          "amylase",
-          "trypsin",
-          "elastase",
-          "acylation",
-          "deacylation",
-          "humanAcylation",
-          "humanDeacylation",
-        ][+select.value - 7],
+        human
+          ? scanKey
+          : ["amylase", "trypsin", "elastase", "acylation", "deacylation"][
+              +select.value - 7
+            ],
         local,
       ),
       points: near ? [...frame.points, near.point] : frame.points,
@@ -935,7 +964,7 @@ export function brushView(box, initial, request) {
     viewer.querySelector(".domainName").textContent = human
       ? "Human trypsin · 7QE8 " +
         (deacylation ? "deacylation" : "acylation") +
-        " model"
+        (wall ? " · Thr40 repulsion" : " model")
       : deacylation
         ? "Trypsin · 2PTC deacylation"
         : acylation
@@ -955,8 +984,8 @@ export function brushView(box, initial, request) {
     const x = 5 + (250 * coord.value) / extent;
     const plot = linked
       ? [
-          ...(human ? humanAcylationScan : acylationScan).frames,
-          ...(human ? humanDeacylationScan : deacylationScan).frames,
+          ...(human ? acylModel : acylationScan).frames,
+          ...(human ? hydroModel : deacylationScan).frames,
         ]
       : model.frames;
     rx.querySelector("#orderPlot").innerHTML =

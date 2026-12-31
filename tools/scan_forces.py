@@ -58,6 +58,8 @@ if __name__ == "__main__":
                 "amylase",
                 "humanAcylation",
                 "humanDeacylation",
+                "humanAcylationWall",
+                "humanDeacylationWall",
             )
         }
     (src / "scanForces.json").write_text(

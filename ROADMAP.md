@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.18
+## Status at 0.34.19
+
+Version 0.34.19 adds a [Thr40 sensitivity experiment](docs/SCIENCE.md#thr40-repulsion-03419) to both human trypsin stages. A fixed oxygen restraint reduces the short contact. The surrounding inhibitor, solvent dynamics and enzyme-specific food turnover remain open.
 
 Version 0.34.18 compares six restored human trypsin atoms with omitted SPINK1 neighbors across both reaction stages. The [contact distances](docs/human-trypsin-contacts.csv) expose a persistent close approach. Refining the interface and validating food-specific rates remain open.
 

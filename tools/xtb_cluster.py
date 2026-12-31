@@ -44,7 +44,9 @@ def calculate(folder, x, els, charge):
     ) / 0.529177210903
 
 
-def restrain(frame, x, out, els, charge, seed, free, stiff, pairs, targets):
+def restrain(
+    frame, x, out, els, charge, seed, free, stiff, pairs, targets, external=None
+):
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
 
@@ -62,6 +64,10 @@ def restrain(frame, x, out, els, charge, seed, free, stiff, pairs, targets):
                 grad = 2.8 * error * v / dist
                 g[i] += grad
                 g[j] -= grad
+            if external is not None:
+                extra, gradient = external(x)
+                e += extra
+                g += gradient
             return e, g[free].ravel()
 
         res = minimize(

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.19 · 2026-12-30
+
+- Toggle Thr40 repulsion at the current human trypsin step. Compare the closest contact, bond orders, geometry, partial charges and hydrogen forces across two sets of 50 frames.
+- Check the external gradient by finite differences and verify the bond graph at three steps per stage.
+
 ## 0.34.18 · 2026-12-30
 
 - Keep the molecular view visible while scrolling through reaction controls on wide screens.

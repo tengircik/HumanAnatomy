@@ -36,7 +36,12 @@ const inhibitor = crystal
   });
 
 const audit = {};
-for (const stage of ["humanAcylation", "humanDeacylation"]) {
+for (const stage of [
+  "humanAcylation",
+  "humanDeacylation",
+  "humanAcylationWall",
+  "humanDeacylationWall",
+]) {
   const model = JSON.parse(readFileSync("src/" + stage + "Scan.json"));
   // Use the entire modeled predecessor to exclude departed ligand atoms too.
   const acyl = JSON.parse(readFileSync("src/humanAcylationScan.json"));

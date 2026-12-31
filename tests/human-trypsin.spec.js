@@ -1,3 +1,5 @@
+import wallAcyl from "../src/humanAcylationWallScan.json" with { type: "json" };
+import wallHydro from "../src/humanDeacylationWallScan.json" with { type: "json" };
 import { test, expect } from "@playwright/test";
 import acyl from "../src/humanAcylationScan.json" with { type: "json" };
 import hydro from "../src/humanDeacylationScan.json" with { type: "json" };
@@ -39,6 +41,8 @@ test("Human cluster preserves the ester and atom identities across solvent excha
   for (const [name, model] of [
     ["humanAcylation", acyl],
     ["humanDeacylation", hydro],
+    ["humanAcylationWall", wallAcyl],
+    ["humanDeacylationWall", wallHydro],
   ]) {
     expect(audit[name]).toHaveLength(25);
     for (const [i, row] of audit[name].entries()) {
@@ -70,6 +74,31 @@ test("Human cluster preserves the ester and atom identities across solvent excha
           model.restored.includes(row.index) && Number.isFinite(row.distance),
       ),
     ).toBe(true);
+  }
+});
+
+test("Thr40 restraint reduces close approaches without changing anchor connectivity", () => {
+  const graph = (f) =>
+    f.bonds
+      .filter((b) => b[2] > 0.5)
+      .map(([a, b]) => a + "-" + b)
+      .sort();
+  for (const [base, variant, key] of [
+    [acyl, wallAcyl, "humanAcylation"],
+    [hydro, wallHydro, "humanDeacylation"],
+  ]) {
+    expect(variant.labels).toEqual(base.labels);
+    expect(variant.restraint.position).toEqual([23.667, -16.522, -2.068]);
+    expect(variant.frames).toHaveLength(25);
+    for (const [i, f] of variant.frames.entries()) {
+      expect(f.maxGradient).toBeLessThan(0.002);
+      expect(f.charges.reduce((a, b) => a + b, 0)).toBeCloseTo(-1, 4);
+      expect(audit[key + "Wall"][i].distance).toBeGreaterThan(2.75);
+      expect(audit[key + "Wall"][i].distance).toBeGreaterThan(
+        audit[key][i].distance,
+      );
+      if (i % 12 === 0) expect(graph(f)).toEqual(graph(base.frames[i]));
+    }
   }
 });
 
@@ -118,6 +147,14 @@ test("Human stages scrub in both directions without borrowing bovine crystals", 
   await expect(guide).toContainText("7QE8 lacks Ser");
   await atom.selectOption("nearest");
   expect(await guidePixels()).toBeGreaterThan(unmarked + 15);
+  const toggle = page.locator("#wallStudy button");
+  await toggle.click();
+  await expect(guide).toContainText("2.89 Å");
+  await expect(page.locator("#pocketDistance")).toContainText(
+    "restraint applied",
+  );
+  await toggle.click();
+  await expect(guide).toContainText("1.94 Å");
   await page.click("#trypsinReference");
   await page.click("#cycleMode");
   const control = page.getByLabel("Reaction coordinate", { exact: true });
@@ -132,11 +169,18 @@ test("Human stages scrub in both directions without borrowing bovine crystals", 
   await page.click("#forceStudy summary");
   await expect(page.locator("#forceStudy")).toContainText("F(H74)");
   await expect(guide).toContainText("1.97 Å · 7QE8 3.69 Å");
+  const energy = page.locator("#forceStudy output");
+  const before = await energy.textContent();
+  await toggle.click();
+  await expect(energy).not.toHaveText(before);
+  await expect(guide).toContainText("2.84 Å");
+  await expect(control).toHaveValue("49");
+  await expect(page.locator("#trackedBond")).toBeVisible();
   await page
     .locator("#molecules")
     .evaluate((el) => (el.scrollTop = el.scrollHeight));
   await expect(page.locator("#molecules canvas")).toBeInViewport();
-  await page.screenshot({ path: "release/humanTrypsin3418.png" });
+  await page.screenshot({ path: "release/humanTrypsin3419.png" });
   await control.fill("12");
   await expect(page.locator("#trypsinDetails")).toContainText(
     "His63 holds H59",

@@ -483,7 +483,15 @@ Run `node tools/human-trypsin-audit.mjs` to regenerate the [contact audit](human
 
 In the human trypsin viewer, use **SPINK1 contact** to track one of the six reconstructed atoms or follow the closest pair. Gold marks the nearest omitted inhibitor heavy atom for that selection. The dashed line shows separation in the model. The 2.5 Å warning is a visual screening threshold and does not account for element-specific radii. The nearest overall contact remains listed independently of the selection.
 
-The CSV reports six distances for each of 50 frames. Its crystal column measures the same pair using deposited coordinates, even when a different neighbor would be closer in the crystal. The 50 Ser200 Oγ comparisons are blank because 7QE8 contains alanine at that position. Reusing a single crystal structure across frames does not provide independent observations of the reaction.
+The CSV reports six distances for each of 50 frames per scenario. Its crystal column measures the same pair using deposited coordinates, even when a different neighbor would be closer in the crystal. The 50 Ser200 Oγ comparisons per scenario are blank because 7QE8 contains alanine at that position. Reusing a single crystal structure across frames does not provide independent observations of the reaction.
+
+### Thr40 repulsion (0.34.19)
+
+Open **Pancreatic proteases**, inspect human trypsin and toggle **Thr40 repulsion**. The baseline omits the inhibitor environment beyond the truncated ligand. The alternative starts separately from each exported baseline geometry with identical reaction targets, anchor positions and positional restraints. Both hydrolysis series use the baseline acylation endpoint to define the water placement and restraints. The alternative does not propagate a trajectory across the handoff.
+
+For each restored heavy atom the additional energy is ½ k min(0, d − r)². The distance d is measured to fixed 7QE8 Thr40 OG1 in chain D. The illustrative cutoffs are 3.1 Å for carbon and 2.7 Å for nitrogen and oxygen, with k = 0.25 hartree/Å². This one-sided penalty represents only local exclusion. It omits polarization, attractive interactions and relaxation of Thr40. The closest restored atom to any omitted SPINK1 heavy atom lies 1.93–2.07 Å away across the baseline series and 2.79–2.89 Å away with the restraint. The change reflects the imposed potential. It cannot establish the native rotamer or a catalytic rate.
+
+Run `python tools/trypsin_wall.py --human` after generating both human scans, followed by `python tools/scan_forces.py` and `node tools/human-trypsin-audit.mjs`. The export checks 900 gradient components against centered differences with a 0.00001 Å displacement. At steps 0, 12 and 24 of each stage the bond graph at a Wiberg threshold of 0.5 agrees with the baseline. The energy plot and hydrogen force use isolated single-point evaluations without any external penalty. Each series starts from its own energy zero.
 
 ## Rice cultivar and preparation (0.34.5)
 
