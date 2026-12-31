@@ -3,13 +3,62 @@ import { readFileSync } from "node:fs";
 import { liverPart, regionalPair } from "../src/liverParts.js";
 import { register } from "../src/register.js";
 import { surfaces } from "../tools/section-audit.mjs";
-import { Vector3 } from "three";
+import { slice, joinSections } from "../src/section.js";
+import { Box3, Vector3 } from "three";
 const views = ["f", "m"].map((sex) => ({
   sex,
   meshes: JSON.parse(readFileSync("public/" + sex + ".json")).map((d) => ({
     userData: { ...d, sex },
   })),
 }));
+test("Female segments I and III close only across reviewed full-detail edges", () => {
+  const rows = [...surfaces("f", false, false)].filter((r) =>
+    liverPart(views[0].meshes[r.index - 1].userData),
+  );
+  const box = new Box3();
+  for (const { mesh, index } of rows) {
+    mesh.userData = { ...views[0].meshes[index - 1].userData, full: true };
+    box.union(mesh.geometry.boundingBox);
+  }
+  const corrected = new Set();
+  for (const [axis, start, end] of [
+    [0, 540, 551],
+    [1, 321, 327],
+    [2, 601, 608],
+  ]) {
+    const min = box.min.getComponent(axis),
+      span = box.max.getComponent(axis) - min;
+    for (let i = start; i <= end; i++) {
+      const offset = min + span * (i / 1000);
+      const traces = [];
+      for (const { mesh } of rows) {
+        const d = { trace: true };
+        slice(mesh, axis, offset, false, d);
+        if (d.reason === "Open contour") traces.push(d.outline);
+      }
+      const joined = joinSections(traces, axis, offset);
+      expect(joined.flatMap((j) => j.members)).toHaveLength(traces.length);
+      const group = joined.find((j) => j.largestGap > 0);
+      expect(group.largestGap).toBeLessThan(1e-9);
+      for (const [t, points] of group.corrections) {
+        for (const seam of t.seams)
+          if (points.has(seam.key))
+            corrected.add(t.liverSource + ":" + seam.sourceEdge);
+      }
+      const disabled = traces.map((t) => ({ ...t, liverSource: "" }));
+      expect(
+        joinSections(disabled, axis, offset).flatMap((j) => j.members).length,
+      ).toBeLessThan(traces.length);
+    }
+  }
+  expect([...corrected].sort()).toEqual([
+    "f/caudate_lobe:2669:2671",
+    "f/caudate_lobe:2671:2746",
+    "f/left_anterolateral_segment:252:254",
+    "f/left_anterolateral_segment:254:151",
+  ]);
+});
+
 test("Extended seams follow opposing source boundaries in both directions", () => {
   const meshes = new Map(
     [...surfaces("m", false, false)]
@@ -160,6 +209,8 @@ test("Inspect all liver patches, source conflict, shared cuts and return to the 
     "source seams aligned within 2.50 μm",
   );
   await page.selectOption("#plane", { label: "Sagittal" });
+  await page.locator("#cut").fill("54");
+  await expect(page.locator("#cutRows")).toContainText("within 1 nm");
   await page.locator("#cut").fill("75");
   await expect(page.locator("#capm")).toContainText(/joined.*38\.94/);
   await expect(page.locator("#cutRows")).toContainText("18.52 μm");

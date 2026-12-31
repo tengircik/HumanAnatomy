@@ -152,6 +152,14 @@ Version 0.34.9 closes three additional male contours. The check accepts only uni
 
 Version 0.34.13 permits up to 25 μm on two directed male boundary pairs only. Caudate 1413→320 opposes posterolateral 134→135. Anterolateral 847→419 opposes quadrate 333→334. Indices are zero-based within each full-detail source patch. The test checks six consecutive boundary edges on each side in opposite order. The 1% edge-length limit, unique correspondence and cut-distance checks still apply. All other eligible pairs retain the 3 μm limit.
 
+### Liver slider sweep in 0.34.20
+
+Run `python tools/liver_sweep.py` with Shapely 2 to regenerate the [inclusive position ranges](liver-sweep.csv). Each axis uses the full-detail, unposed extent of the ten liver patches. Percentages run from 0.1 through 99.9 in steps of 0.1. The two tangent endpoints are excluded. A joined position has at least one composite fill and no outstanding trace. Each such fill is checked against GEOS area and symmetric difference using the independently intersected segments after runtime seam alignment. Single surfaces closed individually without a composite. These positions do not undergo the composite area check. Open means at least one trace is unresolved, even if other fills succeed.
+
+Two directed edges on the female caudate patch, 2669→2671→2746, oppose 252→254→151 on the left anterolateral patch. The middle vertices differ by about 2.35 × 10⁻¹¹ m. Only these two pairs can use a 1 nm tolerance on both edge endpoints and the cut intersection. This closes 12 sagittal, seven transverse and eight coronal positions. Across the female assembly 2,813 positions use joined contours and 184 close individually. The male assembly has 2,097 joined, 166 individual and 734 open positions. Motion, arbitrary orientations and clinical accuracy are outside this check.
+
+### Three-position liver check
+
 All 18 sampled cuts now close. The additional GEOS check connects unique raw endpoints within 25 μm by straight lines independently of the runtime seam mapping. It requires complete boundary coverage. The largest symmetric difference between this fill and the midpoint fill was 0.000048692 cm². This tests sensitivity to the closure method on the sampled planes only. It does not validate anatomical boundaries or unsampled cuts.
 
 ## Lung segment correspondence in 0.34.12

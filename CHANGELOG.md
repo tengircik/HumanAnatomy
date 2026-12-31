@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.20 · 2026-12-31
+
+- Close 27 full-detail female liver cuts at the boundary between segments I and III. Show subnanometre corrections in the cut report.
+- Audit 5,994 interior slider positions across both liver assemblies. Publish open intervals alongside verified joins and individual fills.
+
 ## 0.34.19 · 2026-12-30
 
 - Toggle Thr40 repulsion at the current human trypsin step. Compare the closest contact, bond orders, geometry, partial charges and hydrogen forces across two sets of 50 frames.

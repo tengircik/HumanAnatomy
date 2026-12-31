@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.19
+## Status at 0.34.20
+
+Version 0.34.20 adds a [liver section sweep](docs/liver-sweep.csv) at 0.1 percentage point intervals. All 2,997 unposed female cuts close. The male assembly retains 734 positions with open traces. Review those boundaries before extending the correction rules.
 
 Version 0.34.19 adds a [Thr40 sensitivity experiment](docs/SCIENCE.md#thr40-repulsion-03419) to both human trypsin stages. A fixed oxygen restraint reduces the short contact. The surrounding inhibitor, solvent dynamics and enzyme-specific food turnover remain open.
 

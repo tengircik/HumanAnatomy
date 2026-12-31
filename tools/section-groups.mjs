@@ -8,11 +8,16 @@ import { sectionUnion } from "../src/sectionUnion.js";
 import { Box3 } from "three";
 
 const reasons = {};
+const sweep = process.argv.includes("--liver-sweep");
+const fractions = sweep
+  ? Array.from({ length: 999 }, (_, i) => (i + 1) / 1000)
+  : [0.25, 0.5, 0.75];
 // Stream unposed full-resolution HRA sections to the independent GEOS check.
 for (const sex of ["f", "m"]) {
-  const parts = process.argv.includes("--parts")
-    ? JSON.parse(readFileSync("public/" + sex + ".json"))
-    : null;
+  const parts =
+    sweep || process.argv.includes("--parts")
+      ? JSON.parse(readFileSync("public/" + sex + ".json"))
+      : null;
   const groups = Map.groupBy(surfaces(sex, false, false), (s) => {
     if (!parts) return s.group;
     const entry = parts[s.index - 1];
@@ -34,11 +39,11 @@ for (const sex of ["f", "m"]) {
     }
   }
   for (const [name, rows] of groups) {
-    if (rows.length < 2) continue;
+    if (rows.length < 2 || (sweep && name !== "liver_segments")) continue;
     const box = new Box3();
     for (const { mesh } of rows) box.union(mesh.geometry.boundingBox);
     for (const axis of [0, 1, 2])
-      for (const fraction of [0.25, 0.5, 0.75]) {
+      for (const fraction of fractions) {
         const min = box.min.getComponent(axis),
           max = box.max.getComponent(axis);
         const offset = min + (max - min) * fraction;

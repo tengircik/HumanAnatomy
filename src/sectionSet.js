@@ -173,9 +173,11 @@ export function sectionSet(scene, draw) {
           combined.cm2.toPrecision(4) +
           " cm² combined" +
           (largestGap
-            ? " · source seams aligned within " +
-              (largestGap * 1e6).toFixed(2) +
-              " μm"
+            ? largestGap < 1e-9
+              ? " · source seams aligned within 1 nm"
+              : " · source seams aligned within " +
+                (largestGap * 1e6).toFixed(2) +
+                " μm"
             : "");
       }
       bounds.union(cap.bounds);
