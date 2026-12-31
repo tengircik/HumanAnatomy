@@ -4,6 +4,8 @@ import { liverPart, regionalPair } from "../src/liverParts.js";
 import { register } from "../src/register.js";
 import { surfaces } from "../tools/section-audit.mjs";
 import { slice, joinSections } from "../src/section.js";
+import { maleLiverPairs } from "../tools/liver-pairs.mjs";
+import pairs from "../src/maleLiverPairs.json" with { type: "json" };
 import { Box3, Vector3 } from "three";
 const views = ["f", "m"].map((sex) => ({
   sex,
@@ -57,6 +59,49 @@ test("Female segments I and III close only across reviewed full-detail edges", (
     "f/left_anterolateral_segment:252:254",
     "f/left_anterolateral_segment:254:151",
   ]);
+});
+
+test("Male liver pairs reproduce in the source and preserve unaligned crossings", () => {
+  expect(maleLiverPairs()).toEqual(pairs);
+  expect(pairs).toHaveLength(67);
+  const rows = [...surfaces("m", false, false)].filter((r) =>
+    liverPart(views[1].meshes[r.index - 1].userData),
+  );
+  const box = new Box3();
+  for (const { mesh, index } of rows) {
+    mesh.userData = { ...views[1].meshes[index - 1].userData, full: true };
+    box.union(mesh.geometry.boundingBox);
+  }
+  for (const [axis, fraction, area] of [
+    [0, 0.7, 50.522978],
+    [1, 0.596, 198.028244],
+    [2, 0.6, 118.451395],
+    [0, 0.564, 52.463338],
+    [1, 0.821, 116.309198],
+    [2, 0.947, 18.165731],
+    [2, 0.629, null],
+  ]) {
+    const min = box.min.getComponent(axis),
+      offset = min + (box.max.getComponent(axis) - min) * fraction;
+    for (const reverse of [false, true]) {
+      const traces = [];
+      for (const { mesh } of rows) {
+        const d = { trace: true };
+        slice(mesh, axis, offset, reverse, d);
+        if (d.reason === "Open contour") traces.push(d.outline);
+      }
+      expect(traces.length).toBeGreaterThan(1);
+      const joins = joinSections(traces, axis, offset, reverse);
+      if (area === null) {
+        expect(joins).toHaveLength(0);
+        continue;
+      }
+      expect(joins).toHaveLength(1);
+      expect(joins[0].members).toHaveLength(traces.length);
+      expect(joins[0].result.cm2).toBeCloseTo(area, 5);
+      expect(joins[0].largestGap).toBeLessThanOrEqual(75e-6);
+    }
+  }
 });
 
 test("Extended seams follow opposing source boundaries in both directions", () => {
@@ -211,6 +256,9 @@ test("Inspect all liver patches, source conflict, shared cuts and return to the 
   await page.selectOption("#plane", { label: "Sagittal" });
   await page.locator("#cut").fill("54");
   await expect(page.locator("#cutRows")).toContainText("within 1 nm");
+  await page.locator("#cut").fill("70");
+  await expect(page.locator("#capm")).toContainText(/joined.*50\.52/);
+  await expect(page.locator("#cutRows")).toContainText("48.34 μm");
   await page.locator("#cut").fill("75");
   await expect(page.locator("#capm")).toContainText(/joined.*38\.94/);
   await expect(page.locator("#cutRows")).toContainText("18.52 μm");

@@ -1,19 +1,16 @@
 import { liverPart } from "./liverParts.js";
 
-// Male HRA source seams reviewed in the full-detail liver assembly. Match
-// both ends of a 3D edge as well as the cut position. Units are metres.
-export const liverSeamTolerance = 0.000003;
+import pairs from "./maleLiverPairs.json" with { type: "json" };
+
+// Only audited directed edges qualify for the extended tolerance.
+// Keep the original 3 µm rule at junctions of these source patches.
 const neighbors = new Set([
   "caudate_lobe_of_liver/left_posterolateral_segment",
   "left_anterolateral_segment/left_inferomedial_segment",
   "left_anterolateral_segment/quadrate_lobe_of_liver",
 ]);
-// Two directed pairs in the full male buffers. Adjacent boundary vertices
-// follow the reverse chain on the other patch (see the topology test).
-const reviewedEdges = new Set([
-  "caudate_lobe_of_liver:1413:320/left_posterolateral_segment:134:135",
-  "left_anterolateral_segment:847:419/quadrate_lobe_of_liver:333:334",
-]);
+// Recheck distances on the current pose in metres.
+const maleEdges = new Set(pairs);
 // Female segments I and III share a reversed boundary chain. Their middle
 // vertex differs by 2.36e-11 m, below the 1 nm section grid.
 const femaleEdges = new Set([
@@ -59,13 +56,15 @@ export function liverSeamGap(a, b) {
     .map((s) => s.trace.liverSource + ":" + s.sourceEdge)
     .sort()
     .join("/");
-  const female = femaleEdges.has(key);
+  const female = femaleEdges.has(key),
+    paired = maleEdges.has(key);
   if (
     !a.boundary ||
     !b.boundary ||
     !a.trace.liverSource ||
     !b.trace.liverSource ||
     (!female &&
+      !paired &&
       !neighbors.has(
         [a.trace.liverSource, b.trace.liverSource].sort().join("/"),
       ))
@@ -95,14 +94,10 @@ export function liverSeamGap(a, b) {
   const split = [a.key, b.key].map((key) => key.split(",").map(Number));
   const cutGap =
     Math.hypot(split[0][0] - split[1][0], split[0][1] - split[1][1]) / 1e9;
-  const tolerance = female
-    ? 1e-9
-    : reviewedEdges.has(key)
-      ? 25e-6
-      : liverSeamTolerance;
+  const tolerance = female ? 1e-9 : paired ? 75e-6 : 3e-6;
   return gap <= tolerance &&
     cutGap <= tolerance &&
-    gap <= 0.01 * Math.min(length, otherLength)
+    gap <= (paired ? 0.03 : 0.01) * Math.min(length, otherLength)
     ? Math.max(gap, cutGap)
     : null;
 }

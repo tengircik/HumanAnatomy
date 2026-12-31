@@ -12,20 +12,28 @@ m,x,Joined,0.4,26.0,257
 m,x,Open,26.1,29.9,39
 m,x,Joined,30.0,48.3,184
 m,x,Open,48.4,48.7,4
-m,x,Joined,48.8,56.4,77
-m,x,Open,56.5,74.2,178
-m,x,Joined,74.3,75.1,9
-m,x,Open,75.2,77.1,20
-m,x,Joined,77.2,90.4,133
+m,x,Joined,48.8,56.8,81
+m,x,Open,56.9,65.0,82
+m,x,Joined,65.1,66.1,11
+m,x,Open,66.2,66.5,4
+m,x,Joined,66.6,73.3,68
+m,x,Open,73.4,73.4,1
+m,x,Joined,73.5,90.4,170
 m,x,Single surfaces,90.5,99.9,95
 m,y,Single surfaces,0.1,1.5,15
 m,y,Joined,1.6,45.8,443
 m,y,Open,45.9,46.9,11
-m,y,Joined,47.0,50.1,32
-m,y,Open,50.2,55.3,52
-m,y,Joined,55.4,55.5,2
-m,y,Open,55.6,63.8,83
-m,y,Joined,63.9,66.8,30
+m,y,Joined,47.0,53.8,69
+m,y,Open,53.9,53.9,1
+m,y,Joined,54.0,56.7,28
+m,y,Open,56.8,57.0,3
+m,y,Joined,57.1,57.3,3
+m,y,Open,57.4,57.5,2
+m,y,Joined,57.6,58.1,6
+m,y,Open,58.2,58.7,6
+m,y,Joined,58.8,58.9,2
+m,y,Open,59.0,59.5,6
+m,y,Joined,59.6,66.8,73
 m,y,Open,66.9,66.9,1
 m,y,Joined,67.0,97.5,306
 m,y,Single surfaces,97.6,99.9,24
@@ -33,12 +41,18 @@ m,z,Single surfaces,0.1,0.2,2
 m,z,Joined,0.3,48.3,481
 m,z,Open,48.4,48.4,1
 m,z,Joined,48.5,50.1,17
-m,z,Open,50.2,54.6,45
-m,z,Joined,54.7,55.8,12
-m,z,Open,55.9,73.4,176
-m,z,Joined,73.5,75.2,18
-m,z,Open,75.3,85.3,101
-m,z,Joined,85.4,87.0,17
+m,z,Open,50.2,51.7,16
+m,z,Joined,51.8,58.1,64
+m,z,Open,58.2,59.2,11
+m,z,Joined,59.3,62.8,36
+m,z,Open,62.9,62.9,1
+m,z,Joined,63.0,64.8,19
+m,z,Open,64.9,66.6,18
+m,z,Joined,66.7,67.6,10
+m,z,Open,67.7,68.3,7
+m,z,Joined,68.4,71.3,30
+m,z,Open,71.4,71.6,3
+m,z,Joined,71.7,87.0,154
 m,z,Open,87.1,89.3,23
 m,z,Joined,89.4,97.2,79
 m,z,Single surfaces,97.3,99.9,27

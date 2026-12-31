@@ -152,6 +152,14 @@ Version 0.34.9 closes three additional male contours. The check accepts only uni
 
 Version 0.34.13 permits up to 25 μm on two directed male boundary pairs only. Caudate 1413→320 opposes posterolateral 134→135. Anterolateral 847→419 opposes quadrate 333→334. Indices are zero-based within each full-detail source patch. The test checks six consecutive boundary edges on each side in opposite order. The 1% edge-length limit, unique correspondence and cut-distance checks still apply. All other eligible pairs retain the 3 μm limit.
 
+### Male liver boundaries in 0.34.21
+
+Run `node tools/liver-pairs.mjs` before the slider sweep to rebuild the [directed edge list](../src/maleLiverPairs.json). Removing exactly opposing edges leaves 179 directed edges. Across different patches the generator requires reciprocal unique nearest vertices at both ends, reversed orientation and a continuation of the reversed chain on at least one side. For the 67 eligible pairs, the endpoint gaps must stay within both 75 µm and 3% of the shorter edge. At runtime the cut intersections must also lie within 75 µm. The original 3 µm rule remains available at junctions on three patch interfaces. These bounds are numerical choices for the deposited geometry. They do not establish anatomical accuracy.
+
+Before midpoint alignment the viewer checks the raw traces and direct connectors for crossings. For example, the male coronal cut at 62.9% remains open. The audit separately constructs a GEOS polygon with direct connectors between unique raw endpoints. Across 932 corrected positions the largest symmetric difference from midpoint alignment was 0.000734 cm², below the 0.001 cm² review threshold. This measures sensitivity to the joining method on the same source data.
+
+Of the 2,997 male positions, 2,591 now include joined fills, 166 close individually and 240 remain open. All previously closed positions remain closed in both assemblies. The following section describes the earlier baseline.
+
 ### Liver slider sweep in 0.34.20
 
 Run `python tools/liver_sweep.py` with Shapely 2 to regenerate the [inclusive position ranges](liver-sweep.csv). Each axis uses the full-detail, unposed extent of the ten liver patches. Percentages run from 0.1 through 99.9 in steps of 0.1. The two tangent endpoints are excluded. A joined position has at least one composite fill and no outstanding trace. Each such fill is checked against GEOS area and symmetric difference using the independently intersected segments after runtime seam alignment. Single surfaces closed individually without a composite. These positions do not undergo the composite area check. Open means at least one trace is unresolved, even if other fills succeed.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.21 · 2026-12-31
+
+- Match 67 pairs of opposing male liver boundary edges from the full-detail source.
+- Reject joins where alignment could hide a crossing. Verify corrected fills against direct endpoint connections across the slider sweep.
+- Reduce unresolved male positions from 734 to 240 while retaining all previously closed positions.
+
 ## 0.34.20 · 2026-12-31
 
 - Close 27 full-detail female liver cuts at the boundary between segments I and III. Show subnanometre corrections in the cut report.

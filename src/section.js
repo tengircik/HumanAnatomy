@@ -63,12 +63,12 @@ function classify(mesh, axis, offset) {
 
 // Sweep in the section plane. Reject touching or crossing non-neighbor
 // edges, including intersections between otherwise well-formed rings.
-function intersects(loops) {
+function intersects(loops, open = false) {
   const segments = [];
   const orient = (p, q, r) =>
     (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
   for (const { ring } of loops)
-    for (let i = 0; i < ring.length; i++) {
+    for (let i = 0; i < ring.length - Number(open); i++) {
       const a = ring[i],
         b = ring[(i + 1) % ring.length];
       segments.push({
@@ -262,6 +262,35 @@ export function slice(mesh, axis, offset, reverse = false, diagnostic) {
   return triangulate(points, edges, axis, offset, reverse, reject);
 }
 
+// Check the unsnapped intersection graph with direct segments between each
+// pair of endpoints. A midpoint correction must never hide a crossing.
+function crossesBeforeAlignment(members, axis, partners, linksByTrace) {
+  const points = new Map(),
+    lines = [];
+  function point(key) {
+    if (!points.has(key)) {
+      const [x, y] = key.split(",").map(Number);
+      points.set(key, new Vector2(x, y));
+    }
+    return points.get(key);
+  }
+  for (const member of members) {
+    const v = member.vertices;
+    const at = (i) =>
+      point(
+        [1, 2].map((j) => Math.round(v[i + ((axis + j) % 3)] * 1e9)).join(","),
+      );
+    for (let i = 0; i < v.length; i += 6)
+      lines.push({ ring: [at(i), at(i + 3)] });
+    for (const link of linksByTrace.get(member).values()) {
+      const { other } = partners.get(link);
+      if (link.key < other.key)
+        lines.push({ ring: [point(link.key), point(other.key)] });
+    }
+  }
+  return intersects(lines, true);
+}
+
 // Exact edges always take precedence. Only the reviewed liver interfaces
 // admit a small correction when both directions have a unique partner.
 export function joinSections(traces, axis, offset, reverse = false) {
@@ -347,6 +376,11 @@ export function joinSections(traces, axis, offset, reverse = false) {
       }
     }
     if (!ok || members.length < 2) continue;
+    if (
+      largestGap &&
+      crossesBeforeAlignment(members, axis, partners, linksByTrace)
+    )
+      continue;
     const points = new Map(),
       edges = new Map();
     for (const member of members) {

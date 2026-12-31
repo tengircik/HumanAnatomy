@@ -17,7 +17,7 @@ from shapely import (
 )
 
 
-def bridge_reference(lines):
+def bridge_reference(lines, tolerance=25e-6):
     """Connect unique open ends directly, without using runtime midpoint corrections."""
     degrees = Counter(tuple(point) for line in lines for point in line)
     if any(n > 2 for n in degrees.values()):
@@ -25,7 +25,7 @@ def bridge_reference(lines):
     ends = [p for p, n in degrees.items() if n == 1]
     bridges = []
     for p in ends:
-        matches = [q for q in ends if q != p and math.dist(p, q) <= 25e-6]
+        matches = [q for q in ends if q != p and math.dist(p, q) <= tolerance]
         if len(matches) != 1:
             raise ValueError("Ambiguous liver bridge")
         if p < matches[0]:

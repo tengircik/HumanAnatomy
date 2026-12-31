@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.20
+## Status at 0.34.21
+
+Version 0.34.21 closes 494 additional male positions in the [liver sweep](docs/liver-sweep.csv). Review the remaining 240 open positions and validate moving surfaces separately.
 
 Version 0.34.20 adds a [liver section sweep](docs/liver-sweep.csv) at 0.1 percentage point intervals. All 2,997 unposed female cuts close. The male assembly retains 734 positions with open traces. Review those boundaries before extending the correction rules.
 
