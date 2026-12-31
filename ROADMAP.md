@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.21
+## Status at 0.34.22
+
+Version 0.34.22 includes all twelve [egg white pepsin fits](docs/egg-assays.csv) from Ruan et al. and compares temperature series at live or fixed exposures. Human enzyme secretion and meal-specific protein conversion remain open.
 
 Version 0.34.21 closes 494 additional male positions in the [liver sweep](docs/liver-sweep.csv). Review the remaining 240 open positions and validate moving surfaces separately.
 

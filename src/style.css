@@ -1646,23 +1646,23 @@ details[open] .enzymeSite {
   font-variant-numeric: tabular-nums;
 }
 
-#eggPancreas table {
+:is(#eggPancreas, #eggStudy) table {
   width: 100%;
   font-size: 11px;
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
-#eggPancreas th {
+:is(#eggPancreas, #eggStudy) th {
   text-align: left;
 }
-#eggPancreas td {
+:is(#eggPancreas, #eggStudy) td {
   text-align: right;
 }
-#eggPancreas input {
+:is(#eggPancreas, #eggStudy) input {
   width: 100%;
 }
 
-#eggPancreas :is(th, td):not(:first-child) {
+:is(#eggPancreas, #eggStudy) :is(th, td):not(:first-child) {
   white-space: nowrap;
   text-align: right;
   padding: 5px 3px;
@@ -1855,4 +1855,13 @@ details[open] .enzymeSite {
   display: block;
   color: #ffda84;
   font-variant-numeric: tabular-nums;
+}
+
+#eggStudy label[hidden] {
+  display: none;
+}
+#eggStudy caption {
+  color: #85f5df;
+  text-align: left;
+  padding: 6px 0;
 }

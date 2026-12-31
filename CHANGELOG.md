@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.22 · 2026-12-31
+
+- Show the live porcine pepsin assay slope and active gastric tracer count for each sandwich portion.
+- Compare four temperature fits on heat-treated egg white at the current meal time or a fixed exposure. Preserve both published fits at 35 °C and 105 g/L protein.
+- Export coefficients, series, degrees of hydrolysis and capped model slopes for all twelve conditions.
+
 ## 0.34.21 · 2026-12-31
 
 - Match 67 pairs of opposing male liver boundary edges from the full-detail source.

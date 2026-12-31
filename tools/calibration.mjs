@@ -17,7 +17,7 @@ import {
   gastricAxis,
   intestinalAxis,
 } from "../src/pastaProtein.js";
-import { eggSource, eggFits, eggDegree } from "../src/egg.js";
+import { eggSource, eggFits, eggDegree, eggRate } from "../src/egg.js";
 import { writeFileSync } from "node:fs";
 import {
   assayExposure,
@@ -269,19 +269,23 @@ const eggTable = [
     "a per min",
     "b",
     ...minutes.map((m) => "Computed DH percent " + m + " min"),
+    "Series",
+    ...minutes.map((m) => "Capped model rate pp/min at " + m + " min"),
     "Equation 20 and Table 1",
   ],
 ];
 for (const fit of eggFits) {
-  const [s, e, a, b] = fit;
+  const [s, e, a, b, temperature, series] = fit;
   eggTable.push([
     s,
     e,
     2,
-    35,
+    temperature,
     a,
     b,
     ...minutes.map((t) => eggDegree(fit, t).toFixed(5)),
+    series,
+    ...minutes.map((t) => eggRate(fit, t).toFixed(7)),
     eggSource,
   ]);
 }

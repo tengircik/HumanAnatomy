@@ -8,7 +8,7 @@ import { riceFits, riceDigestibility } from "./riceProtein.js";
 import { riceCooking, riceCookingDigestibility } from "./riceCooking.js";
 import { gastricStarchFit, gastricShortFraction } from "./gastricStarch.js";
 import { pastaDegree } from "./pastaProtein.js";
-import { eggFits, eggDegree } from "./egg.js";
+import { eggFits, eggDegree, eggRate } from "./egg.js";
 import { matrixFit, fraction, chickenFits, degree } from "./matrix.js";
 import { elapsed, environment, tourTime } from "./physiology.js";
 import { transportBalance, dispersedArrival } from "./nutrientTransport.js";
@@ -67,7 +67,9 @@ export function digestiveHistory(path, history, hz, food = baseline) {
     rice = food.key === "rice";
   const jam = sucrosePool(food, count, outlet);
   const sucrose = jam ? new Array(end + 1) : null;
-  const eggOffset = 66 + eggFits.length;
+  const rateOffset = 66 + eggFits.length;
+  const activeOffset = rateOffset + eggFits.length;
+  const eggOffset = activeOffset + 1;
   const signalOffset = eggOffset + 1 + pancreaticEggFits.length;
   const breadOffset = signalOffset + 1 + trypsinEgg.length;
   const gastricTransferOffset =
@@ -136,9 +138,16 @@ export function digestiveHistory(path, history, hz, food = baseline) {
                 minutes,
               );
           }
-          for (let j = 0; j < eggFits.length; j++)
+          const exposureMinutes = gastricMinutes[i];
+          const active = positions[i] < bulb && exposureMinutes < 180;
+          if (active) output[offset + activeOffset]++;
+          for (let j = 0; j < eggFits.length; j++) {
             output[offset + 66 + j] +=
-              eggDegree(eggFits[j], gastricMinutes[i]) / count;
+              eggDegree(eggFits[j], exposureMinutes) / count;
+            if (active)
+              output[offset + rateOffset + j] +=
+                eggRate(eggFits[j], exposureMinutes) / count;
+          }
           continue;
         }
         if (salmon) {
@@ -413,6 +422,13 @@ export function digestiveHistory(path, history, hz, food = baseline) {
                 ? output[i * stride + eggOffset + 1 + j] / eligible
                 : null,
             ),
+          }
+        : null,
+      eggKinetics: food.study
+        ? {
+            active: output[i * stride + activeOffset],
+            total: count,
+            rates: eggFits.map((_, k) => output[i * stride + rateOffset + k]),
           }
         : null,
       egg: food.study ? eggFits.map((_, j) => read(66 + j)) : null,

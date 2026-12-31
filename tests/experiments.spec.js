@@ -87,6 +87,21 @@ test("Switch meal, assay and independent atom playback", async ({ page }) => {
   await assay.locator("select").selectOption("0");
   await expect(assay.locator("output")).not.toHaveText(before);
   await expect(page.locator("#physClock")).toHaveText("01:06:36");
+  await assay.locator("select").selectOption("9");
+  await expect(assay).toContainText("84.56");
+  await assay.locator("summary").click();
+  const probe = assay.getByLabel("Pepsin assay minutes");
+  await expect(probe).toBeHidden();
+  const row = assay.locator('[data-fit="9"] td').nth(1);
+  await expect(row).toHaveText(/^[0-9]+[.][0-9]{3}$/);
+  const live = await row.textContent();
+  await assay.getByRole("button", { name: "Use fixed exposure" }).click();
+  await expect(row).toHaveText(eggDegree(eggFits[9], 60).toFixed(3));
+  await probe.fill("180");
+  await expect(assay.locator('[data-fit="9"] td').last()).toHaveText("0.0000");
+  await assay.getByRole("button", { name: "Use live exposures" }).click();
+  await expect(row).toHaveText(live);
+  await expect(page.locator("#physClock")).toHaveText("01:06:36");
   await expect(travel).toHaveText(position);
   await page.getByText("Pancreatic proteases", { exact: true }).click();
   await page
@@ -107,7 +122,26 @@ test("Switch meal, assay and independent atom playback", async ({ page }) => {
   await expect(page.locator(".crystal")).toContainText("2QMJ");
 });
 
-import { eggDegree, eggFits } from "../src/egg.js";
+import { eggDegree, eggFits, eggRate } from "../src/egg.js";
+test("All Table 1 series retain separate fits and the analytic DH slope", () => {
+  expect(eggFits.slice(8)).toEqual([
+    [105, 0.5, 42.85, 1.261, 30, "Temperature"],
+    [105, 0.5, 84.56, 1.248, 35, "Temperature"],
+    [105, 0.5, 109.4, 1.232, 40, "Temperature"],
+    [105, 0.5, 207.7, 1.218, 45, "Temperature"],
+  ]);
+  expect(eggFits[4]).toEqual([105, 0.5, 72.74, 1.245, 35, "Protein"]);
+  for (const fit of eggFits) {
+    expect(eggRate(fit, 0)).toBe(fit[2]);
+    for (const t of [0.1, 5, 60, 179]) {
+      const slope =
+        (eggDegree(fit, t + 1e-5) - eggDegree(fit, t - 1e-5)) / 2e-5;
+      expect(eggRate(fit, t)).toBeCloseTo(slope, 6);
+    }
+    expect(eggRate(fit, 180)).toBe(0);
+    expect(() => eggRate(fit, -1)).toThrow();
+  }
+});
 test("Pepsin assay follows fragment exposure, caps each tracer and supports rewind", () => {
   expect(eggDegree(eggFits[2], 60)).toBeCloseTo(
     Math.log(1 + 85.84 * 1.264 * 60) / 1.264,
@@ -119,6 +153,26 @@ test("Pepsin assay follows fragment exposure, caps each tracer and supports rewi
     for (const key of ["full", "half", "quarter"]) {
       flow.setFood(mealProfile(key));
       expect(flow.sample(8.6).egg).toEqual(eggFits.map(() => 0));
+      const initial = flow.sample(9).eggKinetics;
+      const timing = mealProfile(key).timing;
+      const minutes = (elapsed(9, timing) - elapsed(8.6, timing)) / 60;
+      expect(initial.active).toBe(initial.total);
+      expect(initial.rates[9]).toBeCloseTo(eggRate(eggFits[9], minutes), 8);
+      const middle = flow.sample(27.2).eggKinetics;
+      expect(middle.active).toBeGreaterThan(0);
+      expect(middle.active).toBeLessThan(middle.total);
+      expect(middle.rates[9]).toBeCloseTo(
+        (eggRate(
+          eggFits[9],
+          (elapsed(27.2, timing) - elapsed(8.6, timing)) / 60,
+        ) *
+          middle.active) /
+          middle.total,
+        8,
+      );
+      expect(flow.sample(40).eggKinetics.active).toBe(0);
+      expect(flow.sample(40).eggKinetics.rates).toEqual(eggFits.map(() => 0));
+      expect(flow.sample(27.2).eggKinetics).toEqual(middle);
       const snapshot = flow.sample(27.2).egg;
       expect(snapshot[0]).toBeLessThan(snapshot[3]);
       const end = flow.sample(40).egg;

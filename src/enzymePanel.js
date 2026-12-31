@@ -235,6 +235,7 @@ export function enzymePanel(scope, initial, request) {
       food,
       cleavage,
       egg,
+      eggKinetics,
       eggResponse,
       pancreaticEgg,
       riceProtein,
@@ -258,7 +259,7 @@ export function enzymePanel(scope, initial, request) {
       if (list.hidden) return;
       showSucrose(food, sucrose);
       showOral(food, oral);
-      showEgg(egg);
+      showEgg(egg, eggKinetics);
       showEggPancreas(pancreaticEgg);
       showEggResponse(eggResponse);
       showRice(riceProtein, riceCooking);

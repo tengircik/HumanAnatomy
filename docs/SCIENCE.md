@@ -278,7 +278,13 @@ The v0.25 baseline had 75 frames with contacts below 2.5 Å. The current scans h
 
 ## Egg white comparator in 0.26
 
-[Pepsin kinetics, Eq. 20 and Table 1](https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf) supply eight coefficient pairs from the 35 °C concentration series for heat-denatured egg white in porcine pepsin at pH 2. The comparator uses h(t) = ln(1 + abt) / b in percentage points, with t in minutes. Only the enzyme and substrate series are used. The separate temperature series reports a different fit at 105 g/L substrate and 0.50 g/L enzyme.
+[Pepsin kinetics, Eq. 20 and Table 1](https://cjfs.agriculturejournals.cz/pdfs/cjf/2010/05/02.pdf) supply twelve coefficient pairs from three experimental series for heat-denatured egg white in porcine pepsin at pH 2. The comparator uses h(t) = ln(1 + abt) / b in percentage points, with t in minutes. The enzyme and protein series use 35 °C. The temperature series covers 30, 35, 40 and 45 °C. At 105 g/L protein, 0.50 g/L enzyme and 35 °C, Table 1 lists (a, b) = (72.74, 1.245) in the protein series and (84.56, 1.248) in the temperature series. Both are retained with their series labels. The paper does not resolve this difference.
+
+### Live pepsin assay rates in 0.34.22
+
+Open **Compare temperature fits** for an egg sandwich. The live rate is the mean of a / (1 + abt) across all tracers in percentage points per minute. Only tracers still in the stomach with less than 180 minutes of exposure contribute a nonzero slope. After exit or the exposure limit, each tracer retains its accumulated degree of hydrolysis. The active count and rate use the most recent completed simulation frame. The displayed degree is interpolated between frames.
+
+**Use fixed exposure** compares the fits at a single time without advancing the meal. At 180 minutes the capped model has a zero right derivative by construction. This is a model boundary, not evidence of enzyme exhaustion. Values at time zero are fitted initial slopes. The temperature selection applies only to the laboratory comparison. No interpolation to a human body temperature or adjustment to human pepsin secretion is inferred.
 
 Run `node tools/calibration.mjs` to export the [assay coefficients and predicted degrees of hydrolysis](egg-assays.csv). Each of the 56 tracers accumulates time in the stomach. The model averages h over the tracer exposures, each capped at 180 min. The study condition is selectable independently of the three sandwich portion clocks. This accounts for differing residence times. It does not measure the meal's enzyme concentration or the digestion of intact cooked sandwich protein. The assay is separate from the protein mass balance. All three entries in the coverage table use this single comparator.
 
