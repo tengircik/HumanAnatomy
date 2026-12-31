@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.24 · 2026-12-31
+
+- Open six additional annotated human microscopy fields offline. Distinguish duodenal and other small intestinal records from colon references.
+- Show the selected record identifier in the viewer and distinguish liver sinusoid and bile duct regions from named cells.
+
 ## 0.34.23 · 2026-12-31
 
 - Inspect sigmoid arteries, sigmoid veins and left coronary diagonal branches as separate sets. Switch between whole sets and individual source records.

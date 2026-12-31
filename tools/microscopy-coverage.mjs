@@ -31,7 +31,7 @@ let matches = 0,
   total = 0;
 for (const [table, { cells }] of Object.entries(catalog)) {
   for (const [name, id] of cells) {
-    const { id: field, basis } = fieldSelection(table, name);
+    const { id: field, basis } = fieldSelection(table, name, id);
     const region = basis === "region";
     const term = basis === "named";
     regions += Number(region);

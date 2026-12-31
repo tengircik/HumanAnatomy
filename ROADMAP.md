@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.23
+## Status at 0.34.24
+
+Version 0.34.24 uses the table, record label and Cell Ontology identifier to select [digestive microscopy](docs/CELLS.md). The gallery now contains 120 fields. Of 1,719 records, 1,493 still have only broad tissue context. Subtype verification and spatial registration remain open.
 
 Version 0.34.23 adds three [vascular comparisons](docs/DATA.md#vessel-series-in-03423). The 13 vascular records and 130 renal records cover all 143 ambiguous entries as sets. Individual correspondence, unmatched records and independent review remain open.
 

@@ -118,8 +118,12 @@ const terms = {
 };
 // HPA names the structure here, without identifying a cellular subtype.
 export function regionalField(key, record) {
-  if (key !== "kidney") return;
   const name = record.trim().toLowerCase();
+  if (key === "liver") {
+    if (name === "liver sinusoid endothelial cell") return "hepaticSinusoid";
+    if (name.includes("cholangiocytes")) return "duct";
+  }
+  if (key !== "kidney") return;
   if (name === "parietal epithelial cell") return "renalCapsule";
   if (name === "glomerular capillary endothelial cell") return "renalLoop";
   if (
@@ -142,8 +146,31 @@ export function regionalField(key, record) {
     return "collecting";
 }
 
-export function namedField(key, record) {
+export function namedField(key, record, ontologyId) {
   const normalized = record.toLowerCase().trim();
+  // The pinned small intestine table uses singular labels for duodenal
+  // enterocytes and Paneth cells. Goblet records share a label across sites.
+  if (key === "small-intestine") {
+    if (normalized === "goblet cell")
+      return ontologyId === "CL:1000324"
+        ? "duodenalGoblet"
+        : "intestinalGoblet";
+    if (normalized === "enterocyte" && ontologyId === "CL:0000584")
+      return "duodenalEnterocyte";
+    if (normalized === "paneth cell" && ontologyId === "CL:1000344")
+      return "duodenalPaneth";
+    if (normalized === "enterocytes" && ontologyId === "CL:0000584")
+      return "gut";
+    if (normalized === "paneth" && ontologyId === "CL:1000344") return "paneth";
+    if (normalized === "plasma" && ontologyId === "CL:0000786")
+      return "intestinalPlasma";
+  }
+  if (key === "large-intestine") {
+    if (normalized === "goblet" && ontologyId === "CL:1000321") return "goblet";
+    if (normalized === "absorptive" && ontologyId === "CL:0002071")
+      return "colon";
+    if (normalized.startsWith("paneth")) return;
+  }
   if (key === "kidney" && normalized === "mesangial cell")
     return "renalMesangial";
   if (key === "pancreas") {
@@ -162,16 +189,16 @@ export function namedField(key, record) {
     return;
   return Object.hasOwn(terms, normalized) ? terms[normalized] : undefined;
 }
-export function fieldSelection(key, record) {
+export function fieldSelection(key, record, ontologyId) {
   if (!record) return { id: modelFields[key] ?? key, basis: false };
-  const named = namedField(key, record);
+  const named = namedField(key, record, ontologyId);
   if (named) return { id: named, basis: "named" };
   const region = regionalField(key, record);
   if (region) return { id: region, basis: "region" };
   return { id: contexts[key], basis: true };
 }
-export function reference(key, record) {
-  return fieldSelection(key, record).id;
+export function reference(key, record, ontologyId) {
+  return fieldSelection(key, record, ontologyId).id;
 }
 
 async function loadImage(file) {

@@ -328,7 +328,7 @@ export function cellControls(host, d, group, choose, microscopy) {
     list.onchange = () => {
       const [label, id, markers] = cells[list.selectedIndex];
       context.hidden = false;
-      context.onclick = () => microscopy(name, label, true);
+      context.onclick = () => microscopy(name, label, true, id);
       details.querySelector("p").textContent = [
         label,
         id,

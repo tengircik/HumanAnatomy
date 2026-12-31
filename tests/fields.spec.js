@@ -9,8 +9,9 @@ test("All model and catalogue references resolve", () => {
   for (const key of Object.keys(profiles))
     expect(fields[reference(key)]).toBeTruthy();
   for (const [table, { cells }] of Object.entries(catalog)) {
-    for (const [label] of cells)
-      if (!fields[reference(table, label)]) throw Error(table + " " + label);
+    for (const [label, id] of cells)
+      if (!fields[reference(table, label, id)])
+        throw Error(table + " " + label);
   }
   expect(reference("pancreas", "Beta cell")).toBe("beta");
   expect(reference("pancreas", "Delta cell")).toBe("delta");
@@ -20,7 +21,7 @@ test("All model and catalogue references resolve", () => {
   expect(reference("thyroid", "Delta cell")).toBeUndefined();
   expect(reference("eye", "unknown subtype")).toBe("retinaLayer");
   const annotated = Object.values(fields).filter((field) => field.annotation);
-  expect(annotated).toHaveLength(54);
+  expect(annotated).toHaveLength(60);
   for (const { x, y, annotation } of annotated) {
     const px = annotation.x * annotation.slideWidth - x * 254;
     const py = annotation.y * annotation.slideWidth - y * 254;
@@ -30,6 +31,70 @@ test("All model and catalogue references resolve", () => {
     fields.kupffer.annotation.sourceId,
   );
   expect(fields.liver.annotation.x).not.toBe(fields.kupffer.annotation.x);
+});
+test("Digestive microscopy retains the record site and evidence", async ({
+  page,
+}) => {
+  expect(reference("large-intestine", "Paneth", "CL:0009009")).toBe("colon");
+  await page.goto("/");
+  await page.locator("#focus").waitFor();
+  await page.click("#cellAtlas summary");
+  for (const [table, label, expected, evidence] of [
+    [
+      "small-intestine",
+      "goblet cell · CL:1000324",
+      "duodenalGoblet",
+      "Name match",
+    ],
+    [
+      "small-intestine",
+      "goblet cell · CL:1000325",
+      "intestinalGoblet",
+      "Name match",
+    ],
+    [
+      "small-intestine",
+      "goblet cell · CL:1000326",
+      "intestinalGoblet",
+      "Name match",
+    ],
+    [
+      "small-intestine",
+      "enterocyte · CL:0000584",
+      "duodenalEnterocyte",
+      "Name match",
+    ],
+    ["small-intestine", "enterocytes · CL:0000584", "gut", "Name match"],
+    [
+      "small-intestine",
+      "Paneth cell · CL:1000344",
+      "duodenalPaneth",
+      "Name match",
+    ],
+    ["small-intestine", "Paneth · CL:1000344", "paneth", "Name match"],
+    [
+      "small-intestine",
+      "plasma · CL:0000786",
+      "intestinalPlasma",
+      "Name match",
+    ],
+    ["large-intestine", "goblet · CL:1000321", "goblet", "Name match"],
+    ["large-intestine", "absorptive · CL:0002071", "colon", "Name match"],
+    [
+      "liver",
+      "liver sinusoid endothelial cell · CL:1000398",
+      "hepaticSinusoid",
+      "Source region",
+    ],
+  ]) {
+    await page.getByLabel("Reference table").selectOption(table);
+    await page.getByLabel("ASCT+B cell record").selectOption({ label });
+    await page.click("#recordField");
+    await expect(page.locator("#fields")).toHaveValue(expected);
+    await expect(page.locator("dialog output")).toHaveText("1.0×");
+    await expect(page.locator("dialog p").first()).toContainText(evidence);
+    await page.click("dialog .close");
+  }
 });
 test("Renal records distinguish tissue regions from named cells", async ({
   page,

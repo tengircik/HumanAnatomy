@@ -772,9 +772,18 @@ function panel() {
       for (const v of current) v.study = { ...v.study, d: { ...d, cellKey } };
       draw();
     },
-    (key, title, record = false) => {
-      const { id, basis } = fieldSelection(key, record ? title : null);
-      fieldViewer(article, id, title, basis);
+    (key, title, record = false, ontologyId) => {
+      const { id, basis } = fieldSelection(
+        key,
+        record ? title : null,
+        ontologyId,
+      );
+      fieldViewer(
+        article,
+        id,
+        ontologyId ? title + " · " + ontologyId : title,
+        basis,
+      );
       dialog.showModal();
     },
   );

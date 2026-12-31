@@ -1425,5 +1425,101 @@
       "angle": 3.141593,
       "sourceId": "2182"
     }
+  },
+  "duodenalGoblet": {
+    "tissue": "duodenum",
+    "label": "Goblet cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/duodenum",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb53a11aaaa3012578042.dzi",
+    "z": 16,
+    "x": 39,
+    "y": 96,
+    "annotation": {
+      "slideWidth": 49856,
+      "x": 0.20427472335490304,
+      "y": 0.4984118677832374,
+      "angle": -0.671144,
+      "sourceId": "2057"
+    }
+  },
+  "duodenalEnterocyte": {
+    "tissue": "duodenum",
+    "label": "Enterocyte",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/duodenum",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb53a11aaaa3012578042.dzi",
+    "z": 16,
+    "x": 38,
+    "y": 96,
+    "annotation": {
+      "slideWidth": 49856,
+      "x": 0.20271131208169618,
+      "y": 0.49656045969654505,
+      "angle": -1.597106,
+      "sourceId": "2057"
+    }
+  },
+  "duodenalPaneth": {
+    "tissue": "duodenum",
+    "label": "Paneth cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/duodenum",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb53a11aaaa3012578042.dzi",
+    "z": 16,
+    "x": 40,
+    "y": 98,
+    "annotation": {
+      "slideWidth": 49856,
+      "x": 0.21056951084965678,
+      "y": 0.5074631962070666,
+      "angle": 0.26791,
+      "sourceId": "2057"
+    }
+  },
+  "intestinalGoblet": {
+    "tissue": "small+intestine",
+    "label": "Goblet cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/small+intestine",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999d30cda49319915832.dzi",
+    "z": 17,
+    "x": 355,
+    "y": 98,
+    "annotation": {
+      "slideWidth": 110442,
+      "x": 0.8193301128757173,
+      "y": 0.22821780285694854,
+      "angle": -2.963996,
+      "sourceId": "2028"
+    }
+  },
+  "intestinalPlasma": {
+    "tissue": "small+intestine",
+    "label": "Plasma cell",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/small+intestine",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5e999d30cda49319915832.dzi",
+    "z": 17,
+    "x": 357,
+    "y": 96,
+    "annotation": {
+      "slideWidth": 110442,
+      "x": 0.8243238777576734,
+      "y": 0.22507656365700845,
+      "angle": 3.141593,
+      "sourceId": "2028"
+    }
+  },
+  "hepaticSinusoid": {
+    "tissue": "liver",
+    "label": "Sinusoid",
+    "source": "https://www.proteinatlas.org/learn/dictionary/normal/liver",
+    "dzi": "https://images.proteinatlas.org/dictionary_images/fileup5eb56adb412e1847438951.dzi",
+    "z": 17,
+    "x": 138,
+    "y": 135,
+    "annotation": {
+      "slideWidth": 94116,
+      "x": 0.3761443177649169,
+      "y": 0.36852335851212586,
+      "angle": 0.819867,
+      "sourceId": "2060"
+    }
   }
 }
