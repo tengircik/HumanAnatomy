@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { Vector3 } from "three";
 import { surfaces } from "./section-audit.mjs";
+import { alignedPair } from "../src/liverSeams.js";
 import { liverPart } from "../src/liverParts.js";
 
 // Extract unmatched directed edges after removing the exact reversed pairs
@@ -60,7 +61,15 @@ export function maleLiverPairs() {
       continue;
     const length = (i, j) => points.get(i).distanceTo(points.get(j));
     const gap = Math.max(length(start, b), length(end, a));
-    if (gap > 0.03 * Math.min(length(start, end), length(a, b))) continue;
+    if (
+      !alignedPair(
+        [start, end].flatMap((k) => points.get(k).toArray()),
+        [b, a].flatMap((k) => points.get(k).toArray()),
+        gap,
+        Math.min(length(start, end), length(a, b)),
+      )
+    )
+      continue;
     result.push(key + "/" + other.key);
   }
   return result.sort();

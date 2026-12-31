@@ -164,6 +164,14 @@ Version 0.34.9 closes three additional male contours. The check accepts only uni
 
 Version 0.34.13 permits up to 25 μm on two directed male boundary pairs only. Caudate 1413→320 opposes posterolateral 134→135. Anterolateral 847→419 opposes quadrate 333→334. Indices are zero-based within each full-detail source patch. The test checks six consecutive boundary edges on each side in opposite order. The 1% edge-length limit, unique correspondence and cut-distance checks still apply. All other eligible pairs retain the 3 μm limit.
 
+### Male liver boundaries in 0.34.25
+
+The [slider sweep](liver-sweep.csv) now records 2,682 joined male positions, 166 individual closures and 149 open positions. All 91 changes from 0.34.21 went from open to joined. Female results are unchanged. Among 1,023 corrected positions the maximum area of the symmetric difference against direct GEOS connectors was 0.000734 cm². This is a numerical consistency check on static source geometry. Moving cuts and anatomical validity require separate review.
+
+The [pair generator](../tools/liver-pairs.mjs) retains the reversed chain and nearest-neighbor checks below. Sixteen additional pairs pass a near-translation test. The difference between corresponding edge vectors must be at most 4% of the shorter length and the endpoint gap must be less than half that length. The 75 µm absolute cap applies at both endpoints and at the cut.
+
+Five [directed subedge combinations](../src/liverSeams.js) are checked separately. Two residual boundary triangles span three patches apiece. A third interface has only one reviewed subedge. An exact shared endpoint is required. The other short-edge vertex must project strictly inside the long edge within 75 µm. The same limit applies to cut separation. Each check uses the current geometry. Ambiguous joins and crossings still prevent the fill.
+
 ### Male liver boundaries in 0.34.21
 
 Run `node tools/liver-pairs.mjs` before the slider sweep to rebuild the [directed edge list](../src/maleLiverPairs.json). Removing exactly opposing edges leaves 179 directed edges. Across different patches the generator requires reciprocal unique nearest vertices at both ends, reversed orientation and a continuation of the reversed chain on at least one side. For the 67 eligible pairs, the endpoint gaps must stay within both 75 µm and 3% of the shorter edge. At runtime the cut intersections must also lie within 75 µm. The original 3 µm rule remains available at junctions on three patch interfaces. These bounds are numerical choices for the deposited geometry. They do not establish anatomical accuracy.

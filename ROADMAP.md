@@ -1,6 +1,8 @@
 # Development roadmap
 
-## Status at 0.34.24
+## Status at 0.34.25
+
+Version 0.34.25 closes 91 more male liver positions in the [slider sweep](docs/liver-sweep.csv). Assess the remaining 149 open cuts and check the moving assemblies separately.
 
 Version 0.34.24 uses the table, record label and Cell Ontology identifier to select [digestive microscopy](docs/CELLS.md). The gallery now contains 120 fields. Of 1,719 records, 1,493 still have only broad tissue context. Subtype verification and spatial registration remain open.
 

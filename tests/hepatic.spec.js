@@ -4,6 +4,7 @@ import { liverPart, regionalPair } from "../src/liverParts.js";
 import { register } from "../src/register.js";
 import { surfaces } from "../tools/section-audit.mjs";
 import { slice, joinSections } from "../src/section.js";
+import { alignedPair, liverSeamGap } from "../src/liverSeams.js";
 import { maleLiverPairs } from "../tools/liver-pairs.mjs";
 import pairs from "../src/maleLiverPairs.json" with { type: "json" };
 import { Box3, Vector3 } from "three";
@@ -63,7 +64,7 @@ test("Female segments I and III close only across reviewed full-detail edges", (
 
 test("Male liver pairs reproduce in the source and preserve unaligned crossings", () => {
   expect(maleLiverPairs()).toEqual(pairs);
-  expect(pairs).toHaveLength(67);
+  expect(pairs).toHaveLength(83);
   const rows = [...surfaces("m", false, false)].filter((r) =>
     liverPart(views[1].meshes[r.index - 1].userData),
   );
@@ -74,6 +75,12 @@ test("Male liver pairs reproduce in the source and preserve unaligned crossings"
   }
   for (const [axis, fraction, area] of [
     [0, 0.7, 50.522978],
+    [0, 0.569, 50.030736],
+    [1, 0.59, 197.244263],
+    [2, 0.51, 129.608074],
+    [0, 0.64, 56.973511],
+    [1, 0.586, 196.636256],
+    [2, 0.582, 120.856399],
     [1, 0.596, 198.028244],
     [2, 0.6, 118.451395],
     [0, 0.564, 52.463338],
@@ -102,6 +109,44 @@ test("Male liver pairs reproduce in the source and preserve unaligned crossings"
       expect(joins[0].largestGap).toBeLessThanOrEqual(75e-6);
     }
   }
+});
+
+test("Subedges require an exact anchor and a bounded interior projection", () => {
+  const long = {
+    trace: { liverSource: "caudate_lobe_of_liver" },
+    sourceEdge: "57:56",
+    boundary: true,
+    ascending: true,
+    key: "0,0",
+    edge: "0,0,0,0.003,0,0",
+  };
+  const short = {
+    trace: { liverSource: "quadrate_lobe_of_liver" },
+    sourceEdge: "521:541",
+    boundary: true,
+    ascending: false,
+    key: "0,15000",
+    edge: "0,0,0,0.002,0.00003,0",
+  };
+  expect(liverSeamGap(long, short)).toBeCloseTo(30e-6, 10);
+  expect(liverSeamGap(short, long)).toBeCloseTo(30e-6, 10);
+  for (const change of [
+    { boundary: false },
+    { sourceEdge: "521:542" },
+    { key: "0,75001" },
+    { ascending: true },
+    { edge: "0,0.000001,0,0.002,0.00003,0" },
+    { edge: "0,0,0,0.004,0,0" },
+    { edge: "0,0,0,0.002,0.000076,0" },
+  ])
+    expect(liverSeamGap(long, { ...short, ...change })).toBeNull();
+  const edge = [0, 0, 0, 0.0002, 0, 0];
+  expect(
+    alignedPair(edge, [0, 0.00005, 0, 0.0002, 0.00005, 0], 50e-6, 200e-6),
+  ).toBe(true);
+  expect(
+    alignedPair(edge, [0, 0.00005, 0, 0.0002, 0.00003, 0], 50e-6, 200e-6),
+  ).toBe(false);
 });
 
 test("Extended seams follow opposing source boundaries in both directions", () => {

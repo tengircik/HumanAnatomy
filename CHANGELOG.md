@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.34.25 · 2026-12-31
+
+- Join 91 additional male liver sections across short translated edges and anchored subedges. Preserve all previously closed cuts in the unposed slider sweep.
+
 ## 0.34.24 · 2026-12-31
 
 - Open six additional annotated human microscopy fields offline. Distinguish duodenal and other small intestinal records from colon references.
